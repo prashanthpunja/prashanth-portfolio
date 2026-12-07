@@ -1401,8 +1401,8 @@ html.static body{background:#070A12}
     <div class="scr-head"><b>Selected work</b><span>CH <span id="chNo">01</span> / 09 · TAP TO PLAY</span></div>
     <div class="track-wrap" id="trackWrap"><div class="track" id="track"></div></div>
    </div>
-   <div class="scr-sw" id="scrSw" aria-hidden="true"><span>UX AIR · CHANNEL 10</span><b>Moving map</b><span>SINCE 2017 · BLR → YOUR TEAM</span></div>
-   <div class="scr-tabs" id="scrTabs" role="tablist" aria-label="Seat-back channels"><button type="button" role="tab" data-ch="work" class="on">Selected work</button><button type="button" role="tab" data-ch="map">Moving map</button></div>
+   <div class="scr-sw" id="scrSw" aria-hidden="true"><span>UX AIR · CHANNEL 10</span><b>Career journey</b><span>SINCE 2017 · BLR → YOUR TEAM</span></div>
+   <div class="scr-tabs" id="scrTabs" role="tablist" aria-label="Seat-back channels"><button type="button" role="tab" data-ch="work" class="on">Selected work</button><button type="button" role="tab" data-ch="map">Career journey</button></div>
     <div class="scr-map" id="scrMap"><div class="scr-head" id="scrMapHead"><b>My career, <em>flown</em></b></div><div class="map-stage" id="mapStage"></div></div>
   </div>
  </div>
@@ -2496,11 +2496,11 @@ addEventListener('scroll',function(){if(root.classList.contains('static'))siteRe
  S['sc-ife']=function(p){ife(Math.min(1,p/A));var x=sm((p-A)/.04);ui.style.opacity=((parseFloat(ui.style.opacity)||0)*(1-x)).toFixed(3);
   mv.style.opacity=x.toFixed(3);mv.style.visibility=x>0?'visible':'hidden';mapS(clamp((p-B)/(1-B),0,1));
   var tv=sm((p-.15)/.06);tabs.style.opacity=tv.toFixed(3);tabs.classList.toggle('live',tv>.9);var onMap=p>A+.02;tabBtns[0].classList.toggle('on',!onMap);tabBtns[1].classList.toggle('on',onMap);tabBtns[0].setAttribute('aria-selected',!onMap);tabBtns[1].setAttribute('aria-selected',onMap);
-  cap.textContent=p<A?'Cruising · Seat 17A · In-flight entertainment':'Cruising · Seat 17A · Moving map';
+  cap.textContent=p<A?'Cruising · Seat 17A · In-flight entertainment':'Cruising · Seat 17A · Career journey';
   if(cross('chsw',p>A+.015))Snd.tone(880,.06,'sine',.06)};
  var sc0=$('#sc-ife');function goTo(p){var r=sc0.getBoundingClientRect();window.scrollTo({top:scrollY+r.top+p*Math.max(1,r.height-VH),behavior:'smooth'})}
  tabBtns.forEach(function(b){b.addEventListener('click',function(){goTo(b.dataset.ch==='map'?B+.06:.3)})});
- var oa=ALT['sc-ife'];ALT['sc-ife']=function(p){return p<A?oa(p):[37000,'Cruise · moving map']};
+ var oa=ALT['sc-ife'];ALT['sc-ife']=function(p){return p<A?oa(p):[37000,'Cruise · career journey']};
  sizeScenes();update()})();
 
 /* ---------- v2: immigration · passport control ---------- */
