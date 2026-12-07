@@ -798,6 +798,22 @@ html.static .stick{position:relative;height:auto;min-height:100vh}
 #sMain .off-card .oc-tx>span{color:#4E5562;font-size:.88rem}
 #sMain .off-card .oc-tx small{color:#A85F0C}
 #sMain .off-card .oc-tx em{color:#A85F0C}
+/* ===== fit brands, kind words and off-the-clock in one screen (laptop) ===== */
+@media (min-width:900px){
+ #s-words .s-head h2,#s-life .s-head h2{font-size:clamp(2.6rem,4.4vw,3.8rem)}
+ #s-clients .s-head,#s-words .s-head,#s-life .s-head{margin-bottom:clamp(18px,2.4vh,30px)}
+ #s-clients .s-head .s-sub,#s-words .s-head .s-sub,#s-life .s-head .s-sub{margin-top:10px}
+ #s-clients .s-paper{padding:clamp(16px,2.6vh,30px) clamp(20px,3vw,40px)}
+ #sMain #s-clients .s-brand-c{min-height:clamp(70px,10vh,110px);padding:12px}
+ #s-clients .s-press{margin-top:clamp(14px,2vh,24px);padding-top:clamp(12px,2vh,20px)}
+ #s-words .s-hint{margin-bottom:12px}
+ #s-words .s-board{height:clamp(400px,calc(100svh - 300px),640px)}
+ #s-life .s-sub{max-width:80ch}
+ #sMain #s-life .off-card .oc-img{aspect-ratio:4/3}
+ #sMain #s-life .off-grid{gap:24px 26px;padding-top:14px}
+ #sMain #s-life .off-card .oc-tx{padding-top:8px}
+ #sMain #s-life .off-card .oc-tx>span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+}
 /* impact cards: one-line descriptions */
 .impact.hl span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media (max-width:600px){.impact.hl,.h2on .cs-hero2>.impact.hl{grid-template-columns:1fr}}
