@@ -590,6 +590,8 @@ html.static .stick{position:relative;height:auto;min-height:100vh}
 .cs-qm{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:14px;font:500 11.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#8F98AA}
 .cs-qm b{color:#F5F1EA;font-weight:600;letter-spacing:.04em;margin-left:4px}
 .h2on .cs-facts{margin-top:30px}
+.cs.h2on .cs-meta{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:18px}
+@media (max-width:600px){.cs.h2on .cs-meta{grid-template-columns:1fr 1fr}}
 @media (max-width:900px){.h2on .cs-hero2{grid-template-columns:1fr;grid-template-areas:"head" "cover" "hl";width:auto;margin-left:0;row-gap:16px}}
 .cs-facts{margin-top:18px}.cs .impact.hl{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}.cs .impact.hl>div{padding:14px 16px}.cs .impact.hl strong{font-size:1.45rem}.cs-facts .cs-meta{margin-top:0}
 .cs-skills{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:14px}.cs-skills>span{font:500 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}.cs-skills .cs-chips{margin:0}
@@ -2280,9 +2282,7 @@ function stepBody(sc,fn,ui){var x='';
 function partsHTML(secs,idx,fn,ui){return idx.length===1?stepBody(secs[idx[0]],fn,ui):idx.map(function(si,j){return '<div class="cs-part"><h5>'+esc(secs[si].h)+'</h5>'+stepBody(secs[si],fn+String.fromCharCode(97+j),ui)+'</div>'}).join('')}
 var HERO2={farm:1};
 function heroSplit(){var q=function(x){return csIn.querySelector(x)},head=q('.cs-head'),cover=q('.cs-cover'),hl=q('.impact.hl');if(!head||!cover)return;
- var meta={};csIn.querySelectorAll('.cs-meta>div').forEach(function(d){var k=d.querySelector('dt').textContent.trim().toLowerCase();meta[k]=d.querySelector('dd').textContent.trim();if(/^(client|my role|duration)$/.test(k))d.remove()});
- var qm=document.createElement('p');qm.className='cs-qm';qm.innerHTML=[['Client','client'],['Role','my role'],['Duration','duration']].filter(function(x){return meta[x[1]]}).map(function(x){return '<span>'+x[0]+' <b>'+esc(meta[x[1]])+'</b></span>'}).join('');
- head.querySelector('.lede').after(qm);var w=document.createElement('div');w.className='cs-hero2';head.before(w);w.appendChild(head);w.appendChild(cover);if(hl)w.appendChild(hl);
+ var w=document.createElement('div');w.className='cs-hero2';head.before(w);w.appendChild(head);w.appendChild(cover);if(hl)w.appendChild(hl);
  var tg=cover.querySelector('.ph-tag');if(tg)tg.textContent='Cover image · 16:9'}
 function openCase(i){csIdx=i;var cs=CASES[i],d=cs.d;FPAL=cs.pal||FPAL;if(csEl.hidden)opener=document.activeElement;
  if(!d){d={lede:cs.summary,glance:[['My role',cs.role],['Team',cs.team],['Timeline',cs.timeline],['Platform',cs.platform]],skills:cs.tags,highlights:cs.impact,tldr:{challenge:cs.problem,did:cs.research,outcome:cs.solution},sections:[{h:'Process',olist:cs.process}],ui:'mobile'}}
