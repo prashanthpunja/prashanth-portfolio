@@ -814,6 +814,15 @@ html.static .stick{position:relative;height:auto;min-height:100vh}
  #sMain #s-life .off-card .oc-tx{padding-top:8px}
  #sMain #s-life .off-card .oc-tx>span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 }
+/* ===== minimal scene rail: hairline ticks ===== */
+#rail{gap:0;padding:6px 0;background:none;border-radius:0;justify-items:end}
+#rail button{width:34px;height:16px;border:0;border-radius:0;background:none;display:flex;align-items:center;justify-content:flex-end}
+#rail button::before{content:"";display:block;width:12px;height:1.5px;border-radius:2px;background:rgba(255,255,255,.32);transition:width .35s cubic-bezier(.2,.8,.2,1),background .25s,height .25s}
+#rail button.on::before{background:rgba(244,184,96,.55)}
+#rail button.cur::before{width:28px;height:2px;background:var(--sun)}
+#rail button.on,#rail button.cur{background:none;border:0;box-shadow:none}
+#rail button:hover::before{width:22px;background:#fff}
+#rail button::after{right:40px;font:500 10.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;background:rgba(10,14,24,.78);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.1)}
 /* impact cards: one-line descriptions */
 .impact.hl span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media (max-width:600px){.impact.hl,.h2on .cs-hero2>.impact.hl{grid-template-columns:1fr}}
