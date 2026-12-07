@@ -632,6 +632,19 @@ html.static .stick{position:relative;height:auto;min-height:100vh}
 .cs-pair-note{margin:-4px 0 18px;font-size:.82rem}
 @media (max-width:700px){.cs-pair{grid-template-columns:1fr}}
 .cs .cs-head .cs-solve{margin:10px 0 0;font:400 clamp(1.05rem,1.7vw,1.3rem)/1.4 var(--sans);color:#D4CDBF;max-width:60ch}
+/* contents sidebar after banner + stats (full layout) */
+@media (min-width:1000px){
+ .cs.hm-full .cs-over{padding-left:28px;padding-right:28px}
+ .cs.hm-full .cs-split2{display:grid;grid-template-columns:190px minmax(0,1fr);gap:52px;margin-top:34px}
+ .cs.hm-full .cs-split2>.cs-toc{display:flex;flex-direction:column;gap:2px;position:sticky;top:92px;left:auto;width:auto;align-self:start}
+ .cs.hm-full .cs-split2>.cs-toc a{font:500 13.5px var(--sans);color:var(--dim);text-decoration:none;padding:8px 12px;border-left:2px solid rgba(255,255,255,.1);transition:color .2s,border-color .2s}
+ .cs.hm-full .cs-split2>.cs-toc a:hover{color:#E9E4DA}
+ .cs.hm-full .cs-split2>.cs-toc a.on{color:#FFE2B5;border-left-color:var(--sun)}
+ .cs.hm-full .cs-toc-h{margin:0 0 10px;font:600 10.5px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+ .cs.hm-full .cs-main2>.cs-ex:first-child{margin-top:0}
+ .cs.hm-full .cs-bar-c{display:none}
+}
+@media (max-width:999px){.cs.hm-full .cs-split2>.cs-toc{display:none}}
 /* impact cards: one-line descriptions */
 .impact.hl span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media (max-width:600px){.impact.hl,.h2on .cs-hero2>.impact.hl{grid-template-columns:1fr}}
@@ -768,7 +781,7 @@ html.static .exit{background:linear-gradient(#0B1020 0%,#1F2142 38%,#5B3F5E 62%,
 .cs .res strong.num{color:var(--sun);font-weight:600}.cs-tri{gap:14px}.cs-tri>div{padding:20px}.cs-tri .cs-list{font-size:15.5px;line-height:1.6}
 .cs-dec{gap:12px}.cs-decc{padding:16px 18px}.cs-decc b{font-size:16px;line-height:1.35}.cs-decc span{font-size:15px;line-height:1.55}
 .cs-pn{margin-top:56px}.cs-pn button{padding:20px}.cs-pn b{font-size:1.35rem;line-height:1.2}.cs-pn em{font-style:normal;font-size:13px;color:var(--muted)}
-.cs-toc{display:none!important}
+.cs:not(.hm-full) .cs-toc{display:none!important}
 /* sticky section bar + back to top */
 .cs-bar{position:fixed;left:0;right:0;top:3px;z-index:1;background:rgba(7,10,18,.9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.08);transform:translateY(-110%);transition:transform .25s ease}
 .cs-bar.on{transform:none}
@@ -2338,7 +2351,7 @@ var SOLVE={credit:['RIO Credit','Clear, invoice-by-invoice repayments for pharma
 var HERO2={farm:'strip',dairy:'stretch',fitness:'full'};
 function heroSplit(m){var q=function(x){return csIn.querySelector(x)},head=q('.cs-head'),cover=q('.cs-cover'),hl=q('.impact.hl');if(!head||!cover)return;
  var w=document.createElement('div');w.className='cs-hero2';head.before(w);w.appendChild(head);
- if(m==='full'){w.after(cover);cover.classList.add('cs-pin');var ov=document.createElement('div');ov.className='cs-over';while(cover.nextSibling)ov.appendChild(cover.nextSibling);cover.after(ov);var ld=head.querySelector('.lede');if(ld){ld.classList.add('cs-ex');ov.insertBefore(ld,ov.firstChild)}if(hl)ov.insertBefore(hl,ov.firstChild);csDemo();csPhones();csPin()}
+ if(m==='full'){w.after(cover);cover.classList.add('cs-pin');var ov=document.createElement('div');ov.className='cs-over';while(cover.nextSibling)ov.appendChild(cover.nextSibling);cover.after(ov);var ld=head.querySelector('.lede');if(ld){ld.classList.add('cs-ex');ov.insertBefore(ld,ov.firstChild)}if(hl)ov.insertBefore(hl,ov.firstChild);csDemo();csPhones();csSide(ov,hl);csPin()}
  else{w.appendChild(cover);if(hl)w.appendChild(hl)}
  var tg=cover.querySelector('.ph-tag');if(tg)tg.textContent=m==='full'&&innerWidth>900?'Cover image · wide 3:1':'Cover image · 16:9'}
 function csDemo(){var keys=csIn.querySelector('.cs-keys');if(!keys)return;var vs=[].slice.call(csIn.querySelectorAll('.cs-embed')),v=vs.filter(function(f){var b=f.querySelector('.cs-play');return b&&/demo/i.test(b.getAttribute('aria-label'))})[0];if(!v)return;
@@ -2348,6 +2361,9 @@ function csPhones(){var one=function(p){return p&&p.classList&&p.classList.conta
  [].slice.call(csIn.querySelectorAll('.cs-part')).forEach(function(p){if(!one(p)||p.parentNode.classList.contains('cs-pair'))return;var n=p.nextElementSibling;
   if(one(n)){var w=document.createElement('div');w.className='cs-pair';p.before(w);w.appendChild(p);w.appendChild(n);var nt=n.querySelector(':scope>.fg-note');if(nt)nt.remove();var n1=p.querySelector(':scope>.fg-note');if(n1){n1.classList.add('cs-pair-note');w.after(n1)}}
   else p.classList.add('cs-solo')})}
+function csSide(ov,hl){var toc=csIn.querySelector('.cs-toc');if(!toc)return;var sp=document.createElement('div');sp.className='cs-split2';var mn=document.createElement('div');mn.className='cs-main2';
+ [].slice.call(ov.children).forEach(function(c){if(c!==hl)mn.appendChild(c)});var hd=document.createElement('p');hd.className='cs-toc-h';hd.textContent='Contents';toc.insertBefore(hd,toc.firstChild);
+ var top=toc.querySelector('a[data-t="top"]');if(top)top.remove();sp.appendChild(toc);sp.appendChild(mn);ov.appendChild(sp)}
 function csPin(){var c=csIn.querySelector('.cs-pin'),o=csIn.querySelector('.cs-over');if(!c||!o)return;var top=parseFloat(getComputedStyle(c).top)||0,h=c.offsetHeight||1,gap=parseFloat(getComputedStyle(o).marginTop)||0,t=clamp((top+h+gap-o.getBoundingClientRect().top)/h,0,1);
  c.style.transform=reduce?'':'scale('+(1-.08*t).toFixed(4)+')';c.style.filter='brightness('+(1-.6*t).toFixed(3)+')'}
 csEl.addEventListener('scroll',function(){if(csIn.classList.contains('hm-full'))csPin()},{passive:true});
