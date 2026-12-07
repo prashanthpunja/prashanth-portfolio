@@ -737,8 +737,8 @@ html.static .stick{position:relative;height:auto;min-height:100vh}
  #s-exp,#s-about,#s-contact{padding-top:clamp(96px,12vw,160px)}
 }
 /* ===== work index + hover pan ===== */
-#sMain .s-idx{display:flex;align-items:baseline;gap:8px;font:400 clamp(2.6rem,4.4vw,3.8rem)/1 var(--serif);color:var(--sun);margin-bottom:6px}
-#sMain .s-idx i{font:500 12px var(--mono);font-style:normal;letter-spacing:.14em;color:var(--dim)}
+#sMain .s-idx{display:flex;align-items:center;gap:10px;font:600 12px/1 var(--mono);letter-spacing:.14em;color:var(--sun);margin-bottom:2px}#sMain .s-idx::after{content:"";width:28px;height:1px;background:currentColor;opacity:.5}
+#sMain .s-idx i{display:none}
 #sMain .s-case:not(.s-more) .s-case-m canvas{transition:transform 3.2s cubic-bezier(.25,.6,.3,1)}
 #sMain .s-case:not(.s-more):hover .s-case-m canvas{transform:scale(1.16) translateY(-5%)}
 @media (prefers-reduced-motion:reduce){#sMain .s-case .s-case-m canvas{transition:none!important;transform:none!important}}
