@@ -658,10 +658,22 @@ html.static .stick{position:relative;height:auto;min-height:100vh}
 #cs.cs-lt .cs .impact.hl strong{color:#A85F0C}
 #cs.cs-lt .cs-over{background:#F6F4EF;box-shadow:0 -18px 40px rgba(20,22,30,.12)}
 #cs.cs-lt .cs :is(.cs-chips span,.cs-skills .cs-chips span){background:#FFFFFF;border-color:#DDD6CA;color:#2A2E36}
+#cs.cs-lt .cs .cs-30 .cs-tldr{gap:16px}
+#cs.cs-lt .cs .cs-30 .cs-tldr>div{padding:22px 24px 24px;border-radius:16px;border:1px solid #E6E0D5;border-top:3px solid #E8C9A0}
+#cs.cs-lt .cs .cs-30 .cs-tldr span{color:#A85F0C;margin-bottom:10px}
+#cs.cs-lt .cs .cs-30 .cs-tldr p{font-size:16px;line-height:1.6;color:#3A3F4A;margin:0}
 #cs.cs-lt .cs :is(hr,.cs-proc,.cs-30,.cs-facts,.cs-step,.cs-sec){border-color:#E3DDD2}
 #cs.cs-lt .cs *{border-color:rgba(20,22,30,.1)}
 #cs.cs-lt .cs-split2>.cs-toc a{color:#717887;border-left-color:#DDD6CA}
 #cs.cs-lt .cs-split2>.cs-toc a.on{color:#14161B;border-left-color:#A85F0C}
+
+/* fitness: sheet blends into page, aligned sticky bar */
+#cs.blend .cs-over{box-shadow:none;border-radius:0}
+#cs.blend .cs-over::before{content:"";position:absolute;left:-50vw;right:-50vw;top:-56px;height:56px;background:linear-gradient(rgba(246,244,239,0),#F6F4EF);pointer-events:none}
+#cs.blend .cs-bar>div{width:min(1180px,92vw);padding:14px 0 14px 28px}
+@media (max-width:999px){#cs.blend .cs-bar>div{width:auto;padding:14px 118px 14px 18px}}
+#cs.blend .ovl-close{transition:top .25s ease}
+#cs.blend.barOn .ovl-close{top:calc(env(safe-area-inset-top,0px) + 11px)}
 #cs.cs-lt .cs-bar{background:rgba(246,244,239,.92);border-bottom:1px solid #E3DDD2}
 #cs.cs-lt .cs-bar a{color:#4E5562}
 #cs.cs-lt #csClose,#cs.cs-lt .cs-top{background:#FFFFFF;color:#14161B;border-color:#DDD6CA}
@@ -2696,7 +2708,7 @@ function openCase(i){csIdx=i;var cs=CASES[i],d=cs.d;FPAL=cs.pal||FPAL;if(csEl.hi
  var dec=[];secs.forEach(function(sc,si){if(!stepOf[si])return;if(sc.callout&&!/issues to address|^learning/i.test(sc.callout[0]))dec.push([sc.callout[0],sc.callout[1],stepOf[si]]);if(sc.subs&&/conflict|decision|moved to phase|solution/i.test(sc.h))dec.push([sc.h,sc.subs.map(function(q){return q[1]}).filter(Boolean).slice(-1)[0]||'',stepOf[si]])});
  if(dec.length)h+='<section class="cs-sec"'+sec('decisions','Key decisions')+'><h3>Key decisions</h3><div class="cs-dec">'+dec.map(function(x){return '<a href="#cs-step'+x[2]+'" class="cs-decc"><b>'+esc(x[0])+'</b><span>'+esc(x[1])+'</span><small>See step '+String(x[2]).padStart(2,'0')+' ↓</small></a>'}).join('')+'</div></section>';
  if(secs.length){
-  if(!gal)h+='<nav class="cs-stepper" aria-label="Process phases">'+P.phases.map(function(ph,pi){return '<a href="#cs-ph'+pi+'"><b>'+String(pi+1).padStart(2,'0')+'</b><span>'+esc(ph[0])+'</span><small>'+ph[1].length+' step'+(ph[1].length>1?'s':'')+'</small></a>'}).join('')+'</nav>';
+  if(!gal&&P.phases.length>1)h+='<nav class="cs-stepper" aria-label="Process phases">'+P.phases.map(function(ph,pi){return '<a href="#cs-ph'+pi+'"><b>'+String(pi+1).padStart(2,'0')+'</b><span>'+esc(ph[0])+'</span><small>'+ph[1].length+' step'+(ph[1].length>1?'s':'')+'</small></a>'}).join('')+'</nav>';
   h+=P.phases.map(function(ph,pi){toc.push(['ph'+pi,ph[0]]);
    return '<div class="cs-phase" id="cs-ph'+pi+'" data-toc="ph'+pi+'">'+(gal?'':'<div class="cs-ph-h"><div><span class="cs-ph-n">Phase '+String(pi+1).padStart(2,'0')+' of '+String(P.phases.length).padStart(2,'0')+'</span><h3>'+esc(ph[0])+'</h3><p>'+esc(PHSUM[ph[0]]||'')+'</p></div></div>')+
     ph[1].map(function(g){var t=g.t||secs[g.i[0]].h,body=partsHTML(secs,g.i,g.n,d.ui),num=String(g.n).padStart(2,'0');
@@ -2718,7 +2730,7 @@ function openCase(i){csIdx=i;var cs=CASES[i],d=cs.d;FPAL=cs.pal||FPAL;if(csEl.hi
  h+='<nav class="cs-pn" aria-label="More case studies"><button type="button" class="cs-pv" id="csPrev"><small>← Previous</small><b>'+esc(pv.title)+'</b><em>'+esc(pv.metric||'')+'</em></button><button type="button" class="cs-nx" id="csNext"><small>Next →</small><b>'+esc(nx.title)+'</b><em>'+esc(nx.metric||'')+'</em></button></nav><p class="cs-keys-hint">Tip: use ← and → keys to move between case studies</p>';
  h+='<aside class="cs-toc" aria-label="On this page">'+toc.map(function(t){return '<a href="#cs-'+t[0]+'" data-t="'+t[0]+'">'+esc(t[1])+'</a>'}).join('')+'</aside>';
  h+='<nav class="cs-bar" id="csNav" aria-label="Sections in this case study"><div><b class="cs-bar-t">'+esc(SOLVE[cs.k]?SOLVE[cs.k][0]:cs.title)+'</b><div class="cs-bar-c">'+toc.map(function(t){return '<a href="#cs-'+t[0]+'" data-t="'+t[0]+'">'+esc(t[1])+'</a>'}).join('')+'</div></div></nav><button type="button" class="cs-top" id="csTop" aria-label="Back to top">↑</button>';
- csIn.innerHTML=h;csCur=null;csEl.classList.add('cs-lt');csIn.classList.toggle('hd2',!!HEAD2[cs.k]);csIn.classList.toggle('h2on',!!HERO2[cs.k]);['strip','stretch','full'].forEach(function(m){csIn.classList.toggle('hm-'+m,HERO2[cs.k]===m)});if(HERO2[cs.k])heroSplit(HERO2[cs.k]);
+ csIn.innerHTML=h;csCur=null;csEl.classList.add('cs-lt');csEl.classList.toggle('blend',cs.k==='fitness');csIn.classList.toggle('hd2',!!HEAD2[cs.k]);csIn.classList.toggle('h2on',!!HERO2[cs.k]);['strip','stretch','full'].forEach(function(m){csIn.classList.toggle('hm-'+m,HERO2[cs.k]===m)});if(HERO2[cs.k])heroSplit(HERO2[cs.k]);
  $('#csTop').addEventListener('click',function(){csEl.scrollTo({top:0,behavior:reduce?'auto':'smooth'})});
  if(!reduce)$$('.cs-step,.cs-ph-h,.cs-results,.cs-reflect,.cs-stepper,.cs-30,.cs-pn',csIn).forEach(function(el){el.classList.add('rv')});
  var words=(csIn.textContent||'').split(/\s+/).length;$('#csRt').textContent=Math.max(2,Math.round(words/220))+' min read';
@@ -2731,7 +2743,7 @@ function openCase(i){csIdx=i;var cs=CASES[i],d=cs.d;FPAL=cs.pal||FPAL;if(csEl.hi
  $$('.cs-toc a,.cs-decc,.cs-stepper a,.cs-bar-c a',csIn).forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();var t=csIn.querySelector(a.getAttribute('href'));if(t){if(t.tagName==='DETAILS')t.open=true;csEl.scrollTo({top:t.getBoundingClientRect().top+csEl.scrollTop-80,behavior:reduce?'auto':'smooth'})}})});
  csEl.hidden=false;csEl.scrollTop=0;document.body.style.overflow='hidden';csSpy();$('#csClose').focus({preventScroll:true})}
 var csCur=null;function csSpy(){var b=$('#csBar');if(!b)return;var vh=innerHeight*.94;$$('.rv:not(.in)',csIn).forEach(function(el){if(el.getBoundingClientRect().top<vh)el.classList.add('in')});var st=csEl.scrollTop,mx=csEl.scrollHeight-csEl.clientHeight;b.style.width=(mx>0?st/mx*100:0).toFixed(1)+'%';var cur=null;$$('[data-toc]',csIn).forEach(function(el){if(el.getBoundingClientRect().top<170)cur=el.getAttribute('data-toc')});
- var nav=$('#csNav'),hd=csIn.querySelector('.cs-head');if(nav)nav.classList.toggle('on',!!hd&&hd.getBoundingClientRect().bottom<40);var tp=$('#csTop');if(tp)tp.classList.toggle('on',st>csEl.clientHeight*1.2);
+ var nav=$('#csNav'),hd=csIn.querySelector('.cs-head');if(nav){var bo=!!hd&&hd.getBoundingClientRect().bottom<40;nav.classList.toggle('on',bo);csEl.classList.toggle('barOn',bo)}var tp=$('#csTop');if(tp)tp.classList.toggle('on',st>csEl.clientHeight*1.2);
  if(cur!==csCur){csCur=cur;$$('.cs-toc a,.cs-bar-c a',csIn).forEach(function(a){var on=a.getAttribute('data-t')===cur;a.classList.toggle('on',on);if(on&&a.parentNode.classList.contains('cs-bar-c')){var p=a.parentNode;p.scrollTo({left:a.offsetLeft-p.clientWidth/2+a.offsetWidth/2,behavior:'smooth'})}})}}
 addEventListener('keydown',function(e){if(csEl.hidden||!$('#lb').hidden||e.altKey||e.metaKey||e.ctrlKey)return;var t=e.target;if(t&&(/INPUT|TEXTAREA|SELECT/.test(t.tagName)||t.isContentEditable))return;if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();openCase((csIdx+(e.key==='ArrowRight'?1:CASES.length-1))%CASES.length);csEl.scrollTop=0}});
 csEl.addEventListener('scroll',csSpy,{passive:true});
