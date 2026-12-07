@@ -590,6 +590,16 @@ html.static .stick{position:relative;height:auto;min-height:100vh}
 .cs-qm{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:14px;font:500 11.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#8F98AA}
 .cs-qm b{color:#F5F1EA;font-weight:600;letter-spacing:.04em;margin-left:4px}
 .h2on .cs-facts{margin-top:30px}
+@media (min-width:901px){
+ .hm-strip .cs-hero2{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"head cover" "hl hl";row-gap:28px}
+ .hm-strip .cs-hero2>.cs-head{align-self:center}
+ .hm-strip .cs-hero2>.impact.hl,.hm-full .cs-hero2>.impact.hl{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .hm-stretch .cs-hero2{align-items:stretch}
+ .hm-stretch .cs-hero2>.cs-cover{display:flex}
+ .hm-stretch .cs-hero2>.cs-cover canvas{width:100%;height:100%!important;object-fit:cover}
+ .hm-full .cs-hero2{grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "cover" "hl";row-gap:24px}
+ .hm-full .cs-hero2>.cs-head .lede{max-width:70ch}
+}
 /* impact cards: one-line descriptions */
 .impact.hl span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media (max-width:600px){.impact.hl,.h2on .cs-hero2>.impact.hl{grid-template-columns:1fr}}
@@ -2284,7 +2294,7 @@ function stepBody(sc,fn,ui){var x='';
  if(sc.links)x+='<div class="cs-links">'+sc.links.map(function(l){return '<a href="'+l[1]+'" target="_blank" rel="noopener">'+esc(l[0])+' ↗</a>'}).join('')+'</div>';
  return x+figsHTML(sc.figs,fn,ui)}
 function partsHTML(secs,idx,fn,ui){return idx.length===1?stepBody(secs[idx[0]],fn,ui):idx.map(function(si,j){return '<div class="cs-part"><h5>'+esc(secs[si].h)+'</h5>'+stepBody(secs[si],fn+String.fromCharCode(97+j),ui)+'</div>'}).join('')}
-var HERO2={farm:1};
+var HERO2={farm:'strip',dairy:'stretch',fitness:'full'};
 function heroSplit(){var q=function(x){return csIn.querySelector(x)},head=q('.cs-head'),cover=q('.cs-cover'),hl=q('.impact.hl');if(!head||!cover)return;
  var w=document.createElement('div');w.className='cs-hero2';head.before(w);w.appendChild(head);w.appendChild(cover);if(hl)w.appendChild(hl);
  var tg=cover.querySelector('.ph-tag');if(tg)tg.textContent='Cover image · 16:9'}
@@ -2334,7 +2344,7 @@ function openCase(i){csIdx=i;var cs=CASES[i],d=cs.d;FPAL=cs.pal||FPAL;if(csEl.hi
  h+='<nav class="cs-pn" aria-label="More case studies"><button type="button" class="cs-pv" id="csPrev"><small>← Previous</small><b>'+esc(pv.title)+'</b><em>'+esc(pv.metric||'')+'</em></button><button type="button" class="cs-nx" id="csNext"><small>Next →</small><b>'+esc(nx.title)+'</b><em>'+esc(nx.metric||'')+'</em></button></nav><p class="cs-keys-hint">Tip: use ← and → keys to move between case studies</p>';
  h+='<aside class="cs-toc" aria-label="On this page">'+toc.map(function(t){return '<a href="#cs-'+t[0]+'" data-t="'+t[0]+'">'+esc(t[1])+'</a>'}).join('')+'</aside>';
  h+='<nav class="cs-bar" id="csNav" aria-label="Sections in this case study"><div><b class="cs-bar-t">'+esc(cs.title)+'</b><div class="cs-bar-c">'+toc.map(function(t){return '<a href="#cs-'+t[0]+'" data-t="'+t[0]+'">'+esc(t[1])+'</a>'}).join('')+'</div></div></nav><button type="button" class="cs-top" id="csTop" aria-label="Back to top">↑</button>';
- csIn.innerHTML=h;csCur=null;csIn.classList.toggle('h2on',!!HERO2[cs.k]);if(HERO2[cs.k])heroSplit();
+ csIn.innerHTML=h;csCur=null;csIn.classList.toggle('h2on',!!HERO2[cs.k]);['strip','stretch','full'].forEach(function(m){csIn.classList.toggle('hm-'+m,HERO2[cs.k]===m)});if(HERO2[cs.k])heroSplit();
  $('#csTop').addEventListener('click',function(){csEl.scrollTo({top:0,behavior:reduce?'auto':'smooth'})});
  if(!reduce)$$('.cs-step,.cs-ph-h,.cs-results,.cs-reflect,.cs-stepper,.cs-30,.cs-pn',csIn).forEach(function(el){el.classList.add('rv')});
  var words=(csIn.textContent||'').split(/\s+/).length;$('#csRt').textContent=Math.max(2,Math.round(words/220))+' min read';
