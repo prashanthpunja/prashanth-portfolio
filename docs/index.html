@@ -702,6 +702,15 @@ html.static .stick{position:relative;height:auto;min-height:100vh}
 #sMain .s-more{grid-column:1/-1;flex-direction:row;align-items:center}
 #sMain .s-more .s-case-m{width:min(320px,38%);flex:none}
 @media (max-width:760px){#sMain .s-case:not(.s-more),#sMain .s-case:not(.s-more):nth-child(even){grid-template-columns:1fr;gap:16px}#sMain .s-case:not(.s-more):nth-child(even) .s-case-m{order:0}#sMain .s-case:not(.s-more) .s-case-t{padding:0 4px}#sMain .s-more{flex-direction:column;align-items:stretch}#sMain .s-more .s-case-m{width:auto}}
+/* personalised stamp + realistic postmark */
+.s-pstamp{border:0!important;background:none;filter:drop-shadow(0 2px 3px rgba(40,30,10,.25));transform:rotate(2.5deg)}
+.s-pstamp .s-st{width:100%;height:100%;display:block}
+.s-post-in{position:relative}
+.s-mark{position:absolute;pointer-events:none;z-index:3;width:clamp(190px,25vw,270px);top:clamp(8px,1.4vw,18px);right:clamp(44px,5.4vw,70px);mix-blend-mode:multiply}
+.s-mark .s-mk{display:block;width:100%;height:auto;transform:rotate(var(--rot));transform-origin:76% 50%;animation:sMarkIn .45s cubic-bezier(.2,1.5,.4,1) .05s both}
+@keyframes sMarkIn{0%{opacity:0;transform:rotate(var(--rot)) scale(1.35)}60%{opacity:1}100%{opacity:1;transform:rotate(var(--rot)) scale(1)}}
+@media (prefers-reduced-motion:reduce){.s-mark .s-mk{animation:none}}
+@media (max-width:760px){.s-mark{width:170px;top:12px;right:30px}}
 /* impact cards: one-line descriptions */
 .impact.hl span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media (max-width:600px){.impact.hl,.h2on .cs-hero2>.impact.hl{grid-template-columns:1fr}}
@@ -1484,7 +1493,7 @@ html.static body{background:#070A12}
    <h1>Prashanth <em>Punja</em></h1>
    <p id="heroTx" data-fly="I turn complex problems into simple, human-centred products." data-static="I turn complex problems into simple, human-centred products.">I turn complex problems into simple, human-centred products.</p>
    <div class="row"><button class="btn solid" type="button" data-go="sc-ife">See the work</button><button class="btn" type="button" id="skipBtn2">Skip the flight</button></div>
-   <dl class="hero-facts"><div><dt>9+ yrs</dt><dd>designing products</dd></div><div><dt>₹9.9 Cr</dt><dd>GMV from features shipped at PharmEasy</dd></div><div><dt>6</dt><dd>designers led at Prezent</dd></div><div><dt>Bengaluru</dt><dd>home base since 2011</dd></div></dl>
+   <dl class="hero-facts"><div><dt>~10 yrs</dt><dd>designing products</dd></div><div><dt>₹9.9 Cr</dt><dd>GMV from features shipped at PharmEasy</dd></div><div><dt>6</dt><dd>designers led at Prezent</dd></div><div><dt>Bengaluru</dt><dd>home base since 2011</dd></div></dl>
    <span class="cue"><i></i>Scroll to take off</span>
   </div>
   <div class="tix" id="tix" role="img" aria-label="Boarding pass: Prashanth Punja, UX Air flight UX 2017, Bengaluru to your team, gate 17, seat 17A, boarding now">
@@ -1561,7 +1570,7 @@ html.static body{background:#070A12}
    <span class="kicker" id="wpWhen">Jul 2017</span><h3 id="wpRole">UX &amp; UI Designer</h3><p class="co" id="wpCo">Pepper Square, Bengaluru</p><p class="step" id="wpStep"></p><ul id="wpPts"></ul>
   </div>
  </div>
- <div class="alt"><div class="altbox"><p class="kicker">Career</p><h2>Nine years, <em>three companies</em></h2><p class="alt-lede">Most recent first. Each role shows the scope I owned and what shipped.</p><ol class="xp-tl" id="altXp"></ol></div></div>
+ <div class="alt"><div class="altbox"><p class="kicker">Career</p><h2>Nearly a decade <em>of design</em></h2><p class="alt-lede">Most recent first. Each role shows the scope I owned and what shipped.</p><ol class="xp-tl" id="altXp"></ol></div></div>
 </section>
 
 <!-- 7 MAGAZINE · TRUSTED BY -->
@@ -1789,7 +1798,7 @@ html.static body{background:#070A12}
 <section class="scene" id="sc-exit" data-h="1" data-name="Exit" data-tod="1,1">
  <div class="exit">
   
-  <div class="inner"><p class="kicker">Customs · Nothing to declare</p><h2>Thanks for flying with <em>Prashanth</em></h2><p class="exit-sub">Born in KGF, rooted in Mangaluru, building in Bengaluru. Let's design what's next together.</p>
+  <div class="inner"><p class="kicker">Customs · Nothing to declare</p><h2>Thanks for flying with <em>Prashanth</em></h2><p class="exit-sub">Got a hard problem worth simplifying? Let's design what's next, together.</p>
    <div class="row"><button class="btn solid" type="button" data-go="sc-immig" style="color:#1A1206">Fill the arrival card</button><button class="btn" type="button" id="flyAgain">Fly again ↑</button></div></div>
   <small class="exit-foot">© 2026 Prashanth Punja · prashanthpunjadesign@gmail.com</small>
  </div>
@@ -2195,7 +2204,7 @@ S['sc-descent']=function(p){
   $('#ldJB').style.transform='scaleY('+(.45+.55*sm((p-.93)/.05)).toFixed(3)+')'}
  var k=$('#dcK'),hh=$('#dcH');
  if(p<.24){k.textContent='Descent · Bengaluru';hh.innerHTML='Cabin crew, <em>prepare for landing</em>'}else if(p<.48){k.textContent='Final approach · Runway 27';hh.innerHTML='Gear down, <em>lights on</em>'}else if(p<.66){k.textContent='Touchdown · Runway 27';hh.innerHTML='Wheels <em>on the ground</em>'}else{k.textContent='Taxi to Gate 17';hh.innerHTML='Welcome to <em>Bengaluru</em>'}
- var A1="Ladies and gentlemen, good evening from the flight deck. This is your captain, Prashanth, speaking. We have now begun our descent into Bengaluru, and we expect to be on the ground in about fifteen minutes. On behalf of the crew, thank you for flying through nine years of my work with us. Cabin crew, please prepare the cabin for landing.";
+ var A1="Ladies and gentlemen, good evening from the flight deck. This is your captain, Prashanth, speaking. We have now begun our descent into Bengaluru, and we expect to be on the ground in about fifteen minutes. On behalf of the crew, thank you for flying through nearly ten years of my work with us. Cabin crew, please prepare the cabin for landing.";
  var ist=new Date(Date.now()+(330+new Date().getTimezoneOffset())*60000),hh2=ist.getHours(),mm=('0'+ist.getMinutes()).slice(-2),lt=((hh2%12)||12)+':'+mm+(hh2<12?' a.m':' p.m');
  var A2="Ladies and gentlemen, welcome to Bengaluru. The local time is "+lt+". For your safety, please remain seated with your seatbelt fastened until the seatbelt sign has been switched off. Please have your passport ready for immigration. It has been a pleasure having you on board. Let's build something great together.";
  var sub=$('#dcSub'),showA1=p>.03&&p<.21,showA2=p>.72;sub.classList.toggle('on',showA1||showA2);if(showA1&&sub._k!==1){sub._k=1;sub.innerHTML='<b>Cabin announcement</b>'+esc(A1)}if(showA2&&sub._k!==2){sub._k=2;sub.innerHTML='<b>Cabin announcement</b>'+esc(A2)}
@@ -2520,9 +2529,9 @@ function buildSite(){
   '<nav class="s-nav" id="sNav" aria-label="Sections"><a href="#s-work" data-s="work">Work</a><a href="#s-exp" data-s="exp">Experience</a><a href="#s-about" data-s="about">About</a><a href="#s-contact" data-s="contact">Contact</a><a class="s-mob" href="'+RESUME+'" target="_blank" rel="noopener">Résumé ↗</a><button class="s-mob s-flyb" type="button">'+PLANE+'Flight version</button></nav>'+
   '<div class="s-act"><a class="btn sm solid s-cv" href="'+RESUME+'" target="_blank" rel="noopener">Résumé ↗</a><button class="btn sm s-fly s-flyb" type="button" title="Switch to the scroll-driven flight version">'+PLANE+'<span>Flight version</span></button><button class="s-menu" id="sMenu" type="button" aria-expanded="false" aria-controls="sNav" aria-label="Menu"><span></span><span></span></button></div></div></header>';
  h+='<main class="s-main" id="sMain">';
- h+='<section class="s-hero" id="s-hero" data-nav=""><div class="s-wrap"><div class="s-hero-g"><div class="s-hero-t"><p class="s-eye"><i></i>Principal UX Designer at Prezent · Bengaluru</p><h1>Prashanth <em>Punja</em></h1><p class="s-lead">I turn complex problems into simple, human-centred products.</p><div class="s-cta"><a class="btn solid" href="#s-work">See selected work</a><a class="btn" href="'+RESUME+'" target="_blank" rel="noopener">View résumé ↗</a></div></div>'+
+ h+='<section class="s-hero" id="s-hero" data-nav=""><div class="s-wrap"><div class="s-hero-g"><div class="s-hero-t"><p class="s-eye"><i></i>Principal UX Designer at Prezent · Bengaluru</p><h1>Prashanth <em>Punja</em></h1><p class="s-lead">Nearly 10 years turning complex problems into simple, human-centred products.</p><div class="s-cta"><a class="btn solid" href="#s-work">See selected work</a><a class="btn" href="'+RESUME+'" target="_blank" rel="noopener">View résumé ↗</a></div></div>'+
   '<figure class="s-photo"><div class="s-photo-m'+(cut&&me?' cut':'')+'">'+portrait+'</div></figure></div>'+
-  '<dl class="s-facts"><div><dt><span data-n="9">9</span>+ yrs</dt><dd>designing products</dd></div><div><dt>₹<span data-n="9.9">9.9</span> Cr</dt><dd>GMV from features I shipped at PharmEasy</dd></div><div><dt><span data-n="6">6</span></dt><dd>designers led and mentored at Prezent</dd></div><div><dt><span data-n="12">12</span></dt><dd>brands designed for</dd></div></dl></div></section>';
+  '<dl class="s-facts"><div><dt>~<span data-n="10">10</span> yrs</dt><dd>designing products, nearly a decade</dd></div><div><dt>₹<span data-n="9.9">9.9</span> Cr</dt><dd>GMV from features I shipped at PharmEasy</dd></div><div><dt><span data-n="6">6</span></dt><dd>designers led and mentored at Prezent</dd></div><div><dt><span data-n="12">12</span></dt><dd>brands designed for</dd></div></dl></div></section>';
  var cards=work.map(function(x){var c=x[0];return '<button type="button" class="s-case" data-case="'+x[1]+'" aria-label="Open case study: '+esc(c.title)+'"><span class="s-case-m"><canvas width="960" height="600"></canvas></span><span class="s-case-t"><small>'+esc(c.client)+'</small><b>'+esc(c.title)+'</b><em>'+esc(c.metric)+'</em><span class="s-tags">'+(c.tags||[]).map(function(t){return '<span>'+esc(t)+'</span>'}).join('')+'</span></span></button>'}).join('');
  if(dash)cards+='<button type="button" class="s-case s-more" data-case="'+dash[1]+'" aria-label="Open gallery: '+esc(dash[0].title)+'"><span class="s-case-m"><canvas width="960" height="600"></canvas></span><span class="s-case-t"><small>More work · gallery</small><b>'+esc(dash[0].title)+'</b><em>'+esc(dash[0].metric)+'</em><span class="s-tags">'+(dash[0].tags||[]).map(function(t){return '<span>'+esc(t)+'</span>'}).join('')+'</span><span class="s-go">View the gallery <i>→</i></span></span></button>';
  h+=sec('s-work','work','01','Selected work','Case <em>studies</em>','AI, fintech, health, energy, IoT and e-commerce. Each one opens the full story: the problem, the process and the results.','<div class="s-cases">'+cards+'</div>');
@@ -2532,7 +2541,7 @@ function buildSite(){
  var PCM=[['EV','AUTO<br>EXPO<br>BLR'],['IOT','SOLITON<br>BLR'],['FIT','SAN<br>FRANCISCO']],PCP=[[3,8,-3],[35,36,2.5],[66,6,-2]];
  var pcs=QUOTES.map(function(q,i){var p=q[1].split(' · '),m=PCM[i]||['UX','BLR'],o=PCP[i]||[10+i*28,10,0];return '<figure class="s-pc" tabindex="0" style="left:'+o[0]+'%;top:'+o[1]+'%;--r:'+o[2]+'deg" data-l="'+o[0]+'" data-t="'+o[1]+'" data-r="'+o[2]+'"><i class="s-pin" aria-hidden="true"></i><span class="s-stamp" aria-hidden="true"><span>'+m[0]+'</span></span><span class="s-pm" aria-hidden="true"><b>'+m[1]+'</b></span><blockquote><p>“'+esc(q[0])+'”</p></blockquote><figcaption>'+esc(p[0])+' · '+esc(p[1]||'')+' · '+esc(p[2]||'')+'</figcaption></figure>'}).join('');
  h+=sec('s-words','work','03','Postcards','Kind words <em>from clients</em>','Feedback on Pepper Square projects I designed for.','<p class="s-hint"><span class="s-hand h-fine">grab a postcard and drop it anywhere on the page</span><span class="s-hand h-coarse">press and hold a postcard, then drag it anywhere</span><button type="button" class="s-tidy" id="sTidy">Tidy up ↺</button></p><div class="s-board" id="sBoard">'+pcs+'</div>');
- h+='<section class="s-sec" id="s-exp" data-nav="exp"><div class="s-wrap s-split"><div class="s-head s-stick"><p class="s-k"><i>04</i>Experience</p><h2>Nine years, <em>three companies</em></h2><p class="s-sub">Most recent first. Each role shows the scope I owned and what shipped.</p><a class="btn sm" href="'+RESUME+'" target="_blank" rel="noopener">View résumé ↗</a></div><ol class="xp-tl s-xp" id="sXp"></ol></div></section>';
+ h+='<section class="s-sec" id="s-exp" data-nav="exp"><div class="s-wrap s-split"><div class="s-head s-stick"><p class="s-k"><i>04</i>Experience</p><h2>Nearly a decade <em>of design</em></h2><p class="s-sub">Most recent first. Each role shows the scope I owned and what shipped.</p><a class="btn sm" href="'+RESUME+'" target="_blank" rel="noopener">View résumé ↗</a></div><ol class="xp-tl s-xp" id="sXp"></ol></div></section>';
  var sk=SKILLS.map(function(k){var c=k.c==='var(--gold)'?'var(--sun)':k.c;return '<div class="s-skill" style="--c:'+c+'"><span class="s-ico"><svg viewBox="0 0 24 24" aria-hidden="true">'+(SICO[k.i]||'')+'</svg></span><b>'+esc(k.n)+'</b><span>'+esc(k.d)+'</span></div>'}).join('');
  var chips=function(l){return l.map(function(t){return '<span>'+esc(t)+'</span>'}).join('')};
  h+=sec('s-skills','exp','05','Skills','What I bring <em>to a team</em>','','<div class="s-skills">'+sk+'</div><div class="s-chiprow"><small>Tools</small>'+chips(TOOLS)+'</div><div class="s-chiprow"><small>Industries</small>'+chips(INDUSTRIES)+'</div>');
@@ -2548,7 +2557,7 @@ function buildSite(){
   '<div class="s-pdone" id="pDone" hidden><b>Stamped and ready to send.</b><span>Choose how you’d like to send it. Nothing goes out until you do.</span><div><a class="btn sm solid" id="pOpen" href="'+MAILTO+'" target="_blank" rel="noopener">Send with email app</a><a class="btn sm" id="pGmail" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=prashanthpunjadesign@gmail.com" target="_blank" rel="noopener">Send with Gmail ↗</a><button class="btn sm" type="button" id="pCopy">Copy message</button><button class="btn sm" type="button" id="pNew">Write another</button></div><textarea id="pNote" class="s-sr" readonly tabindex="-1" aria-hidden="true"></textarea></div></div>'+
   '<aside class="s-det" aria-label="Contact details"><div class="s-dc"><a id="sMail" href="'+MAILTO+'" target="_blank" rel="noopener">prashanthpunjadesign@gmail.com</a><button class="btn sm" type="button" data-scopy="sMail">Copy</button></div><div class="s-dc"><a id="sPhone" href="tel:+918904381550">+91 89043 81550</a><button class="btn sm" type="button" data-scopy="sPhone">Copy</button></div><p class="s-loc">Jayanagar, Bengaluru · <span id="sTime">IST</span></p>'+
   '<ul class="s-soc">'+SOC.map(function(x){return '<li><a href="'+x[2]+'" target="_blank" rel="noopener"><b>'+x[0]+'</b><span>'+x[1]+' ↗</span></a></li>'}).join('')+'</ul></aside></div></div></section>';
- h+='</main><footer class="s-foot" id="sFoot"><div class="s-wrap s-foot-in"><p>Born in KGF, rooted in Mangaluru, <em>building in Bengaluru.</em></p><div class="s-foot-l"><a class="btn sm" href="#s-hero">Back to top ↑</a><button class="btn sm s-flyb" type="button">'+PLANE+'<span>Flight version</span></button></div><small>© 2026 Prashanth Punja · prashanthpunjadesign@gmail.com</small></div></footer><button class="s-totop" id="sTop2" type="button" aria-label="Back to top">↑</button>';
+ h+='</main><footer class="s-foot" id="sFoot"><div class="s-wrap s-foot-in"><p>Got a hard problem worth simplifying? <em>Let’s design it together.</em></p><div class="s-foot-l"><a class="btn sm solid" href="#s-contact" style="color:#1A1206">Let’s connect →</a><a class="btn sm" href="#s-hero">Back to top ↑</a><button class="btn sm s-flyb" type="button">'+PLANE+'<span>Flight version</span></button></div><small>© 2026 Prashanth Punja · prashanthpunjadesign@gmail.com</small></div></footer><button class="s-totop" id="sTop2" type="button" aria-label="Back to top">↑</button>';
  siteEl.innerHTML=h;
  $$('.s-case canvas',siteEl).forEach(function(cv){drawMock(cv.getContext('2d'),960,600,CASES[+cv.closest('.s-case').dataset.case])});
  $$('.s-case',siteEl).forEach(function(b){b.addEventListener('click',function(){openCase(+b.dataset.case)})});
@@ -2616,15 +2625,48 @@ function siteFxScroll(vh){var de=document.documentElement,mx=de.scrollHeight-vh,
 function istFmt(o){try{return new Intl.DateTimeFormat('en-GB',Object.assign({timeZone:'Asia/Kolkata'},o)).format(new Date())}catch(e){return ''}}
 function sClock(){var t=$('#sTime');if(t)t.textContent=istFmt({hour:'2-digit',minute:'2-digit',hour12:false})+' IST'}
 setInterval(sClock,30000);
+
+/* ===== personalised postage stamp + postmark ===== */
+var PM={
+ h:function(t){var x=2166136261;t=(t||'').toLowerCase();for(var i=0;i<t.length;i++){x^=t.charCodeAt(i);x=Math.imul(x,16777619)}return x>>>0},
+ ini:function(n){var w=(n||'').trim().split(/\s+/).filter(Boolean);return w.length?(w[0][0]+(w.length>1?w[w.length-1][0]:'')).toUpperCase():'PP'},
+ PAL:[['#1E5B8C','#F4E9D2','#E9A13B'],['#B5442F','#F7EBD9','#2F5D50'],['#2F6B4F','#F3ECDB','#D9832E'],['#5B3F8C','#F4EADF','#E2A93C'],['#0F6E78','#F5EEDD','#E0623F'],['#8A2E4D','#F7ECE0','#3D7A9C'],['#33415C','#F2E8D5','#D9A441'],['#6B5A2E','#F5EEDB','#2E7D6E']],
+ INK:['#262A33','#B5302A','#24479A','#5A2F7E','#1F6B4A'],
+ MOT:[
+  '<path d="M14 40 L46 30 L52 22 Q55 18 57 22 L54 30 L62 38 L58 40 L50 34 L44 40 L46 48 L42 49 L38 42 L22 46Z" fill="C"/>',
+  '<circle cx="44" cy="28" r="8" fill="A"/><path d="M8 52 Q22 34 34 44 Q44 32 62 50 L62 58 L8 58Z" fill="C"/>',
+  '<path d="M33 56 Q35 40 32 26" stroke="C" stroke-width="3" fill="none"/><path d="M32 26 Q20 20 12 28 M32 26 Q26 14 16 14 M32 26 Q40 14 52 18 M32 26 Q46 22 54 32" stroke="C" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="48" cy="44" r="6" fill="A"/>',
+  '<circle cx="35" cy="30" r="10" fill="A"/><path d="M6 46 Q14 40 22 46 T38 46 T54 46 T70 46 M6 54 Q14 48 22 54 T38 54 T54 54 T70 54" stroke="C" stroke-width="3" fill="none"/>',
+  '<path d="M6 56 L24 26 L34 40 L44 22 L64 56Z" fill="C"/><path d="M40 29 L44 22 L48 29 L44 27Z" fill="#fff"/><circle cx="56" cy="20" r="5" fill="A"/>',
+  '<path d="M35 14 L41 56 L29 56Z" fill="C"/><rect x="31" y="12" width="8" height="6" fill="A"/><path d="M39 15 L62 8 L62 22Z" fill="A" opacity=".55"/><path d="M8 58 Q20 52 35 56 T62 56" stroke="C" stroke-width="2.5" fill="none"/>'
+ ],
+ stamp:function(name){var k=PM.h(name||'prashanth'),p=PM.PAL[k%PM.PAL.length],m=PM.MOT[(k>>>4)%PM.MOT.length].replace(/C/g,p[0]).replace(/"A"/g,'"'+p[2]+'"'),ini=PM.ini(name),holes='';
+  for(var x=4;x<=66;x+=6.2)holes+='<circle cx="'+x+'" cy="0" r="2.3"/><circle cx="'+x+'" cy="82" r="2.3"/>';for(var y=4;y<=78;y+=6.2)holes+='<circle cx="0" cy="'+y+'" r="2.3"/><circle cx="70" cy="'+y+'" r="2.3"/>';
+  return '<svg class="s-st" viewBox="0 0 70 82" aria-hidden="true"><defs><mask id="stH"><rect width="70" height="82" fill="#fff"/><g fill="#000">'+holes+'</g></mask></defs><g mask="url(#stH)"><rect width="70" height="82" fill="#FFFDF8"/><rect x="5" y="5" width="60" height="72" fill="'+p[1]+'" stroke="'+p[0]+'" stroke-width="1"/>'+
+   '<svg x="5" y="9" width="60" height="52" viewBox="0 0 70 62">'+m+'</svg>'+
+   '<text x="9" y="17" font-family="Georgia,serif" font-size="11" font-weight="700" fill="'+p[0]+'">'+ini+'</text><text x="61" y="17" text-anchor="end" font-family="ui-monospace,Menlo,monospace" font-size="6.5" font-weight="700" fill="'+p[0]+'">₹25</text>'+
+   '<text x="35" y="72.5" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="5.2" letter-spacing=".8" font-weight="700" fill="'+p[0]+'">INDIA · PP AIR</text></g></svg>'},
+ mark:function(name){var k=PM.h(name),ink=PM.INK[(k>>>9)%PM.INK.length],sd=k%997,d=new Date(),dd=istFmt({day:'2-digit',month:'short',year:'2-digit'}).toUpperCase(),tm=istFmt({hour:'2-digit',minute:'2-digit',hour12:false}),waves='';
+  for(var i=0;i<5;i++){var y=26+i*9;waves+='<path d="M0 '+y+' q7.5 -5 15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0"/>'}
+  return '<svg class="s-mk" viewBox="0 0 230 92" aria-hidden="true" style="--rot:'+(((k>>>3)%13)-9)+'deg"><defs><filter id="pmInk" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="'+sd+'" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.1" result="d"/><feTurbulence type="fractalNoise" baseFrequency=".09" numOctaves="3" seed="'+(sd+7)+'" result="b"/><feColorMatrix in="b" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.1 1.95" result="m"/><feComposite in="d" in2="m" operator="in"/></filter>'+
+   '<path id="pmTop" d="M140 46 a36 36 0 0 1 72 0"/><path id="pmBot" d="M136 46 a40 40 0 0 0 80 0"/></defs>'+
+   '<g filter="url(#pmInk)" fill="none" stroke="'+ink+'" opacity=".9"><g stroke-width="2.2">'+waves+'</g>'+
+   '<circle cx="176" cy="46" r="42" stroke-width="2.4"/><circle cx="176" cy="46" r="29" stroke-width="1.4"/>'+
+   '<g fill="'+ink+'" stroke="none" font-family="ui-monospace,Menlo,monospace" font-weight="700"><text font-size="7.8" letter-spacing=".9"><textPath href="#pmTop" startOffset="50%" text-anchor="middle">BENGALURU · PP AIR</textPath></text>'+
+   '<text font-size="7.6" letter-spacing="1.6"><textPath href="#pmBot" startOffset="50%" text-anchor="middle" dominant-baseline="hanging">★ AIR MAIL ★</textPath></text>'+
+   '<text x="176" y="42" text-anchor="middle" font-size="9.6">'+dd+'</text><text x="176" y="54" text-anchor="middle" font-size="8">'+tm+' IST</text>'+
+   '<text x="176" y="66" text-anchor="middle" font-size="7" letter-spacing="1">FOR '+esc(PM.ini(name))+'</text></g></g></svg>'}};
 function postInit(){var f=$('#sPost');if(!f)return;
+ var stp=$('#pStamp'),pin=f.querySelector('.s-post-in'),drawS=function(){stp.innerHTML=PM.stamp($('#pName').value.trim())};drawS();stp.removeAttribute('aria-hidden');stp.setAttribute('title','Your stamp, designed from your name');
+ $('#pName').addEventListener('input',function(){if(!f.classList.contains('sent'))drawS()});
  f.addEventListener('submit',function(e){e.preventDefault();var n=$('#pName').value.trim(),m=$('#pMail').value.trim(),msg=$('#pMsg').value.trim(),ab=$('#pAbout').value,er=$('#pErr');
   var bad=!msg?'Write a short message on the card.':!n?'Add your name so I know who wrote.':!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m)?'Add a valid email so I can reply.':'';
   if(bad){er.textContent=bad;er.hidden=false;return}er.hidden=true;
   var subj='Postcard from '+n+' · '+ab,body=msg+'\n\n— '+n+' ('+m+')',href='mailto:prashanthpunjadesign@gmail.com?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(body);
   $('#pNote').value='To: prashanthpunjadesign@gmail.com\nSubject: '+subj+'\n\n'+body;$('#pOpen').href=href;$('#pGmail').href='https://mail.google.com/mail/?view=cm&fs=1&to=prashanthpunjadesign@gmail.com&su='+encodeURIComponent(subj)+'&body='+encodeURIComponent(body);
-  f.classList.add('sent');$('#pSend').textContent='Stamped ✓';$('#pStamp').innerHTML='<span class="s-pm"><b>STAMPED<br>BLR<br>'+istFmt({day:'2-digit',month:'short'}).toUpperCase()+'</b></span>';$('#pDone').hidden=false;$('#pOpen').focus({preventScroll:true})});
+  f.classList.add('sent');$('#pSend').textContent='Stamped ✓';drawS();var mk=document.createElement('div');mk.className='s-mark';mk.id='pMark';mk.innerHTML=PM.mark(n);var old=$('#pMark');if(old)old.remove();pin.appendChild(mk);try{if(window.Snd&&Snd.on&&Snd.thud)Snd.thud()}catch(_){}if(!reduce&&f.animate)f.animate([{transform:'translateY(0)'},{transform:'translateY(3px) rotate(-.25deg)'},{transform:'translateY(0)'}],{duration:260,delay:180});$('#pDone').hidden=false;$('#pOpen').focus({preventScroll:true})});
  $('#pCopy').addEventListener('click',function(){copyEl($('#pNote'),this,$('#pNote').value)});
- $('#pNew').addEventListener('click',function(){f.reset();f.classList.remove('sent');$('#pSend').textContent='Send postcard';$('#pStamp').innerHTML='';$('#pDone').hidden=true;$('#pMsg').focus()})}
+ $('#pNew').addEventListener('click',function(){f.reset();f.classList.remove('sent');$('#pSend').textContent='Send postcard';var om=$('#pMark');if(om)om.remove();drawS();$('#pDone').hidden=true;$('#pMsg').focus()})}
 function siteMenu(o){var t=$('#sTop');if(!t)return;t.classList.toggle('open',o);$('#sMenu').setAttribute('aria-expanded',String(o))}
 function siteMode(on){if(on){if(!siteBuilt)buildSite();flightMain.hidden=true;siteEl.hidden=false;auroraOn=false;
   if(Snd.on){Snd.on=false;if(Snd.stopHum)Snd.stopHum();Snd.shush();var b=$('#soundBtn');b.setAttribute('aria-pressed','false');b.setAttribute('aria-label','Cabin sound off. Turn sound on');$('#sndLbl').textContent='Sound off'}
