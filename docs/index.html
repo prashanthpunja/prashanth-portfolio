@@ -714,6 +714,8 @@ html.static .stick{position:relative;height:auto;min-height:100vh}
 #sMain .s-brand-c{min-height:120px;justify-content:center;align-items:center}
 #sMain .s-brand-c .lg{justify-content:center}
 @media (max-width:760px){#sMain .s-brand-c{min-height:96px}}
+#sFoot .s-foot-in p{max-width:none}
+@media (max-width:640px){#sFoot .s-foot-in p br{display:none}}
 /* impact cards: one-line descriptions */
 .impact.hl span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media (max-width:600px){.impact.hl,.h2on .cs-hero2>.impact.hl{grid-template-columns:1fr}}
@@ -2560,7 +2562,7 @@ function buildSite(){
   '<div class="s-pdone" id="pDone" hidden><b>Stamped and ready to send.</b><span>Choose how you’d like to send it. Nothing goes out until you do.</span><div><a class="btn sm solid" id="pOpen" href="'+MAILTO+'" target="_blank" rel="noopener">Send with email app</a><a class="btn sm" id="pGmail" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=prashanthpunjadesign@gmail.com" target="_blank" rel="noopener">Send with Gmail ↗</a><button class="btn sm" type="button" id="pCopy">Copy message</button><button class="btn sm" type="button" id="pNew">Write another</button></div><textarea id="pNote" class="s-sr" readonly tabindex="-1" aria-hidden="true"></textarea></div></div>'+
   '<aside class="s-det" aria-label="Contact details"><div class="s-dc"><a id="sMail" href="'+MAILTO+'" target="_blank" rel="noopener">prashanthpunjadesign@gmail.com</a><button class="btn sm" type="button" data-scopy="sMail">Copy</button></div><div class="s-dc"><a id="sPhone" href="tel:+918904381550">+91 89043 81550</a><button class="btn sm" type="button" data-scopy="sPhone">Copy</button></div><p class="s-loc">Jayanagar, Bengaluru · <span id="sTime">IST</span></p>'+
   '<ul class="s-soc">'+SOC.map(function(x){return '<li><a href="'+x[2]+'" target="_blank" rel="noopener"><b>'+x[0]+'</b><span>'+x[1]+' ↗</span></a></li>'}).join('')+'</ul></aside></div></div></section>';
- h+='</main><footer class="s-foot" id="sFoot"><div class="s-wrap s-foot-in"><p>Got a hard problem worth simplifying? <em>Let’s design it together.</em></p><div class="s-foot-l"><a class="btn sm solid" href="#s-contact" style="color:#1A1206">Let’s connect →</a><a class="btn sm" href="#s-hero">Back to top ↑</a><button class="btn sm s-flyb" type="button">'+PLANE+'<span>Flight version</span></button></div><small>© 2026 Prashanth Punja · prashanthpunjadesign@gmail.com</small></div></footer><button class="s-totop" id="sTop2" type="button" aria-label="Back to top">↑</button>';
+ h+='</main><footer class="s-foot" id="sFoot"><div class="s-wrap s-foot-in"><p>Got a hard problem worth simplifying?<br><em>Let’s design it together.</em></p><div class="s-foot-l"><a class="btn sm solid" href="#s-contact" style="color:#1A1206">Let’s connect →</a><a class="btn sm" href="#s-hero">Back to top ↑</a><button class="btn sm s-flyb" type="button">'+PLANE+'<span>Flight version</span></button></div><small>© 2026 Prashanth Punja · prashanthpunjadesign@gmail.com</small></div></footer><button class="s-totop" id="sTop2" type="button" aria-label="Back to top">↑</button>';
  siteEl.innerHTML=h;
  $$('.s-case canvas',siteEl).forEach(function(cv){drawMock(cv.getContext('2d'),960,600,CASES[+cv.closest('.s-case').dataset.case])});
  $$('.s-case',siteEl).forEach(function(b){b.addEventListener('click',function(){openCase(+b.dataset.case)})});
