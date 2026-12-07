@@ -676,15 +676,10 @@ html.static .stick{position:relative;height:auto;min-height:100vh}
 #cs.cs-lt .cs-bar a.on{color:#FFFFFF}
 #cs.cs-lt .cs .cs-more{color:#A85F0C;background:#FFFFFF;border-color:#DDD6CA}
 #cs.cs-lt .cs .cs-eyebrow{color:#A85F0C}
-@media (min-width:700px){
- .cs.hm-full .cs-hero2>.cs-head{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:24px;align-items:end}
- .cs.hm-full .cs-hero2>.cs-head>*{grid-column:1}
- .cs.hm-full .cs-hero2>.cs-head>.cs-rt{grid-column:2;grid-row:1 / span 3;align-self:end;margin:0 0 4px;white-space:nowrap}
-}
 /* header v2 trial (Fitness Court): eyebrow + solution headline, Fraunces */
 .cs.hd2{--serif:"Fraunces","Iowan Old Style",Georgia,serif}
 .cs.hd2 .cs-eyebrow{margin:0 0 12px;font:600 12px var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--sun)}
-.cs.hd2 h2#csTitle{font-family:"Fraunces",Georgia,serif;font-weight:500;font-variation-settings:"opsz" 96,"SOFT" 30;font-size:clamp(1.9rem,3.3vw,3rem);line-height:1.1;letter-spacing:-.015em;max-width:30ch}
+.cs.hd2 h2#csTitle{font-family:"Fraunces",Georgia,serif;font-weight:500;font-variation-settings:"opsz" 96,"SOFT" 30;font-size:clamp(1.9rem,3.3vw,3rem);line-height:1.1;letter-spacing:-.015em;max-width:none}
 .cs.hd2 :is(h3,h4,.cs-pn b,.impact strong,.cs-num){font-family:"Fraunces",Georgia,serif;font-variation-settings:"opsz" 48}
 .cs.hd2 .cs-bar-t{font-family:"Fraunces",Georgia,serif}
 /* Selected work: large alternating feature rows */
@@ -823,6 +818,19 @@ html.static .stick{position:relative;height:auto;min-height:100vh}
 #rail button.on,#rail button.cur{background:none;border:0;box-shadow:none}
 #rail button:hover::before{width:22px;background:#fff}
 #rail button::after{right:40px;font:500 10.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;background:rgba(10,14,24,.78);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.1)}
+/* ===== hero: subtle looping background ===== */
+#s-hero{position:relative;isolation:isolate}
+.s-hero-bg{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.s-hero-bg i{position:absolute;border-radius:50%;filter:blur(70px);opacity:.75;will-change:transform}
+.s-hero-bg .o1{width:46vw;height:46vw;left:-10vw;top:-12vw;background:radial-gradient(circle,rgba(244,184,96,.38),rgba(244,184,96,0) 68%);animation:hOrb1 26s ease-in-out infinite alternate}
+.s-hero-bg .o2{width:40vw;height:40vw;right:-8vw;top:10%;background:radial-gradient(circle,rgba(92,108,210,.4),rgba(92,108,210,0) 68%);animation:hOrb2 32s ease-in-out infinite alternate}
+.s-hero-bg .o3{width:34vw;height:34vw;left:30%;bottom:-16vw;background:radial-gradient(circle,rgba(196,90,140,.26),rgba(196,90,140,0) 68%);animation:hOrb3 38s ease-in-out infinite alternate}
+.s-hgrid{position:absolute;inset:-60px;background:radial-gradient(rgba(255,255,255,.14) 1px,transparent 1.4px) 0 0/34px 34px;-webkit-mask:radial-gradient(70% 60% at 50% 40%,#000,transparent 80%);mask:radial-gradient(70% 60% at 50% 40%,#000,transparent 80%);opacity:.8;animation:hGrid 40s linear infinite}
+@keyframes hOrb1{to{transform:translate(14vw,10vw) scale(1.15)}}
+@keyframes hOrb2{to{transform:translate(-12vw,8vw) scale(.9)}}
+@keyframes hOrb3{to{transform:translate(-10vw,-8vw) scale(1.2)}}
+@keyframes hGrid{to{transform:translate(34px,34px)}}
+@media (prefers-reduced-motion:reduce){.s-hero-bg i,.s-hgrid{animation:none}}
 /* impact cards: one-line descriptions */
 .impact.hl span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media (max-width:600px){.impact.hl,.h2on .cs-hero2>.impact.hl{grid-template-columns:1fr}}
@@ -1760,28 +1768,78 @@ html.static body{background:#070A12}
   <canvas id="landCv" aria-hidden="true"></canvas>
   <div class="ld-ck" id="ldCk" aria-hidden="true"><svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMax slice">
  <defs><linearGradient id="ldGs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2B2B33"/><stop offset="1" stop-color="#0C0C10"/></linearGradient>
- <clipPath id="ldPfd"><rect x="372" y="712" width="156" height="126" rx="4"/></clipPath></defs>
+ <clipPath id="ldPfd"><rect x="366" y="706" width="168" height="138" rx="4"/></clipPath></defs>
  <path fill="#121318" fill-rule="evenodd" d="M-400 -200H2000V1200H-400Z M150 70 L1150 40 L1170 600 L120 620Z M1215 42 L1520 80 L1560 610 L1210 602Z"/>
  <path d="M150 70 L1150 40 L1170 600 L120 620Z M1215 42 L1520 80 L1560 610 L1210 602Z" fill="none" stroke="#2B2C35" stroke-width="12" stroke-linejoin="round"/>
  <path d="M168 86 L1136 58" stroke="#FFFFFF" stroke-opacity=".06" stroke-width="3"/>
  <path d="M-400 650 Q800 560 2000 650 L2000 1200 L-400 1200Z" fill="url(#ldGs)"/>
  <path d="M-400 650 Q800 560 2000 650" fill="none" stroke="#3A3B46" stroke-width="4"/>
- <g>
-  <rect x="360" y="700" width="180" height="150" rx="8" fill="#07090D" stroke="#2C2F38" stroke-width="3"/>
-  <g clip-path="url(#ldPfd)"><g id="ldHor"><rect x="300" y="600" width="300" height="175" fill="#3F7FD0"/><rect x="300" y="775" width="300" height="175" fill="#8A5A30"/><path d="M300 775H600" stroke="#fff" stroke-width="2"/></g>
-   <path d="M410 775h28M462 775h28" stroke="#FFD33D" stroke-width="5"/><rect x="446" y="771" width="8" height="8" fill="#FFD33D"/></g>
-  <rect x="560" y="700" width="180" height="150" rx="8" fill="#07090D" stroke="#2C2F38" stroke-width="3"/>
-  <path d="M650 832V732" stroke="#5BE08E" stroke-width="3"/><path d="M615 800h70" stroke="#5BE08E" stroke-width="2" opacity=".6"/><circle cx="650" cy="732" r="7" fill="none" stroke="#E25BE0" stroke-width="3"/>
-  <text x="576" y="726" fill="#5BE08E" font-family="ui-monospace,Menlo,monospace" font-size="15">RWY 27</text><text x="676" y="846" fill="#9AA3B5" font-family="ui-monospace,Menlo,monospace" font-size="12">ILS</text>
-  <rect x="860" y="700" width="180" height="150" rx="8" fill="#07090D" stroke="#2C2F38" stroke-width="3"/>
-  <text x="878" y="728" fill="#9AA3B5" font-family="ui-monospace,Menlo,monospace" font-size="14" id="ldGearT">GEAR UP</text>
-  <g id="ldGear" fill="#3A3D46"><rect x="878" y="742" width="40" height="24" rx="4"/><rect x="930" y="742" width="40" height="24" rx="4"/><rect x="982" y="742" width="40" height="24" rx="4"/></g>
-  <text x="878" y="806" fill="#E9E4DA" font-family="ui-monospace,Menlo,monospace" font-size="16">FLAPS 30</text><text x="878" y="832" fill="#E9E4DA" font-family="ui-monospace,Menlo,monospace" font-size="16">SPD 142 KT</text>
-  <rect x="1060" y="700" width="180" height="150" rx="8" fill="#07090D" stroke="#2C2F38" stroke-width="3"/>
-  <text x="1078" y="782" fill="#F5F1EA" font-family="ui-monospace,Menlo,monospace" font-size="38" id="ldRA">2,500</text>
-  <text x="1078" y="812" fill="#9AA3B5" font-family="ui-monospace,Menlo,monospace" font-size="13" letter-spacing="2">ALTITUDE · FT</text>
-  <rect x="760" y="880" width="80" height="140" rx="10" fill="#17181E"/><rect x="772" y="900" width="56" height="10" rx="3" fill="#2C2F38"/><rect x="772" y="922" width="56" height="10" rx="3" fill="#2C2F38"/>
- </g></svg></div>
+ <g font-family="ui-monospace,Menlo,monospace">
+  <!-- autopilot (MCP) strip on the glareshield -->
+  <rect x="470" y="606" width="660" height="40" rx="6" fill="#1A1C23" stroke="#30333D" stroke-width="2"/>
+  <g fill="#0A0C10" stroke="#2C2F38"><rect x="494" y="614" width="92" height="24" rx="3"/><rect x="618" y="614" width="92" height="24" rx="3"/><rect x="890" y="614" width="104" height="24" rx="3"/><rect x="1018" y="614" width="92" height="24" rx="3"/></g>
+  <g fill="#FFB547" font-size="15" font-weight="700"><text x="506" y="632">SPD 142</text><text x="630" y="632">HDG 270</text><text x="900" y="632">ALT 02500</text><text x="1028" y="632">V/S -700</text></g>
+  <g fill="#2A2D36" stroke="#3B3F4A" stroke-width="2"><circle cx="598" cy="626" r="8"/><circle cx="722" cy="626" r="8"/><circle cx="1004" cy="626" r="8"/></g>
+  <g><rect x="742" y="616" width="40" height="20" rx="3" fill="#20232B"/><rect x="788" y="616" width="40" height="20" rx="3" fill="#20232B"/><rect x="834" y="616" width="40" height="20" rx="3" fill="#20232B"/><g fill="#5BE08E"><rect x="750" y="620" width="24" height="3" rx="1"/><rect x="796" y="620" width="24" height="3" rx="1"/></g><g fill="#8A92A3" font-size="8"><text x="751" y="633">LOC</text><text x="798" y="633">APP</text><text x="842" y="633">A/T</text></g></g>
+  <!-- annunciator row -->
+  <g fill="#23262E"><rect x="380" y="672" width="22" height="10" rx="2"/><rect x="408" y="672" width="22" height="10" rx="2"/><rect x="1170" y="672" width="22" height="10" rx="2"/><rect x="1198" y="672" width="22" height="10" rx="2"/></g><rect x="436" y="672" width="22" height="10" rx="2" fill="#7A2A22"/><rect x="1142" y="672" width="22" height="10" rx="2" fill="#5A4A14"/>
+
+  <!-- PFD -->
+  <rect x="356" y="696" width="188" height="158" rx="8" fill="#07090D" stroke="#2C2F38" stroke-width="3"/>
+  <g clip-path="url(#ldPfd)"><g id="ldHor"><rect x="280" y="560" width="340" height="215" fill="#3F7FD0"/><rect x="280" y="775" width="340" height="215" fill="#8A5A30"/><path d="M280 775H620" stroke="#fff" stroke-width="2"/>
+    <g stroke="#fff" stroke-width="1.6"><path d="M430 755h40M440 765h20M430 795h40M440 785h20M424 735h52M424 815h52"/></g><g fill="#fff" font-size="8"><text x="412" y="738">10</text><text x="480" y="738">10</text><text x="412" y="818">10</text><text x="480" y="818">10</text></g></g>
+   <path d="M410 775h28M462 775h28" stroke="#FFD33D" stroke-width="5"/><rect x="446" y="771" width="8" height="8" fill="#FFD33D"/>
+   <rect x="366" y="712" width="30" height="126" fill="rgba(10,12,18,.65)"/><rect x="504" y="712" width="30" height="126" fill="rgba(10,12,18,.65)"/>
+   <g stroke="#DDE3EC" stroke-width="1.2"><path d="M388 726h8M388 750h8M388 800h8M388 824h8M504 726h8M504 750h8M504 800h8M504 824h8"/></g>
+   <rect x="366" y="766" width="30" height="18" fill="#000" stroke="#fff"/><text x="369" y="780" fill="#fff" font-size="11">142</text>
+   <rect x="504" y="766" width="30" height="18" fill="#000" stroke="#fff"/><text x="505" y="780" fill="#fff" font-size="10" id="ldPfdAlt">2500</text>
+   <rect x="400" y="712" width="100" height="12" fill="rgba(10,12,18,.75)"/><g fill="#5BE08E" font-size="8"><text x="404" y="721">SPEED</text><text x="436" y="721">LOC</text><text x="462" y="721">G/S</text></g>
+   <path d="M420 838a40 14 0 0 1 60 0" fill="rgba(10,12,18,.7)" stroke="#DDE3EC"/><text x="441" y="836" fill="#fff" font-size="9">270</text></g>
+
+  <!-- Navigation display -->
+  <rect x="556" y="696" width="188" height="158" rx="8" fill="#07090D" stroke="#2C2F38" stroke-width="3"/>
+  <g fill="none" stroke="#DDE3EC" stroke-width="1.4"><path d="M574 838a76 76 0 0 1 152 0"/></g>
+  <g stroke="#DDE3EC" stroke-width="1.2"><path d="M650 762v8M612 772l4 7M688 772l-4 7M584 800l7 4M716 800l-7 4"/></g>
+  <g fill="#DDE3EC" font-size="9"><text x="644" y="757">27</text><text x="596" y="772">24</text><text x="695" y="772">30</text></g>
+  <path d="M612 838a38 38 0 0 1 76 0" fill="none" stroke="#DDE3EC" stroke-width="1" stroke-dasharray="3 4" opacity=".6"/>
+  <path d="M650 836L650 744" stroke="#E25BE0" stroke-width="2.4"/><path d="M644 724h12M647 724v-14M653 724v-14" stroke="#fff" stroke-width="1.6" fill="none"/>
+  <circle cx="650" cy="736" r="5" fill="none" stroke="#5BE08E" stroke-width="2"/><path d="M650 830l-7 12h14z" fill="#FFD33D"/>
+  <g fill="#5BE08E" font-size="8.5"><text x="564" y="710">GS 142  TAS 148</text><text x="694" y="710">RWY 27</text></g><text x="564" y="849" fill="#5BE08E" font-size="8">270°/08</text>
+
+  <!-- gear lever -->
+  <rect x="770" y="702" width="60" height="150" rx="6" fill="#16181E" stroke="#2C2F38" stroke-width="2"/>
+  <rect x="796" y="718" width="8" height="112" rx="4" fill="#0A0B0F"/>
+  <g id="ldGearLever"><rect x="797" y="760" width="6" height="50" fill="#9AA3B5"/><circle cx="800" cy="812" r="13" fill="#E9E4DA" stroke="#9AA3B5" stroke-width="2"/></g>
+  <g fill="#8A92A3" font-size="9"><text x="782" y="714">UP</text><text x="779" y="848">DOWN</text></g>
+
+  <!-- engine and systems display -->
+  <rect x="856" y="696" width="188" height="158" rx="8" fill="#07090D" stroke="#2C2F38" stroke-width="3"/>
+  <g fill="none" stroke-width="3"><path d="M880 750a22 22 0 1 1 38 -15" stroke="#3A3D46"/><path d="M880 750a22 22 0 0 1 26 -36" stroke="#5BE08E"/><path d="M960 750a22 22 0 1 1 38 -15" stroke="#3A3D46"/><path d="M960 750a22 22 0 0 1 26 -36" stroke="#5BE08E"/></g>
+  <g stroke="#fff" stroke-width="2"><path d="M899 736l6 -22"/><path d="M979 736l6 -22"/></g>
+  <g fill="#E9E4DA" font-size="10"><text x="888" y="770">54.2</text><text x="968" y="770">54.0</text></g><text x="930" y="712" fill="#8A92A3" font-size="8">N1</text>
+  <text x="868" y="790" fill="#9AA3B5" font-size="10" id="ldGearT">GEAR UP</text>
+  <g id="ldGear" fill="#3A3D46"><rect x="928" y="781" width="28" height="12" rx="3"/><rect x="962" y="781" width="28" height="12" rx="3"/><rect x="996" y="781" width="28" height="12" rx="3"/></g>
+  <text x="868" y="812" fill="#E9E4DA" font-size="11">FLAPS 30</text><text x="950" y="812" fill="#E9E4DA" font-size="11">SPD 142 KT</text>
+  <g><rect x="868" y="822" width="156" height="5" rx="2" fill="#23262E"/><rect x="868" y="822" width="118" height="5" rx="2" fill="#5BE08E"/></g><text x="868" y="845" fill="#8A92A3" font-size="8">FLAP ▸▸▸▸▸ 30</text>
+
+  <!-- altitude / radio altimeter -->
+  <rect x="1056" y="696" width="188" height="158" rx="8" fill="#07090D" stroke="#2C2F38" stroke-width="3"/>
+  <text x="1072" y="716" fill="#8A92A3" font-size="9" letter-spacing="1">ALTITUDE · FT</text>
+  <text x="1072" y="764" fill="#F5F1EA" font-size="38" id="ldRA">2,500</text>
+  <g fill="none" stroke="#3A3D46" stroke-width="5"><path d="M1074 790h150"/></g><path d="M1074 790h60" stroke="#5BE08E" stroke-width="5"/>
+  <g fill="#9AA3B5" font-size="10"><text x="1072" y="812">V/S  -720 FPM</text><text x="1072" y="830">MINIMUMS  200</text></g><text x="1072" y="846" fill="#FFB547" font-size="9">DH ▸ 200</text>
+
+  <!-- throttle quadrant -->
+  <path d="M690 880h220l20 140H670z" fill="#17181E" stroke="#2C2F38" stroke-width="2"/>
+  <g fill="#0A0B0F"><rect x="736" y="890" width="8" height="90" rx="4"/><rect x="778" y="890" width="8" height="90" rx="4"/><rect x="852" y="890" width="8" height="90" rx="4"/></g>
+  <g><rect x="726" y="918" width="28" height="16" rx="5" fill="#2C2F38" stroke="#4A4E5A"/><rect x="768" y="920" width="28" height="16" rx="5" fill="#2C2F38" stroke="#4A4E5A"/><rect x="840" y="940" width="32" height="12" rx="3" fill="#C9CED6"/></g>
+  <g fill="#8A92A3" font-size="8"><text x="730" y="972">THR 1</text><text x="772" y="972">THR 2</text><text x="840" y="972">FLAPS</text></g>
+
+  <!-- yokes -->
+  <g fill="none" stroke="#0E0F13" stroke-width="16" stroke-linecap="round"><path d="M150 1000V930M100 905q50 40 100 0M350 1000V930M300 905q50 40 100 0" transform="translate(-60 0)"/><path d="M1260 1000V930M1210 905q50 40 100 0" transform="translate(120 0)"/></g>
+  <g fill="#1C1E25"><rect x="80" y="896" width="20" height="30" rx="8"/><rect x="180" y="896" width="20" height="30" rx="8"/><rect x="1330" y="896" width="20" height="30" rx="8"/><rect x="1430" y="896" width="20" height="30" rx="8"/></g>
+ </g>
+</svg></div>
   <div class="ld-nose" id="ldNose" aria-hidden="true"><svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMax slice">
  <defs><linearGradient id="ldNs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".6" stop-color="#D3D7DE"/><stop offset="1" stop-color="#8E95A2"/></linearGradient>
  <filter id="ldBl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="22"/></filter></defs>
@@ -2306,8 +2364,8 @@ S['sc-descent']=function(p){
  var aa=clamp(p/.30,0,1),bb=p<.30?0:p<.50?.6*(p-.30)/.20:.6+.25*clamp((p-.50)/.18,0,1);drawLand(aa,bb);
  var cf=Math.min(1,Math.abs(p-.24)/.03,Math.abs(p-.48)/.03,Math.abs(p-.66)/.03);$('.dc-cap').style.opacity=cf.toFixed(3);
  var ck=$('#ldCk'),ckIn=sm((p-.21)/.05),ckOut=sm((p-.46)/.06);ck.style.opacity=(ckIn*(1-ckOut)).toFixed(3);ck.style.transform='scale('+((1.08-ckIn*.08)+ckOut*.45).toFixed(3)+')';
- var alt=Math.round(lerp(32000,0,sm(p/.58))/10)*10;if(ckIn>0&&ckOut<1){$('#ldRA').textContent=alt.toLocaleString('en-US');$('#ldHor').setAttribute('transform','translate(0 '+(Math.sin(p*40)*3).toFixed(1)+')')}
- var gd=p>.32;if(ck._g!==gd){ck._g=gd;$('#ldGearT').textContent=gd?'GEAR DOWN':'GEAR UP';$('#ldGearT').setAttribute('fill',gd?'#5BE08E':'#9AA3B5');$$('#ldGear rect').forEach(function(r){r.setAttribute('fill',gd?'#5BE08E':'#3A3D46')})}
+ var alt=Math.round(lerp(32000,0,sm(p/.58))/10)*10;if(ckIn>0&&ckOut<1){$('#ldRA').textContent=alt.toLocaleString('en-US');var pa=$('#ldPfdAlt');if(pa)pa.textContent=String(alt);$('#ldHor').setAttribute('transform','translate(0 '+(Math.sin(p*40)*3).toFixed(1)+')')}
+ var gd=p>.32;if(ck._g!==gd){ck._g=gd;$('#ldGearT').textContent=gd?'GEAR DOWN':'GEAR UP';$('#ldGearT').setAttribute('fill',gd?'#5BE08E':'#9AA3B5');$$('#ldGear rect').forEach(function(r){r.setAttribute('fill',gd?'#5BE08E':'#3A3D46')});var gl=$('#ldGearLever');if(gl)gl.setAttribute('transform',gd?'':'translate(0 -70)')}
  var ns=$('#ldNose'),nIn=sm((p-.46)/.07),nOut=sm((p-.63)/.05);ns.style.opacity=(nIn*(1-nOut)).toFixed(3);ns.style.transform='translateY('+((1-nIn)*35).toFixed(1)+'%)';
  var smk=sm((p-.572)/.012)*(1-sm((p-.6)/.06));$('#ldSm').style.opacity=(smk*.75).toFixed(3);
  var tp=$('#ldTop'),tIn=sm((p-.63)/.07),cam=sm((p-.63)/.13);tp.style.opacity=tIn.toFixed(3);tp.style.transform='scale('+(1.7-cam*.7).toFixed(3)+')';
@@ -2352,6 +2410,74 @@ function update(){if(root.classList.contains('static'))return;var mid=VH*.5,curS
 addEventListener('scroll',req,{passive:true});
 var rT=null;var rw=innerWidth;addEventListener('resize',function(){clearTimeout(rT);rT=setTimeout(function(){if(innerWidth===rw&&Math.abs(innerHeight-VH)<160)return;rw=innerWidth;sizeCanvas();sizeScenes();lastSky='';update();if(root.classList.contains('static'))siteSpy()},120)});
 (function aur(t){requestAnimationFrame(aur);if(auroraOn&&!reduce)drawAurora(t)})(0);
+
+/* ===== 3D layer: depth parallax, object tilt, fly-through clouds, low-poly plane (no libraries) ===== */
+(function(){
+ var R=document.documentElement,RED=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches,
+  COARSE=window.matchMedia&&matchMedia('(pointer: coarse)').matches,LOW=(navigator.hardwareConcurrency||8)<=4||(navigator.connection&&navigator.connection.saveData);
+ /* ---------- 1+2. depth parallax and object tilt ---------- */
+ var DEP=[['#toWorld',-9,1],['.climbcl',16],['#heroCap',5],['#tix',14,0,7],['#toCap',5],
+  ['.wind',-9,1],['.panelx',10],['.ck-cap',4],
+  ['.seatback',-7,1],['.screen',9,0,4],['.ife-cap',4],
+  ['.pocketbg',-7,1],['#mag',14,0,6],['.pocket',9],['.mag-cap',4],
+  ['.cabin',-8,1],['.pa-stack',10,0,4],['#capt',13],['.pa-cap',4],
+  ['#brk',-16,1],['#win',7],['#pcard',12,0,5],['#winCap',4],['#aerCap',4],
+  ['#landCv',-8,1],['#ldCk',9],['#ldNose',8],['#ldTop',-5,1],['.dc-cap',4],
+  ['#corr',-8,1],
+  ['#imWorld',-8,1],['#imDesk',8],['#imPP',14,0,7],['#imBub',10],['.acard-wrap',12,0,5],
+  ['.hall2',-8,1],['.bsign',4],['.belt2',6],['#bags2',8],['#mybag',12,0,6],['#rdoc',14,0,5]];
+ var items=[];DEP.forEach(function(d){document.querySelectorAll('.scene .stick '+d[0]).forEach(function(el){var sc=el.closest('.scene');items.push({el:el,sc:sc,d:d[1],bg:!!d[2],tilt:d[3]||0});if(!COARSE)el.style.willChange=(el.style.willChange?el.style.willChange+',':'')+'translate'+(d[3]?',rotate':'');if(d[2])el.style.scale='1.04';if(d[3]){var st=el.closest('.stick');if(st)st.style.perspective='1400px'}})});
+ var tx=0,ty=0,cx=0,cy=0,raf=0,on=!RED&&items.length>0;
+ var VIS={};if(window.IntersectionObserver){var io=new IntersectionObserver(function(es){es.forEach(function(e){VIS[e.target.id]=e.isIntersecting})});document.querySelectorAll('.scene').forEach(function(sc){io.observe(sc)})}
+ function vis(sc){return VIS[sc.id]!==false&&(sc.id in VIS)}
+ function frame(){raf=0;if(R.classList.contains('static'))return;cx+=(tx-cx)*.08;cy+=(ty-cy)*.08;
+  items.forEach(function(it){if(!vis(it.sc))return;
+   it.el.style.translate=(cx*it.d).toFixed(2)+'px '+(cy*it.d*.7).toFixed(2)+'px';
+   if(it.tilt)it.el.style.rotate=(-cy).toFixed(3)+' '+cx.toFixed(3)+' 0 '+(Math.hypot(cx,cy)*it.tilt).toFixed(2)+'deg'});
+  if(Math.abs(tx-cx)>.002||Math.abs(ty-cy)>.002)raf=requestAnimationFrame(frame)}
+ function kick(){if(on&&!raf)raf=requestAnimationFrame(frame)}
+ if(on){addEventListener('pointermove',function(e){if(e.pointerType==='touch')return;tx=e.clientX/innerWidth*2-1;ty=e.clientY/innerHeight*2-1;kick()},{passive:true});
+  if(COARSE&&window.DeviceOrientationEvent&&typeof DeviceOrientationEvent.requestPermission!=='function')addEventListener('deviceorientation',function(e){if(e.gamma==null)return;tx=Math.max(-1,Math.min(1,e.gamma/25));ty=Math.max(-1,Math.min(1,(e.beta-40)/25));kick()},{passive:true})}
+ /* ---------- 3. fly-through clouds ---------- */
+ function sprite(c1,c2,c3){var s=document.createElement('canvas');s.width=s.height=256;var x=s.getContext('2d'),r=function(a){return Math.sin(a*12.9898)*43758.5453%1};
+  for(var i=0;i<14;i++){var a=Math.abs(r(i+1)),b=Math.abs(r(i+7)),px=60+a*136,py=96+b*70-(Math.abs(px-128)<50?24:0),rad=34+Math.abs(r(i+3))*38,g=x.createRadialGradient(px,py,0,px,py,rad);g.addColorStop(0,c1);g.addColorStop(.55,c2);g.addColorStop(1,c3);x.fillStyle=g;x.beginPath();x.arc(px,py,rad,0,7);x.fill()}return s}
+ function Fly(host,z,c1,c2,c3){if(!host)return null;var cv=document.createElement('canvas');cv.setAttribute('aria-hidden','true');cv.style.cssText='position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:'+z;host.appendChild(cv);
+  var sp=sprite(c1,c2,c3),N=LOW?8:18,C=[];for(var i=0;i<N;i++){var u=Math.sin((i+1)*78.233)*43758.5453%1;C.push({x:(Math.abs(u)*2-1)*1.4,y:(Math.abs(Math.sin((i+1)*12.9898)*43758.5453%1)*2-1)*.55,z:(i+.5)/N,s:.7+Math.abs(Math.sin(i*3.1))*.8})}
+  var dpr=.6,w=0,h=0,last=-1,lt=-9;
+  return function(t,a,dir){if(RED)a*=.5;if(Math.abs(t-lt)<.0015&&last===1)return;lt=t;if(a<=.002){if(last!==0){cv.getContext('2d').clearRect(0,0,cv.width,cv.height);last=0}return}last=1;
+   if(cv.width!==Math.round(host.clientWidth*dpr)){w=host.clientWidth;h=host.clientHeight;cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr)}
+   var x=cv.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,w,h);var f=Math.min(w,h)*.9;
+   C.map(function(c){var zz=((c.z-t*1.6)%1+1)%1;return [c,.06+zz*1.2]}).sort(function(p,q){return q[1]-p[1]}).forEach(function(pz){var c=pz[0],Z=pz[1],sx=w/2+c.x/Z*f*.5,sy=h*(dir>0?.55:.5)+(c.y+(dir>0?.25:-.1))/Z*f*.5,S=c.s*f*.9/Z;
+    var al=a*Math.min(1,(1.26-Z)/.4)*Math.min(1,(Z-.06)/.16);if(al<=.01||sx+S<0||sx-S>w||sy+S<0||sy-S>h)return;x.globalAlpha=Math.min(.75,al);x.drawImage(sp,sx-S,sy-S*.6,S*2,S*1.2)});x.globalAlpha=1}}
+ var toFly=Fly(document.querySelector('#sc-takeoff .stick'),7,'rgba(255,255,255,.9)','rgba(246,248,252,.45)','rgba(255,255,255,0)'),
+  dsFly=Fly(document.querySelector('#sc-descent .stick'),3,'rgba(150,138,176,.8)','rgba(110,98,140,.4)','rgba(92,82,122,0)');
+ if(typeof S!=='undefined'){var oT=S['sc-takeoff'];if(oT&&toFly)S['sc-takeoff']=function(p){oT(p);var sB=Math.max(0,Math.min(1,(p-.66)/.34));toFly(sB,Math.sin(Math.PI*Math.max(0,Math.min(1,(sB-.04)/.9)))*.55,1)};
+  var oD=S['sc-descent'];if(oD)S['sc-descent']=function(p){oD(p);if(dsFly){var t=Math.max(0,Math.min(1,(p-.02)/.22));dsFly(t,Math.sin(Math.PI*t)*.9,-1)}plane3d(p)}}
+ /* ---------- 4. low-poly 3D plane for the taxi view ---------- */
+ var G=document.getElementById('ldPlane'),F=[],POOL=[],SH=null,lastAng=null,bank=0;
+ function box(pts,col){F.push({v:pts,c:col})}
+ (function mesh(){var st=[[-116,2,10],[-104,7,8],[-80,10.5,4],[-40,11.5,0],[20,11.5,0],[70,11,0],[96,9,1],[112,5.5,2],[124,0,2]],K=8,ring=function(s){var o=[];for(var i=0;i<K;i++){var a=i/K*Math.PI*2+Math.PI/K;o.push([s[0],Math.cos(a)*s[1],Math.sin(a)*s[1]*.92+s[2]])}return o};
+  for(var j=0;j<st.length-1;j++){var A=ring(st[j]),B=ring(st[j+1]);for(var i=0;i<K;i++){var i2=(i+1)%K,col=(j===6&&(i===1||i===2))?'#1B2533':'#F2F3F5';box([A[i],A[i2],B[i2],B[i]],col)}}
+  var wing=function(sg){var r0=[8,11*sg,-3],r1=[-24,11*sg,-3],t1=[-50,100*sg,4],t0=[-32,100*sg,4],dz=[0,0,2.4];var up=function(p){return[p[0],p[1],p[2]+dz[2]]};
+   box([up(r0),up(t0),up(t1),up(r1)],'#DDE1E7');box([r0,r1,t1,t0],'#C9CED6');box([r0,t0,up(t0),up(r0)],'#D3D8DF');box([r1,up(r1),up(t1),t1],'#D3D8DF')};wing(1);wing(-1);
+  var tail=function(sg){var r0=[-82,8*sg,6],r1=[-104,8*sg,6],t1=[-116,40*sg,8],t0=[-104,40*sg,8];box([r0,t0,t1,r1],'#DDE1E7');box([r0,r1,t1,t0],'#C9CED6')};tail(1);tail(-1);
+  var fin=[[-84,0,9],[-112,0,9],[-120,0,46],[-104,0,46]];box(fin.map(function(p){return[p[0],1.2,p[2]]}),'#C4473A');box(fin.map(function(p){return[p[0],-1.2,p[2]]}).reverse(),'#C4473A');
+  var eng=function(sg){var cy=46*sg,K2=6;for(var i=0;i<K2;i++){var a=i/K2*Math.PI*2,b=(i+1)/K2*Math.PI*2,p=function(x,an){return[x,cy+Math.cos(an)*7,-9+Math.sin(an)*7]};box([p(18,a),p(18,b),p(-14,b),p(-14,a)],'#AEB5C0')}box([0,1,2,3,4,5].map(function(i){var a=i/6*Math.PI*2;return[18,cy+Math.cos(a)*7,-9+Math.sin(a)*7]}),'#3A3F48')};eng(1);eng(-1)})();
+ function shade(hex,k){var n=parseInt(hex.slice(1),16),r=(n>>16)&255,g=(n>>8)&255,b=n&255;return 'rgb('+Math.round(r*k)+','+Math.round(g*k)+','+Math.round(b*k)+')'}
+ function plane3d(p){if(!G||!G.parentNode)return;var tr=G.getAttribute('transform')||'',m=tr.match(/translate\(([-\d.]+)[ ,]+([-\d.]+)\)\s*rotate\(([-\d.]+)\)/);if(!m)return;
+  var X=+m[1],Y=+m[2],ang=+m[3],key=m[0]+'|'+bank.toFixed(1);if(key===plane3d._k){G.setAttribute('transform','translate('+X+' '+Y+')');return}if(lastAng!==null){var d=ang-lastAng;if(d>180)d-=360;if(d<-180)d+=360;bank+=(Math.max(-14,Math.min(14,-d*3))-bank)*.25}lastAng=ang;
+  if(!SH){while(G.firstChild)G.removeChild(G.firstChild);SH=document.createElementNS('http://www.w3.org/2000/svg','path');SH.setAttribute('fill','#000');SH.setAttribute('opacity','.32');G.appendChild(SH)}
+  G.setAttribute('transform','translate('+X+' '+Y+')');plane3d._k=key;
+  var hd=ang*Math.PI/180,ch=Math.cos(hd),shh=Math.sin(hd),rb=bank*Math.PI/180,cb=Math.cos(rb),sb=Math.sin(rb),tau=.62,ct=Math.cos(tau),stt=Math.sin(tau),L=[-.35,-.45,.82],Ln=Math.hypot(L[0],L[1],L[2]);
+  var T=function(v){var x=v[0],y=v[1]*cb-v[2]*sb,z=v[1]*sb+v[2]*cb;var wx=x*ch-y*shh,wy=x*shh+y*ch;return[wx,wy,z]},Pj=function(w){return[w[0],w[1]*ct-w[2]*stt,w[1]*stt+w[2]*ct]};
+  var out=[],shd='';F.forEach(function(f){var W=f.v.map(T),a=W[0],b=W[1],c=W[2],u=[b[0]-a[0],b[1]-a[1],b[2]-a[2]],v=[c[0]-a[0],c[1]-a[1],c[2]-a[2]],n=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]],nl=Math.hypot(n[0],n[1],n[2])||1;
+   var vis=(n[1]*stt+n[2]*ct)/nl;shd+='M'+W.map(function(w){var gz=w[2]+24;return(w[0]+gz*.5).toFixed(1)+' '+((w[1]+gz*.7)*ct+24*stt).toFixed(1)}).join('L')+'Z';
+   if(vis<=0)return;var lit=.58+.42*Math.max(0,(n[0]*L[0]+n[1]*L[1]+n[2]*L[2])/nl/Ln),P=W.map(Pj),dep=P.reduce(function(s,q){return s+q[2]},0)/P.length;
+   out.push([dep,'M'+P.map(function(q){return q[0].toFixed(1)+' '+q[1].toFixed(1)}).join('L')+'Z',shade(f.c,lit)])});
+  SH.setAttribute('d',shd);out.sort(function(a,b){return a[0]-b[0]});
+  while(POOL.length<out.length){var pe=document.createElementNS('http://www.w3.org/2000/svg','path');pe.setAttribute('stroke-linejoin','round');G.appendChild(pe);POOL.push(pe)}
+  POOL.forEach(function(pe,i){if(i<out.length){pe.setAttribute('d',out[i][1]);pe.setAttribute('fill',out[i][2]);pe.setAttribute('stroke',out[i][2]);pe.setAttribute('stroke-width','.6');pe.style.display=''}else pe.style.display='none'})}
+})();
 
 /* ---------- skip the flight ---------- */
 function staticRender(){S['sc-board'](0);S['sc-cockpit'](1);S['sc-mag'](.5);S['sc-window'](.4);S['sc-arrive'](1);S['sc-bag'](1);drawSky(.05,0,0);lastSky=''}
@@ -2526,8 +2652,8 @@ var SOLVE={credit:['RIO Credit','Clear, invoice-by-invoice repayments for pharma
  iot:['IoT control tower','Connect sensors and track live data without writing code'],
  finance:['Monkey finance planner','Money planning made simple, rewarding and social'],
  dash:['B2B web dashboards','Dense operational data turned into clear, actionable screens']};
-var LIGHT={fitness:1},HEAD2={fitness:1};
-var HERO2={farm:'strip',dairy:'stretch',fitness:'full'};
+var LIGHT={},HEAD2={credit:1,supply:1,energy:1,fitness:1,farm:1,dairy:1,iot:1,finance:1,dash:1};
+var HERO2={credit:'full',supply:'full',energy:'full',fitness:'full',farm:'full',dairy:'full',iot:'full',finance:'full',dash:'full'};
 function heroSplit(m){var q=function(x){return csIn.querySelector(x)},head=q('.cs-head'),cover=q('.cs-cover'),hl=q('.impact.hl');if(!head||!cover)return;
  var w=document.createElement('div');w.className='cs-hero2';head.before(w);w.appendChild(head);
  if(m==='full'){w.after(cover);cover.classList.add('cs-pin');var ov=document.createElement('div');ov.className='cs-over';while(cover.nextSibling)ov.appendChild(cover.nextSibling);cover.after(ov);var ld=head.querySelector('.lede');if(ld){ld.classList.add('cs-ex');ov.insertBefore(ld,ov.firstChild)}if(hl)ov.insertBefore(hl,ov.firstChild);csDemo();csPhones();csSide(ov,hl);csPin()}
@@ -2641,22 +2767,22 @@ function buildSite(){
   '<nav class="s-nav" id="sNav" aria-label="Sections"><a href="#s-work" data-s="work">Work</a><a href="#s-exp" data-s="exp">Experience</a><a href="#s-about" data-s="about">About</a><a href="#s-contact" data-s="contact">Contact</a><a class="s-mob" href="'+RESUME+'" target="_blank" rel="noopener">Résumé ↗</a><button class="s-mob s-flyb" type="button">'+PLANE+'Flight version</button></nav>'+
   '<div class="s-act"><a class="btn sm solid s-cv" href="'+RESUME+'" target="_blank" rel="noopener">Résumé ↗</a><button class="btn sm s-fly s-flyb" type="button" title="Switch to the scroll-driven flight version">'+PLANE+'<span>Flight version</span></button><button class="s-menu" id="sMenu" type="button" aria-expanded="false" aria-controls="sNav" aria-label="Menu"><span></span><span></span></button></div></div></header>';
  h+='<main class="s-main" id="sMain">';
- h+='<section class="s-hero" id="s-hero" data-nav=""><div class="s-wrap"><div class="s-hero-g"><div class="s-hero-t"><p class="s-eye"><i></i>Principal UX Designer at Prezent · Bengaluru</p><h1>Prashanth <em>Punja</em></h1><p class="s-lead">Nearly 10 years turning complex problems into simple, human-centred products.</p><div class="s-cta"><a class="btn solid" href="#s-work">See selected work</a><a class="btn" href="'+RESUME+'" target="_blank" rel="noopener">View résumé ↗</a></div></div>'+
+ h+='<section class="s-hero" id="s-hero" data-nav=""><div class="s-hero-bg" aria-hidden="true"><i class="o1"></i><i class="o2"></i><i class="o3"></i><span class="s-hgrid"></span></div><div class="s-wrap"><div class="s-hero-g"><div class="s-hero-t"><p class="s-eye"><i></i>Principal UX Designer at Prezent · Bengaluru</p><h1>Prashanth <em>Punja</em></h1><p class="s-lead">Nearly 10 years turning complex problems into simple, human-centred products.</p><div class="s-cta"><a class="btn solid" href="#s-work">See selected work</a><a class="btn" href="'+RESUME+'" target="_blank" rel="noopener">View résumé ↗</a></div></div>'+
   '<figure class="s-photo"><div class="s-photo-m'+(cut&&me?' cut':'')+'">'+portrait+'</div></figure></div>'+
   '<dl class="s-facts"><div><dt>~<span data-n="10">10</span> yrs</dt><dd>designing products, nearly a decade</dd></div><div><dt><span data-n="6">6</span></dt><dd>industries: health, life sciences, fintech, IoT, e-commerce, fitness</dd></div><div><dt>B2B · B2C</dt><dd>enterprise SaaS and consumer products, AI to healthcare</dd></div><div><dt><span data-n="12">12</span></dt><dd>brands designed for</dd></div></dl></div></section>';
  var cards=work.map(function(x,wi){var c=x[0];return '<button type="button" class="s-case" data-case="'+x[1]+'" aria-label="Open case study: '+esc(c.title)+'"><span class="s-case-m"><canvas width="960" height="600"></canvas></span><span class="s-case-t"><span class="s-idx">'+String(wi+1).padStart(2,'0')+'<i>/ '+String(work.length).padStart(2,'0')+'</i></span><small>'+esc(c.client)+'</small><b>'+esc(c.title)+'</b><em>'+esc(c.metric)+'</em><span class="s-tags">'+(c.tags||[]).map(function(t){return '<span>'+esc(t)+'</span>'}).join('')+'</span></span></button>'}).join('');
  if(dash)cards+='<button type="button" class="s-case s-more" data-case="'+dash[1]+'" aria-label="Open gallery: '+esc(dash[0].title)+'"><span class="s-case-m"><canvas width="960" height="600"></canvas></span><span class="s-case-t"><small>More work · gallery</small><b>'+esc(dash[0].title)+'</b><em>'+esc(dash[0].metric)+'</em><span class="s-tags">'+(dash[0].tags||[]).map(function(t){return '<span>'+esc(t)+'</span>'}).join('')+'</span><span class="s-go">View the gallery <i>→</i></span></span></button>';
- h+=sec('s-work','work','01','Selected work','Case <em>studies</em>','AI, fintech, health, energy, IoT and e-commerce. Each one opens the full story: the problem, the process and the results.','<div class="s-cases">'+cards+'</div>');
+ h+=sec('s-work','work','01','Selected work','Case <em>studies</em>','','<div class="s-cases">'+cards+'</div>');
  var brands=CLIENTS.map(function(c){var lg=LOGOS[c[0]],e=c[2]==='Employer';return '<div class="s-brand-c"><span class="lg">'+(lg?'<img src="'+lg+'" alt="'+esc(c[0])+'"'+(c[0]==='National Fitness Campaign'||c[0]==='Pepper Square'?' class="sq"':'')+'>':'<span class="nm">'+esc(c[0])+'</span>')+'</span></div>'}).join('');
- h+=sec('s-clients','work','02','Clients and press','Brands I’ve <em>designed for</em>','Companies I’ve worked at and brands I’ve designed for.','<div class="s-paper"><div class="s-brands">'+brands+'</div><div class="s-press" id="sPress"><small>Featured in</small></div></div>');
+ h+=sec('s-clients','work','02','Clients and press','Brands I’ve <em>worked with</em>','','<div class="s-paper"><div class="s-brands">'+brands+'</div><div class="s-press" id="sPress"><small>Featured in</small></div></div>');
  var qs=QUOTES.map(function(q){var p=q[1].split(' · ');return '<figure class="s-q"><blockquote><p>'+esc(q[0])+'</p></blockquote><figcaption><b>'+esc(p[0])+'</b><span>'+esc(p[1]||'')+'</span><span class="co">'+esc(p[2]||'')+'</span></figcaption></figure>'}).join('');
  var PCM=[['EV','AUTO<br>EXPO<br>BLR'],['IOT','SOLITON<br>BLR'],['FIT','SAN<br>FRANCISCO']],PCP=[[3,8,-3],[35,36,2.5],[66,6,-2]];
  var pcs=QUOTES.map(function(q,i){var p=q[1].split(' · '),m=PCM[i]||['UX','BLR'],o=PCP[i]||[10+i*28,10,0];return '<figure class="s-pc" tabindex="0" style="left:'+o[0]+'%;top:'+o[1]+'%;--r:'+o[2]+'deg" data-l="'+o[0]+'" data-t="'+o[1]+'" data-r="'+o[2]+'"><i class="s-pin" aria-hidden="true"></i><span class="s-stamp" aria-hidden="true"><span>'+m[0]+'</span></span><span class="s-pm" aria-hidden="true"><b>'+m[1]+'</b></span><blockquote><p>“'+esc(q[0])+'”</p></blockquote><figcaption>'+esc(p[0])+' · '+esc(p[1]||'')+' · '+esc(p[2]||'')+'</figcaption></figure>'}).join('');
- h+=sec('s-words','work','03','Postcards','Kind words <em>from clients</em>','Feedback on Pepper Square projects I designed for.','<p class="s-hint"><span class="s-hand h-fine">grab a postcard and drop it anywhere on the page</span><span class="s-hand h-coarse">press and hold a postcard, then drag it anywhere</span><button type="button" class="s-tidy" id="sTidy">Tidy up ↺</button></p><div class="s-board" id="sBoard">'+pcs+'</div>');
+ h+=sec('s-words','work','03','Postcards','Kind words <em>from clients</em>','','<p class="s-hint"><span class="s-hand h-fine">grab a postcard and drop it anywhere on the page</span><span class="s-hand h-coarse">press and hold a postcard, then drag it anywhere</span><button type="button" class="s-tidy" id="sTidy">Tidy up ↺</button></p><div class="s-board" id="sBoard">'+pcs+'</div>');
  h+='<section class="s-sec" id="s-exp" data-nav="exp"><div class="s-wrap s-split"><div class="s-head s-stick"><p class="s-k"><i>04</i>Experience</p><h2>From UX &amp; UI Designer <em>to Principal</em></h2><p class="s-sub">Most recent first. Each role shows the scope I owned and what shipped.</p><a class="btn sm" href="'+RESUME+'" target="_blank" rel="noopener">View résumé ↗</a></div><ol class="xp-tl s-xp" id="sXp"></ol></div></section>';
  var sk=SKILLS.map(function(k){var c=k.c==='var(--gold)'?'var(--sun)':k.c;return '<div class="s-skill" style="--c:'+c+'"><span class="s-ico"><svg viewBox="0 0 24 24" aria-hidden="true">'+(SICO[k.i]||'')+'</svg></span><b>'+esc(k.n)+'</b><span>'+esc(k.d)+'</span></div>'}).join('');
  var chips=function(l){return l.map(function(t){return '<span>'+esc(t)+'</span>'}).join('')};
- h+=sec('s-skills','exp','05','How I work','From field research <em>to shipped product</em>','The skills I bring at each step, with a project where I used them.',flowHTML()+'<div class="s-chiprow"><small>Tools</small>'+chips(TOOLS)+'</div><div class="s-chiprow"><small>Industries</small>'+chips(INDUSTRIES)+'</div>');
+ h+=sec('s-skills','exp','05','Skills','What I bring <em>to a team</em>','','<div class="s-skills">'+sk+'</div><div class="s-chiprow"><small>Tools</small>'+chips(TOOLS)+'</div><div class="s-chiprow"><small>Industries</small>'+chips(INDUSTRIES)+'</div>');
  h+='<section class="s-sec" id="s-about" data-nav="about"><div class="s-wrap"><div class="s-split"><div class="s-head s-stick"><p class="s-k"><i>06</i>About</p><h2>From the Gold City <em>to the Garden City</em></h2><p class="s-sub">Born in KGF, rooted in Mangaluru, building in Bengaluru.</p><p class="s-pull">Value is rarely on the surface; good research means you keep digging.</p></div>'+
   '<ol class="s-route"><li><small>Born and raised</small><b>KGF, the Gold City</b><p>I grew up among mine headframes in multilingual KGF. Between KGF and Bengaluru I picked up languages along the way, from the South Indian languages to Hindi.</p></li><li><small>Hometown</small><b>Mangaluru</b><p>Where my family, food and culture come from, and where I spent summer holidays by the sea.</p></li><li><small>Home since 2011</small><b>Bengaluru</b><p>I came to study, then stayed to design. I’ve been designing products here since 2017.</p></li></ol></div>'+
   '<div class="s-edu"><div><small>2015–17</small><b>PG, Interaction Design</b><span>NICC</span></div><div><small>2011–15</small><b>BE, Information Science</b><span>RNSIT · VTU</span></div><div><small>Master’s</small><b>MA, Mass Communication (Distance)</b><span>Bharathiar University</span></div><div><small>Certifications</small><b>Udemy</b><span>Interaction Design Foundation</span></div></div></div></section>';
@@ -2674,8 +2800,7 @@ function buildSite(){
  $$('.s-case canvas',siteEl).forEach(function(cv){drawMock(cv.getContext('2d'),960,600,CASES[+cv.closest('.s-case').dataset.case])});
  $$('.s-case',siteEl).forEach(function(b){b.addEventListener('click',function(){openCase(+b.dataset.case)})});
  $$('.off-card',siteEl).forEach(function(b){b.addEventListener('click',function(){openAlbum(+b.dataset.off)})});
- $('#sXp').innerHTML=xpPasses();$$('.s-flow [data-case]',siteEl).forEach(function(b){b.addEventListener('click',function(){openCase(+b.dataset.case)})});
-
+ $('#sXp').innerHTML=xpPasses();
  var pr=$('.press');if(pr){$('#sPress').appendChild(pr.cloneNode(true))}
  var sk2=$('.exit .skyline2');if(sk2){var c2=strip(sk2.cloneNode(true));$('#sFoot').insertBefore(c2,$('#sFoot').firstChild)}
  $$('[data-scopy]',siteEl).forEach(function(b){b.addEventListener('click',function(){var el=$('#'+b.dataset.scopy);copyEl(el,b,el.textContent.replace(/\s(?=\d)/g,''))})});
@@ -2867,6 +2992,9 @@ addEventListener('scroll',function(){if(root.classList.contains('static'))siteRe
  var oa=ALT;ALT['sc-immig']=function(p){return[0,p<.67?'Arrivals · Immigration':'Arrivals · Admitted']};
  sizeScenes();update()})();
 })();
+
+
+
 
 </script>
 
