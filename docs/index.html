@@ -576,6 +576,21 @@ html.static .stick{position:relative;height:auto;min-height:100vh}
 .cs-embed img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.75}.cs-embed .pl{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:68px;height:68px;border-radius:50%;background:var(--sun);display:grid;place-items:center;box-shadow:0 8px 30px rgba(0,0,0,.5);transition:transform .2s}.cs-embed .pl svg{width:28px;fill:#1A1206;margin-left:4px}
 .cs-embed>button:hover .pl{transform:translate(-50%,-50%) scale(1.08)}.cs-embed .vt{position:absolute;left:16px;bottom:14px;right:16px;text-align:left;font:600 .95rem var(--sans);text-shadow:0 2px 10px rgba(0,0,0,.8)}
 .cs-embed figcaption{margin-top:6px;font-size:.85rem;color:var(--muted)}.cs-embed figcaption a{color:#FFE2B5}
+/* ===== case study: split hero (Option B) ===== */
+.h2on .cs-hero2{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);grid-template-areas:"head cover" "hl cover";column-gap:36px;row-gap:18px;align-items:center;width:min(1180px,92vw);margin-left:calc((100% - min(1180px,92vw))/2)}
+.h2on .cs-hero2>.cs-head{grid-area:head;align-self:end}
+.h2on .cs-hero2>.cs-cover{grid-area:cover;margin:0}
+.h2on .cs-hero2>.impact.hl{grid-area:hl;align-self:start;margin-top:0;grid-template-columns:1fr 1fr}
+.h2on .cs-hero2 .impact.hl>div{padding:13px 15px}.h2on .cs-hero2 .impact.hl strong{font-size:clamp(1.3rem,2vw,1.6rem)}
+.cs.h2on h2#csTitle{font-size:clamp(2.2rem,3.6vw,3.2rem);line-height:1.04}
+.cs.h2on .cs-head .lede{font-size:1.02rem;margin-top:12px}
+.h2on .cs-head .cs-rt{margin-top:10px}
+.h2on .cs-cover canvas{border-radius:14px}
+.h2on .cs-cover .ph-tag{top:30px;right:22px;left:auto;bottom:auto;font-size:9.5px;padding:4px 8px}
+.cs-qm{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:14px;font:500 11.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#8F98AA}
+.cs-qm b{color:#F5F1EA;font-weight:600;letter-spacing:.04em;margin-left:4px}
+.h2on .cs-facts{margin-top:30px}
+@media (max-width:900px){.h2on .cs-hero2{grid-template-columns:1fr;grid-template-areas:"head" "cover" "hl";width:auto;margin-left:0;row-gap:16px}}
 .cs-facts{margin-top:18px}.cs .impact.hl{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}.cs .impact.hl>div{padding:14px 16px}.cs .impact.hl strong{font-size:1.45rem}.cs-facts .cs-meta{margin-top:0}
 .cs-skills{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:14px}.cs-skills>span{font:500 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}.cs-skills .cs-chips{margin:0}
 .cs-show{margin-top:26px;display:grid;gap:14px}.cs-keys>.kicker{margin-bottom:10px}
@@ -1647,7 +1662,7 @@ html.static body{background:#070A12}
      <li><b>Interaction Design Foundation</b><span>UX courses</span></li>
      <li><b>Udemy</b><span>Design courses</span></li></ul></div>
    </div>
-   <div class="row"><a class="btn solid sm" href="https://drive.google.com/drive/folders/14cHeeUFmDQuTBFNg8ApZu-PbpdgyyP-m" target="_blank" rel="noopener" style="color:#1A1206">View résumé ↗</a></div>
+   <div class="row"><a class="btn solid sm" href="https://drive.google.com/file/d/1c25JoCNnircwMIiYG85N9FPnvIAmDXfn/view" target="_blank" rel="noopener" style="color:#1A1206">View résumé ↗</a></div>
   </div>
  </div>
 </section>
@@ -2263,6 +2278,12 @@ function stepBody(sc,fn,ui){var x='';
  if(sc.links)x+='<div class="cs-links">'+sc.links.map(function(l){return '<a href="'+l[1]+'" target="_blank" rel="noopener">'+esc(l[0])+' ↗</a>'}).join('')+'</div>';
  return x+figsHTML(sc.figs,fn,ui)}
 function partsHTML(secs,idx,fn,ui){return idx.length===1?stepBody(secs[idx[0]],fn,ui):idx.map(function(si,j){return '<div class="cs-part"><h5>'+esc(secs[si].h)+'</h5>'+stepBody(secs[si],fn+String.fromCharCode(97+j),ui)+'</div>'}).join('')}
+var HERO2={farm:1};
+function heroSplit(){var q=function(x){return csIn.querySelector(x)},head=q('.cs-head'),cover=q('.cs-cover'),hl=q('.impact.hl');if(!head||!cover)return;
+ var meta={};csIn.querySelectorAll('.cs-meta>div').forEach(function(d){var k=d.querySelector('dt').textContent.trim().toLowerCase();meta[k]=d.querySelector('dd').textContent.trim();if(/^(client|my role|duration)$/.test(k))d.remove()});
+ var qm=document.createElement('p');qm.className='cs-qm';qm.innerHTML=[['Client','client'],['Role','my role'],['Duration','duration']].filter(function(x){return meta[x[1]]}).map(function(x){return '<span>'+x[0]+' <b>'+esc(meta[x[1]])+'</b></span>'}).join('');
+ head.querySelector('.lede').after(qm);var w=document.createElement('div');w.className='cs-hero2';head.before(w);w.appendChild(head);w.appendChild(cover);if(hl)w.appendChild(hl);
+ var tg=cover.querySelector('.ph-tag');if(tg)tg.textContent='Cover image · 16:9'}
 function openCase(i){csIdx=i;var cs=CASES[i],d=cs.d;FPAL=cs.pal||FPAL;if(csEl.hidden)opener=document.activeElement;
  if(!d){d={lede:cs.summary,glance:[['My role',cs.role],['Team',cs.team],['Timeline',cs.timeline],['Platform',cs.platform]],skills:cs.tags,highlights:cs.impact,tldr:{challenge:cs.problem,did:cs.research,outcome:cs.solution},sections:[{h:'Process',olist:cs.process}],ui:'mobile'}}
  var secs=d.sections||[],P=PHASES[cs.k]||{phases:[['Process',secs.map(function(_,j){return {i:[j]}})]]},gal=!!P.gallery;FGAL=gal;
@@ -2309,7 +2330,7 @@ function openCase(i){csIdx=i;var cs=CASES[i],d=cs.d;FPAL=cs.pal||FPAL;if(csEl.hi
  h+='<nav class="cs-pn" aria-label="More case studies"><button type="button" class="cs-pv" id="csPrev"><small>← Previous</small><b>'+esc(pv.title)+'</b><em>'+esc(pv.metric||'')+'</em></button><button type="button" class="cs-nx" id="csNext"><small>Next →</small><b>'+esc(nx.title)+'</b><em>'+esc(nx.metric||'')+'</em></button></nav><p class="cs-keys-hint">Tip: use ← and → keys to move between case studies</p>';
  h+='<aside class="cs-toc" aria-label="On this page">'+toc.map(function(t){return '<a href="#cs-'+t[0]+'" data-t="'+t[0]+'">'+esc(t[1])+'</a>'}).join('')+'</aside>';
  h+='<nav class="cs-bar" id="csNav" aria-label="Sections in this case study"><div><b class="cs-bar-t">'+esc(cs.title)+'</b><div class="cs-bar-c">'+toc.map(function(t){return '<a href="#cs-'+t[0]+'" data-t="'+t[0]+'">'+esc(t[1])+'</a>'}).join('')+'</div></div></nav><button type="button" class="cs-top" id="csTop" aria-label="Back to top">↑</button>';
- csIn.innerHTML=h;csCur=null;
+ csIn.innerHTML=h;csCur=null;csIn.classList.toggle('h2on',!!HERO2[cs.k]);if(HERO2[cs.k])heroSplit();
  $('#csTop').addEventListener('click',function(){csEl.scrollTo({top:0,behavior:reduce?'auto':'smooth'})});
  if(!reduce)$$('.cs-step,.cs-ph-h,.cs-results,.cs-reflect,.cs-stepper,.cs-30,.cs-pn',csIn).forEach(function(el){el.classList.add('rv')});
  var words=(csIn.textContent||'').split(/\s+/).length;$('#csRt').textContent=Math.max(2,Math.round(words/220))+' min read · '+(gal?'':sn+' steps · ')+csIn.querySelectorAll('.fg').length+' images';
@@ -2344,7 +2365,7 @@ if(reduce){['#skipBtn','#skipBtn2'].forEach(function(s){$(s).textContent='Take t
 drawSky(.03,0,0);lastSky='';update();brandCheck();setTimeout(brandCheck,300);
 
 /* ---------- static site (skip the flight) ---------- */
-var RESUME='https://drive.google.com/drive/folders/14cHeeUFmDQuTBFNg8ApZu-PbpdgyyP-m',SITE_PHOTO='',SITE_PHOTO_CUTOUT=true,MAILTO='mailto:prashanthpunjadesign@gmail.com?subject=Hello%20Prashanth';
+var RESUME='https://drive.google.com/file/d/1c25JoCNnircwMIiYG85N9FPnvIAmDXfn/view',SITE_PHOTO='',SITE_PHOTO_CUTOUT=true,MAILTO='mailto:prashanthpunjadesign@gmail.com?subject=Hello%20Prashanth';
 var flightMain=document.querySelector('main'),siteEl=$('#site'),siteBuilt=false;
 var SICO={mag:'<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>',cursor:'<path d="M5 3.5l13.5 6.8-5.8 1.9-2 5.8z"/>',blocks:'<rect x="4" y="4" width="7" height="7" rx="1.6"/><rect x="13" y="4" width="7" height="7" rx="1.6"/><rect x="4" y="13" width="7" height="7" rx="1.6"/><rect x="13" y="13" width="7" height="7" rx="1.6"/>',phone:'<rect x="7" y="2.5" width="10" height="19" rx="2.2"/><path d="M10.5 18.5h3"/>',flag:'<path d="M5 20v-8M12 20V5M19 20v-5M3 20h18"/>',eye:'<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/>',people:'<circle cx="9" cy="8.5" r="3.2"/><path d="M3 19.5c.8-3.3 3.2-5 6-5s5.2 1.7 6 5"/><circle cx="17" cy="9.5" r="2.6"/><path d="M16.2 14.6c2.5.3 4.2 1.9 4.8 4.9"/>',pen:'<path d="M4 20l4.2-1 11-11-3.2-3.2-11 11z"/><path d="M14 6.8l3.2 3.2"/>'};
 var PLANE='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M21 3L3 10.5l6.5 2.5L12 21l3-6.5z"/><path d="M9.5 13L21 3"/></svg>';
