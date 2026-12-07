@@ -6,7 +6,7 @@
 <meta name="description" content="Prashanth Punja, Principal UX Designer in Bengaluru. A scroll-driven journey from boarding gate to baggage claim.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Caveat:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Caveat:wght@500;600;700&display=swap">
 <style>
 /* Layout: 13 scroll-scrubbed scenes, each a tall section with a sticky 100vh stage. A fixed sky canvas carries the time of day.
    Single committed look: realistic cabin and airport materials, dusk → night → dawn. */
@@ -610,6 +610,7 @@ html.static .stick{position:relative;height:auto;min-height:100vh}
  .cs.hm-full .cs-pin{margin-top:28px}
  .cs.hm-full .cs-over{margin-top:16px;padding-top:16px}
  .cs.hm-full .cs-hero2>.cs-head h2#csTitle{margin-top:0}
+ .cs.hm-full.hd2 .cs-pin canvas{height:clamp(230px,calc(100svh - 430px),620px)!important}
 }
 @media (max-width:900px){.cs.hm-full .cs-hero2{row-gap:0;grid-template-areas:"head"}.cs.hm-full .cs-pin{margin-top:22px}.cs.hm-full .cs-over{margin-top:14px;padding-top:14px}.cs .cs-over>.impact.hl>div{padding:11px 14px}}
 
@@ -673,11 +674,19 @@ html.static .stick{position:relative;height:auto;min-height:100vh}
 #cs.cs-lt .cs details>summary{color:#A85F0C!important}
 #cs.cs-lt .cs :is(.fg-s,.ph-tag){color:#FFE2B5!important}
 #cs.cs-lt .cs-bar a.on{color:#FFFFFF}
+#cs.cs-lt .cs .cs-more{color:#A85F0C;background:#FFFFFF;border-color:#DDD6CA}
+#cs.cs-lt .cs .cs-eyebrow{color:#A85F0C}
 @media (min-width:700px){
  .cs.hm-full .cs-hero2>.cs-head{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:24px;align-items:end}
  .cs.hm-full .cs-hero2>.cs-head>*{grid-column:1}
  .cs.hm-full .cs-hero2>.cs-head>.cs-rt{grid-column:2;grid-row:1 / span 3;align-self:end;margin:0 0 4px;white-space:nowrap}
 }
+/* header v2 trial (Fitness Court): eyebrow + solution headline, Fraunces */
+.cs.hd2{--serif:"Fraunces","Iowan Old Style",Georgia,serif}
+.cs.hd2 .cs-eyebrow{margin:0 0 12px;font:600 12px var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--sun)}
+.cs.hd2 h2#csTitle{font-family:"Fraunces",Georgia,serif;font-weight:500;font-variation-settings:"opsz" 96,"SOFT" 30;font-size:clamp(1.9rem,3.3vw,3rem);line-height:1.1;letter-spacing:-.015em;max-width:30ch}
+.cs.hd2 :is(h3,h4,.cs-pn b,.impact strong,.cs-num){font-family:"Fraunces",Georgia,serif;font-variation-settings:"opsz" 48}
+.cs.hd2 .cs-bar-t{font-family:"Fraunces",Georgia,serif}
 /* impact cards: one-line descriptions */
 .impact.hl span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media (max-width:600px){.impact.hl,.h2on .cs-hero2>.impact.hl{grid-template-columns:1fr}}
@@ -2381,7 +2390,7 @@ var SOLVE={credit:['RIO Credit','Clear, invoice-by-invoice repayments for pharma
  iot:['IoT control tower','Connect sensors and track live data without writing code'],
  finance:['Monkey finance planner','Money planning made simple, rewarding and social'],
  dash:['B2B web dashboards','Dense operational data turned into clear, actionable screens']};
-var LIGHT={fitness:1};
+var LIGHT={fitness:1},HEAD2={fitness:1};
 var HERO2={farm:'strip',dairy:'stretch',fitness:'full'};
 function heroSplit(m){var q=function(x){return csIn.querySelector(x)},head=q('.cs-head'),cover=q('.cs-cover'),hl=q('.impact.hl');if(!head||!cover)return;
  var w=document.createElement('div');w.className='cs-hero2';head.before(w);w.appendChild(head);
@@ -2409,7 +2418,7 @@ function openCase(i){csIdx=i;var cs=CASES[i],d=cs.d;FPAL=cs.pal||FPAL;if(csEl.hi
  var stepOf={},sn=0;P.phases.forEach(function(ph){ph[1].forEach(function(g){sn++;g.n=sn;g.i.forEach(function(j){stepOf[j]=sn})})});
  var toc=[],sec=function(id,label){toc.push([id,label]);return ' id="cs-'+id+'" data-toc="'+id+'"'};
  var h='<div class="cs-prog" aria-hidden="true"><i id="csBar"></i></div>';
- h+='<header class="cs-head"'+sec('top','Overview')+'><h2 id="csTitle">'+esc(SOLVE[cs.k]?SOLVE[cs.k][0]:cs.title)+'</h2>'+(SOLVE[cs.k]?'<p class="cs-solve">'+esc(SOLVE[cs.k][1])+'</p>':'')+'<p class="lede">'+esc(d.lede||cs.summary)+'</p><p class="cs-rt" id="csRt"></p></header>';
+ h+='<header class="cs-head"'+sec('top','Overview')+'>'+(HEAD2[cs.k]&&SOLVE[cs.k]?'<p class="cs-eyebrow">Case study — '+esc(SOLVE[cs.k][0])+'</p><h2 id="csTitle">'+esc(SOLVE[cs.k][1])+'</h2>':'<h2 id="csTitle">'+esc(SOLVE[cs.k]?SOLVE[cs.k][0]:cs.title)+'</h2>'+(SOLVE[cs.k]?'<p class="cs-solve">'+esc(SOLVE[cs.k][1])+'</p>':''))+'<p class="lede">'+esc(d.lede||cs.summary)+'</p><p class="cs-rt" id="csRt"></p></header>';
  h+='<div class="cs-facts"><dl class="cs-meta">'+d.glance.filter(function(g){return g[1]}).map(function(g){return '<div><dt>'+esc(g[0])+'</dt><dd>'+esc(g[1])+'</dd></div>'}).join('')+'</dl>';
  if(d.highlights&&d.highlights.length&&!gal)h+='<div class="impact hl">'+d.highlights.map(function(m){return '<div><strong>'+esc(m[0])+'</strong><span>'+esc(m[1])+'</span></div>'}).join('')+'</div>';
  if(d.skills)h+='<div class="cs-skills"><span>Skills</span><div class="cs-chips">'+d.skills.map(function(t){return '<span>'+esc(t)+'</span>'}).join('')+'</div></div>';h+='</div>';
@@ -2446,8 +2455,8 @@ function openCase(i){csIdx=i;var cs=CASES[i],d=cs.d;FPAL=cs.pal||FPAL;if(csEl.hi
  var pv=CASES[(i-1+CASES.length)%CASES.length],nx=CASES[(i+1)%CASES.length];
  h+='<nav class="cs-pn" aria-label="More case studies"><button type="button" class="cs-pv" id="csPrev"><small>← Previous</small><b>'+esc(pv.title)+'</b><em>'+esc(pv.metric||'')+'</em></button><button type="button" class="cs-nx" id="csNext"><small>Next →</small><b>'+esc(nx.title)+'</b><em>'+esc(nx.metric||'')+'</em></button></nav><p class="cs-keys-hint">Tip: use ← and → keys to move between case studies</p>';
  h+='<aside class="cs-toc" aria-label="On this page">'+toc.map(function(t){return '<a href="#cs-'+t[0]+'" data-t="'+t[0]+'">'+esc(t[1])+'</a>'}).join('')+'</aside>';
- h+='<nav class="cs-bar" id="csNav" aria-label="Sections in this case study"><div><b class="cs-bar-t">'+esc(cs.title)+'</b><div class="cs-bar-c">'+toc.map(function(t){return '<a href="#cs-'+t[0]+'" data-t="'+t[0]+'">'+esc(t[1])+'</a>'}).join('')+'</div></div></nav><button type="button" class="cs-top" id="csTop" aria-label="Back to top">↑</button>';
- csIn.innerHTML=h;csCur=null;csEl.classList.toggle('cs-lt',!!LIGHT[cs.k]);csIn.classList.toggle('h2on',!!HERO2[cs.k]);['strip','stretch','full'].forEach(function(m){csIn.classList.toggle('hm-'+m,HERO2[cs.k]===m)});if(HERO2[cs.k])heroSplit(HERO2[cs.k]);
+ h+='<nav class="cs-bar" id="csNav" aria-label="Sections in this case study"><div><b class="cs-bar-t">'+esc(SOLVE[cs.k]?SOLVE[cs.k][0]:cs.title)+'</b><div class="cs-bar-c">'+toc.map(function(t){return '<a href="#cs-'+t[0]+'" data-t="'+t[0]+'">'+esc(t[1])+'</a>'}).join('')+'</div></div></nav><button type="button" class="cs-top" id="csTop" aria-label="Back to top">↑</button>';
+ csIn.innerHTML=h;csCur=null;csEl.classList.add('cs-lt');csIn.classList.toggle('hd2',!!HEAD2[cs.k]);csIn.classList.toggle('h2on',!!HERO2[cs.k]);['strip','stretch','full'].forEach(function(m){csIn.classList.toggle('hm-'+m,HERO2[cs.k]===m)});if(HERO2[cs.k])heroSplit(HERO2[cs.k]);
  $('#csTop').addEventListener('click',function(){csEl.scrollTo({top:0,behavior:reduce?'auto':'smooth'})});
  if(!reduce)$$('.cs-step,.cs-ph-h,.cs-results,.cs-reflect,.cs-stepper,.cs-30,.cs-pn',csIn).forEach(function(el){el.classList.add('rv')});
  var words=(csIn.textContent||'').split(/\s+/).length;$('#csRt').textContent=Math.max(2,Math.round(words/220))+' min read';
