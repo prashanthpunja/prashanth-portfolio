@@ -606,7 +606,7 @@ html.static .stick{position:relative;height:auto;min-height:100vh}
 .cs-over>.impact.hl{margin-top:0}
 .cs-demo>.kicker{margin-bottom:10px}.cs-demo .cs-embed{margin:0}
 @media (min-width:901px){
- .cs.hm-full .cs-pin canvas{width:100%;height:clamp(250px,calc(100svh - 356px),640px)!important;object-fit:cover;display:block}
+ .cs.hm-full .cs-pin canvas{width:100%;height:clamp(240px,calc(100svh - 392px),640px)!important;object-fit:cover;display:block}
  .cs.hm-full .cs-pin{margin-top:28px}
  .cs.hm-full .cs-over{margin-top:16px;padding-top:16px}
  .cs.hm-full .cs-hero2>.cs-head h2#csTitle{margin-top:0}
@@ -631,6 +631,7 @@ html.static .stick{position:relative;height:auto;min-height:100vh}
 .cs-part.cs-solo>.fg-g-phones figure{width:min(260px,70%);margin:0}
 .cs-pair-note{margin:-4px 0 18px;font-size:.82rem}
 @media (max-width:700px){.cs-pair{grid-template-columns:1fr}}
+.cs .cs-head .cs-solve{margin:10px 0 0;font:400 clamp(1.05rem,1.7vw,1.3rem)/1.4 var(--sans);color:#D4CDBF;max-width:60ch}
 /* impact cards: one-line descriptions */
 .impact.hl span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media (max-width:600px){.impact.hl,.h2on .cs-hero2>.impact.hl{grid-template-columns:1fr}}
@@ -2325,6 +2326,15 @@ function stepBody(sc,fn,ui){var x='';
  if(sc.links)x+='<div class="cs-links">'+sc.links.map(function(l){return '<a href="'+l[1]+'" target="_blank" rel="noopener">'+esc(l[0])+' ↗</a>'}).join('')+'</div>';
  return x+figsHTML(sc.figs,fn,ui)}
 function partsHTML(secs,idx,fn,ui){return idx.length===1?stepBody(secs[idx[0]],fn,ui):idx.map(function(si,j){return '<div class="cs-part"><h5>'+esc(secs[si].h)+'</h5>'+stepBody(secs[si],fn+String.fromCharCode(97+j),ui)+'</div>'}).join('')}
+var SOLVE={credit:['RIO Credit','Clear, invoice-by-invoice repayments for pharmacy retailers'],
+ supply:['PharmEasy Warehouse','Procurement redesigned around how warehouse staff really work'],
+ energy:['Sun Mobility','Helping EV drivers find stations, swap batteries and plan trips'],
+ fitness:['Fitness Court','Turning outdoor workouts into social challenges, +40% downloads'],
+ farm:['My Dream Garden','From paper and phone calls to one garden-care app'],
+ dairy:['Akshayakalpa Organic','Organic milk made easy to order, farm to doorstep'],
+ iot:['IoT control tower','Connect sensors and track live data without writing code'],
+ finance:['Monkey finance planner','Money planning made simple, rewarding and social'],
+ dash:['B2B web dashboards','Dense operational data turned into clear, actionable screens']};
 var HERO2={farm:'strip',dairy:'stretch',fitness:'full'};
 function heroSplit(m){var q=function(x){return csIn.querySelector(x)},head=q('.cs-head'),cover=q('.cs-cover'),hl=q('.impact.hl');if(!head||!cover)return;
  var w=document.createElement('div');w.className='cs-hero2';head.before(w);w.appendChild(head);
@@ -2349,7 +2359,7 @@ function openCase(i){csIdx=i;var cs=CASES[i],d=cs.d;FPAL=cs.pal||FPAL;if(csEl.hi
  var stepOf={},sn=0;P.phases.forEach(function(ph){ph[1].forEach(function(g){sn++;g.n=sn;g.i.forEach(function(j){stepOf[j]=sn})})});
  var toc=[],sec=function(id,label){toc.push([id,label]);return ' id="cs-'+id+'" data-toc="'+id+'"'};
  var h='<div class="cs-prog" aria-hidden="true"><i id="csBar"></i></div>';
- h+='<header class="cs-head"'+sec('top','Overview')+'><h2 id="csTitle">'+esc(cs.title)+'</h2><p class="lede">'+esc(d.lede||cs.summary)+'</p><p class="cs-rt" id="csRt"></p></header>';
+ h+='<header class="cs-head"'+sec('top','Overview')+'><h2 id="csTitle">'+esc(SOLVE[cs.k]?SOLVE[cs.k][0]:cs.title)+'</h2>'+(SOLVE[cs.k]?'<p class="cs-solve">'+esc(SOLVE[cs.k][1])+'</p>':'')+'<p class="lede">'+esc(d.lede||cs.summary)+'</p><p class="cs-rt" id="csRt"></p></header>';
  h+='<div class="cs-facts"><dl class="cs-meta">'+d.glance.filter(function(g){return g[1]}).map(function(g){return '<div><dt>'+esc(g[0])+'</dt><dd>'+esc(g[1])+'</dd></div>'}).join('')+'</dl>';
  if(d.highlights&&d.highlights.length&&!gal)h+='<div class="impact hl">'+d.highlights.map(function(m){return '<div><strong>'+esc(m[0])+'</strong><span>'+esc(m[1])+'</span></div>'}).join('')+'</div>';
  if(d.skills)h+='<div class="cs-skills"><span>Skills</span><div class="cs-chips">'+d.skills.map(function(t){return '<span>'+esc(t)+'</span>'}).join('')+'</div></div>';h+='</div>';
