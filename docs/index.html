@@ -619,6 +619,18 @@ html.static .stick{position:relative;height:auto;min-height:100vh}
 @media (max-width:600px){.cs .cs-over>.impact.hl{grid-template-columns:minmax(0,1fr)}}
 @media (min-width:901px){.cs.hm-full .cs-over>.impact.hl{grid-template-columns:repeat(4,minmax(0,1fr));margin-left:min(0px,calc((100% - min(1180px,92vw))/2 + 28px));margin-right:min(0px,calc((100% - min(1180px,92vw))/2 + 28px))}}
 @media (max-width:900px){.cs-pin{top:56px;width:auto;margin-left:0}.cs-over{width:auto;margin-left:0;padding-left:0;padding-right:0;border-radius:22px 22px 0 0}}
+/* phone screens: pairs side by side, single screens centred on a stage */
+.cs-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:stretch;margin:18px 0}
+.cs-pair>.cs-part,.cs-part.cs-solo>.fg-g-phones{border-radius:20px;background:radial-gradient(120% 80% at 50% 0%,rgba(244,184,96,.09),rgba(255,255,255,.015) 60%),#0D111C;border:1px solid rgba(255,255,255,.07)}
+.cs-pair>.cs-part{margin:0!important;padding:22px 22px 18px;border-top:1px solid rgba(255,255,255,.07)!important;display:flex;flex-direction:column}
+.cs-pair>.cs-part>.fg-g-phones{display:flex;justify-content:center;margin:auto 0 0;padding-top:14px}
+.cs-pair .fg-g-phones figure{width:min(240px,78%);margin:0}
+.cs-pair .fg-g-phones figcaption,.cs-solo .fg-g-phones figcaption{text-align:center}
+.cs-pair>.cs-part>.fg-note{font-size:.82rem;margin-top:12px}
+.cs-part.cs-solo>.fg-g-phones{display:flex;justify-content:center;padding:34px 20px 20px}
+.cs-part.cs-solo>.fg-g-phones figure{width:min(260px,70%);margin:0}
+.cs-pair-note{margin:-4px 0 18px;font-size:.82rem}
+@media (max-width:700px){.cs-pair{grid-template-columns:1fr}}
 /* impact cards: one-line descriptions */
 .impact.hl span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media (max-width:600px){.impact.hl,.h2on .cs-hero2>.impact.hl{grid-template-columns:1fr}}
@@ -2316,12 +2328,16 @@ function partsHTML(secs,idx,fn,ui){return idx.length===1?stepBody(secs[idx[0]],f
 var HERO2={farm:'strip',dairy:'stretch',fitness:'full'};
 function heroSplit(m){var q=function(x){return csIn.querySelector(x)},head=q('.cs-head'),cover=q('.cs-cover'),hl=q('.impact.hl');if(!head||!cover)return;
  var w=document.createElement('div');w.className='cs-hero2';head.before(w);w.appendChild(head);
- if(m==='full'){w.after(cover);cover.classList.add('cs-pin');var ov=document.createElement('div');ov.className='cs-over';while(cover.nextSibling)ov.appendChild(cover.nextSibling);cover.after(ov);var ld=head.querySelector('.lede');if(ld){ld.classList.add('cs-ex');ov.insertBefore(ld,ov.firstChild)}if(hl)ov.insertBefore(hl,ov.firstChild);csDemo();csPin()}
+ if(m==='full'){w.after(cover);cover.classList.add('cs-pin');var ov=document.createElement('div');ov.className='cs-over';while(cover.nextSibling)ov.appendChild(cover.nextSibling);cover.after(ov);var ld=head.querySelector('.lede');if(ld){ld.classList.add('cs-ex');ov.insertBefore(ld,ov.firstChild)}if(hl)ov.insertBefore(hl,ov.firstChild);csDemo();csPhones();csPin()}
  else{w.appendChild(cover);if(hl)w.appendChild(hl)}
  var tg=cover.querySelector('.ph-tag');if(tg)tg.textContent=m==='full'&&innerWidth>900?'Cover image · wide 3:1':'Cover image · 16:9'}
 function csDemo(){var keys=csIn.querySelector('.cs-keys');if(!keys)return;var vs=[].slice.call(csIn.querySelectorAll('.cs-embed')),v=vs.filter(function(f){var b=f.querySelector('.cs-play');return b&&/demo/i.test(b.getAttribute('aria-label'))})[0];if(!v)return;
  var src=v.closest('.cs-step,section'),box=document.createElement('div');box.className='cs-demo';box.innerHTML='<p class="kicker">App demo</p>';box.appendChild(v);keys.replaceWith(box);
  if(src&&!src.querySelector('figure,p,li,.fg')){src.remove()}}
+function csPhones(){var one=function(p){return p&&p.classList&&p.classList.contains('cs-part')&&p.querySelector(':scope>.fg-g-phones.n1')};
+ [].slice.call(csIn.querySelectorAll('.cs-part')).forEach(function(p){if(!one(p)||p.parentNode.classList.contains('cs-pair'))return;var n=p.nextElementSibling;
+  if(one(n)){var w=document.createElement('div');w.className='cs-pair';p.before(w);w.appendChild(p);w.appendChild(n);var nt=n.querySelector(':scope>.fg-note');if(nt)nt.remove();var n1=p.querySelector(':scope>.fg-note');if(n1){n1.classList.add('cs-pair-note');w.after(n1)}}
+  else p.classList.add('cs-solo')})}
 function csPin(){var c=csIn.querySelector('.cs-pin'),o=csIn.querySelector('.cs-over');if(!c||!o)return;var top=parseFloat(getComputedStyle(c).top)||0,h=c.offsetHeight||1,gap=parseFloat(getComputedStyle(o).marginTop)||0,t=clamp((top+h+gap-o.getBoundingClientRect().top)/h,0,1);
  c.style.transform=reduce?'':'scale('+(1-.08*t).toFixed(4)+')';c.style.filter='brightness('+(1-.6*t).toFixed(3)+')'}
 csEl.addEventListener('scroll',function(){if(csIn.classList.contains('hm-full'))csPin()},{passive:true});
