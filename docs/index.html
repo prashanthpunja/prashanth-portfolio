@@ -716,6 +716,19 @@ html.static .stick{position:relative;height:auto;min-height:100vh}
 @media (max-width:760px){#sMain .s-brand-c{min-height:96px}}
 #sFoot .s-foot-in p{max-width:none}
 @media (max-width:640px){#sFoot .s-foot-in p br{display:none}}
+/* ===== static site rhythm: alternate full-bleed bands and narrow, centred sections ===== */
+@media (min-width:900px){
+ #s-work,#s-words,#s-life{position:relative;padding-bottom:clamp(72px,9vw,120px);margin-top:clamp(84px,11vw,140px);padding-top:clamp(72px,9vw,120px)}
+ #s-work::before,#s-words::before,#s-life::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.015));border-top:1px solid rgba(255,255,255,.06);border-bottom:1px solid rgba(255,255,255,.06)}
+ #s-work>.s-wrap,#s-words>.s-wrap,#s-life>.s-wrap{width:min(1320px,calc(100% - 64px))}
+ #s-work .s-head h2,#s-words .s-head h2,#s-life .s-head h2{font-size:clamp(3rem,6vw,5.2rem);line-height:1}
+ #s-clients>.s-wrap,#s-skills>.s-wrap{width:min(980px,calc(100% - 32px))}
+ #s-clients .s-head,#s-skills .s-head{text-align:center}
+ #s-clients .s-head .s-k,#s-skills .s-head .s-k{justify-content:center}
+ #s-clients .s-head .s-sub,#s-skills .s-head .s-sub{margin-left:auto;margin-right:auto}
+ #s-clients .s-head h2,#s-skills .s-head h2{font-size:clamp(2.2rem,3.6vw,3rem)}
+ #s-exp,#s-about,#s-contact{padding-top:clamp(96px,12vw,160px)}
+}
 /* impact cards: one-line descriptions */
 .impact.hl span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media (max-width:600px){.impact.hl,.h2on .cs-hero2>.impact.hl{grid-template-columns:1fr}}
