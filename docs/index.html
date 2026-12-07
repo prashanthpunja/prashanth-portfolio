@@ -1478,7 +1478,6 @@ html.static body{background:#070A12}
 <path d="M-80 520 L-80 330 L872 152 L900 176 Z" fill="url(#wgTop)"/>
 <path d="M-80 330 L872 152" stroke="#FFFFFF" stroke-width="3" opacity=".75"/>
 <path d="M-80 470 L896 172" stroke="#8E97A4" stroke-width="2" opacity=".7"/>
-<path d="M120 460 L170 444 M330 410 L380 396 M540 352 L586 340" stroke="#7E8794" stroke-width="7" stroke-linecap="round" opacity=".7"/>
 <path d="M-80 520 L-80 330 L872 152 L900 176 Z" fill="url(#wgRoot)"/>
 <path d="M872 152 L904 52 L922 58 L900 176 Z" fill="#C4473A"/><path d="M904 52 L922 58 L916 80 L899 74Z" fill="#E8EBEF"/>
 <circle cx="912" cy="56" r="3.5" fill="#FF5A4A" class="beacon"/><circle cx="902" cy="174" r="3" fill="#FFFFFF" class="strobe"/>
@@ -1959,7 +1958,7 @@ S['sc-pa']=function(p){if(p>.08&&p<.5)sndNudge('pa','Ding. The cabin chime plays
 S['sc-window']=function(p){var L=$('#bkL');if(!L._t){L._t=1;L.style.backgroundImage='url('+CT[0]+')';$('#bkR').style.backgroundImage='url('+CT[2]+')';$('#bkW').style.backgroundImage='url('+CT[1]+')';$('#skyR1').style.backgroundImage='url('+CT[1]+')';$('#skyR2').style.backgroundImage='url('+CT[0]+')';$('#skyR3').style.backgroundImage='url('+CT[2]+')'}
  if(root.classList.contains('static')){bkStatic(Math.max(0,spotCur));return}
  $('#wnFog').style.opacity=(1-sm(p/.08)).toFixed(3);$('#shade').style.transform='translateY('+(-100*sm((p-.05)/.09)).toFixed(1)+'%)';
- var zin=sm((p-.15)/.13),up=sm((p-.84)/.06),zout=sm((p-.9)/.07),z=1+Math.pow(zin,2.2)*11*(1-zout),wn=$('#win');wn.style.transform='translate(-50%,-50%) scale('+z.toFixed(3)+')';wn.style.opacity=(zin>.995&&zout<.005)?'0':'1';
+ var zin=sm((p-.15)/.13),zout=sm((p-.84)/.13),up=zout,z=1+Math.pow(zin,2.2)*Math.pow(1-zout,2.2)*11,wn=$('#win');wn.style.transform='translate(-50%,-50%) scale('+z.toFixed(3)+')';wn.style.opacity=(zin>.995&&zout<.005)?'0':'1';
  $('#winCap').style.opacity=(1-sm((p-.13)/.06)).toFixed(3);
  var sk=$('#bkSky'),dive=Math.min(zin,1-up);sk.style.opacity=(1-sm(dive/.75)).toFixed(3);sk.style.transform='translateY('+(dive*-18).toFixed(1)+'%) scale('+(1+dive*1.4).toFixed(3)+')';sk.style.visibility=dive>.99?'hidden':'visible';
  $('#skyR1').style.backgroundPosition=(-p*160).toFixed(1)+'% 0';$('#skyR2').style.backgroundPosition=(-p*320).toFixed(1)+'% 0';$('#skyR3').style.backgroundPosition=(-p*600).toFixed(1)+'% 0';
@@ -1969,7 +1968,7 @@ S['sc-window']=function(p){var L=$('#bkL');if(!L._t){L._t=1;L.style.backgroundIm
  $('#bkW').style.transform='translate('+(-p*40).toFixed(1)+'%,0) scale('+(1+o*.5).toFixed(3)+')';$('#bkW').style.opacity=(.5*(1-o*.7)).toFixed(3);
  var live=p>sg[0]+.04&&p<sg[1]-.04;pcard.style.opacity=(o*sm((p-sg[0]-.03)/.03)).toFixed(3);pcard.style.transform='translateY('+((1-o)*24).toFixed(1)+'px) rotate(-1.5deg)';pcard.classList.toggle('live',live);
  var nav=sm((p-.28)/.03)*(1-sm((p-.84)/.03));$('#bkNav').style.opacity=nav.toFixed(3);$('#bkNav').classList.toggle('live',nav>.5);
- $('#aerCap').style.opacity=(sm((p-.27)/.04)*(1-sm((p-.85)/.03))).toFixed(3);$('#wnDim').style.opacity=(sm((p-.95)/.05)*.94).toFixed(3);
+ $('#aerCap').style.opacity=(sm((p-.27)/.04)*(1-sm((p-.85)/.03))).toFixed(3);$('#wnDim').style.opacity=(sm((p-.97)/.03)*.94).toFixed(3);
  if(o>.3){$('#aerK').textContent='Break '+(k+1)+' of 3 · '+BKMOOD[k];$('#aerH').innerHTML=esc(OFF[k].k)+' <em>below</em>'}else{$('#aerK').textContent='Looking down · 34,000 ft';$('#aerH').innerHTML=k<2||p<sg[0]?'Waiting for a <em>break in the clouds</em>':'Back above <em>the clouds</em>'}
  auroraOn=false};
 S['sc-descent']=function(p){var dc=sm((p-.2)/.09)*(1-sm((p-.34)/.1));$('#dsCl').style.opacity=(dc*.75).toFixed(3);$('#dsCl').style.transform='scale('+(1+p*.6).toFixed(3)+')';var cf=Math.min(1,Math.abs(p-.5)/.035,Math.abs(p-.86)/.035);$('.dc-cap').style.opacity=cf.toFixed(3);$('#dsFog').style.opacity=(1-sm(p/.14)).toFixed(3);$('#dsEnd').style.opacity=sm((p-.9)/.1).toFixed(3);drawLand(clamp(p/.55,0,1),clamp((p-.5)/.5,0,1));var k=$('#dcK'),hh=$('#dcH');
