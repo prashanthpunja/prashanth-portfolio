@@ -687,6 +687,21 @@ html.static .stick{position:relative;height:auto;min-height:100vh}
 .cs.hd2 h2#csTitle{font-family:"Fraunces",Georgia,serif;font-weight:500;font-variation-settings:"opsz" 96,"SOFT" 30;font-size:clamp(1.9rem,3.3vw,3rem);line-height:1.1;letter-spacing:-.015em;max-width:30ch}
 .cs.hd2 :is(h3,h4,.cs-pn b,.impact strong,.cs-num){font-family:"Fraunces",Georgia,serif;font-variation-settings:"opsz" 48}
 .cs.hd2 .cs-bar-t{font-family:"Fraunces",Georgia,serif}
+/* Selected work: large alternating feature rows */
+#sMain .s-cases{grid-template-columns:1fr;gap:clamp(28px,4vw,56px)}
+#sMain .s-case:not(.s-more){display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);align-items:center;background:none;border:0;border-radius:0;overflow:visible}
+#sMain .s-case:not(.s-more):nth-child(even){grid-template-columns:minmax(0,1fr) minmax(0,1.55fr)}
+#sMain .s-case:not(.s-more):nth-child(even) .s-case-m{order:2}
+#sMain .s-case:not(.s-more) .s-case-m{aspect-ratio:16/10;border-radius:22px;overflow:hidden;border:1px solid rgba(255,255,255,.08);box-shadow:0 24px 60px rgba(0,0,0,.35)}
+#sMain .s-case:not(.s-more) .s-case-t{padding:0 clamp(18px,3vw,44px);gap:10px}
+#sMain .s-case:not(.s-more) .s-case-t b{font-size:clamp(1.7rem,2.8vw,2.5rem);line-height:1.08}
+#sMain .s-case:not(.s-more) .s-case-t em{font-size:16px}
+#sMain .s-case:not(.s-more):hover{transform:none;background:none}
+#sMain .s-case:not(.s-more):hover .s-case-m{border-color:rgba(244,184,96,.55)}
+#sMain .s-case:not(.s-more):hover .s-case-t b{color:#FFE2B5}
+#sMain .s-more{grid-column:1/-1;flex-direction:row;align-items:center}
+#sMain .s-more .s-case-m{width:min(320px,38%);flex:none}
+@media (max-width:760px){#sMain .s-case:not(.s-more),#sMain .s-case:not(.s-more):nth-child(even){grid-template-columns:1fr;gap:16px}#sMain .s-case:not(.s-more):nth-child(even) .s-case-m{order:0}#sMain .s-case:not(.s-more) .s-case-t{padding:0 4px}#sMain .s-more{flex-direction:column;align-items:stretch}#sMain .s-more .s-case-m{width:auto}}
 /* impact cards: one-line descriptions */
 .impact.hl span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media (max-width:600px){.impact.hl,.h2on .cs-hero2>.impact.hl{grid-template-columns:1fr}}
@@ -969,7 +984,7 @@ html.static body{background:#070A12}
 .s-hero-g{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,.6fr);gap:clamp(32px,6vw,88px);align-items:center}
 .s-eye{display:inline-flex;align-items:center;gap:10px;font:500 13.5px var(--sans);color:#C9D0DA;padding:7px 15px 7px 11px;border:1px solid rgba(255,255,255,.12);border-radius:999px;background:rgba(255,255,255,.03)}
 .s-eye i{width:8px;height:8px;border-radius:50%;background:var(--sun);box-shadow:0 0 0 4px rgba(244,184,96,.18)}
-.s-hero h1{font-size:clamp(3.6rem,9.4vw,7.6rem);line-height:.92;margin-top:24px;letter-spacing:-.03em}
+.s-hero h1{font-size:clamp(2.8rem,6.2vw,5.2rem);line-height:.92;margin-top:24px;letter-spacing:-.03em}
 .s-lead{margin-top:24px;max-width:52ch;font-size:clamp(1.1rem,1.6vw,1.32rem);line-height:1.55;color:#C9D0DA}
 .s-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:32px}
 .s-photo{position:relative;margin:0 18px 18px 0}
@@ -1469,7 +1484,7 @@ html.static body{background:#070A12}
    <h1>Prashanth <em>Punja</em></h1>
    <p id="heroTx" data-fly="I turn complex problems into simple, human-centred products." data-static="I turn complex problems into simple, human-centred products.">I turn complex problems into simple, human-centred products.</p>
    <div class="row"><button class="btn solid" type="button" data-go="sc-ife">See the work</button><button class="btn" type="button" id="skipBtn2">Skip the flight</button></div>
-   <dl class="hero-facts"><div><dt>9+ yrs</dt><dd>designing products</dd></div><div><dt>3</dt><dd>companies · Prezent, PharmEasy, Pepper Square</dd></div><div><dt>8</dt><dd>case studies · fintech, health, energy, IoT</dd></div><div><dt>Bengaluru</dt><dd>home base since 2011</dd></div></dl>
+   <dl class="hero-facts"><div><dt>9+ yrs</dt><dd>designing products</dd></div><div><dt>₹9.9 Cr</dt><dd>GMV from features shipped at PharmEasy</dd></div><div><dt>6</dt><dd>designers led at Prezent</dd></div><div><dt>Bengaluru</dt><dd>home base since 2011</dd></div></dl>
    <span class="cue"><i></i>Scroll to take off</span>
   </div>
   <div class="tix" id="tix" role="img" aria-label="Boarding pass: Prashanth Punja, UX Air flight UX 2017, Bengaluru to your team, gate 17, seat 17A, boarding now">
@@ -1524,7 +1539,7 @@ html.static body{background:#070A12}
     <div class="scr-map" id="scrMap"><div class="scr-head" id="scrMapHead"><b>My career, <em>flown</em></b></div><div class="map-stage" id="mapStage"></div></div>
   </div>
  </div>
- <div class="alt"><div class="altbox"><p class="kicker">Selected work</p><h2>Eight case <em>studies</em></h2><p class="alt-lede">Plus a gallery of B2B web dashboards at the end.</p><div class="agrid" id="altCases"></div></div></div>
+ <div class="alt"><div class="altbox"><p class="kicker">Selected work</p><h2>Case <em>studies</em></h2><p class="alt-lede">Plus a gallery of B2B web dashboards at the end.</p><div class="agrid" id="altCases"></div></div></div>
 </section>
 
 <!-- 6 MOVING MAP · ITINERARY -->
@@ -1879,11 +1894,11 @@ var PHSUM={Discover:'Understand the problem, the users and the context',Define:'
 
 var CLIENTS=[['Prezent','AI presentation platform','Employer'],['PharmEasy','Online pharmacy & diagnostics','Employer'],['Pepper Square','UX design & tech studio','Employer'],['Texas Instruments','Dashboards & web UI'],['Adobe','Creative & document software'],['Akshayakalpa Organic','Organic dairy eCommerce app'],['Soliton','IoT & device UI'],['Retailio','B2B pharmacy app'],['Thyrocare','Diagnostics & lab tests'],['Sun Mobility','EV battery-swap app'],['Analog Devices','Semiconductors & sensors'],['National Fitness Campaign','Fitness Court app']];
 var XP=[
-{role:'Principal UX Designer',co:'Prezent',when:'Aug 2025 – now',pts:[]},
-{role:'Lead UX Designer',co:'PharmEasy, Bengaluru',when:'Jan 2023 – Jul 2025',pts:['Payment redesign: clearer dues and repayment, higher satisfaction and conversions','CRM system replacing manual tracking: 20 tickets a day, 95-hour average TAT','Recommendation widgets for upsell: ₹42.7K ARPR and ₹1.05 Cr GMV','Real-time promotional engine: ₹2.59 Cr GMV (Jan–Feb ’25)']},
+{role:'Principal UX Designer',co:'Prezent.ai, Bengaluru',when:'Aug 2025 – now',pts:['AI Content Builder: one prompt to on-brand presentations and brochures, with a chat-based editor','Presentation Coach: an AI avatar for rehearsing with real-time feedback, including create-your-own avatar','Human-in-the-loop controls and transparent feedback for unpredictable LLM output','Led and mentored a 6-person UX team; built a scalable, accessible (WCAG) design system']},
+{role:'Lead UX Designer',co:'PharmEasy, Bengaluru',when:'Jan 2023 – Jul 2025',pts:['Payment redesign: clearer dues and repayment, ~12% higher payment conversion, fewer support queries','CRM system replacing manual tracking: 20 tickets a day, ~50% faster resolution','Recommendation widgets for upsell: ₹42.7K ARPR and ₹1.05 Cr GMV','Real-time promotional engine: ₹2.59 Cr GMV (Jan–Feb ’25)']},
 {role:'Senior UX Designer',co:'PharmEasy, Bengaluru',when:'Apr 2021 – Dec 2022',pts:['Personalised, widget-based homepage for user segments','Credit flexibility based on retailer profiles','Payment funnel streamlined with A/B tests and feedback','Gamified loyalty: +203% engagement, ₹6.28 Cr GMV across 43K users','Digitised returns and distributor-aware smart search']},
 {role:'Senior UX & UI Designer',co:'Pepper Square, Bengaluru',when:'Jan 2019 – Dec 2020',pts:['Urban farming workflows automating 90% of manual processes','IoT dashboard for technical and non-technical users','Personal finance app for ages 18–50, guided by Mixpanel insights','Rural e-commerce research and usability testing','Design sprints and persona development']},
-{role:'UX & UI Designer',co:'Pepper Square, Bengaluru',when:'Jul 2017 – Dec 2019',pts:['Gamified fitness module with the Hooked model: +40% downloads','UX lead for an AI-powered EV mobility app','Design systems and brand guides','Dashboards and web UIs for Texas Instruments and Soliton devices']}
+{role:'UX & UI Designer',co:'Pepper Square, Bengaluru',when:'Jul 2017 – Dec 2018',pts:['Gamified fitness module with the Hooked model: +40% downloads','UX lead for an AI-powered EV mobility app, featured in The Times of India, The Economic Times and Forbes India','Design systems and brand guides','Dashboards and web UIs for Texas Instruments and Soliton devices']}
 ];
 var SKILLS=[
  {n:'UX research',d:'Ethnographic research, contextual inquiry, interviews, surveys',i:'mag',c:'var(--teal)'},
@@ -2507,10 +2522,10 @@ function buildSite(){
  h+='<main class="s-main" id="sMain">';
  h+='<section class="s-hero" id="s-hero" data-nav=""><div class="s-wrap"><div class="s-hero-g"><div class="s-hero-t"><p class="s-eye"><i></i>Principal UX Designer at Prezent · Bengaluru</p><h1>Prashanth <em>Punja</em></h1><p class="s-lead">I turn complex problems into simple, human-centred products.</p><div class="s-cta"><a class="btn solid" href="#s-work">See selected work</a><a class="btn" href="'+RESUME+'" target="_blank" rel="noopener">View résumé ↗</a></div></div>'+
   '<figure class="s-photo"><div class="s-photo-m'+(cut&&me?' cut':'')+'">'+portrait+'</div></figure></div>'+
-  '<dl class="s-facts"><div><dt><span data-n="9">9</span>+ yrs</dt><dd>designing products</dd></div><div><dt><span data-n="3">3</span></dt><dd>companies: Prezent, PharmEasy, Pepper Square</dd></div><div><dt><span data-n="8">8</span></dt><dd>case studies across fintech, health, energy and IoT</dd></div><div><dt><span data-n="12">12</span></dt><dd>brands designed for</dd></div></dl></div></section>';
- var cards=work.map(function(x){var c=x[0];return '<button type="button" class="s-case" data-case="'+x[1]+'" aria-label="Open case study: '+esc(c.title)+'"><span class="s-case-m"><canvas width="960" height="600"></canvas></span><span class="s-case-t"><small>'+esc(c.client)+'</small><b>'+esc(c.title)+'</b><em>'+esc(c.metric)+'</em><span class="s-tags">'+(c.tags||[]).map(function(t){return '<span>'+esc(t)+'</span>'}).join('')+'</span><span class="s-go">Read case study <i>→</i></span></span></button>'}).join('');
+  '<dl class="s-facts"><div><dt><span data-n="9">9</span>+ yrs</dt><dd>designing products</dd></div><div><dt>₹<span data-n="9.9">9.9</span> Cr</dt><dd>GMV from features I shipped at PharmEasy</dd></div><div><dt><span data-n="6">6</span></dt><dd>designers led and mentored at Prezent</dd></div><div><dt><span data-n="12">12</span></dt><dd>brands designed for</dd></div></dl></div></section>';
+ var cards=work.map(function(x){var c=x[0];return '<button type="button" class="s-case" data-case="'+x[1]+'" aria-label="Open case study: '+esc(c.title)+'"><span class="s-case-m"><canvas width="960" height="600"></canvas></span><span class="s-case-t"><small>'+esc(c.client)+'</small><b>'+esc(c.title)+'</b><em>'+esc(c.metric)+'</em><span class="s-tags">'+(c.tags||[]).map(function(t){return '<span>'+esc(t)+'</span>'}).join('')+'</span></span></button>'}).join('');
  if(dash)cards+='<button type="button" class="s-case s-more" data-case="'+dash[1]+'" aria-label="Open gallery: '+esc(dash[0].title)+'"><span class="s-case-m"><canvas width="960" height="600"></canvas></span><span class="s-case-t"><small>More work · gallery</small><b>'+esc(dash[0].title)+'</b><em>'+esc(dash[0].metric)+'</em><span class="s-tags">'+(dash[0].tags||[]).map(function(t){return '<span>'+esc(t)+'</span>'}).join('')+'</span><span class="s-go">View the gallery <i>→</i></span></span></button>';
- h+=sec('s-work','work','01','Selected work','Eight case <em>studies</em>','Fintech, health, energy, IoT and e-commerce. Each one opens the full story: the problem, the process and the results.','<div class="s-cases">'+cards+'</div>');
+ h+=sec('s-work','work','01','Selected work','Case <em>studies</em>','AI, fintech, health, energy, IoT and e-commerce. Each one opens the full story: the problem, the process and the results.','<div class="s-cases">'+cards+'</div>');
  var brands=CLIENTS.map(function(c){var lg=LOGOS[c[0]],e=c[2]==='Employer';return '<div class="s-brand-c"><span class="lg">'+(lg?'<img src="'+lg+'" alt="'+esc(c[0])+'"'+(c[0]==='National Fitness Campaign'||c[0]==='Pepper Square'?' class="sq"':'')+'>':'<span class="nm">'+esc(c[0])+'</span>')+'</span><span class="s-bt">'+(e?'<em>Employer</em>':'')+'<small>'+esc(c[1])+'</small></span></div>'}).join('');
  h+=sec('s-clients','work','02','Clients and press','Brands I’ve <em>designed for</em>','Three employers and nine client brands across fintech, health, energy, IoT, e-commerce and electronics.','<div class="s-paper"><div class="s-brands">'+brands+'</div><div class="s-press" id="sPress"><small>Featured in</small></div></div>');
  var qs=QUOTES.map(function(q){var p=q[1].split(' · ');return '<figure class="s-q"><blockquote><p>'+esc(q[0])+'</p></blockquote><figcaption><b>'+esc(p[0])+'</b><span>'+esc(p[1]||'')+'</span><span class="co">'+esc(p[2]||'')+'</span></figcaption></figure>'}).join('');
@@ -2594,7 +2609,7 @@ function siteFxScroll(vh){var de=document.documentElement,mx=de.scrollHeight-vh,
  var tt=$('#sTop2');if(tt)tt.classList.toggle('on',scrollY>vh*1.2);
  [$('.s-xp',siteEl),$('.s-route',siteEl)].forEach(function(l){if(!l)return;var r=l.getBoundingClientRect();l.style.setProperty('--p',Math.max(0,Math.min(1,(vh*.6-r.top)/r.height)).toFixed(3))});
  $$('.s-xp>li,.s-route>li',siteEl).forEach(function(li){li.classList.toggle('lit',li.getBoundingClientRect().top<vh*.6)});
- var fx=$('.s-facts',siteEl);if(fx&&!fx._c&&fx.getBoundingClientRect().top<vh*.95){fx._c=1;$$('[data-n]',fx).forEach(function(n){var to=+n.dataset.n;if(reduce){n.textContent=to;return}var t0=performance.now();(function f(t){var k=Math.min(1,(t-t0)/1200);n.textContent=Math.round(to*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)})(t0)})}
+ var fx=$('.s-facts',siteEl);if(fx&&!fx._c&&fx.getBoundingClientRect().top<vh*.95){fx._c=1;$$('[data-n]',fx).forEach(function(n){var to=+n.dataset.n;if(reduce){n.textContent=to;return}var t0=performance.now();(function f(t){var k=Math.min(1,(t-t0)/1200);var dp=(n.dataset.n.split('.')[1]||'').length,v=to*(1-Math.pow(1-k,3));n.textContent=dp?v.toFixed(dp):Math.round(v);if(k<1)requestAnimationFrame(f)})(t0)})}
  if(reduce)return;
  var ht=$('.s-hero-t',siteEl),ph=$('.s-photo',siteEl);if(scrollY<vh*1.3){if(ht){ht.style.transform='translateY('+(scrollY*.14).toFixed(1)+'px)';ht.style.opacity=Math.max(.2,1-scrollY/(vh*1.15)).toFixed(3)}if(ph)ph.style.setProperty('--py',(scrollY*.07).toFixed(1)+'px')}
  var ft=$('#sFoot'),sk=ft&&ft.querySelector('.skyline2');if(sk){var fr=ft.getBoundingClientRect();if(fr.top<vh){var k=Math.max(0,Math.min(1,(vh-fr.top)/fr.height));sk.style.transform='translateY('+((1-k)*70).toFixed(1)+'px)'}}}
