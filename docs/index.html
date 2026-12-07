@@ -345,7 +345,7 @@ html.static .mag .turnhint{display:none}html.static #mag{cursor:pointer}
 #dsCl{z-index:3;background:radial-gradient(60% 34% at 28% 50%,rgba(92,88,120,.55),transparent 70%),radial-gradient(54% 30% at 74% 46%,rgba(80,76,108,.5),transparent 72%),linear-gradient(rgba(38,40,64,.0),rgba(46,46,72,.85) 30%,rgba(52,50,78,.9) 50%,rgba(46,46,72,.85) 70%,rgba(38,40,64,0))}html.static #dsCl{display:none}
 #dsEnd{position:absolute;inset:0;z-index:5;pointer-events:none;opacity:0;background:#262019}html.static #dsEnd{display:none}
 #arTop{position:absolute;left:0;right:0;top:0;height:45%;z-index:3;pointer-events:none;background:linear-gradient(#262019,#262019 10%,rgba(38,32,25,0))}html.static #arTop{display:none}
-#wnDim{position:absolute;inset:0;z-index:9;background:#141A30;opacity:0;pointer-events:none}
+#wnDim{position:absolute;inset:0;z-index:9;background:#1E2236;opacity:0;pointer-events:none}
 .bk-nav{position:absolute;left:50%;bottom:clamp(18px,4vh,34px);transform:translateX(-50%);z-index:7;display:flex;gap:6px;padding:5px;border-radius:999px;background:rgba(12,16,24,.55);opacity:0;pointer-events:none}
 .bk-nav.live{pointer-events:auto}
 .bk-nav button{font:600 12px var(--sans);color:#DCE6F2;background:transparent;border:0;padding:7px 12px;border-radius:999px;cursor:pointer}
@@ -2196,8 +2196,8 @@ function drawSky(t,sea,drift){var key=t.toFixed(3)+'|'+sea.toFixed(2)+'|'+Math.r
 /* ---------- descent / landing canvas ---------- */
 function drawLand(sD,sE){var cv=$('#landCv'),x=cv.getContext('2d'),w=cv._w||W,h=cv._h||H;x.clearRect(0,0,w,h);var o=sm((sD-.05)/.3);if(o<=0)return;
  var hgt=lerp(26,.35,sm(sD*.6+sE*.55)),y0=h*lerp(.52,.36,sm(sD)),f=h*.9,travel=sm(sE)*34,cx=w/2;
- x.fillStyle='rgba(10,10,16,'+o.toFixed(3)+')';x.fillRect(0,y0,w,h-y0+1);
- var gt=y0-h*.08,glow=x.createLinearGradient(0,gt,0,h);glow.addColorStop(0,'rgba(255,150,90,0)');glow.addColorStop(.12,'rgba(255,150,90,'+(.2*o).toFixed(3)+')');glow.addColorStop(1,'rgba(10,8,14,'+(.92*o).toFixed(3)+')');x.fillStyle=glow;x.fillRect(0,gt,w,h-gt);
+ var gr=x.createLinearGradient(0,y0-h*.06,0,h);gr.addColorStop(0,'rgba(72,58,92,0)');gr.addColorStop(.06,'rgba(70,56,88,'+(.55*o).toFixed(3)+')');gr.addColorStop(.2,'rgba(40,32,54,'+(.9*o).toFixed(3)+')');gr.addColorStop(.6,'rgba(22,18,32,'+(.97*o).toFixed(3)+')');gr.addColorStop(1,'rgba(12,10,18,'+o.toFixed(3)+')');x.fillStyle=gr;x.fillRect(0,y0-h*.06,w,h-y0+h*.06+1);
+ var gt=y0-h*.05,glow=x.createRadialGradient(w/2,y0+h*.04,0,w/2,y0+h*.04,w*.55);glow.addColorStop(0,'rgba(236,150,110,'+(.18*o).toFixed(3)+')');glow.addColorStop(1,'rgba(236,150,110,0)');x.fillStyle=glow;x.fillRect(0,gt,w,h-gt);
  CITY.forEach(function(p){var Z=p[1]-travel*.6;if(Z<.6)return;var a=cx+p[0]/Z*f*.35,b=y0+hgt/Z*f*.25;if(a<-10||a>w+10||b>h+10)return;var r=Math.max(.6,2.6/Z*(28/Math.max(hgt,2))*.6);
   x.fillStyle=p[2]===1?'rgba(190,220,255,'+(.8*o)+')':p[2]===2?'rgba(255,120,90,'+(.8*o)+')':'rgba(255,'+(190+Math.round(p[3]*50))+',120,'+(.85*o)+')';x.fillRect(a,b,r,r)});
  var ro=sm((sE-.02)/.45);if(ro>0){x.globalAlpha=ro;var P=function(X,Z){Z=Z-travel;if(Z<.05)return null;return[cx+X/Z*f*.35,y0+hgt/Z*f*.25]};
@@ -2289,10 +2289,11 @@ S['sc-window']=function(p){var L=$('#bkL');if(!L._t){L._t=1;L.style.backgroundIm
  $('#bkW').style.transform='translate('+(-p*40).toFixed(1)+'%,0) scale('+(1+o*.5).toFixed(3)+')';$('#bkW').style.opacity=(.5*(1-o*.7)).toFixed(3);
  var live=p>sg[0]+.04&&p<sg[1]-.04;pcard.style.opacity=(o*sm((p-sg[0]-.03)/.03)).toFixed(3);pcard.style.transform='translateY('+((1-o)*24).toFixed(1)+'px) rotate(-1.5deg)';pcard.classList.toggle('live',live);
  var nav=sm((p-.28)/.03)*(1-sm((p-.84)/.03));$('#bkNav').style.opacity=nav.toFixed(3);$('#bkNav').classList.toggle('live',nav>.5);
- $('#aerCap').style.opacity=(sm((p-.27)/.04)*(1-sm((p-.85)/.03))).toFixed(3);$('#wnDim').style.opacity=(sm((p-.97)/.03)*.94).toFixed(3);
+ $('#aerCap').style.opacity=(sm((p-.27)/.04)*(1-sm((p-.85)/.03))).toFixed(3);$('#wnDim').style.opacity=(sm((p-.9)/.1)*.97).toFixed(3);
  if(o>.3){$('#aerK').textContent='Break '+(k+1)+' of 3 · '+BKMOOD[k];$('#aerH').innerHTML=esc(OFF[k].k)+' <em>below</em>'}else{$('#aerK').textContent='Looking down · 34,000 ft';$('#aerH').innerHTML=k<2||p<sg[0]?'Waiting for a <em>break in the clouds</em>':'Back above <em>the clouds</em>'}
  auroraOn=false};
 S['sc-descent']=function(p){
+ var dc=sm((p-.06)/.07)*(1-sm((p-.17)/.06));$('#dsCl').style.opacity=(dc*.7).toFixed(3);$('#dsCl').style.transform='scale('+(1+p*1.2).toFixed(3)+')';$('#dsFog').style.opacity=(1-sm(p/.1)).toFixed(3);$('#dsEnd').style.opacity='0';
  var aa=clamp(p/.30,0,1),bb=p<.30?0:p<.50?.6*(p-.30)/.20:.6+.25*clamp((p-.50)/.18,0,1);drawLand(aa,bb);
  var cf=Math.min(1,Math.abs(p-.24)/.03,Math.abs(p-.48)/.03,Math.abs(p-.66)/.03);$('.dc-cap').style.opacity=cf.toFixed(3);
  var ck=$('#ldCk'),ckIn=sm((p-.21)/.05),ckOut=sm((p-.46)/.06);ck.style.opacity=(ckIn*(1-ckOut)).toFixed(3);ck.style.transform='scale('+((1.08-ckIn*.08)+ckOut*.45).toFixed(3)+')';
