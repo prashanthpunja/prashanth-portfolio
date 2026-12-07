@@ -711,6 +711,9 @@ html.static .stick{position:relative;height:auto;min-height:100vh}
 @keyframes sMarkIn{0%{opacity:0;transform:rotate(var(--rot)) scale(1.35)}60%{opacity:1}100%{opacity:1;transform:rotate(var(--rot)) scale(1)}}
 @media (prefers-reduced-motion:reduce){.s-mark .s-mk{animation:none}}
 @media (max-width:760px){.s-mark{width:170px;top:12px;right:30px}}
+#sMain .s-brand-c{min-height:120px;justify-content:center;align-items:center}
+#sMain .s-brand-c .lg{justify-content:center}
+@media (max-width:760px){#sMain .s-brand-c{min-height:96px}}
 /* impact cards: one-line descriptions */
 .impact.hl span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media (max-width:600px){.impact.hl,.h2on .cs-hero2>.impact.hl{grid-template-columns:1fr}}
@@ -1570,7 +1573,7 @@ html.static body{background:#070A12}
    <span class="kicker" id="wpWhen">Jul 2017</span><h3 id="wpRole">UX &amp; UI Designer</h3><p class="co" id="wpCo">Pepper Square, Bengaluru</p><p class="step" id="wpStep"></p><ul id="wpPts"></ul>
   </div>
  </div>
- <div class="alt"><div class="altbox"><p class="kicker">Career</p><h2>Nearly a decade <em>of design</em></h2><p class="alt-lede">Most recent first. Each role shows the scope I owned and what shipped.</p><ol class="xp-tl" id="altXp"></ol></div></div>
+ <div class="alt"><div class="altbox"><p class="kicker">Career</p><h2>From UX &amp; UI Designer <em>to Principal</em></h2><p class="alt-lede">Most recent first. Each role shows the scope I owned and what shipped.</p><ol class="xp-tl" id="altXp"></ol></div></div>
 </section>
 
 <!-- 7 MAGAZINE · TRUSTED BY -->
@@ -2535,13 +2538,13 @@ function buildSite(){
  var cards=work.map(function(x){var c=x[0];return '<button type="button" class="s-case" data-case="'+x[1]+'" aria-label="Open case study: '+esc(c.title)+'"><span class="s-case-m"><canvas width="960" height="600"></canvas></span><span class="s-case-t"><small>'+esc(c.client)+'</small><b>'+esc(c.title)+'</b><em>'+esc(c.metric)+'</em><span class="s-tags">'+(c.tags||[]).map(function(t){return '<span>'+esc(t)+'</span>'}).join('')+'</span></span></button>'}).join('');
  if(dash)cards+='<button type="button" class="s-case s-more" data-case="'+dash[1]+'" aria-label="Open gallery: '+esc(dash[0].title)+'"><span class="s-case-m"><canvas width="960" height="600"></canvas></span><span class="s-case-t"><small>More work · gallery</small><b>'+esc(dash[0].title)+'</b><em>'+esc(dash[0].metric)+'</em><span class="s-tags">'+(dash[0].tags||[]).map(function(t){return '<span>'+esc(t)+'</span>'}).join('')+'</span><span class="s-go">View the gallery <i>→</i></span></span></button>';
  h+=sec('s-work','work','01','Selected work','Case <em>studies</em>','AI, fintech, health, energy, IoT and e-commerce. Each one opens the full story: the problem, the process and the results.','<div class="s-cases">'+cards+'</div>');
- var brands=CLIENTS.map(function(c){var lg=LOGOS[c[0]],e=c[2]==='Employer';return '<div class="s-brand-c"><span class="lg">'+(lg?'<img src="'+lg+'" alt="'+esc(c[0])+'"'+(c[0]==='National Fitness Campaign'||c[0]==='Pepper Square'?' class="sq"':'')+'>':'<span class="nm">'+esc(c[0])+'</span>')+'</span><span class="s-bt">'+(e?'<em>Employer</em>':'')+'<small>'+esc(c[1])+'</small></span></div>'}).join('');
- h+=sec('s-clients','work','02','Clients and press','Brands I’ve <em>designed for</em>','Three employers and nine client brands across fintech, health, energy, IoT, e-commerce and electronics.','<div class="s-paper"><div class="s-brands">'+brands+'</div><div class="s-press" id="sPress"><small>Featured in</small></div></div>');
+ var brands=CLIENTS.map(function(c){var lg=LOGOS[c[0]],e=c[2]==='Employer';return '<div class="s-brand-c"><span class="lg">'+(lg?'<img src="'+lg+'" alt="'+esc(c[0])+'"'+(c[0]==='National Fitness Campaign'||c[0]==='Pepper Square'?' class="sq"':'')+'>':'<span class="nm">'+esc(c[0])+'</span>')+'</span></div>'}).join('');
+ h+=sec('s-clients','work','02','Clients and press','Brands I’ve <em>designed for</em>','Companies I’ve worked at and brands I’ve designed for.','<div class="s-paper"><div class="s-brands">'+brands+'</div><div class="s-press" id="sPress"><small>Featured in</small></div></div>');
  var qs=QUOTES.map(function(q){var p=q[1].split(' · ');return '<figure class="s-q"><blockquote><p>'+esc(q[0])+'</p></blockquote><figcaption><b>'+esc(p[0])+'</b><span>'+esc(p[1]||'')+'</span><span class="co">'+esc(p[2]||'')+'</span></figcaption></figure>'}).join('');
  var PCM=[['EV','AUTO<br>EXPO<br>BLR'],['IOT','SOLITON<br>BLR'],['FIT','SAN<br>FRANCISCO']],PCP=[[3,8,-3],[35,36,2.5],[66,6,-2]];
  var pcs=QUOTES.map(function(q,i){var p=q[1].split(' · '),m=PCM[i]||['UX','BLR'],o=PCP[i]||[10+i*28,10,0];return '<figure class="s-pc" tabindex="0" style="left:'+o[0]+'%;top:'+o[1]+'%;--r:'+o[2]+'deg" data-l="'+o[0]+'" data-t="'+o[1]+'" data-r="'+o[2]+'"><i class="s-pin" aria-hidden="true"></i><span class="s-stamp" aria-hidden="true"><span>'+m[0]+'</span></span><span class="s-pm" aria-hidden="true"><b>'+m[1]+'</b></span><blockquote><p>“'+esc(q[0])+'”</p></blockquote><figcaption>'+esc(p[0])+' · '+esc(p[1]||'')+' · '+esc(p[2]||'')+'</figcaption></figure>'}).join('');
  h+=sec('s-words','work','03','Postcards','Kind words <em>from clients</em>','Feedback on Pepper Square projects I designed for.','<p class="s-hint"><span class="s-hand h-fine">grab a postcard and drop it anywhere on the page</span><span class="s-hand h-coarse">press and hold a postcard, then drag it anywhere</span><button type="button" class="s-tidy" id="sTidy">Tidy up ↺</button></p><div class="s-board" id="sBoard">'+pcs+'</div>');
- h+='<section class="s-sec" id="s-exp" data-nav="exp"><div class="s-wrap s-split"><div class="s-head s-stick"><p class="s-k"><i>04</i>Experience</p><h2>Nearly a decade <em>of design</em></h2><p class="s-sub">Most recent first. Each role shows the scope I owned and what shipped.</p><a class="btn sm" href="'+RESUME+'" target="_blank" rel="noopener">View résumé ↗</a></div><ol class="xp-tl s-xp" id="sXp"></ol></div></section>';
+ h+='<section class="s-sec" id="s-exp" data-nav="exp"><div class="s-wrap s-split"><div class="s-head s-stick"><p class="s-k"><i>04</i>Experience</p><h2>From UX &amp; UI Designer <em>to Principal</em></h2><p class="s-sub">Most recent first. Each role shows the scope I owned and what shipped.</p><a class="btn sm" href="'+RESUME+'" target="_blank" rel="noopener">View résumé ↗</a></div><ol class="xp-tl s-xp" id="sXp"></ol></div></section>';
  var sk=SKILLS.map(function(k){var c=k.c==='var(--gold)'?'var(--sun)':k.c;return '<div class="s-skill" style="--c:'+c+'"><span class="s-ico"><svg viewBox="0 0 24 24" aria-hidden="true">'+(SICO[k.i]||'')+'</svg></span><b>'+esc(k.n)+'</b><span>'+esc(k.d)+'</span></div>'}).join('');
  var chips=function(l){return l.map(function(t){return '<span>'+esc(t)+'</span>'}).join('')};
  h+=sec('s-skills','exp','05','Skills','What I bring <em>to a team</em>','','<div class="s-skills">'+sk+'</div><div class="s-chiprow"><small>Tools</small>'+chips(TOOLS)+'</div><div class="s-chiprow"><small>Industries</small>'+chips(INDUSTRIES)+'</div>');
