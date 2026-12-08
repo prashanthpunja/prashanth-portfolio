@@ -667,6 +667,24 @@ html.static .stick{position:relative;height:auto;min-height:100vh}
 #cs.cs-lt .cs-split2>.cs-toc a{color:#717887;border-left-color:#DDD6CA}
 #cs.cs-lt .cs-split2>.cs-toc a.on{color:#14161B;border-left-color:#A85F0C}
 
+
+/* Prezent case blocks */
+.pz-bench{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:16px}
+.pz-bc{background:#fff;border:1px solid #E6E0D5;border-radius:16px;padding:18px 18px 20px}
+.pz-bc.pz-us{background:#0B1F3A;border-color:#0B1F3A;color:#E9EEF7}
+.pz-bl{display:flex;align-items:center;gap:10px;margin-bottom:14px}.pz-bl img{width:36px;height:36px;border-radius:9px}.pz-bl b{font:600 16px var(--sans)}
+.pz-lm{display:grid;place-items:center;width:36px;height:36px;border-radius:9px;background:#5B3FD9;color:#fff;font:700 17px var(--sans)}.pz-lm.us{background:#1E6FD9}
+.pz-bc dl{margin:0}.pz-bc dt{font:600 10.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#8A7F6E;margin-top:10px}.pz-bc dd{margin:4px 0 0;font-size:14.5px;line-height:1.5;color:#3A3F4A}
+#cs .pz-us dt{color:#F4B860}#cs .pz-us dd,#cs .pz-us .pz-bl b{color:#E9EEF7}
+.pz-cl{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.pz-cl>div{background:#fff;border:1px solid #E6E0D5;border-radius:16px;padding:18px}
+.pz-cl small{display:block;font:600 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#8A7F6E}
+.pz-cl strong{display:block;font:400 2rem/1.1 'Fraunces',var(--serif);color:#A85F0C;margin:10px 0 4px}.pz-cl span{font-size:14px;color:#3A3F4A}
+.pz-src{font:500 11px var(--mono);color:#8A7F6E;margin-top:10px}
+.pz-tools{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:16px;align-items:start}
+.pz-tools .fg-m{background:#fff;border:1px solid #E6E0D5;box-shadow:0 10px 26px rgba(20,22,27,.08)}
+@media (max-width:1100px){.pz-bench,.pz-tools{grid-template-columns:repeat(2,minmax(0,1fr))}.pz-cl{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:620px){.pz-bench{grid-template-columns:1fr}.pz-cl{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* fitness: sheet blends into page, aligned sticky bar */
 #cs.blend .cs-over{box-shadow:none;border-radius:0}
 #cs.blend .cs-over::before{content:"";position:absolute;left:-50vw;right:-50vw;top:-56px;height:56px;background:linear-gradient(rgba(246,244,239,0),#F6F4EF);pointer-events:none}
@@ -2080,6 +2098,57 @@ CASES.push({title:'B2B web dashboards',client:'Texas Instruments, Soliton · at 
  Object.keys(M).forEach(function(i){CASES[i].d=CSD[M[i]];CASES[i].k=M[i];CASES[i].url=GS+P[i]})})();
 CASES.shift();
 var PHASES={"finance": {"intro": [0], "res": [20], "phases": [["Discover", [{"i": [1, 2], "t": "Workshop and current-app audit"}, {"i": [3, 4], "t": "Brainstorm and key insights"}, {"i": [5], "t": "Market research", "deep": 1}]], ["Define", [{"i": [6, 7], "t": "Personas, cohorts and user stories"}, {"i": [8, 9], "t": "Engagement model and choosing the features"}, {"i": [10]}]], ["Design", [{"i": [11]}, {"i": [12]}, {"i": [13, 15], "t": "Rewards and gamification"}, {"i": [14]}, {"i": [16, 17], "t": "Financial literacy and community"}]], ["Validate", [{"i": [18]}, {"i": [19]}]]]}, "dairy": {"phases": [["Discover", [{"i": [0]}, {"i": [1, 2], "t": "Field research: how Akshayakalpa is different"}, {"i": [3, 4], "t": "Survey analysis and the customer’s voice"}, {"i": [7], "t": "E-commerce market analysis", "deep": 1}]], ["Define", [{"i": [5, 6], "t": "User needs vs experience, and why checkouts were abandoned"}, {"i": [8]}]], ["Design", [{"i": [9]}, {"i": [10, 11], "t": "Paper wireframes and behaviour-driven development"}, {"i": [12, 14], "t": "Visual design and the address flow"}, {"i": [13]}]]]}, "farm": {"phases": [["Discover", [{"i": [0, 1], "t": "Problems users faced and success metrics"}, {"i": [2]}, {"i": [3, 4], "t": "Demo garden visit and field research"}]], ["Design", [{"i": [5]}, {"i": [6]}, {"i": [7]}, {"i": [8]}]], ["Validate", [{"i": [9]}]]]}, "iot": {"phases": [["Discover", [{"i": [0]}, {"i": [3]}, {"i": [2], "t": "Market research", "deep": 1}]], ["Define", [{"i": [1]}]], ["Design", [{"i": [4, 5], "t": "Client concepts and ideation"}, {"i": [6, 7], "t": "Style guide and visual design"}]]]}, "energy": {"intro": [0], "res": [4, 5], "phases": [["Discover", [{"i": [1, 2], "t": "User interviews and current feature usage"}]], ["Design", [{"i": [3]}]]]}, "fitness": {"intro": [0], "phases": [["Design", [{"i": [1, 2], "t": "Wireframes and challenge-screen iterations"}, {"i": [3]}, {"i": [4, 5], "t": "Visual design and store listings"}]]]}, "credit": {"phases": [["Discover", [{"i": [1]}, {"i": [2]}]], ["Define", [{"i": [0]}]], ["Design", [{"i": [3]}]]]}, "supply": {"phases": [["Discover", [{"i": [0, 1], "t": "Discovery, planning and interview prep"}, {"i": [2, 3], "t": "Current screens and interview insights"}]]]}, "dash": {"gallery": 1, "phases": [["Screens", [{"i": [0]}]]]}};
+/* ---------- Prezent case study ---------- */
+(function(){var B='cs/prezent/',fig=function(f,c,t){return '<figure class="fg fg-panel" data-fv data-t="board" tabindex="0"><div class="fg-m"><img src="'+B+f+'" alt="'+c+'" loading="lazy"><span class="fg-z" aria-hidden="true">⤢</span></div><figcaption><b>'+t+'</b>'+c+'</figcaption></figure>'};
+ var bench=[
+  ['logo-beautifulai.png','Beautiful.ai','Smart templates that keep slides tidy as content changes.','Generic business use. No life-sciences context or audience tailoring.'],
+  ['logo-gamma.svg','Gamma','Prompt to a deck, doc or web page in one flow, with flexible cards.','Fast first drafts, but light on enterprise brand governance and domain depth.'],
+  ['','Deckopus','An AI deck builder focused on quick pitch decks.','Single-author focus. Not built for heavy, multi-document inputs.']];
+ var benchHTML='<div class="pz-bench">'+bench.map(function(b){return '<div class="pz-bc"><div class="pz-bl">'+(b[0]?'<img src="'+B+b[0]+'" alt="" width="40" height="40">':'<span class="pz-lm">D</span>')+'<b>'+b[1]+'</b></div><dl><dt>Does well</dt><dd>'+b[2]+'</dd><dt>Gap for our users</dt><dd>'+b[3]+'</dd></dl></div>'}).join('')+
+  '<div class="pz-bc pz-us"><div class="pz-bl"><span class="pz-lm us">P</span><b>Prezent</b></div><dl><dt>Our bet</dt><dd>Audience-aware decks from large domain files, on brand by default, with experts on hand.</dd></dl></div></div>';
+ var clients=[['Cisco','50%','less time creating slides'],['Fortune 100 biotech','80–90%','less deck-creation time'],['OncoHost','395 hrs','saved every year'],['Workday','$675K+','saved rebranding 23K slides'],['Cold Chain Technologies','70%','less presentation time']];
+ var clientHTML='<div class="pz-cl">'+clients.map(function(c){return '<div><small>'+c[0]+'</small><strong>'+c[1]+'</strong><span>'+c[2]+'</span></div>'}).join('')+'</div><p class="pz-src">Client results as published on prezent.ai/customers.</p>';
+ var tools='<div class="pz-tools">'+fig('tool-audience.webp','Audience: tailor the deck to a person’s Fingerprint','Fig 10.1')+fig('tool-layouts.webp','Layouts: recommended, data light or data heavy','Fig 10.2')+fig('tool-advanced.webp','Advanced layouts (beta): two, three or four diagrams','Fig 10.3')+fig('tool-template.webp','Template: switch to any approved brand template','Fig 10.4')+'</div>';
+ var d={lede:'Prezent built decks overnight with 80+ designers. I led the design of Astrid AI, which turns long, domain-heavy files into on-brand, audience-aware decks in minutes.',
+  glance:[['Company','Prezent.ai'],['Product','Astrid AI, the AI Builder'],['My role','Principal UX Designer'],['Team','4 designers, 2 PMs, 2 graphic and video editors'],['Duration','8 months'],['Tools','Figma, FigJam, Claude Code'],['Audience','B2B enterprise: life sciences and medical affairs']],
+  skills:['AI product design','Benchmarking','Design systems','AI prototyping','Personalisation'],
+  highlights:[['150+','life sciences companies'],['45 of 50','top biopharma companies'],['50K','slides generated in a month'],['80–90%','less deck-creation time']],
+  tldr:{challenge:'Decks were built by hand overnight. It was slow for clients, costly to scale and hard to tailor to each stakeholder and domain.',
+   did:'Benchmarked AI tools, built an AI-made design system, and designed the prompt-first builder, Fingerprint, the chat editor and smart tools.',
+   outcome:'An AI workspace used by 150+ life sciences companies, generating 50K slides in a single month.'},
+  about:'Prezent.ai is an AI presentation platform for enterprise teams, used by 150+ life sciences companies, including 45 of the top 50 biopharma companies.',
+  goal:'Move from an agency-style service to a platform that instantly generates, personalises and edits decks from large, domain-specific files.',
+  audience:'B2B enterprise teams in life sciences and medical affairs.',
+  role:['Led a team of 4 designers with 2 PMs and 2 graphic and video editors over 8 months','Ran benchmarking of AI deck tools and defined where Prezent had to be different','Built the design system with AI, created tokens and used them in Figma','Validated ideas with stakeholders through Claude and Figma Make prototypes before polishing in Figma','Designed the AI Builder, the editor, Fingerprint personalisation and the smart tools','Tested releases with the QA team'],
+  sections:[
+   {h:'From an overnight service to a product',subs:[['Why','US clients sent presentation briefs in their evening, and 80+ designers in India built the decks by hand for the morning. Hours, sometimes a whole night, for every deck slowed clients down and hurt their productivity.'],['The problem','The service worked, but it carried high operating costs, could not scale easily and struggled to match each stakeholder’s preferences and each company’s domain nuances.'],['The product vision','Evolve from an agency-style service into an AI platform that instantly generates, personalises and edits decks from large, domain-specific files.']],
+    figs:['The overnight delivery model, as a journey map']},
+   {h:'What users and the business needed',subs:[['User insight','Users asked for a place to submit their details and get a ready deck instantly.'],['Business','Prezent already had domain expertise, a user base and 2M+ business slides, and saw the chance to build an AI deck generator.'],['Target audience','B2B enterprise teams in life sciences and medical affairs.']]},
+   {h:'Benchmarking AI deck tools',p:'We studied the leading AI presentation tools to see what people now expect from prompt-to-deck, and where enterprise life-sciences teams were left out.',html:benchHTML},
+   {h:'Where Prezent had to be different',items:['Audience-aware design with Fingerprint: tone, density and structure tuned to who will read the deck, a CEO or an engineering lead','Deep document ingestion: heavy, multi-format files without losing domain context or technical precision','Full canvas control: AI generation plus a flexible canvas for real-time manual edits','Built for life sciences and medical affairs use cases, with deep industry context','Brand-aligned decks from each client’s official brand guidelines, with governance built in','Astrid, a context-aware agent trained on 2M+ business slides','50+ industry-specific integrations'],
+    callout:['Personalise for the reader, not just the author','Other tools tailor decks to the person writing them. Fingerprint tailors the structure, tone and design to the person receiving them.']},
+   {h:'The solution',p:'An end-to-end AI presentation workspace that ingests large-scale raw documents and uses profile intelligence (Fingerprints) to instantly generate, customise and edit executive-ready decks.',figs:['Solution overview: inputs, Astrid AI and outputs']},
+   {h:'An AI-first design workflow',p:'To move fast with stakeholders, we iterated in AI tools first and saved Figma polish for what was agreed.',olist:['Crafted the design system with AI, created tokens and used them in Figma','Iterated flows in Claude (with Figma MCP) and Figma Make to validate with stakeholders, saving time on Figma changes','Moved agreed screens to Figma and fine-tuned them with manual edits and the agent','Handed over to Claude for the prototype and front-end code','Tested with the QA team before release'],
+    figs:['Design system components and tokens, made with AI','Figma Make prototype shared with stakeholders','Claude Code prototype running in the browser']},
+   {h:'Fingerprint: decks shaped for the audience',p:'Fingerprint captures how each stakeholder likes to receive information: visual preference, story choice and data style. Astrid uses it to shape the deck for the person it is meant for, from a CEO to an engineering lead.',
+    figs:['Fingerprint quiz: how a stakeholder likes to receive information','Fingerprint result card: John is a Navigator','The same content tailored for a CEO and an engineering lead']},
+   {h:'The AI Builder home',p:'One prompt box for presentations and posters. People add files, links, screenshots, workspace content or connected apps, and tag people, templates and audiences right inside the prompt.',
+    figs:[['AI Builder home: one prompt box for every deck',B+'home.webp'],['Plus menu: files, text, links, screenshots, workspace and apps',B+'plus.webp'],['A filled prompt with files, a person and a template as chips',B+'prompt.webp']]},
+   {h:'Editing after generation',p:'The deck opens with pages on the left, the canvas in the middle and Astrid AI on the right, so people can refine any slide by describing the change, then download or ask an expert to elevate it.',
+    figs:[['The editor: pages, canvas and the Astrid AI chat',B+'editor.webp']]},
+   {h:'Smart tools',p:'Side panels give quick control without leaving the canvas: tailor for an audience, swap layouts and switch brand templates.',html:tools},
+   {h:'Astrid AI flows',p:'How Astrid moves from a brief to a finished deck, and how people stay in control at each step.',figs:['Astrid AI flow: from brief to first draft, as a flow map','Astrid AI flow: refining a slide through chat, as a flow map']},
+   {h:'Testing with QA and stakeholders',p:'Every release went through the QA team, and key flows were reviewed with stakeholders on working prototypes before final design.'}],
+  value:['150+ life sciences companies use Prezent, including 45 of the top 50 biopharma companies','50K slides generated in one month'],
+  keys:[['AI Builder home',B+'home.webp'],['The editor with Astrid AI',B+'editor.webp']],
+  resultsHtml:clientHTML,
+  difference:['The AI Builder: one prompt for presentations and posters','Fingerprint personalisation for every audience','The editor with the Astrid AI chat','Smart tools for audience, layouts and templates','An AI-built design system with tokens in Figma'],
+  challenges:['Unpredictable AI output in a domain where accuracy matters','Keeping every deck on brand across many client templates','Moving fast with stakeholders without endless Figma rework'],
+  learnings:['Prototyping in AI tools gets stakeholder alignment faster than static screens','Designing for trust: clear sources, credits and human review matter as much as speed','Personalising for the reader changes how people judge a deck'],
+  next:['Fingerprints for whole groups, such as a leadership team or review committee','Source links on every generated claim, ready for medical and legal review','Reusable agents for recurring decks like QBRs and monthly updates','Insight into how each deck lands with its audience']};
+ CASES.unshift({title:'AI presentation platform',client:'Prezent.ai',year:'2025–26',tags:['AI','B2B SaaS','Life sciences'],metric:'50K slides generated in a month',kind:'dashboard',pal:['#EEF3FB','#1E6FD9','#F4B860','#0B1F3A'],imgs:[B+'editor.webp',B+'home.webp',B+'prompt.webp'],url:null,k:'prezent',d:d,summary:d.lede});
+ PHASES.prezent={phases:[['Discover',[{i:[0]},{i:[1]},{i:[2]}]],['Define',[{i:[3]},{i:[4]}]],['Design',[{i:[5]},{i:[6]},{i:[7]},{i:[8]},{i:[9]},{i:[10]}]],['Validate',[{i:[11]}]]]};
+})();
 var PHSUM={Discover:'Understand the problem, the users and the context',Define:'Decide who we design for and what to build',Design:'Shape the flows, the interface and the details',Validate:'Test it with real people and refine',Screens:'A selection of shipped B2B screens'};
 
 var CLIENTS=[['Prezent','AI presentation platform','Employer'],['PharmEasy','Online pharmacy & diagnostics','Employer'],['Pepper Square','UX design & tech studio','Employer'],['Texas Instruments','Dashboards & web UI'],['Adobe','Creative & document software'],['Akshayakalpa Organic','Organic dairy eCommerce app'],['Soliton','IoT & device UI'],['Retailio','B2B pharmacy app'],['Thyrocare','Diagnostics & lab tests'],['Sun Mobility','EV battery-swap app'],['Analog Devices','Semiconductors & sensors'],['National Fitness Campaign','Fitness Court app']];
@@ -2103,7 +2172,14 @@ var SKILLS=[
 var TOOLS=['Pencil + paper','Figma','FigJam','Sketch','Adobe XD','Photoshop','Illustrator','Mixpanel','Microsoft Clarity','Google Analytics'];
 var INDUSTRIES=['Artificial intelligence (AI)','Healthcare & fitness','Fintech','IoT & automation','Automobile & energy','Urban farming','Electricals & electronics','Pharma','Food & dairy'];
 function rr(c,x,y,w,h,r){r=Math.min(r,w/2,h/2);c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
-function drawMock(c,w,h,cs){var bg=cs.pal[0],a1=cs.pal[1],a2=cs.pal[2],ink=cs.pal[3],u=Math.min(w,h)/100,i,kind=cs.kind;
+var MOCKIMG={};function mockImgs(c,w,h,cs){var L=cs.imgs.map(function(u){var m=MOCKIMG[u];if(!m){m=MOCKIMG[u]=new Image();m.src=u}return m});
+ var paint=function(){var g=c.createLinearGradient(0,0,w,h);g.addColorStop(0,cs.pal[0]);g.addColorStop(1,'#FFFFFF');c.fillStyle=g;c.fillRect(0,0,w,h);
+  var wide=w/h>2.2,sh=function(im,x,y,iw,ih){if(!im.complete||!im.naturalWidth)return;c.save();c.shadowColor='rgba(11,31,58,.22)';c.shadowBlur=Math.round(ih*.08);c.shadowOffsetY=Math.round(ih*.03);c.fillStyle='#fff';c.beginPath();c.roundRect?c.roundRect(x,y,iw,ih,ih*.025):c.rect(x,y,iw,ih);c.fill();c.restore();c.save();c.beginPath();c.roundRect?c.roundRect(x,y,iw,ih,ih*.025):c.rect(x,y,iw,ih);c.clip();c.drawImage(im,x,y,iw,ih);c.restore()};
+  var m=L[0],ar=m.naturalWidth?m.naturalWidth/m.naturalHeight:1.56;
+  if(wide&&L.length>2){var sh2=h*.62,sw=sh2*(L[1].naturalWidth/L[1].naturalHeight||1.5);sh(L[1],w*.5-sh2*ar*.5*1.35-sw*.55,h*.3,sw,sh2);sw=sh2*(L[2].naturalWidth/L[2].naturalHeight||1.5);sh(L[2],w*.5+sh2*ar*.5*1.35-sw*.45,h*.3,sw,sh2)}
+  var ih=wide?h*.86:h*.8,iw=ih*ar;if(iw>w*.9){iw=w*.9;ih=iw/ar}sh(m,(w-iw)/2,wide?h*.1:(h-ih)/2+h*.04,iw,ih)};
+ paint();L.forEach(function(m){if(!m.complete)m.addEventListener('load',paint,{once:true})})}
+function drawMock(c,w,h,cs){if(cs.imgs){mockImgs(c,w,h,cs);return}var bg=cs.pal[0],a1=cs.pal[1],a2=cs.pal[2],ink=cs.pal[3],u=Math.min(w,h)/100,i,kind=cs.kind;
  c.fillStyle=bg;c.fillRect(0,0,w,h);c.fillStyle=a1;c.globalAlpha=.08;for(var gx=0;gx<w;gx+=16*u/4)c.fillRect(gx,0,1,h);for(var gy=0;gy<h;gy+=16*u/4)c.fillRect(0,gy,w,1);c.globalAlpha=1;
  if(kind==='mobile'||kind==='checkout'){var pw=u*42,ph=u*84,px=w/2-pw/2,py=h/2-ph/2+u*2;
   c.fillStyle='rgba(0,0,0,.12)';rr(c,px+u*2,py+u*3,pw,ph,u*7);c.fill();c.fillStyle=ink;rr(c,px,py,pw,ph,u*7);c.fill();c.fillStyle='#FFFFFF';rr(c,px+u*2,py+u*2,pw-u*4,ph-u*4,u*5);c.fill();
@@ -2651,10 +2727,11 @@ function stepBody(sc,fn,ui){var x='';
  if(sc.outcome)x+='<div class="cs-out"><b>Outcome</b>'+liList(sc.outcome)+'</div>';
  if(sc.note)x+='<p class="cs-note">'+esc(sc.note)+'</p>';
  if(sc.video)x+=vidCard(sc.video);if(sc.videos)x+=(sc.videos.length>1?'<div class="cs-vids">'+sc.videos.map(vidCard).join('')+'</div>':sc.videos.map(vidCard).join(''));
+ if(sc.html)x+=sc.html;
  if(sc.links)x+='<div class="cs-links">'+sc.links.map(function(l){return '<a href="'+l[1]+'" target="_blank" rel="noopener">'+esc(l[0])+' ↗</a>'}).join('')+'</div>';
  return x+figsHTML(sc.figs,fn,ui)}
 function partsHTML(secs,idx,fn,ui){return idx.length===1?stepBody(secs[idx[0]],fn,ui):idx.map(function(si,j){return '<div class="cs-part"><h5>'+esc(secs[si].h)+'</h5>'+stepBody(secs[si],fn+String.fromCharCode(97+j),ui)+'</div>'}).join('')}
-var SOLVE={credit:['RIO Credit','Clear, invoice-by-invoice repayments for pharmacy retailers'],
+var SOLVE={prezent:['Prezent · Astrid AI','From an overnight design service to instant, audience-aware AI decks'],credit:['RIO Credit','Clear, invoice-by-invoice repayments for pharmacy retailers'],
  supply:['PharmEasy Warehouse','Procurement redesigned around how warehouse staff really work'],
  energy:['Sun Mobility','Helping EV drivers find stations, swap batteries and plan trips'],
  fitness:['Fitness Court','Turning outdoor workouts into social challenges, +40% downloads'],
@@ -2663,13 +2740,13 @@ var SOLVE={credit:['RIO Credit','Clear, invoice-by-invoice repayments for pharma
  iot:['IoT control tower','Connect sensors and track live data without writing code'],
  finance:['Monkey finance planner','Money planning made simple, rewarding and social'],
  dash:['B2B web dashboards','Dense operational data turned into clear, actionable screens']};
-var LIGHT={},HEAD2={credit:1,supply:1,energy:1,fitness:1,farm:1,dairy:1,iot:1,finance:1,dash:1};
-var HERO2={credit:'full',supply:'full',energy:'full',fitness:'full',farm:'full',dairy:'full',iot:'full',finance:'full',dash:'full'};
+var LIGHT={},HEAD2={prezent:1,credit:1,supply:1,energy:1,fitness:1,farm:1,dairy:1,iot:1,finance:1,dash:1};
+var HERO2={prezent:'full',credit:'full',supply:'full',energy:'full',fitness:'full',farm:'full',dairy:'full',iot:'full',finance:'full',dash:'full'};
 function heroSplit(m){var q=function(x){return csIn.querySelector(x)},head=q('.cs-head'),cover=q('.cs-cover'),hl=q('.impact.hl');if(!head||!cover)return;
  var w=document.createElement('div');w.className='cs-hero2';head.before(w);w.appendChild(head);
  if(m==='full'){w.after(cover);cover.classList.add('cs-pin');var ov=document.createElement('div');ov.className='cs-over';while(cover.nextSibling)ov.appendChild(cover.nextSibling);cover.after(ov);var ld=head.querySelector('.lede');if(ld){ld.classList.add('cs-ex');ov.insertBefore(ld,ov.firstChild)}if(hl)ov.insertBefore(hl,ov.firstChild);csDemo();csPhones();csSide(ov,hl);csPin()}
  else{w.appendChild(cover);if(hl)w.appendChild(hl)}
- var tg=cover.querySelector('.ph-tag');if(tg)tg.textContent=m==='full'&&innerWidth>900?'Cover image · wide 3:1':'Cover image · 16:9'}
+ var tg=cover.querySelector('.ph-tag');if(tg&&CASES[csIdx]&&CASES[csIdx].imgs)tg.remove();else if(tg)tg.textContent=m==='full'&&innerWidth>900?'Cover image · wide 3:1':'Cover image · 16:9'}
 function csDemo(){var keys=csIn.querySelector('.cs-keys');if(!keys)return;var vs=[].slice.call(csIn.querySelectorAll('.cs-embed')),v=vs.filter(function(f){var b=f.querySelector('.cs-play');return b&&/demo/i.test(b.getAttribute('aria-label'))})[0];if(!v)return;
  var src=v.closest('.cs-step,section'),box=document.createElement('div');box.className='cs-demo';box.innerHTML='<p class="kicker">App demo</p>';box.appendChild(v);keys.replaceWith(box);
  if(src&&!src.querySelector('figure,p,li,.fg')){src.remove()}}
@@ -2697,7 +2774,7 @@ function openCase(i){csIdx=i;var cs=CASES[i],d=cs.d;FPAL=cs.pal||FPAL;if(csEl.hi
  if(d.skills)h+='<div class="cs-skills"><span>Skills</span><div class="cs-chips">'+d.skills.map(function(t){return '<span>'+esc(t)+'</span>'}).join('')+'</div></div>';h+='</div>';
  if(!gal){var xcap=function(f){return typeof f==='string'?f:f[0]},cov=(d.extrafigs||[]).filter(function(f){return /cover|closing/i.test(xcap(f))})[0],extras=(d.extrafigs||[]).filter(function(f){return !/cover|closing/i.test(xcap(f))});
   h+='<div class="cs-show"><div class="cs-cover"><canvas class="cs-hero" width="1600" height="900"></canvas><span class="ph-tag">Cover · 1920 × 1080 · 16:9 · '+(cov?'use the '+esc(xcap(cov).toLowerCase())+' from your original case study':'hero shot of the final product')+'</span></div>';
-  h+='<div class="cs-keys"><p class="kicker">Final design at a glance</p>'+keysHTML(d.ui)+'</div></div>'}
+  h+='<div class="cs-keys"><p class="kicker">Final design at a glance</p>'+(d.keys?'<div class="keys keys-w">'+figOne('web',d.keys[0],'Key 1',FPAL,d.ui,0,' k2')+figOne('web',d.keys[1],'Key 2',FPAL,d.ui,0,' k4')+'</div>':keysHTML(d.ui))+'</div></div>'}
  if(d.tldr&&gal){h+='<p class="cs-galtx">'+esc(d.tldr.challenge)+' '+esc(d.tldr.did)+(d.highlights?' '+d.highlights.map(function(m){return m[0]+': '+m[1]}).join(' · ')+'.':'')+'</p>'}
  else if(d.tldr){h+='<section class="cs-30"'+sec('tldr','In 30 seconds')+'><p class="kicker">In 30 seconds</p><div class="cs-tldr"><div><span>The challenge</span><p>'+esc(d.tldr.challenge)+'</p></div><div><span>What I did</span><p>'+esc(d.tldr.did)+'</p></div><div><span>The outcome</span><p>'+esc(d.tldr.outcome)+'</p></div></div>';
   var ctx='';if(d.about)ctx+='<p><b>About the client.</b> '+esc(d.about)+'</p>';if(d.goal)ctx+='<p><b>Goal.</b> '+esc(d.goal)+'</p>';if(d.audience)ctx+='<p><b>Audience.</b> '+esc(d.audience)+'</p>';
@@ -2716,7 +2793,7 @@ function openCase(i){csIdx=i;var cs=CASES[i],d=cs.d;FPAL=cs.pal||FPAL;if(csEl.hi
      return '<section class="cs-step" id="cs-step'+g.n+'"><div class="cs-num">'+num+'</div><div class="cs-body"><h4>'+esc(t)+'</h4>'+body+'</div></section>'}).join('')+'</div>'}).join('')}
  if(d.features)h+='<section class="cs-sec"><h3>Also designed</h3><div class="cs-chips">'+d.features.map(function(t){return '<span>'+esc(t)+'</span>'}).join('')+'</div></section>';
  if(gal)var extras=[];
- if(d.difference||d.value||d.quote||P.res||d.videos||extras.length){toc.push(['results','Results']);h+='<div class="cs-results" id="cs-results" data-toc="results"><h3 class="cs-bigh">Results</h3>';
+ if(d.difference||d.value||d.quote||P.res||d.videos||extras.length){toc.push(['results','Results']);h+='<div class="cs-results" id="cs-results" data-toc="results"><h3 class="cs-bigh">Results</h3>';if(d.resultsHtml)h+='<section class="cs-sec"><h3>Clients served</h3><div>'+d.resultsHtml+'</div></section>';
   if(d.value)h+='<section class="cs-sec res"><h3>Impact</h3><div>'+liList(d.value,1).replace(/(₹\s?[\d.,]+\s?(?:Cr|K|L)?|[+~]?\d[\d.,]*\s?%|\d+x\b)/g,'<strong class="num">$1</strong>')+(d.valuefig?figsHTML([d.valuefig],'R','web'):'')+'</div></section>';
   if(d.difference)h+='<section class="cs-sec"><h3>What we delivered</h3><div>'+liList(d.difference)+'</div></section>';
   if(P.res)h+='<section class="cs-sec"><h3>Recognition</h3><div>'+P.res.map(function(j,x){return '<div class="cs-part"><h5>'+esc(secs[j].h)+'</h5>'+stepBody(secs[j],'R'+(x+1),d.ui)+'</div>'}).join('')+'</div></section>';
