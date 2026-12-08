@@ -680,7 +680,7 @@ html.static .stick{position:relative;height:auto;min-height:100vh}
 .pz-cl>div{background:#fff;border:1px solid #E6E0D5;border-radius:16px;padding:18px}
 .pz-cl small{display:block;font:600 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#8A7F6E}
 .pz-cl strong{display:block;font:400 2rem/1.1 'Fraunces',var(--serif);color:#A85F0C;margin:10px 0 4px}.pz-cl span{font-size:14px;color:#3A3F4A}
-.pz-src{font:500 11px var(--mono);color:#8A7F6E;margin-top:10px}
+#cs .cs .pz-lead{font-size:16px;line-height:1.6;color:#3A3F4A;margin:0 0 18px;max-width:64ch}#cs.cs-lt .cs .pz-lead strong,#cs .cs .pz-lead strong{font:400 1.3em/1 'Fraunces',var(--serif);color:#A85F0C}#cs.cs-lt .cs .pz-cl strong,#cs .cs .pz-cl strong{color:#A85F0C}#cs .cs p.pz-src{font:500 11px/1.4 var(--mono);letter-spacing:.04em;color:#8A7F6E;margin:12px 0 0}.pz-src{font:500 11px var(--mono);color:#8A7F6E;margin-top:10px}
 .pz-tools{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:16px;align-items:start}
 .pz-tools .fg-m{background:#fff;border:1px solid #E6E0D5;box-shadow:0 10px 26px rgba(20,22,27,.08)}
 @media (max-width:1100px){.pz-bench,.pz-tools{grid-template-columns:repeat(2,minmax(0,1fr))}.pz-cl{grid-template-columns:repeat(3,minmax(0,1fr))}}
@@ -2107,7 +2107,7 @@ var PHASES={"finance": {"intro": [0], "res": [20], "phases": [["Discover", [{"i"
  var benchHTML='<div class="pz-bench">'+bench.map(function(b){return '<div class="pz-bc"><div class="pz-bl">'+(b[0]?'<img src="'+B+b[0]+'" alt="" width="40" height="40">':'<span class="pz-lm">D</span>')+'<b>'+b[1]+'</b></div><dl><dt>Does well</dt><dd>'+b[2]+'</dd><dt>Gap for our users</dt><dd>'+b[3]+'</dd></dl></div>'}).join('')+
   '<div class="pz-bc pz-us"><div class="pz-bl"><span class="pz-lm us">P</span><b>Prezent</b></div><dl><dt>Our bet</dt><dd>Audience-aware decks from large domain files, on brand by default, with experts on hand.</dd></dl></div></div>';
  var clients=[['Cisco','50%','less time creating slides'],['Fortune 100 biotech','80–90%','less deck-creation time'],['OncoHost','395 hrs','saved every year'],['Workday','$675K+','saved rebranding 23K slides'],['Cold Chain Technologies','70%','less presentation time']];
- var clientHTML='<div class="pz-cl">'+clients.map(function(c){return '<div><small>'+c[0]+'</small><strong>'+c[1]+'</strong><span>'+c[2]+'</span></div>'}).join('')+'</div><p class="pz-src">Client results as published on prezent.ai/customers.</p>';
+ var clientHTML='<p class="pz-lead"><strong>150+</strong> life sciences companies use Prezent, including <strong>45 of the top 50</strong> biopharma companies. Some of the results clients have shared:</p><div class="pz-cl">'+clients.map(function(c){return '<div><small>'+c[0]+'</small><strong>'+c[1]+'</strong><span>'+c[2]+'</span></div>'}).join('')+'</div><p class="pz-src">Client results as published on prezent.ai/customers.</p>';
  var tools='<div class="pz-tools">'+fig('tool-audience.webp','Audience: tailor the deck to a person’s Fingerprint','Fig 10.1')+fig('tool-layouts.webp','Layouts: recommended, data light or data heavy','Fig 10.2')+fig('tool-advanced.webp','Advanced layouts (beta): two, three or four diagrams','Fig 10.3')+fig('tool-template.webp','Template: switch to any approved brand template','Fig 10.4')+'</div>';
  var d={lede:'Prezent built decks overnight with 80+ designers. I led the design of Astrid AI, which turns long, domain-heavy files into on-brand, audience-aware decks in minutes.',
   glance:[['Company','Prezent.ai'],['Product','Astrid AI, the AI Builder'],['My role','Principal UX Designer'],['Team','6-person design team (product designers, graphic designers, video editors) with 2 PMs'],['Duration','8 months'],['Tools','Figma, FigJam, Claude Code'],['Audience','B2B enterprise: life sciences and medical affairs']],
@@ -2139,8 +2139,7 @@ var PHASES={"finance": {"intro": [0], "res": [20], "phases": [["Discover", [{"i"
    {h:'Smart tools',p:'Side panels give quick control without leaving the canvas: tailor for an audience, swap layouts and switch brand templates.',html:tools},
    {h:'Astrid AI flows',p:'How Astrid moves from a brief to a finished deck, and how people stay in control at each step.',figs:['Astrid AI flow: from brief to first draft, as a flow map','Astrid AI flow: refining a slide through chat, as a flow map']},
    {h:'Testing with QA and stakeholders',p:'Every release went through the QA team, and key flows were reviewed with stakeholders on working prototypes before final design.'}],
-  value:['150+ life sciences companies use Prezent, including 45 of the top 50 biopharma companies'],
-  keys:[['AI Builder home',B+'home.webp'],['The editor with Astrid AI',B+'editor.webp']],
+    keys:[['AI Builder home',B+'home.webp'],['The editor with Astrid AI',B+'editor.webp']],
   resultsHtml:clientHTML,
   difference:['The AI Builder: one prompt for presentations and posters','Fingerprint personalisation for every audience','The editor with the Astrid AI chat','Smart tools for audience, layouts and templates','An AI-built design system with tokens in Figma'],
   challenges:['Unpredictable AI output in a domain where accuracy matters','Keeping every deck on brand across many client templates','Moving fast with stakeholders without endless Figma rework'],
