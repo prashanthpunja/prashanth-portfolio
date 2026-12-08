@@ -1,7 +1,7 @@
 <!doctype html><html><head><script>try{var q=location.search+location.hash,m=null;try{m=localStorage.getItem('ppMode')}catch(e){}if(!(/[?&#]flight\b/.test(q)||(m==='flight'&&!/[?&#](site|static)\b/.test(q))))document.documentElement.classList.add('boot-site')}catch(e){}</script><style>html.boot-site body>main{visibility:hidden}</style><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <meta charset="utf-8">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=3"><link rel="icon" type="image/png" sizes="64x64" href="/favicon-64.png?v=3"><link rel="icon" href="/favicon.ico?v=3" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3"><meta name="theme-color" content="#141A2E">
-<title>Prashanth Punja Flight v2</title>
+<title>Prashanth Punja · Principal UX Designer</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Prashanth Punja, Principal UX Designer in Bengaluru. A scroll-driven journey from boarding gate to baggage claim.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -2239,7 +2239,7 @@ var PZP={flows:[['Create a deck',['home','prompt','load','editor']],['Refine wit
 function pzpHTML(only){var all=only==='all',one=only!==undefined;return '<div class="pzp'+(one?' pzp-one':'')+(all?' pzp-all':'')+'" data-f0="'+(all?5:one?only:0)+'"'+(one&&!all?' data-only="1"':'')+'>'+(one?'':'<div class="pzp-top"><div class="pzp-flows" role="tablist" aria-label="Prototype flows">'+PZP.flows.map(function(f,i){return '<button type="button" role="tab" data-pf="'+i+'" aria-selected="'+(i===0)+'"><b>'+(i+1)+'</b>'+f[0]+'</button>'}).join('')+'</div><button type="button" class="pzp-re" data-pre>Restart ↺</button></div>')+
  '<div class="pzp-frame"><div class="pzp-bar"><i></i><i></i><i></i><span>app.prezent.ai</span>'+(one?'<button type="button" class="pzp-re sm" data-pre>Restart ↺</button>':'')+'</div><div class="pzp-scr"></div></div>'+
  '<div class="pzp-foot"><p class="pzp-tip"></p><span class="pzp-dots"></span></div>'+(one&&!all?'':'<p class="pzp-note">Sample prototype built from real screens · click the gold spots to move around · replace with your Figma or Claude prototype</p>')+'</div>'}
-function pzpGo(r,f,i){r._f=f;clearTimeout(r._t);var scr=r.querySelector('.pzp-scr');if(!scr)return;var id=PZP.flows[f][1][i],S=PZP.s[id],B='cs/prezent/';
+function pzpGo(r,f,i){r._f=f;clearTimeout(r._t);var scr=r.querySelector('.pzp-scr');if(!scr)return;var id=PZP.flows[f][1][i],S=PZP.s[id],B='/cs/prezent/';
  $$('.pzp-flows [data-pf]',r).forEach(function(b){b.setAttribute('aria-selected',String(+b.dataset.pf===f))});
  var hs=function(L){return (L||[]).filter(function(x){return !r.dataset.only||PZP.flows[f][1].indexOf(x[3])>=0}).map(function(x){return '<button type="button" class="pzp-hs'+(x[0]>80?' r':'')+'" style="left:'+x[0]+'%;top:'+x[1]+'%" data-pgo="'+x[3]+'"'+(x[4]!==undefined?' data-pflow="'+x[4]+'"':'')+' aria-label="'+x[2]+'"><span>'+x[2]+'</span></button>'}).join('')};
  var h='';if(S.loader){h='<div class="pzp-load"><div><b>Astrid is building your deck</b><ul><li class="ok">Reading QBR 2025 and Q2 Updates</li><li class="ok">Applying the Standard Evolve template</li><li class="go">Tailoring for John Doe, a Navigator</li><li>Writing 8 slides</li></ul><span class="pzp-pb"><i></i></span></div></div>'}
@@ -2253,7 +2253,7 @@ document.addEventListener('click',function(e){var t=e.target.closest&&e.target.c
  if(r.dataset.only)return;if(t.dataset.pflow!==undefined){var f=+t.dataset.pflow,k1=PZP.flows[f][1].indexOf(nx);pzpGo(r,f,k1>=0?k1:0);return}
  for(var f2=0;f2<PZP.flows.length;f2++){var k2=PZP.flows[f2][1].indexOf(nx);if(k2>=0){pzpGo(r,f2,k2);return}}});
 /* ---------- Prezent case study ---------- */
-(function(){var B='cs/prezent/',fig=function(f,c,t){return '<figure class="fg fg-panel" data-fv data-t="board" tabindex="0"><div class="fg-m"><img src="'+B+f+'" alt="'+c+'" loading="lazy"><span class="fg-z" aria-hidden="true">⤢</span></div><figcaption><b>'+t+'</b>'+c+'</figcaption></figure>'};
+(function(){var B='/cs/prezent/',fig=function(f,c,t){return '<figure class="fg fg-panel" data-fv data-t="board" tabindex="0"><div class="fg-m"><img src="'+B+f+'" alt="'+c+'" loading="lazy"><span class="fg-z" aria-hidden="true">⤢</span></div><figcaption><b>'+t+'</b>'+c+'</figcaption></figure>'};
  var bench=[
   ['logo-beautifulai.png','Beautiful.ai','Smart templates that keep slides tidy as content changes.','Generic business use. No life-sciences context or audience tailoring.'],
   ['logo-gamma.svg','Gamma','Prompt to a deck, doc or web page in one flow, with flexible cards.','Fast first drafts, but light on enterprise brand governance and domain depth.'],
@@ -2988,6 +2988,14 @@ var csCur=null;function csSpy(){var b=$('#csBar');if(!b)return;var vh=innerHeigh
 addEventListener('keydown',function(e){if(csEl.hidden||!$('#lb').hidden||e.altKey||e.metaKey||e.ctrlKey)return;var t=e.target;if(t&&(/INPUT|TEXTAREA|SELECT/.test(t.tagName)||t.isContentEditable))return;if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();openCase((csIdx+(e.key==='ArrowRight'?1:CASES.length-1))%CASES.length);csEl.scrollTop=0}});
 csEl.addEventListener('scroll',csSpy,{passive:true});
 function closeCase(){csEl.hidden=true;document.body.style.overflow='';if(opener&&opener.focus)opener.focus({preventScroll:true})}
+/* ---------- dedicated case study URLs: /work/<slug> ---------- */
+var CSLUG={prezent:'prezent',credit:'rio-credit',supply:'pharmeasy-warehouse',energy:'sun-mobility',fitness:'fitness-court',farm:'my-dream-garden',dairy:'akshayakalpa',iot:'iot-control-tower',finance:'monkey-finance',dash:'b2b-dashboards'},TITLE0=document.title,csRoute=false;
+function slugIdx(p){var m=/^\/work\/([a-z0-9-]+)\/?$/.exec(p||location.pathname);if(!m)return -1;for(var i=0;i<CASES.length;i++)if(CSLUG[CASES[i].k]===m[1])return i;return -1}
+function csSetUrl(path,title){try{if(location.protocol!=='file:'&&location.pathname!==path)history.pushState({},'',path+location.search)}catch(e){}document.title=title}
+(function(){var o=openCase,c=closeCase;
+ openCase=function(i){o(i);var cs=CASES[i],sl=CSLUG[cs.k];if(sl&&!csRoute)csSetUrl('/work/'+sl,(SOLVE[cs.k]?SOLVE[cs.k][0]:cs.title)+' | Prashanth Punja');else if(sl)document.title=(SOLVE[cs.k]?SOLVE[cs.k][0]:cs.title)+' | Prashanth Punja'};
+ closeCase=function(){c();if(!csRoute&&/^\/work\//.test(location.pathname))csSetUrl('/',TITLE0);else document.title=TITLE0};
+ addEventListener('popstate',function(){var i=slugIdx();csRoute=true;if(i>=0)openCase(i);else if(!csEl.hidden)closeCase();csRoute=false})})();
 $('#csClose').addEventListener('click',closeCase);
 var lb=$('#lb');document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-photo]');if(!b)return;var ph=PH[+b.dataset.photo];opener=b;$('#lbImg').src=ph[0];$('#lbImg').alt=ph[1];$('#lbCap').textContent=ph[1]+' · '+ph[2];lb.hidden=false;document.body.style.overflow='hidden';$('#lbClose').focus({preventScroll:true})});
 function closeLB(){lb.hidden=true;document.body.style.overflow=$('#alb').hidden?'':'hidden';if(opener)opener.focus({preventScroll:true})}
@@ -3055,7 +3063,7 @@ function tmHTML(){var P=TRAVEL.places,chip=function(g){return P.map(function(p,i
  '<div class="tm-body"><div class="tm-stage" id="tmStage"><canvas id="tmCv" aria-hidden="true"></canvas><div class="tm-pins" id="tmPins"></div><div class="tm-card" id="tmCard" aria-live="polite" hidden></div><span class="tm-note">Sample places shown dimmed · replace with your list</span></div>'+
  '<div class="tm-list"><p>India</p><div>'+chip('in')+'</div><p>World</p><div>'+chip('w')+'</div></div></div></div>'}
 function tmInit(){var el=$('#tm');if(!el||el.dataset.on)return;el.dataset.on='1';
- var go=function(){fetch('travel/map.json').then(function(r){return r.json()}).then(function(M){tmRun(el,M)}).catch(function(){el.classList.add('tm-off')})};
+ var go=function(){fetch('/travel/map.json').then(function(r){return r.json()}).then(function(M){tmRun(el,M)}).catch(function(){el.classList.add('tm-off')})};
  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){io.disconnect();go()}},{rootMargin:'400px'});io.observe(el)}else go()}
 function tmRun(el,M){var cv=$('#tmCv'),x=cv.getContext('2d'),stage=$('#tmStage'),pinsEl=$('#tmPins'),card=$('#tmCard'),P=TRAVEL.places,H=TRAVEL.home,RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
  var proj=function(lat,lon){var l=lon*Math.PI/180,f=lat*Math.PI/180,f2=f*f,f4=f2*f2;return [M.tx+M.k*l*(.8707-.131979*f2+f4*(-.013791+f4*(.003971*f2-.001529*f4))),M.ty-M.k*f*(1.007226+f2*(.015085+f4*(-.044475+.028874*f2-.005916*f4)))]};
@@ -3323,7 +3331,9 @@ addEventListener('scroll',function(){if(root.classList.contains('static'))siteRe
 /* ---------- default mode: the static site, unless ?flight or the visitor chose the flight ---------- */
 (function(){var q=location.search+location.hash,mem=null;try{mem=localStorage.getItem('ppMode')}catch(e){}
  var fly=/[?&#]flight\b/.test(q)||(mem==='flight'&&!/[?&#](site|static)\b/.test(q));
- if(!fly){setStatic(true);setTimeout(function(){if(document.activeElement)document.activeElement.blur()},5);var h=location.hash;if(/^#s-/.test(h)){var t=document.querySelector(h);if(t)setTimeout(function(){t.scrollIntoView()},60)}}
+ if(!fly){setStatic(true);setTimeout(function(){if(document.activeElement)document.activeElement.blur()},5);}
+ {var ci=slugIdx();if(ci>=0){csRoute=true;openCase(ci);csRoute=false}}
+ if(!fly){var h=location.hash;if(/^#s-/.test(h)){var t=document.querySelector(h);if(t)setTimeout(function(){t.scrollIntoView()},60)}}
  root.classList.remove('boot-site')})();
 })();
 
