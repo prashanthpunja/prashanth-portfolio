@@ -1147,7 +1147,7 @@ html.static body{background:#070A12}
 .s-lead{margin-top:24px;max-width:52ch;font-size:clamp(1.1rem,1.6vw,1.32rem);line-height:1.55;color:#C9D0DA}
 .s-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:32px}
 /* travel map */
-.tm{margin-top:34px;border:1px solid rgba(255,255,255,.08);border-radius:24px;background:radial-gradient(120% 90% at 70% 10%,rgba(30,48,86,.55),rgba(8,11,20,.9));padding:clamp(18px,2.6vw,30px);overflow:hidden}
+.tm{margin:22px 0 26px;border:1px solid rgba(255,255,255,.08);border-radius:24px;background:radial-gradient(120% 90% at 70% 10%,rgba(30,48,86,.55),rgba(8,11,20,.9));padding:clamp(18px,2.6vw,30px);overflow:hidden}
 .tm-head{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;flex-wrap:wrap;margin-bottom:18px}
 .tm-k{font:600 11px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--sun);margin:0 0 6px}
 .tm h3{font:400 clamp(1.6rem,2.6vw,2.2rem)/1.1 var(--serif);margin:0;color:var(--ink)}.tm h3 em{color:var(--sun)}
@@ -2050,7 +2050,7 @@ html.static body{background:#070A12}
 <nav id="rail" aria-label="Journey stages"></nav>
 
 <div class="ovl" id="cs" hidden role="dialog" aria-modal="true" aria-labelledby="csTitle"><button class="btn sm ovl-close" type="button" id="csClose">Close ✕</button><div class="ovl-in cs" id="csIn"></div></div>
-<div class="ovl" id="alb" hidden role="dialog" aria-modal="true" aria-labelledby="albT"><button class="btn sm ovl-close" type="button" id="albClose">Close ✕</button><div class="ovl-in"><p class="kicker" id="albK"></p><h2 id="albT"></h2><p id="albD" style="color:var(--muted);margin-top:6px"></p><div class="alb-grid" id="albGrid"></div></div></div>
+<div class="ovl" id="alb" hidden role="dialog" aria-modal="true" aria-labelledby="albT"><button class="btn sm ovl-close" type="button" id="albClose">Close ✕</button><div class="ovl-in"><p class="kicker" id="albK"></p><h2 id="albT"></h2><p id="albD" style="color:var(--muted);margin-top:6px"></p><div id="albMap"></div><div class="alb-grid" id="albGrid"></div></div></div>
 <div class="ovl" id="lb" hidden role="dialog" aria-modal="true" aria-label="Photo"><button class="btn sm ovl-close" type="button" id="lbClose">Close ✕</button><div class="ovl-in"><figure style="margin:0"><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption></figure></div></div>
 
 <script>
@@ -2328,7 +2328,8 @@ function spotShow(i){if(i===spotCur)return;spotCur=i;var c=OFF[i];
 function openAlbum(i){var c=OFF[i];opener=document.activeElement;$('#albK').textContent=(i+1)+' of 3 · Off the clock';$('#albT').textContent=c.k;$('#albD').textContent=c.items.length+' photos · '+offDesc(i);
  $('#albGrid').innerHTML=c.items.map(function(it){return it[0]!==null?'<button class="alb-t real" type="button" data-photo="'+it[0]+'" aria-label="Open photo: '+esc(it[1])+'"><img src="'+PH[it[0]][0]+'" alt=""><span class="lab"><b>'+esc(it[1])+'</b><small>'+esc(it[2])+'</small></span></button>'
   :'<div class="alb-t ph" style="--tb:'+c.tb+'">'+ICO[c.ic]+'<span class="soon">Photo soon</span><span class="lab"><b>'+esc(it[1])+'</b><small>'+esc(it[2])+'</small></span></div>'}).join('');
- $('#alb').hidden=false;document.body.style.overflow='hidden';$('#albClose').focus({preventScroll:true})}
+ var am=$('#albMap'),tv=c.k==='Travel';am.hidden=!tv;if(tv){if(!am.firstChild)am.innerHTML=tmHTML()}
+ $('#alb').hidden=false;document.body.style.overflow='hidden';$('#albClose').focus({preventScroll:true});if(tv){var t=$('#tm');if(t&&t._size)t._size();else tmInit()}}
 function closeAlbum(){$('#alb').hidden=true;document.body.style.overflow='';if(opener)opener.focus({preventScroll:true})}
 $('#pcOpen').addEventListener('click',function(){openAlbum(Math.max(0,spotCur))});$('#albClose').addEventListener('click',closeAlbum);
 $('#alb').addEventListener('click',function(e){if(e.target.id==='alb'||e.target.classList.contains('ovl-in'))closeAlbum()});
@@ -2961,8 +2962,8 @@ function tmRun(el,M){var cv=$('#tmCv'),x=cv.getContext('2d'),stage=$('#tmStage')
   pinEls.forEach(function(b,k){b.classList.toggle('on',k===i)});$$('.tm-chip',el).forEach(function(b){b.classList.toggle('on',+b.dataset.p===i)});kick()}
  el.addEventListener('click',function(ev){var b=ev.target.closest('[data-p]');if(b){pick(+b.dataset.p);return}var v=ev.target.closest('[data-v]');if(v){touched=true;if(tour){clearInterval(tour);tour=null}sel=-1;card.hidden=true;pinEls.forEach(function(b){b.classList.remove('on')});$$('.tm-chip',el).forEach(function(b){b.classList.remove('on')});setView(v.dataset.v)}});
  pinsEl.addEventListener('mouseover',function(ev){var b=ev.target.closest('.tm-pin');if(b&&+b.dataset.p!==sel)pick(+b.dataset.p)});
- if(!RM){var real=P.map(function(p,i){return p[5]?-1:i}).filter(function(i){return i>=0}),k=0;tour=setInterval(function(){if(touched||document.hidden)return;var r=stage.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;pick(real[k++%real.length],true)},3800)}
- addEventListener('resize',size);size()}
+ if(!RM){var real=P.map(function(p,i){return p[5]?-1:i}).filter(function(i){return i>=0}),k=0;tour=setInterval(function(){if(touched||document.hidden||!el.offsetParent)return;var r=stage.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;pick(real[k++%real.length],true)},3800)}
+ el._size=size;addEventListener('resize',size);size()}
 function buildSite(){
  var list=CASES.map(function(c,i){return [c,i]}),work=list.filter(function(x){return x[0].k!=='dash'}),dash=list.filter(function(x){return x[0].k==='dash'})[0];
  var sec=function(id,nav,n,k,title,sub,body,cls){return '<section class="s-sec'+(cls?' '+cls:'')+'" id="'+id+'" data-nav="'+nav+'"><div class="s-wrap"><div class="s-head"><p class="s-k"><i>'+n+'</i>'+k+'</p><h2>'+title+'</h2>'+(sub?'<p class="s-sub">'+sub+'</p>':'')+'</div>'+body+'</div></section>'};
@@ -2991,8 +2992,8 @@ function buildSite(){
  h+='<section class="s-sec" id="s-about" data-nav="about"><div class="s-wrap"><div class="s-split"><div class="s-head s-stick"><p class="s-k"><i>06</i>About</p><h2>From the Gold City <em>to the Garden City</em></h2><p class="s-sub">Born in KGF, rooted in Mangaluru, building in Bengaluru.</p><p class="s-pull">Value is rarely on the surface; good research means you keep digging.</p></div>'+
   '<ol class="s-route"><li><small>Born and raised</small><b>KGF, the Gold City</b><p>I grew up among mine headframes in multilingual KGF. Between KGF and Bengaluru I picked up languages along the way, from the South Indian languages to Hindi.</p></li><li><small>Hometown</small><b>Mangaluru</b><p>Where my family, food and culture come from, and where I spent summer holidays by the sea.</p></li><li><small>Home since 2011</small><b>Bengaluru</b><p>I came to study, then stayed to design. I’ve been designing products here since 2017.</p></li></ol></div>'+
   '<div class="s-edu"><div><small>2015–17</small><b>PG, Interaction Design</b><span>NICC</span></div><div><small>2011–15</small><b>BE, Information Science</b><span>RNSIT · VTU</span></div><div><small>Master’s</small><b>MA, Mass Communication (Distance)</b><span>Bharathiar University</span></div><div><small>Certifications</small><b>Udemy</b><span>Interaction Design Foundation</span></div></div></div></section>';
- var off=OFF.map(function(c,i){if(c.k==='Travel')return '';return '<button type="button" class="off-card" data-off="'+i+'"><span class="oc-img"><img src="'+PH[c.items[0][0]][0]+'" alt=""></span><span class="oc-tx"><small>'+c.items.length+' photos</small><b>'+esc(c.k)+'</b><span>'+esc(offDesc(i))+'</span><em>Open album →</em></span></button>'}).join('');
- h+=sec('s-life','about','07','Off the clock','When I’m not <em>designing</em>','I learn from the design community at festivals and meetups, give back through SpotFix drives and buddy runs, and travel to see the world from a fresh perspective. It all feeds back into how I design.','<div class="off-grid">'+off+'</div>'+tmHTML());
+ var off=OFF.map(function(c,i){return '<button type="button" class="off-card" data-off="'+i+'"><span class="oc-img"><img src="'+PH[c.items[0][0]][0]+'" alt=""></span><span class="oc-tx"><small>'+c.items.length+' photos</small><b>'+esc(c.k)+'</b><span>'+esc(offDesc(i))+'</span><em>Open album →</em></span></button>'}).join('');
+ h+=sec('s-life','about','07','Off the clock','When I’m not <em>designing</em>','I learn from the design community at festivals and meetups, give back through SpotFix drives and buddy runs, and travel to see the world from a fresh perspective. It all feeds back into how I design.','<div class="off-grid">'+off+'</div>');
  var SOC=[['LinkedIn','/in/prashanthpunja','https://www.linkedin.com/in/prashanthpunja/'],['Instagram','@prashanth_punja','https://www.instagram.com/prashanth_punja/'],['YouTube','@PrashanthPunja','https://www.youtube.com/@PrashanthPunja'],['Résumé','PDF',RESUME]];
  h+='<section class="s-sec s-contact" id="s-contact" data-nav="contact"><div class="s-wrap"><div class="s-head"><p class="s-k"><i>08</i>Write to me</p><h2>Send me a <em>postcard</em></h2><p class="s-sub">Hiring, collaborating or just want to talk drones and design? Write it on the card.</p></div><div class="s-cgrid"><div class="s-pcol">'+
   '<form class="s-post" id="sPost" novalidate><div class="s-post-in"><div class="s-post-l"><label class="s-pl" for="pMsg">Your message</label><textarea id="pMsg" rows="7" placeholder="Hi Prashanth, we’re hiring a design lead for…"></textarea></div>'+
@@ -3010,7 +3011,7 @@ function buildSite(){
  var sk2=$('.exit .skyline2');if(sk2){var c2=strip(sk2.cloneNode(true));$('#sFoot').insertBefore(c2,$('#sFoot').firstChild)}
  $$('[data-scopy]',siteEl).forEach(function(b){b.addEventListener('click',function(){var el=$('#'+b.dataset.scopy);copyEl(el,b,el.textContent.replace(/\s(?=\d)/g,''))})});
  $$('a[href^="#s-"]',siteEl).forEach(function(a){a.addEventListener('click',function(e){var t=$(a.getAttribute('href'));if(!t)return;e.preventDefault();siteMenu(false);scrollTo({top:t.id==='s-hero'?0:t.getBoundingClientRect().top+scrollY-66,behavior:reduce?'auto':'smooth'})})});
- $$('.s-flyb',siteEl).forEach(function(b){b.addEventListener('click',function(){siteMenu(false);setStatic(false)})});tmInit();
+ $$('.s-flyb',siteEl).forEach(function(b){b.addEventListener('click',function(){siteMenu(false);setStatic(false)})});
  $('#sMenu').addEventListener('click',function(){siteMenu(!$('#sTop').classList.contains('open'))});
  if(!reduce)$$('.s-hero-t>*,.s-photo,.s-facts>div,.s-head,.s-case,.s-brand-c,.s-press,.s-board,.s-xp>li,.s-skill,.s-chiprow,.s-route>li,.s-edu>div,.off-card,.s-pcol,.s-det',siteEl).forEach(function(el){el.classList.add('rv');var k=Array.prototype.indexOf.call(el.parentNode.children,el)%4;el.style.transitionDelay=(k*70)+'ms'});
  if(!reduce)$$('[data-n]',siteEl).forEach(function(n){n.textContent='0'});
