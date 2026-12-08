@@ -676,6 +676,13 @@ html.static .stick{position:relative;height:auto;min-height:100vh}
 @media (max-width:900px){#cs .cs.hm-full .cs-over{padding-left:calc(50vw - 50% + 16px);padding-right:calc(50vw - 50% + 16px);border-radius:24px 24px 0 0}}
 @media (min-width:901px){#cs .cs.hm-full .cs-over>.cs-split2{margin-left:min(0px,calc((100% - min(1180px,92vw))/2 + 28px));margin-right:min(0px,calc((100% - min(1180px,92vw))/2 + 28px))}}
 #cs.cs-lt .cs .cs-sec>h3,#cs .cs .cs-sec>h3{font:500 11px var(--mono);letter-spacing:.22em;text-transform:uppercase;color:#A85F0C}
+/* carousel controls: small, quiet, right-aligned */
+#cs .fc-tip{display:none!important}
+#cs .fc-ctl{justify-content:flex-end;gap:6px;margin-top:2px}
+#cs .fc-ctl .fc-n{order:-1;min-width:0;margin-right:6px;font:500 11px var(--mono);letter-spacing:.06em;color:#9A9286}
+#cs .fc-b{width:28px;height:28px;font-size:12px;line-height:1;padding:0;display:grid;place-items:center;border:1px solid #E1DACD;background:transparent;color:#6B6458}
+#cs .fc-b:hover:not(:disabled){border-color:#A85F0C;color:#A85F0C;background:#fff}
+#cs .fc-b:disabled{opacity:.35}
 /* Prezent case blocks */
 #cs.cs-lt .cs .pz-flow li span,#cs.cs-lt .cs .pz-issues span{display:block;line-height:1.45}
 #cs .cs .pz-issues>div{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}#cs .cs .pz-flow b{line-height:1.25}
