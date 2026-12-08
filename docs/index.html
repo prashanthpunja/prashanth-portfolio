@@ -1146,6 +1146,38 @@ html.static body{background:#070A12}
 .s-hero h1{font-size:clamp(2.8rem,6.2vw,5.2rem);line-height:.92;margin-top:24px;letter-spacing:-.03em}
 .s-lead{margin-top:24px;max-width:52ch;font-size:clamp(1.1rem,1.6vw,1.32rem);line-height:1.55;color:#C9D0DA}
 .s-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:32px}
+/* travel map */
+.tm{margin-top:34px;border:1px solid rgba(255,255,255,.08);border-radius:24px;background:radial-gradient(120% 90% at 70% 10%,rgba(30,48,86,.55),rgba(8,11,20,.9));padding:clamp(18px,2.6vw,30px);overflow:hidden}
+.tm-head{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;flex-wrap:wrap;margin-bottom:18px}
+.tm-k{font:600 11px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--sun);margin:0 0 6px}
+.tm h3{font:400 clamp(1.6rem,2.6vw,2.2rem)/1.1 var(--serif);margin:0;color:var(--ink)}.tm h3 em{color:var(--sun)}
+.tm-sub{margin:8px 0 0;color:#AEB6C4;font-size:15px}
+.tm-seg{display:inline-flex;padding:4px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1)}
+.tm-seg button{font:600 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;padding:8px 16px;border-radius:999px;color:#C9D1DC;background:none;border:0;cursor:pointer}
+.tm-seg button[aria-selected=true]{background:var(--sun);color:#1A1206}
+.tm-body{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:20px}
+.tm-stage{position:relative;aspect-ratio:1000/560;border-radius:16px;overflow:hidden;background:rgba(5,8,16,.5)}
+.tm-stage canvas{position:absolute;inset:0;width:100%;height:100%}
+.tm-pins{position:absolute;inset:0}
+.tm-pin,.tm-home{position:absolute;left:0;top:0;width:0;height:0;padding:0;border:0;background:none;cursor:pointer}
+.tm-pin i{position:absolute;left:-6px;top:-6px;width:12px;height:12px;border-radius:50%;background:#F4B860;box-shadow:0 0 0 3px rgba(244,184,96,.22);transition:transform .2s}
+.tm-pin.smp i{background:#8C97AA;box-shadow:0 0 0 3px rgba(140,151,170,.18)}
+.tm-pin:hover i,.tm-pin:focus-visible i,.tm-pin.on i{transform:scale(1.45);background:#FFE2B5}
+.tm-pin.on i::after{content:"";position:absolute;inset:-8px;border-radius:50%;border:1.5px solid rgba(244,184,96,.7);animation:tmPulse 1.6s ease-out infinite}
+@keyframes tmPulse{from{transform:scale(.6);opacity:1}to{transform:scale(1.8);opacity:0}}
+.tm-home i{position:absolute;left:-8px;top:-8px;width:16px;height:16px;border-radius:50%;background:#0B1F3A;border:3px solid #F4B860}
+.tm-home b{position:absolute;left:12px;top:-9px;font:600 10.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#FFE2B5;white-space:nowrap;text-shadow:0 1px 6px #000}
+.tm-card{position:absolute;left:0;top:0;width:220px;padding:12px 14px;border-radius:14px;background:rgba(12,16,28,.92);border:1px solid rgba(244,184,96,.35);box-shadow:0 14px 30px rgba(0,0,0,.4);pointer-events:none;transition:transform .35s ease}
+.tm-card b{display:block;font:400 1.2rem/1.2 var(--serif);color:var(--ink)}.tm-card span{display:block;font-size:13px;color:#AEB6C4;margin-top:2px}.tm-card em{display:block;font-style:normal;font-size:13px;color:#FFE2B5;margin-top:6px}.tm-card small{display:inline-block;margin-top:6px;font:600 9.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#8C97AA}
+.tm-note{position:absolute;left:12px;bottom:10px;font:500 10.5px var(--mono);color:#7D8797}
+.tm-list{max-height:100%;overflow:auto}.tm-list p{font:600 10.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#7D8797;margin:0 0 8px}.tm-list p:not(:first-child){margin-top:16px}
+.tm-list div{display:flex;flex-wrap:wrap;gap:6px}
+.tm-chip{font-size:13px;padding:6px 11px;border-radius:999px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);color:var(--ink);cursor:pointer}
+.tm-chip.smp{color:#8C97AA;border-style:dashed}.tm-chip:hover,.tm-chip.on{border-color:var(--sun);color:#FFE2B5;background:rgba(244,184,96,.1)}
+.tm-off .tm-stage{display:none}
+@media (max-width:900px){.tm-body{grid-template-columns:1fr}.tm-stage{aspect-ratio:1000/640}.tm-list{max-height:none}}@media (max-width:620px){.tm-card{width:170px;padding:10px 12px}.tm-card b{font-size:1.05rem}.tm-card em{display:none}.tm-note{display:none}}
+@media (prefers-reduced-motion:reduce){.tm-pin.on i::after{animation:none}.tm-card{transition:none}}
+
 .s-boardbtn{gap:8px}.s-boardbtn svg{width:16px;height:16px;flex:none;transition:transform .35s ease}.s-boardbtn:hover svg{transform:translate(3px,-3px) rotate(-8deg)}
 .s-board-h{margin:12px 0 0;font:500 12px var(--mono);letter-spacing:.06em;color:var(--dim)}
 .s-hplane{position:absolute;left:-12%;top:22%;display:flex;align-items:center;color:rgba(244,184,96,.75);animation:hPlane 22s linear infinite;animation-delay:2s;opacity:0}
@@ -2863,6 +2895,74 @@ var BLURB={prezent:'Led a 6-person design team to turn Prezent’s overnight dec
  dairy:'Researched from village cowsheds to the dairy plant, then redesigned the app that brings organic milk to the doorstep.',
  iot:'Designed a do-it-yourself web app where anyone can connect sensors, build a dashboard and read live data, with no code.',
  finance:'Designed a mobile app that helps people plan their money, set milestones and learn, with gamification and a community.'};
+/* ---------- travel map (static site): dotted world, India zoom, flights from home ---------- */
+var TRAVEL={home:['Bengaluru','Home base · Karnataka',12.97,77.59],
+ places:[
+  ['Pune','Maharashtra, India',18.52,73.86,'City trips and design meetups',0,'in'],
+  ['Khajuraho','Madhya Pradesh, India',24.85,79.93,'Temple architecture and carvings',0,'in'],
+  ['Mumbai','Maharashtra, India',19.08,72.88,'',1,'in'],
+  ['New Delhi','Delhi, India',28.61,77.21,'',1,'in'],
+  ['Jaipur','Rajasthan, India',26.91,75.79,'',1,'in'],
+  ['Udaipur','Rajasthan, India',24.59,73.71,'',1,'in'],
+  ['Leh','Ladakh, India',34.15,77.58,'',1,'in'],
+  ['Rishikesh','Uttarakhand, India',30.09,78.27,'',1,'in'],
+  ['Varanasi','Uttar Pradesh, India',25.32,83.01,'',1,'in'],
+  ['Darjeeling','West Bengal, India',27.04,88.26,'',1,'in'],
+  ['Goa','Goa, India',15.30,74.12,'',1,'in'],
+  ['Hampi','Karnataka, India',15.34,76.46,'',1,'in'],
+  ['Coorg','Karnataka, India',12.34,75.81,'',1,'in'],
+  ['Kochi','Kerala, India',9.93,76.27,'',1,'in'],
+  ['Puducherry','Puducherry, India',11.94,79.81,'',1,'in'],
+  ['Paris','France',48.86,2.35,'Museums, cafés and long walks',0,'w'],
+  ['Lake Bled','Slovenia',46.36,14.09,'Central Europe by road',0,'w'],
+  ['Reykjavík','Iceland',64.15,-21.94,'A road trip under the northern lights',0,'w'],
+  ['Dubai','United Arab Emirates',25.20,55.27,'',1,'w'],
+  ['Singapore','Singapore',1.35,103.82,'',1,'w'],
+  ['Bangkok','Thailand',13.76,100.50,'',1,'w'],
+  ['Bali','Indonesia',-8.34,115.09,'',1,'w'],
+  ['Kathmandu','Nepal',27.72,85.32,'',1,'w'],
+  ['Tokyo','Japan',35.68,139.69,'',1,'w'],
+  ['Istanbul','Türkiye',41.01,28.98,'',1,'w'],
+  ['London','United Kingdom',51.51,-0.13,'',1,'w'],
+  ['New York','United States',40.71,-74.01,'',1,'w'],
+  ['Sydney','Australia',-33.87,151.21,'',1,'w']]};
+function tmHTML(){var P=TRAVEL.places,chip=function(g){return P.map(function(p,i){return p[6]===g?'<button type="button" class="tm-chip'+(p[5]?' smp':'')+'" data-p="'+i+'">'+esc(p[0])+'</button>':''}).join('')};
+ return '<div class="tm" id="tm"><div class="tm-head"><div><p class="tm-k">Travel map</p><h3>Places I’ve <em>explored</em></h3><p class="tm-sub">Every trip starts from Bengaluru. Pick a place, or switch to India to zoom in.</p></div><div class="tm-seg" role="tablist" aria-label="Map view"><button type="button" role="tab" aria-selected="true" data-v="w">World</button><button type="button" role="tab" aria-selected="false" data-v="in">India</button></div></div>'+
+ '<div class="tm-body"><div class="tm-stage" id="tmStage"><canvas id="tmCv" aria-hidden="true"></canvas><div class="tm-pins" id="tmPins"></div><div class="tm-card" id="tmCard" aria-live="polite" hidden></div><span class="tm-note">Sample places shown dimmed · replace with your list</span></div>'+
+ '<div class="tm-list"><p>India</p><div>'+chip('in')+'</div><p>World</p><div>'+chip('w')+'</div></div></div></div>'}
+function tmInit(){var el=$('#tm');if(!el||el.dataset.on)return;el.dataset.on='1';
+ var go=function(){fetch('travel/map.json').then(function(r){return r.json()}).then(function(M){tmRun(el,M)}).catch(function(){el.classList.add('tm-off')})};
+ if('IntersectionObserver' in window){var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){io.disconnect();go()}},{rootMargin:'400px'});io.observe(el)}else go()}
+function tmRun(el,M){var cv=$('#tmCv'),x=cv.getContext('2d'),stage=$('#tmStage'),pinsEl=$('#tmPins'),card=$('#tmCard'),P=TRAVEL.places,H=TRAVEL.home,RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ var proj=function(lat,lon){var l=lon*Math.PI/180,f=lat*Math.PI/180,f2=f*f,f4=f2*f2;return [M.tx+M.k*l*(.8707-.131979*f2+f4*(-.013791+f4*(.003971*f2-.001529*f4))),M.ty-M.k*f*(1.007226+f2*(.015085+f4*(-.044475+.028874*f2-.005916*f4)))]};
+ var pts=P.map(function(p){return proj(p[2],p[3])}),home=proj(H[2],H[3]);
+ var VW=[0,0,M.w,M.h],I=M.india,VI=[I[0],I[1]-2,I[2],I[3]+2],view=VW.slice(),zoom=0,want=0,sel=-1,t0=0,arcT=1,W=0,Hh=0,dpr=1,raf=0,tour=null,touched=false;
+ function fit(v){var vw=v[2]-v[0],vh=v[3]-v[1],s=Math.min(W/vw,Hh/vh);return {s:s,ox:(W-vw*s)/2-v[0]*s,oy:(Hh-vh*s)/2-v[1]*s}}
+ function lerpV(a,b,t){return a.map(function(v,i){return v+(b[i]-v)*t})}
+ function size(){var r=stage.getBoundingClientRect();W=r.width;Hh=r.height;dpr=Math.min(2,devicePixelRatio||1);cv.width=Math.round(W*dpr);cv.height=Math.round(Hh*dpr);draw()}
+ pinsEl.innerHTML='<span class="tm-home" style="--x:0;--y:0"><i></i><b>Bengaluru</b></span>'+P.map(function(p,i){return '<button type="button" class="tm-pin'+(p[5]?' smp':'')+'" data-p="'+i+'" aria-label="'+esc(p[0]+', '+p[1])+'"><i></i></button>'}).join('');
+ var pinEls=$$('.tm-pin',pinsEl),homeEl=$('.tm-home',pinsEl);
+ function draw(){if(!W)return;var e=zoom<.5?2*zoom*zoom:1-Math.pow(-2*zoom+2,2)/2;view=lerpV(VW,VI,e);var F=fit(view);x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,W,Hh);
+  var dots=function(arr,sp,al){var d=Math.max(1.2,Math.min(3.2,sp*F.s*.34));for(var i=0;i<arr.length;i+=3){var px=arr[i]/10*F.s+F.ox,py=arr[i+1]/10*F.s+F.oy;if(px<-4||py<-4||px>W+4||py>Hh+4)continue;x.fillStyle=arr[i+2]?'rgba(244,184,96,'+(al*.75)+')':'rgba(170,184,210,'+(al*.5)+')';x.fillRect(px-d/2,py-d/2,d,d)}};
+  if(e<1)dots(M.wd,5.2,1-e);if(e>0)dots(M.id,1.15,e);
+  var hp=[home[0]*F.s+F.ox,home[1]*F.s+F.oy];homeEl.style.transform='translate('+hp[0].toFixed(1)+'px,'+hp[1].toFixed(1)+'px)';
+  pinEls.forEach(function(b,i){var q=pts[i],sx=q[0]*F.s+F.ox,sy=q[1]*F.s+F.oy,vis=sx>-10&&sy>-10&&sx<W+10&&sy<Hh+10&&!(e<.3&&P[i][6]==='in'&&i!==sel&&W<640);b.style.transform='translate('+sx.toFixed(1)+'px,'+sy.toFixed(1)+'px)';b.style.visibility=vis?'visible':'hidden'});
+  if(sel>=0){var q=pts[sel],a=hp,b=[q[0]*F.s+F.ox,q[1]*F.s+F.oy],dx=b[0]-a[0],dy=b[1]-a[1],dist=Math.hypot(dx,dy),c=[(a[0]+b[0])/2-dy*.25,(a[1]+b[1])/2-Math.abs(dx)*.18-dist*.12];
+   var at=RM?1:Math.min(1,arcT),qb=function(t){var u=1-t;return [u*u*a[0]+2*u*t*c[0]+t*t*b[0],u*u*a[1]+2*u*t*c[1]+t*t*b[1]]};
+   x.lineWidth=1.6;x.strokeStyle='rgba(244,184,96,.85)';x.setLineDash([5,5]);x.beginPath();x.moveTo(a[0],a[1]);for(var s=1;s<=40;s++){var pp=qb(s/40*at);x.lineTo(pp[0],pp[1])}x.stroke();x.setLineDash([]);
+   if(at<1&&!RM){var p1=qb(at),p0=qb(Math.max(0,at-.02)),ang=Math.atan2(p1[1]-p0[1],p1[0]-p0[0]);x.save();x.translate(p1[0],p1[1]);x.rotate(ang);x.fillStyle='#FFE2B5';x.beginPath();x.moveTo(8,0);x.lineTo(-6,-5);x.lineTo(-3,0);x.lineTo(-6,5);x.closePath();x.fill();x.restore()}
+   card.style.transform='translate('+Math.max(12,Math.min(W-card.offsetWidth-12,b[0]-card.offsetWidth/2)).toFixed(0)+'px,'+(b[1]>Hh*.55?b[1]-card.offsetHeight-18:b[1]+18).toFixed(0)+'px)'}}
+ function loop(t){raf=0;var dz=want-zoom;if(Math.abs(dz)>.002){zoom+=Math.sign(dz)*Math.min(Math.abs(dz),.035);if(RM)zoom=want}else zoom=want;if(sel>=0&&arcT<1)arcT=Math.min(1,(t-t0)/1100);draw();if(zoom!==want||(sel>=0&&arcT<1))raf=requestAnimationFrame(loop)}
+ function kick(){if(!raf)raf=requestAnimationFrame(loop)}
+ function setView(v){want=v==='in'?1:0;$$('.tm-seg button',el).forEach(function(b){b.setAttribute('aria-selected',String(b.dataset.v===v))});kick()}
+ function pick(i,auto){sel=i;var p=P[i];if(!auto){touched=true;if(tour){clearInterval(tour);tour=null}}
+  if(!auto)setView(p[6]==='in'?'in':'w');t0=performance.now();arcT=0;
+  card.innerHTML='<b>'+esc(p[0])+'</b><span>'+esc(p[1])+'</span>'+(p[4]?'<em>'+esc(p[4])+'</em>':'')+(p[5]?'<small>Sample place</small>':'');card.hidden=false;
+  pinEls.forEach(function(b,k){b.classList.toggle('on',k===i)});$$('.tm-chip',el).forEach(function(b){b.classList.toggle('on',+b.dataset.p===i)});kick()}
+ el.addEventListener('click',function(ev){var b=ev.target.closest('[data-p]');if(b){pick(+b.dataset.p);return}var v=ev.target.closest('[data-v]');if(v){touched=true;if(tour){clearInterval(tour);tour=null}sel=-1;card.hidden=true;pinEls.forEach(function(b){b.classList.remove('on')});$$('.tm-chip',el).forEach(function(b){b.classList.remove('on')});setView(v.dataset.v)}});
+ pinsEl.addEventListener('mouseover',function(ev){var b=ev.target.closest('.tm-pin');if(b&&+b.dataset.p!==sel)pick(+b.dataset.p)});
+ if(!RM){var real=P.map(function(p,i){return p[5]?-1:i}).filter(function(i){return i>=0}),k=0;tour=setInterval(function(){if(touched||document.hidden)return;var r=stage.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;pick(real[k++%real.length],true)},3800)}
+ addEventListener('resize',size);size()}
 function buildSite(){
  var list=CASES.map(function(c,i){return [c,i]}),work=list.filter(function(x){return x[0].k!=='dash'}),dash=list.filter(function(x){return x[0].k==='dash'})[0];
  var sec=function(id,nav,n,k,title,sub,body,cls){return '<section class="s-sec'+(cls?' '+cls:'')+'" id="'+id+'" data-nav="'+nav+'"><div class="s-wrap"><div class="s-head"><p class="s-k"><i>'+n+'</i>'+k+'</p><h2>'+title+'</h2>'+(sub?'<p class="s-sub">'+sub+'</p>':'')+'</div>'+body+'</div></section>'};
@@ -2891,8 +2991,8 @@ function buildSite(){
  h+='<section class="s-sec" id="s-about" data-nav="about"><div class="s-wrap"><div class="s-split"><div class="s-head s-stick"><p class="s-k"><i>06</i>About</p><h2>From the Gold City <em>to the Garden City</em></h2><p class="s-sub">Born in KGF, rooted in Mangaluru, building in Bengaluru.</p><p class="s-pull">Value is rarely on the surface; good research means you keep digging.</p></div>'+
   '<ol class="s-route"><li><small>Born and raised</small><b>KGF, the Gold City</b><p>I grew up among mine headframes in multilingual KGF. Between KGF and Bengaluru I picked up languages along the way, from the South Indian languages to Hindi.</p></li><li><small>Hometown</small><b>Mangaluru</b><p>Where my family, food and culture come from, and where I spent summer holidays by the sea.</p></li><li><small>Home since 2011</small><b>Bengaluru</b><p>I came to study, then stayed to design. I’ve been designing products here since 2017.</p></li></ol></div>'+
   '<div class="s-edu"><div><small>2015–17</small><b>PG, Interaction Design</b><span>NICC</span></div><div><small>2011–15</small><b>BE, Information Science</b><span>RNSIT · VTU</span></div><div><small>Master’s</small><b>MA, Mass Communication (Distance)</b><span>Bharathiar University</span></div><div><small>Certifications</small><b>Udemy</b><span>Interaction Design Foundation</span></div></div></div></section>';
- var off=OFF.map(function(c,i){return '<button type="button" class="off-card" data-off="'+i+'"><span class="oc-img"><img src="'+PH[c.items[0][0]][0]+'" alt=""></span><span class="oc-tx"><small>'+c.items.length+' photos</small><b>'+esc(c.k)+'</b><span>'+esc(offDesc(i))+'</span><em>Open album →</em></span></button>'}).join('');
- h+=sec('s-life','about','07','Off the clock','When I’m not <em>designing</em>','I learn from the design community at festivals and meetups, give back through SpotFix drives and buddy runs, and travel to see the world from a fresh perspective. It all feeds back into how I design.','<div class="off-grid">'+off+'</div>');
+ var off=OFF.map(function(c,i){if(c.k==='Travel')return '';return '<button type="button" class="off-card" data-off="'+i+'"><span class="oc-img"><img src="'+PH[c.items[0][0]][0]+'" alt=""></span><span class="oc-tx"><small>'+c.items.length+' photos</small><b>'+esc(c.k)+'</b><span>'+esc(offDesc(i))+'</span><em>Open album →</em></span></button>'}).join('');
+ h+=sec('s-life','about','07','Off the clock','When I’m not <em>designing</em>','I learn from the design community at festivals and meetups, give back through SpotFix drives and buddy runs, and travel to see the world from a fresh perspective. It all feeds back into how I design.','<div class="off-grid">'+off+'</div>'+tmHTML());
  var SOC=[['LinkedIn','/in/prashanthpunja','https://www.linkedin.com/in/prashanthpunja/'],['Instagram','@prashanth_punja','https://www.instagram.com/prashanth_punja/'],['YouTube','@PrashanthPunja','https://www.youtube.com/@PrashanthPunja'],['Résumé','PDF',RESUME]];
  h+='<section class="s-sec s-contact" id="s-contact" data-nav="contact"><div class="s-wrap"><div class="s-head"><p class="s-k"><i>08</i>Write to me</p><h2>Send me a <em>postcard</em></h2><p class="s-sub">Hiring, collaborating or just want to talk drones and design? Write it on the card.</p></div><div class="s-cgrid"><div class="s-pcol">'+
   '<form class="s-post" id="sPost" novalidate><div class="s-post-in"><div class="s-post-l"><label class="s-pl" for="pMsg">Your message</label><textarea id="pMsg" rows="7" placeholder="Hi Prashanth, we’re hiring a design lead for…"></textarea></div>'+
@@ -2910,7 +3010,7 @@ function buildSite(){
  var sk2=$('.exit .skyline2');if(sk2){var c2=strip(sk2.cloneNode(true));$('#sFoot').insertBefore(c2,$('#sFoot').firstChild)}
  $$('[data-scopy]',siteEl).forEach(function(b){b.addEventListener('click',function(){var el=$('#'+b.dataset.scopy);copyEl(el,b,el.textContent.replace(/\s(?=\d)/g,''))})});
  $$('a[href^="#s-"]',siteEl).forEach(function(a){a.addEventListener('click',function(e){var t=$(a.getAttribute('href'));if(!t)return;e.preventDefault();siteMenu(false);scrollTo({top:t.id==='s-hero'?0:t.getBoundingClientRect().top+scrollY-66,behavior:reduce?'auto':'smooth'})})});
- $$('.s-flyb',siteEl).forEach(function(b){b.addEventListener('click',function(){siteMenu(false);setStatic(false)})});
+ $$('.s-flyb',siteEl).forEach(function(b){b.addEventListener('click',function(){siteMenu(false);setStatic(false)})});tmInit();
  $('#sMenu').addEventListener('click',function(){siteMenu(!$('#sTop').classList.contains('open'))});
  if(!reduce)$$('.s-hero-t>*,.s-photo,.s-facts>div,.s-head,.s-case,.s-brand-c,.s-press,.s-board,.s-xp>li,.s-skill,.s-chiprow,.s-route>li,.s-edu>div,.off-card,.s-pcol,.s-det',siteEl).forEach(function(el){el.classList.add('rv');var k=Array.prototype.indexOf.call(el.parentNode.children,el)%4;el.style.transitionDelay=(k*70)+'ms'});
  if(!reduce)$$('[data-n]',siteEl).forEach(function(n){n.textContent='0'});
