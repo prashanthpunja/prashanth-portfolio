@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html><head><script>try{var q=location.search+location.hash,m=null;try{m=localStorage.getItem('ppMode')}catch(e){}if(!(/[?&#]flight\b/.test(q)||(m==='flight'&&!/[?&#](site|static)\b/.test(q))))document.documentElement.classList.add('boot-site')}catch(e){}</script><style>html.boot-site body>main{visibility:hidden}</style><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <meta charset="utf-8">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=3"><link rel="icon" type="image/png" sizes="64x64" href="/favicon-64.png?v=3"><link rel="icon" href="/favicon.ico?v=3" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3"><meta name="theme-color" content="#141A2E">
 <title>Prashanth Punja Flight v2</title>
@@ -1146,6 +1146,14 @@ html.static body{background:#070A12}
 .s-hero h1{font-size:clamp(2.8rem,6.2vw,5.2rem);line-height:.92;margin-top:24px;letter-spacing:-.03em}
 .s-lead{margin-top:24px;max-width:52ch;font-size:clamp(1.1rem,1.6vw,1.32rem);line-height:1.55;color:#C9D0DA}
 .s-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:32px}
+.s-boardbtn{gap:8px;border-color:rgba(244,184,96,.55);color:#FFE2B5}.s-boardbtn svg{width:16px;height:16px;flex:none;transition:transform .35s ease}.s-boardbtn:hover svg{transform:translate(3px,-3px) rotate(-8deg)}
+.s-board-h{margin:12px 0 0;font:500 12px var(--mono);letter-spacing:.06em;color:var(--dim)}
+.s-hplane{position:absolute;left:-12%;top:22%;display:flex;align-items:center;color:rgba(244,184,96,.75);animation:hPlane 22s linear infinite;animation-delay:2s;opacity:0}
+.s-hplane svg{width:22px;height:22px;transform:rotate(8deg)}
+.s-hplane b{display:block;width:180px;height:1.5px;margin-right:4px;background:linear-gradient(90deg,rgba(244,184,96,0),rgba(244,184,96,.45));border-radius:2px}
+@keyframes hPlane{0%{transform:translate(0,0);opacity:0}6%{opacity:1}55%{opacity:1}62%{transform:translate(122vw,-9vh);opacity:0}100%{transform:translate(122vw,-9vh);opacity:0}}
+@media (max-width:760px){.s-hplane{top:9%}}@media (prefers-reduced-motion:reduce){.s-hplane{display:none}}
+
 .s-photo{position:relative;margin:0 18px 18px 0}
 .s-photo::before{content:"";position:absolute;inset:18px -18px -18px 18px;border:1px solid rgba(244,184,96,.5);border-radius:26px}
 .s-photo-m{position:relative;aspect-ratio:4/5;border-radius:26px;overflow:hidden;background:#1A1726;box-shadow:0 30px 80px rgba(0,0,0,.5)}
@@ -2567,7 +2575,7 @@ var rT=null;var rw=innerWidth;addEventListener('resize',function(){clearTimeout(
 
 /* ---------- skip the flight ---------- */
 function staticRender(){S['sc-board'](0);S['sc-cockpit'](1);S['sc-mag'](.5);S['sc-window'](.4);S['sc-arrive'](1);S['sc-bag'](1);drawSky(.05,0,0);lastSky=''}
-function setStatic(on){root.classList.toggle('static',on);var ht=$('#heroTx');ht.textContent=on?ht.dataset.static:ht.dataset.fly;['#skipBtn','#skipBtn2'].forEach(function(s){$(s).textContent=on?'Take the flight':'Skip the flight';$(s).setAttribute('aria-pressed',String(on))});siteMode(on);sizeScenes();scrollTo({top:0});if(on)siteSpy();else{once={};update()}}
+function setStatic(on){try{localStorage.setItem('ppMode',on?'site':'flight')}catch(e){}root.classList.toggle('static',on);var ht=$('#heroTx');ht.textContent=on?ht.dataset.static:ht.dataset.fly;['#skipBtn','#skipBtn2'].forEach(function(s){$(s).textContent=on?'Take the flight':'Skip the flight';$(s).setAttribute('aria-pressed',String(on))});siteMode(on);sizeScenes();scrollTo({top:0});if(on)siteSpy();else{once={};update()}}
 $('#skipBtn').addEventListener('click',function(){setStatic(!root.classList.contains('static'))});$('#skipBtn2').addEventListener('click',function(){setStatic(!root.classList.contains('static'))});
 $('#flyAgain').addEventListener('click',function(){scrollTo({top:0,behavior:reduce||root.classList.contains('static')?'auto':'smooth'})});
 
@@ -2864,7 +2872,7 @@ function buildSite(){
   '<nav class="s-nav" id="sNav" aria-label="Sections"><a href="#s-work" data-s="work">Work</a><a href="#s-exp" data-s="exp">Experience</a><a href="#s-about" data-s="about">About</a><a href="#s-contact" data-s="contact">Contact</a><a class="s-mob" href="'+RESUME+'" target="_blank" rel="noopener">Résumé ↗</a><button class="s-mob s-flyb" type="button">'+PLANE+'Flight version</button></nav>'+
   '<div class="s-act"><a class="btn sm solid s-cv" href="'+RESUME+'" target="_blank" rel="noopener">Résumé ↗</a><button class="btn sm s-fly s-flyb" type="button" title="Switch to the scroll-driven flight version">'+PLANE+'<span>Flight version</span></button><button class="s-menu" id="sMenu" type="button" aria-expanded="false" aria-controls="sNav" aria-label="Menu"><span></span><span></span></button></div></div></header>';
  h+='<main class="s-main" id="sMain">';
- h+='<section class="s-hero" id="s-hero" data-nav=""><div class="s-hero-bg" aria-hidden="true"><i class="o1"></i><i class="o2"></i><i class="o3"></i><span class="s-hgrid"></span></div><div class="s-wrap"><div class="s-hero-g"><div class="s-hero-t"><p class="s-eye"><i></i>Principal UX Designer at Prezent · Bengaluru</p><h1>Prashanth <em>Punja</em></h1><p class="s-lead">Nearly 10 years turning complex problems into simple, human-centred products.</p><div class="s-cta"><a class="btn solid" href="#s-work">See selected work</a><a class="btn" href="'+RESUME+'" target="_blank" rel="noopener">View résumé ↗</a></div></div>'+
+ h+='<section class="s-hero" id="s-hero" data-nav=""><div class="s-hero-bg" aria-hidden="true"><i class="o1"></i><i class="o2"></i><i class="o3"></i><span class="s-hgrid"></span><span class="s-hplane"><b></b>'+PLANE+'</span></div><div class="s-wrap"><div class="s-hero-g"><div class="s-hero-t"><p class="s-eye"><i></i>Principal UX Designer at Prezent · Bengaluru</p><h1>Prashanth <em>Punja</em></h1><p class="s-lead">Nearly 10 years turning complex problems into simple, human-centred products.</p><div class="s-cta"><a class="btn solid" href="#s-work">See selected work</a><a class="btn" href="'+RESUME+'" target="_blank" rel="noopener">View résumé ↗</a><button class="btn s-boardbtn s-flyb" type="button">'+PLANE+'<span>Board the flight</span></button></div><p class="s-board-h">Or take the 2-minute flight version of this portfolio.</p></div>'+
   '<figure class="s-photo"><div class="s-photo-m'+(cut&&me?' cut':'')+'">'+portrait+'</div></figure></div>'+
   '<dl class="s-facts"><div><dt>~<span data-n="10">10</span> yrs</dt><dd>designing products, nearly a decade</dd></div><div><dt><span data-n="6">6</span></dt><dd>industries: health, life sciences, fintech, IoT, e-commerce, fitness</dd></div><div><dt>B2B · B2C</dt><dd>enterprise SaaS and consumer products, AI to healthcare</dd></div><div><dt><span data-n="12">12</span></dt><dd>brands designed for</dd></div></dl></div></section>';
  var cards=work.map(function(x,wi){var c=x[0];return '<button type="button" class="s-case" data-case="'+x[1]+'" aria-label="Open case study: '+esc(c.title)+'"><span class="s-case-m"><canvas width="960" height="600"></canvas></span><span class="s-case-t"><span class="s-idx">'+String(wi+1).padStart(2,'0')+'<i>/ '+String(work.length).padStart(2,'0')+'</i></span><small>'+esc(c.client)+'</small><b>'+esc(SOLVE[c.k]?SOLVE[c.k][1]:c.title)+'</b>'+'<span class="s-tags">'+(c.tags||[]).map(function(t){return '<span>'+esc(t)+'</span>'}).join('')+'</span></span></button>'}).join('');
@@ -3088,6 +3096,11 @@ addEventListener('scroll',function(){if(root.classList.contains('static'))siteRe
   if(card){card.style.setProperty('--ac',sm((p-.78)/.1).toFixed(3));card.style.pointerEvents=p>.84?'auto':'none'}};
  var oa=ALT;ALT['sc-immig']=function(p){return[0,p<.67?'Arrivals · Immigration':'Arrivals · Admitted']};
  sizeScenes();update()})();
+/* ---------- default mode: the static site, unless ?flight or the visitor chose the flight ---------- */
+(function(){var q=location.search+location.hash,mem=null;try{mem=localStorage.getItem('ppMode')}catch(e){}
+ var fly=/[?&#]flight\b/.test(q)||(mem==='flight'&&!/[?&#](site|static)\b/.test(q));
+ if(!fly){setStatic(true);setTimeout(function(){if(document.activeElement)document.activeElement.blur()},5);var h=location.hash;if(/^#s-/.test(h)){var t=document.querySelector(h);if(t)setTimeout(function(){t.scrollIntoView()},60)}}
+ root.classList.remove('boot-site')})();
 })();
 
 
