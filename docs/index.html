@@ -132,6 +132,16 @@
 @keyframes mqL{to{transform:translateX(-50%)}}@keyframes mqR{from{transform:translateX(-25%)}to{transform:translateX(0)}}
 @media (max-width:760px){.mq-row{flex-direction:column;align-items:stretch;gap:12px;padding:0}.mq-k{width:auto;padding:0 16px}}
 @media (prefers-reduced-motion:reduce){.mq-t{animation:none}}
+
+.s-hero-g{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.s-isl{position:relative;margin:-60px -70px -20px -10px;perspective:1200px}
+.s-isl-m{position:relative;transform:translate3d(0,var(--fy,0px),0) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .6s cubic-bezier(.2,.8,.2,1);will-change:transform}
+.s-isl-m img{display:block;width:100%;height:auto;animation:islF 6s ease-in-out infinite}
+.s-isl-m::before{content:"";position:absolute;left:30%;top:18%;width:56%;height:46%;background:radial-gradient(closest-side,rgba(244,184,96,.22),transparent);filter:blur(20px);animation:islG 4s ease-in-out infinite}
+.s-isl-sh{position:absolute;left:28%;right:12%;bottom:2%;height:22px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.55),transparent);animation:islS 6s ease-in-out infinite}
+@keyframes islF{50%{transform:translateY(-14px)}}@keyframes islS{50%{transform:scale(.86);opacity:.6}}@keyframes islG{50%{opacity:.6}}
+@media (max-width:900px){.s-hero-g{grid-template-columns:1fr}.s-isl{margin:0 auto;max-width:520px}}
+@media (prefers-reduced-motion:reduce){.s-isl-m img,.s-isl-sh,.s-isl-m::before{animation:none}}
 </style><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <meta charset="utf-8">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=3"><link rel="icon" type="image/png" sizes="64x64" href="/favicon-64.png?v=3"><link rel="icon" href="/favicon.ico?v=3" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3"><meta name="theme-color" content="#141A2E">
@@ -3624,7 +3634,7 @@ function buildSite(){
   '<div class="s-act"><a class="btn sm solid s-cv" href="'+RESUME+'" target="_blank" rel="noopener">Résumé ↗</a><button class="btn sm s-fly s-flyb" type="button" title="Switch to the scroll-driven flight version">'+PLANE+'<span>Flight version</span></button><button class="s-menu" id="sMenu" type="button" aria-expanded="false" aria-controls="sNav" aria-label="Menu"><span></span><span></span></button></div></div></header>';
  h+='<main class="s-main" id="sMain">';
  h+='<section class="s-hero" id="s-hero" data-nav=""><div class="s-hero-bg" aria-hidden="true"><i class="o1"></i><i class="o2"></i><i class="o3"></i><span class="s-hgrid"></span><span class="s-hplane"><b></b>'+PLANE+'</span></div><div class="s-wrap"><div class="s-hero-g"><div class="s-hero-t"><p class="s-eye"><i></i>Principal UX Designer at Prezent · Bengaluru</p><h1>Prashanth <em>Punja</em></h1><p class="s-lead">Nearly 10 years turning complex problems into simple, human-centred products.</p><div class="s-cta"><button class="btn solid s-boardbtn s-flyb" type="button">'+PLANE+'<span>Board the flight</span></button><a class="btn" href="'+RESUME+'" target="_blank" rel="noopener">View résumé ↗</a></div><p class="s-board-h">A 2-minute scroll journey through my work and career.</p></div>'+
-  '<figure class="s-photo"><div class="s-photo-m'+(cut&&me?' cut':'')+'">'+portrait+'</div></figure></div>'+
+  '<figure class="s-isl" aria-label="A cartoon of Prashanth sitting on the deck of a floating studio island, with a camera, a suitcase and a small plane"><div class="s-isl-m"><img src="/cs/hero-island.webp" alt="" width="1000" height="933" fetchpriority="high"></div><span class="s-isl-sh" aria-hidden="true"></span></figure></div>'+
   '<dl class="s-facts"><div><dt>~<span data-n="10">10</span> yrs</dt><dd>designing products, nearly a decade</dd></div><div><dt><span data-n="6">6</span></dt><dd>industries: health, life sciences, fintech, IoT, e-commerce, fitness</dd></div><div><dt>B2B · B2C</dt><dd>enterprise SaaS and consumer products, AI to healthcare</dd></div><div><dt><span data-n="12">12</span></dt><dd>brands designed for</dd></div></dl></div></section>';
  var bl=CLIENTS.map(function(c){var lg=LOGOS[c[0]];return '<span class="mq-i">'+(lg?'<img src="'+lg+'" alt="'+esc(c[0])+'"'+(c[0]==='National Fitness Campaign'||c[0]==='Pepper Square'?' class="sq"':'')+'>':'<b>'+esc(c[0])+'</b>')+'</span>'}).join('');
  h+='<section class="s-mq" id="s-clients" data-nav="work" aria-label="Brands I’ve worked with and press"><div class="mq-row"><p class="mq-k">Brands I’ve worked with</p><div class="mq-v"><div class="mq-t">'+bl+bl+'</div></div></div><div class="mq-row r2"><p class="mq-k">Featured in</p><div class="mq-v"><div class="mq-t" id="sPress"></div></div></div></section>';
@@ -3865,4 +3875,4 @@ addEventListener('scroll',function(){if(root.classList.contains('static'))siteRe
 </script>
 
 
-</body></html>
+<script>(function(){var r=matchMedia('(prefers-reduced-motion:reduce)').matches;if(r)return;document.addEventListener('pointermove',function(e){var m=document.querySelector('.s-isl-m');if(!m||e.pointerType!=='mouse')return;var x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;m.style.setProperty('--ry',(x*10).toFixed(2)+'deg');m.style.setProperty('--rx',(-y*6).toFixed(2)+'deg')},{passive:true})})();</script></body></html>
