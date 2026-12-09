@@ -2478,7 +2478,7 @@ function mixA(A,B,t){return[lerp(A[0],B[0],t),lerp(A[1],B[1],t),lerp(A[2],B[2],t
 function rgb(c,a){return 'rgba('+Math.round(c[0])+','+Math.round(c[1])+','+Math.round(c[2])+','+(a==null?1:a)+')'}
 
 var GS='https://work.prashanthpunja.com/case-studies/';
-var CASES=[
+var CASES=window.__CASES=[
 {title:'Retailio growth levers',client:'PharmEasy · Retailio',year:'2021–25',tags:['B2B','E-commerce','Gamification'],metric:'+203% engagement · ₹6.28 Cr GMV',kind:'mobile',pal:['#E7F5F2','#0E8A7E','#FF6B6B','#0F2A2A'],url:null,
  summary:'Loyalty, upsell and promotion features for Retailio, PharmEasy’s B2B ordering app for pharmacy retailers.',role:'Senior, then Lead UX Designer',team:'PMs, senior engineers, junior designer',timeline:'2021 – 2025',platform:'Retailio app',
  problem:'Retailers ordered from distributors on Retailio, and the business needed levers that reward repeat ordering, surface the right products at the right time and raise order value.',
@@ -3648,11 +3648,11 @@ function buildSite(){
  var qs=QUOTES.map(function(q){var p=q[1].split(' · ');return '<figure class="s-q"><blockquote><p>'+esc(q[0])+'</p></blockquote><figcaption><b>'+esc(p[0])+'</b><span>'+esc(p[1]||'')+'</span><span class="co">'+esc(p[2]||'')+'</span></figcaption></figure>'}).join('');
  var PCM=[['EV','AUTO<br>EXPO<br>BLR'],['IOT','SOLITON<br>BLR'],['FIT','SAN<br>FRANCISCO']],PCP=[[3,8,-3],[35,36,2.5],[66,6,-2]];
  var pcs=QUOTES.map(function(q,i){var p=q[1].split(' · '),m=PCM[i]||['UX','BLR'],o=PCP[i]||[10+i*28,10,0];return '<figure class="s-pc" tabindex="0" style="left:'+o[0]+'%;top:'+o[1]+'%;--r:'+o[2]+'deg" data-l="'+o[0]+'" data-t="'+o[1]+'" data-r="'+o[2]+'"><i class="s-pin" aria-hidden="true"></i><span class="s-stamp" aria-hidden="true"><span>'+m[0]+'</span></span><span class="s-pm" aria-hidden="true"><b>'+m[1]+'</b></span><blockquote><p>“'+esc(q[0])+'”</p></blockquote><figcaption>'+esc(p[0])+' · '+esc(p[1]||'')+' · '+esc(p[2]||'')+'</figcaption></figure>'}).join('');
- h+=sec('s-words','work','02','Postcards','Kind words <em>from clients</em>','','<p class="s-hint"><span class="s-hand h-fine">grab a postcard and drop it anywhere on the page</span><span class="s-hand h-coarse">press and hold a postcard, then drag it anywhere</span><button type="button" class="s-tidy" id="sTidy">Tidy up ↺</button></p><div class="s-board" id="sBoard">'+pcs+'</div>');
- h+='<section class="s-sec" id="s-exp" data-nav="exp"><div class="s-wrap s-split"><div class="s-head s-stick"><p class="s-k"><i>03</i>Experience</p><h2>From UX &amp; UI Designer <em>to Principal</em></h2><p class="s-sub">Most recent first. Each role shows the scope I owned and what shipped.</p><a class="btn sm" href="'+RESUME+'" target="_blank" rel="noopener">View résumé ↗</a></div><ol class="xp-tl s-xp" id="sXp"></ol></div></section>';
+ h+='<section class="s-sec" id="s-exp" data-nav="exp"><div class="s-wrap s-split"><div class="s-head s-stick"><p class="s-k"><i>02</i>Experience</p><h2>From UX &amp; UI Designer <em>to Principal</em></h2><p class="s-sub">Most recent first. Each role shows the scope I owned and what shipped.</p><a class="btn sm" href="'+RESUME+'" target="_blank" rel="noopener">View résumé ↗</a></div><ol class="xp-tl s-xp" id="sXp"></ol></div></section>';
  var sk=SKILLS.map(function(k){var c=k.c==='var(--gold)'?'var(--sun)':k.c;return '<div class="s-skill" style="--c:'+c+'"><span class="s-ico"><svg viewBox="0 0 24 24" aria-hidden="true">'+(SICO[k.i]||'')+'</svg></span><b>'+esc(k.n)+'</b><span>'+esc(k.d)+'</span></div>'}).join('');
  var chips=function(l){return l.map(function(t){return '<span>'+esc(t)+'</span>'}).join('')};
- h+=sec('s-skills','exp','04','Skills','What I bring <em>to a team</em>','','<div class="s-skills">'+sk+'</div><div class="s-chiprow"><small>Tools</small>'+chips(TOOLS)+'</div><div class="s-chiprow"><small>Industries</small>'+chips(INDUSTRIES)+'</div>');
+ h+=sec('s-skills','exp','03','Skills','What I bring <em>to a team</em>','','<div class="s-skills">'+sk+'</div><div class="s-chiprow"><small>Tools</small>'+chips(TOOLS)+'</div><div class="s-chiprow"><small>Industries</small>'+chips(INDUSTRIES)+'</div>');
+ h+=sec('s-words','about','04','Postcards','Kind words <em>from clients</em>','','<p class="s-hint"><span class="s-hand h-fine">grab a postcard and drop it anywhere on the page</span><span class="s-hand h-coarse">press and hold a postcard, then drag it anywhere</span><button type="button" class="s-tidy" id="sTidy">Tidy up ↺</button></p><div class="s-board" id="sBoard">'+pcs+'</div>');
  h+='<section class="s-sec" id="s-about" data-nav="about"><div class="s-wrap"><div class="s-split"><div class="s-head s-stick"><p class="s-k"><i>05</i>About</p><h2>From the Gold City <em>to the Garden City</em></h2><p class="s-sub">Born in KGF, rooted in Mangaluru, building in Bengaluru.</p></div>'+
   '<ol class="s-route"><li><small>Born and raised</small><b>KGF, the Gold City</b><p>I grew up among mine headframes in multilingual KGF. Between KGF and Bengaluru I picked up languages along the way, from the South Indian languages to Hindi.</p></li><li><small>Hometown</small><b>Mangaluru</b><p>Where my family, food and culture come from, and where I spent summer holidays by the sea.</p></li><li><small>Home since 2011</small><b>Bengaluru</b><p>I came to study, then stayed to design. I’ve been designing products here since 2017.</p></li></ol></div>'+
   '<div class="s-edu"><div><small>2015–17</small><b>PG, Interaction Design</b><span>NICC</span></div><div><small>2011–15</small><b>BE, Information Science</b><span>RNSIT · VTU</span></div><div><small>Master’s</small><b>MA, Mass Communication (Distance)</b><span>Bharathiar University</span></div><div><small>Certifications</small><b>Udemy</b><span>Interaction Design Foundation</span></div></div></div></section>';
@@ -3877,4 +3877,74 @@ addEventListener('scroll',function(){if(root.classList.contains('static'))siteRe
 </script>
 
 
-<script>(function(){var r=matchMedia('(prefers-reduced-motion:reduce)').matches;if(r)return;document.addEventListener('pointermove',function(e){var m=document.querySelector('.s-isl-m');if(!m||e.pointerType!=='mouse')return;var x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;m.style.setProperty('--ry',(x*10).toFixed(2)+'deg');m.style.setProperty('--rx',(-y*6).toFixed(2)+'deg')},{passive:true})})();</script></body></html>
+<script>(function(){var r=matchMedia('(prefers-reduced-motion:reduce)').matches;if(r)return;document.addEventListener('pointermove',function(e){var m=document.querySelector('.s-isl-m');if(!m||e.pointerType!=='mouse')return;var x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;m.style.setProperty('--ry',(x*10).toFixed(2)+'deg');m.style.setProperty('--rx',(-y*6).toFixed(2)+'deg')},{passive:true})})();</script><style id="reelCss">
+@media (min-width:900px){
+#s-work.reel{padding-bottom:0}
+#s-work.reel .s-wrap{max-width:none!important;padding:0!important;width:100%}
+#s-work.reel .s-head{max-width:1200px;margin:0 auto;padding:0 clamp(20px,4vw,48px)}
+.reel-run{position:relative}
+.reel-stage{position:sticky;top:0;height:100vh;overflow:hidden;perspective:1500px;perspective-origin:50% 42%;
+ background:radial-gradient(60% 55% at 50% 38%,rgba(244,184,96,.10),transparent 70%),linear-gradient(#0b0d12 0 62%,#07080b 62%)}
+.reel-stage::after{content:"";position:absolute;left:0;right:0;top:62%;height:38%;pointer-events:none;
+ background:linear-gradient(rgba(255,255,255,.035),transparent 40%),radial-gradient(50% 60% at 50% 0,rgba(244,184,96,.08),transparent 70%)}
+.reel-cap-k{position:absolute;left:clamp(20px,4vw,56px);top:96px;font:600 11px/1 'JetBrains Mono',monospace;letter-spacing:.18em;text-transform:uppercase;color:#8d8678;display:flex;gap:10px;align-items:center;z-index:3}
+.reel-cap-k i{width:7px;height:7px;border-radius:50%;background:#e5484d;box-shadow:0 0 10px #e5484d;animation:reelRec 1.6s infinite}
+@keyframes reelRec{50%{opacity:.25}}
+.reel-num{position:absolute;right:clamp(20px,4vw,56px);top:92px;font:400 clamp(28px,2.6vw,38px)/1 'Instrument Serif',serif;color:#f1ece2;z-index:3;font-variant-numeric:tabular-nums}
+.reel-num small{font:600 12px/1 'JetBrains Mono',monospace;color:#8d8678;letter-spacing:.1em;margin-left:8px;vertical-align:top}
+#s-work.reel .s-cases{position:absolute;left:50%;top:40%;width:0;height:0;display:block;transform-style:preserve-3d}
+#s-work.reel .s-case{position:absolute;left:0;top:0;width:min(56vw,760px);margin:0;padding:0;display:block;background:none;border:0;
+ transform-origin:50% 50%;will-change:transform,opacity,filter;cursor:pointer}
+#s-work.reel .s-case-m{display:block;width:100%!important;aspect-ratio:16/10;border-radius:14px;order:0;
+ -webkit-box-reflect:below 10px linear-gradient(transparent 62%,rgba(255,255,255,.22));box-shadow:0 40px 90px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.08)}
+#s-work.reel .s-case.reel-on .s-case-m{box-shadow:0 40px 120px rgba(0,0,0,.6),0 0 0 1px rgba(244,184,96,.5),0 0 80px rgba(244,184,96,.12)}
+#s-work.reel .s-case-t{display:none}
+.reel-cap{position:absolute;left:clamp(20px,4vw,56px);right:clamp(20px,4vw,56px);bottom:8vh;display:flex;justify-content:space-between;align-items:flex-end;gap:40px;z-index:3;pointer-events:none}
+.reel-cap .in{display:contents}
+.reel-cap .l{max-width:52%;transition:opacity .35s,transform .35s}.reel-cap .r{max-width:360px;text-align:left;transition:opacity .35s .05s,transform .35s .05s}
+.reel-cap small{display:block;font:600 11px/1 'JetBrains Mono',monospace;letter-spacing:.16em;text-transform:uppercase;color:#f4b860;margin-bottom:12px}
+.reel-cap b{display:block;font:400 clamp(28px,3.2vw,46px)/1.08 'Instrument Serif',serif;color:#f1ece2;font-weight:400}
+.reel-cap .s-tags{margin-top:14px;display:flex;gap:6px;flex-wrap:wrap}
+.reel-cap .r p{margin:0 0 14px;font-size:14px;line-height:1.55;color:#a9a397}
+.reel-cap .r span.go{font:600 11px/1 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:#f1ece2}
+.reel-cap.sw .l,.reel-cap.sw .r{opacity:0;transform:translateY(10px)}
+.reel-k2{position:absolute;left:50%;top:100px;transform:translateX(-50%);font:600 10.5px/1 'JetBrains Mono',monospace;letter-spacing:.2em;text-transform:uppercase;color:#6f6a60;z-index:3}
+.reel-bar{position:absolute;left:50%;bottom:3.4vh;transform:translateX(-50%);width:min(360px,60vw);height:2px;background:rgba(255,255,255,.12);border-radius:2px;z-index:3}
+.reel-bar i{display:block;height:100%;width:0;background:#f4b860;border-radius:2px}
+.reel-hint{display:none;position:absolute;left:clamp(20px,4vw,56px);bottom:3vh;font:500 12px/1 'JetBrains Mono',monospace;color:#6f6a60;z-index:3;letter-spacing:.06em}
+}
+</style>
+<script id="reelJs">
+(function(){
+ function setup(){
+  var sec=document.getElementById('s-work');if(!sec||sec.classList.contains('reel'))return !!sec;
+  if(matchMedia('(max-width:899px)').matches)return true;
+  var list=sec.querySelector('.s-cases'),cards=[].slice.call(list.children);if(!cards.length)return false;
+  sec.classList.add('reel');cards.forEach(function(c){c.classList.remove('s-tilt','rv');c.classList.add('in');c.style.transition='none'});
+  var run=document.createElement('div');run.className='reel-run';
+  var st=document.createElement('div');st.className='reel-stage';
+  st.innerHTML='<p class="reel-cap-k"><i></i>Selected work</p><p class="reel-k2">Now screening</p><p class="reel-num"><span>01</span><small>/ '+String(cards.length).padStart(2,'0')+'</small></p><div class="reel-cap"><div class="l"></div><div class="r"></div></div><div class="reel-bar"><i></i></div><p class="reel-hint">Scroll to roll · click to open</p>';
+  list.parentNode.insertBefore(run,list);run.appendChild(st);st.appendChild(list);
+  var n=cards.length,capW=st.querySelector('.reel-cap'),capL=capW.querySelector('.l'),capR=capW.querySelector('.r'),num=st.querySelector('.reel-num span'),bar=st.querySelector('.reel-bar i'),cur=-1,sm=0,tgt=0,raf=0;
+  run.style.height=(100+(n-1)*55)+'vh';
+  function caption(i){var t=cards[i].querySelector('.s-case-t'),ci=+cards[i].dataset.case,c=(window.__CASES&&window.__CASES[ci])||{};capW.classList.add('sw');setTimeout(function(){capL.innerHTML='<small>'+((t.querySelector('small')||{}).innerHTML||'')+'</small><b>'+((t.querySelector('b')||{}).innerHTML||'')+'</b>'+((t.querySelector('.s-tags')||{}).outerHTML||'');capR.innerHTML=(c.summary?'<p>'+c.summary+'</p>':'')+'<span class="go">Click the screen to open →</span>';capW.classList.remove('sw')},180)}
+  function read(){var r=run.getBoundingClientRect(),span=run.offsetHeight-innerHeight;tgt=Math.max(0,Math.min(1,-r.top/span))*(n-1)}
+  function draw(){sm+=(tgt-sm)*.12;if(Math.abs(tgt-sm)<.0005)sm=tgt;
+   var w=cards[0].offsetWidth,h=cards[0].offsetHeight;
+   cards.forEach(function(c,i){var d=i-sm,a=Math.abs(d),s=d<0?-1:1;
+    var x=s*(Math.min(a,1)*w*.62+Math.max(0,a-1)*w*.34),z=-Math.min(a,4)*260,ry=-s*Math.min(a,1.4)*34;
+    c.style.transform='translate3d('+(x-w/2)+'px,'+(-h/2)+'px,'+z+'px) rotateY('+ry+'deg)';
+    c.style.opacity=a>3.6?0:1-Math.max(0,a-2.4)*.8;c.style.filter='brightness('+(1-Math.min(a,1.6)*.45)+')';c.style.zIndex=100-Math.round(a*10);
+    c.classList.toggle('reel-on',a<.5);c.tabIndex=a<.5?0:-1});
+   var i=Math.round(sm);if(i!==cur){cur=i;num.textContent=String(i+1).padStart(2,'0');caption(i)}
+   bar.style.width=(n>1?sm/(n-1)*100:100)+'%';
+   raf=Math.abs(tgt-sm)>0?requestAnimationFrame(draw):0}
+  function kick(){read();if(!raf)raf=requestAnimationFrame(draw)}
+  addEventListener('scroll',kick,{passive:true});addEventListener('resize',kick);
+  cards.forEach(function(c,i){c.addEventListener('click',function(e){if(Math.round(sm)!==i){e.preventDefault();e.stopImmediatePropagation();var span=run.offsetHeight-innerHeight;scrollTo({top:run.getBoundingClientRect().top+scrollY+span*i/(n-1),behavior:'smooth'})}},true)});
+  kick();return true}
+ var tries=0;(function wait(){if(!setup()&&tries++<80)setTimeout(wait,150)})();
+ new MutationObserver(function(){setup()}).observe(document.body,{childList:true,subtree:false});
+})();
+</script>
+</body></html>
