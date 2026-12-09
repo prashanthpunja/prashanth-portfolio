@@ -4142,33 +4142,46 @@ addEventListener('scroll',function(){if(root.classList.contains('static'))siteRe
   var sec=document.getElementById('s-work');if(!sec||sec.classList.contains('reel'))return !!sec;
   if(matchMedia('(max-width:899px)').matches)return true;
   var list=sec.querySelector('.s-cases'),cards=[].slice.call(list.children);if(!cards.length)return false;
-  sec.classList.add('reel');cards.forEach(function(c){c.classList.remove('s-tilt','rv');c.classList.add('in');c.style.transition='none'});
+  sec.classList.add('reel');cards.forEach(function(c){c.classList.remove('s-tilt','rv');c.classList.add('in')});
   var run=document.createElement('div');run.className='reel-run';
   var st=document.createElement('div');st.className='reel-stage';
-  st.innerHTML='<p class="reel-k2"><i></i>Now screening</p><p class="reel-num"><span>01</span><small>/ '+String(cards.length).padStart(2,'0')+'</small></p><div class="reel-cap"><div class="l"></div><div class="r"></div></div><div class="reel-bar"><i></i></div><p class="reel-hint">Scroll to roll · click to open</p>';
+  st.innerHTML='<p class="reel-k2"><i></i>Now screening</p><p class="reel-num"><span>01</span><small>/ '+String(cards.length).padStart(2,'0')+'</small></p><i class="reel-floor" aria-hidden="true"></i><div class="reel-cap"><div class="l"></div><div class="r"></div></div><div class="reel-nav"><button type="button" class="reel-btn" data-d="-1" aria-label="Previous case study">←</button><div class="reel-bar"><i></i></div><button type="button" class="reel-btn" data-d="1" aria-label="Next case study">→</button></div>';
   list.parentNode.insertBefore(run,list);run.appendChild(st);st.appendChild(list);
-  var n=cards.length,capW=st.querySelector('.reel-cap'),capL=capW.querySelector('.l'),capR=capW.querySelector('.r'),num=st.querySelector('.reel-num span'),bar=st.querySelector('.reel-bar i'),cur=-1,sm=0,tgt=0,raf=0;
-  run.style.height=(100+(n-1)*55)+'vh';
-  function caption(i){var t=cards[i].querySelector('.s-case-t'),ci=+cards[i].dataset.case,c=(window.__CASES&&window.__CASES[ci])||{};capW.classList.add('sw');setTimeout(function(){capL.innerHTML='<small>'+((t.querySelector('small')||{}).innerHTML||'')+'</small><b>'+((t.querySelector('b')||{}).innerHTML||'')+'</b>'+((t.querySelector('.s-tags')||{}).outerHTML||'');capR.innerHTML=(c.summary?'<p>'+c.summary+'</p>':'')+'<span class="go">Click the screen to open →</span>';capW.classList.remove('sw')},180)}
-  function read(){var r=run.getBoundingClientRect(),span=run.offsetHeight-innerHeight;var raw=Math.max(0,Math.min(1,-r.top/span))*(n-1),fl=Math.floor(raw),fr=raw-fl,e=fr<.28?0:fr>.72?1:(function(u){return u*u*(3-2*u)})((fr-.28)/.44);tgt=Math.min(n-1,fl+e)}
-  function draw(){sm+=(tgt-sm)*.12;if(Math.abs(tgt-sm)<.0005)sm=tgt;
-   var w=cards[0].offsetWidth,h=cards[0].offsetHeight;
-   cards.forEach(function(c,i){var d=i-sm,a=Math.abs(d),s=d<0?-1:1;
-    var x=s*(Math.min(a,1)*w*.86+Math.max(0,a-1)*w*.42),z=-Math.min(a,4)*360,ry=-s*Math.min(a,1.4)*24;
-    c.style.transform='translate3d('+(x-w/2)+'px,'+(-h/2)+'px,'+z+'px) rotateY('+ry+'deg)';
-    c.style.opacity=a>3.6?0:1-Math.max(0,a-2.4)*.8;c.style.filter='brightness('+(1-Math.min(a,1.6)*.45)+')';c.style.zIndex=100-Math.round(a*10);
-    c.classList.toggle('reel-on',a<.5);c.tabIndex=a<.5?0:-1});
-   var i=Math.round(sm);if(i!==cur){cur=i;num.textContent=String(i+1).padStart(2,'0');caption(i)}
-   bar.style.width=(n>1?sm/(n-1)*100:100)+'%';
-   raf=Math.abs(tgt-sm)>0?requestAnimationFrame(draw):0}
-  function kick(){read();if(!raf)raf=requestAnimationFrame(draw)}
-  addEventListener('scroll',kick,{passive:true});addEventListener('resize',kick);
-  cards.forEach(function(c,i){c.addEventListener('click',function(e){if(Math.round(sm)!==i){e.preventDefault();e.stopImmediatePropagation();var span=run.offsetHeight-innerHeight;scrollTo({top:run.getBoundingClientRect().top+scrollY+span*i/(n-1),behavior:'smooth'})}},true)});
-  kick();return true}
+  var n=cards.length,capW=st.querySelector('.reel-cap'),capL=capW.querySelector('.l'),capR=capW.querySelector('.r'),num=st.querySelector('.reel-num span'),bar=st.querySelector('.reel-bar i'),cur=-1,ticking=0;
+  run.style.height=(100+(n-1)*42)+'vh';
+  function caption(i){var tt=cards[i].querySelector('.s-case-t'),ci=+cards[i].dataset.case,c=(window.__CASES&&window.__CASES[ci])||{};capW.classList.add('sw');clearTimeout(capW._t);capW._t=setTimeout(function(){capL.innerHTML='<small>'+((tt.querySelector('small')||{}).innerHTML||'')+'</small><b>'+((tt.querySelector('b')||{}).innerHTML||'')+'</b>'+((tt.querySelector('.s-tags')||{}).outerHTML||'');capR.innerHTML=(c.summary?'<p>'+c.summary+'</p>':'')+'<span class="go">Click the screen to open →</span>';capW.classList.remove('sw')},200)}
+  function lay(i){var w=cards[0].offsetWidth,h=cards[0].offsetHeight;
+   cards.forEach(function(c,k){var d=k-i,a=Math.abs(d),s=d<0?-1:1,x=s*(Math.min(a,1)*w*.9+Math.max(0,a-1)*w*.38),z=-Math.min(a,3)*340,ry=-s*Math.min(a,1)*22;
+    c.style.transform='translate3d('+(x-w/2).toFixed(1)+'px,'+(-h/2).toFixed(1)+'px,'+z+'px) rotateY('+ry+'deg)';
+    c.style.opacity=a>2?0:a>1?.55:1;c.style.setProperty('--dim',a===0?0:a===1?.38:.6);c.style.zIndex=50-a;c.style.pointerEvents=a>1?'none':'';
+    c.classList.toggle('reel-on',a===0);c.tabIndex=a===0?0:-1;c.setAttribute('aria-hidden',a===0?'false':'true')});
+   num.textContent=String(i+1).padStart(2,'0');bar.style.width=(n>1?i/(n-1)*100:100)+'%';caption(i)}
+  function idx(){var r=run.getBoundingClientRect(),span=run.offsetHeight-innerHeight,p=Math.max(0,Math.min(1,-r.top/span))*(n-1),i=Math.round(p);
+   if(cur>=0&&Math.abs(p-cur)<.62)i=cur;return Math.max(0,Math.min(n-1,i))}
+  function upd(){ticking=0;var i=idx();if(i!==cur){cur=i;lay(i)}}
+  function go(i){i=Math.max(0,Math.min(n-1,i));var span=run.offsetHeight-innerHeight;scrollTo({top:run.getBoundingClientRect().top+scrollY+span*i/(n-1)+2,behavior:'smooth'})}
+  addEventListener('scroll',function(){if(!ticking){ticking=1;requestAnimationFrame(upd)}},{passive:true});
+  addEventListener('resize',function(){if(cur>=0)lay(cur)});
+  cards.forEach(function(c,k){c.addEventListener('click',function(e){if(k!==cur){e.preventDefault();e.stopImmediatePropagation();go(k)}},true)});
+  st.querySelectorAll('.reel-btn').forEach(function(b){b.addEventListener('click',function(){go(cur+(+b.dataset.d))})});
+  addEventListener('keydown',function(e){var r=st.getBoundingClientRect();if(r.top>5||r.bottom<innerHeight-5)return;if(e.key==='ArrowRight'){e.preventDefault();go(cur+1)}else if(e.key==='ArrowLeft'){e.preventDefault();go(cur-1)}});
+  cur=idx();lay(cur);return true}
  var tries=0;(function wait(){if(!setup()&&tries++<80)setTimeout(wait,150)})();
  new MutationObserver(function(){setup()}).observe(document.body,{childList:true,subtree:false});
 })();
 </script>
+<style id="reelPerf">
+#s-work.reel .s-case{transition:transform .75s cubic-bezier(.22,.8,.2,1),opacity .5s ease;will-change:transform;filter:none!important}
+#s-work.reel .s-case-m{-webkit-box-reflect:none!important;position:relative}
+#s-work.reel .s-case-m::after{content:"";position:absolute;inset:0;border-radius:inherit;background:#E8EEF8;opacity:var(--dim,0);transition:opacity .6s ease;pointer-events:none}
+.reel-floor{position:absolute;left:50%;top:calc(50% - 24px + min(18vw,240px,(100vh - 340px)*.5));width:min(60vw,820px);height:60px;transform:translate(-50%,0);border-radius:50%;background:radial-gradient(closest-side,rgba(42,64,120,.22),transparent);filter:blur(6px);pointer-events:none}
+.reel-nav{position:absolute;left:50%;bottom:3vh;transform:translateX(-50%);display:flex;align-items:center;gap:14px;z-index:4}
+.reel-nav .reel-bar{position:static!important;transform:none!important;width:min(300px,40vw)!important}
+.reel-bar i{transition:width .6s cubic-bezier(.22,.8,.2,1)}
+.reel-btn{width:36px;height:36px;border-radius:50%;border:1px solid rgba(22,33,62,.18);background:#fff;color:#16213E;font:500 15px/1 Inter,sans-serif;cursor:pointer;display:grid;place-items:center;box-shadow:0 6px 16px rgba(42,64,120,.12)}
+.reel-btn:hover{border-color:#3557C8;color:#3557C8}
+@media (prefers-reduced-motion:reduce){#s-work.reel .s-case{transition:none}}
+</style>
 
 <script id="himJs">(function(){var w=document.getElementById('toWorld'),sk=document.getElementById('skyline');if(!w||!sk)return;
 var t=document.createElement('div');t.innerHTML="<img class=\"him-svg\" src=\"/img/m-2d2506c1908d.svg\" alt=\"\" aria-hidden=\"true\" decoding=\"async\">";var s=t.firstChild;sk.parentNode.insertBefore(s,sk);
