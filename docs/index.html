@@ -3345,10 +3345,10 @@ function tmStats(){var P=TRAVEL.places,st={},co={},ci=0;P.forEach(function(p){va
  return '<div class="tm-stats"><span><b>'+Object.keys(st).length+'</b>Indian states and UTs</span><span><b>'+(Object.keys(co).length+1)+'</b>Countries</span><span><b>'+ci+'</b>Places pinned</span></div>'}
 function tmHTML(){
  return '<div class="tm" id="tm">'+
- tmStats()+'<div class="tm-modes" role="tablist" aria-label="Travel experiences">'+[['journey','My journey'],['next','Where next?']].map(function(m,i){return '<button type="button" role="tab" data-m="'+m[0]+'" aria-selected="'+(i===0)+'">'+m[1]+'</button>'}).join('')+'</div>'+
+ tmStats()+
  '<div class="tm-body"><div class="tmx-paper"><div class="tm-stage" id="tmStage"><canvas id="tmCv" aria-hidden="true"></canvas><i class="tm-crease" aria-hidden="true"></i><div class="tm-pins" id="tmPins"></div><div class="tm-gq" id="tmGq" hidden></div><div class="tm-zoom"><button type="button" data-z="in" aria-label="Zoom in">+</button><button type="button" data-z="out" aria-label="Zoom out">−</button></div></div>'+
  '<div class="tmx-view" id="tmView" hidden role="dialog" aria-label="Photos from this place"></div>'+
- '<div class="tm-nx" data-for="next" hidden><p class="tm-nxk">Where next?</p><p>Help me pick my next trip. One vote each.</p><div id="tmNx"></div></div>'+
+ 
  '<p class="tm-hint" data-for="journey">Tap a pin to see photos</p></div>'+
  '<div class="tm-cap" data-for="journey"><button type="button" class="tm-arr" data-step="-1" aria-label="Previous place">‹</button><div><small id="tmCapD"></small><b id="tmCapP"></b><span id="tmCapR"></span></div><button type="button" class="tm-arr" data-step="1" aria-label="Next place">›</button></div></div></div>'}
 function tmInit(){var el=$('#tm');if(!el||el.dataset.on)return;el.dataset.on='1';
@@ -3428,8 +3428,7 @@ function tmRun(el,M){var cv=$('#tmCv'),x=cv.getContext('2d'),stage=$('#tmStage')
  var base=[34,27,21,18,15,12],myV=null;try{myV=localStorage.getItem('ppNextVote')}catch(e){}
  function nxDraw(){var v=base.map(function(n,i){return n+(myV===TNEXT[i][0]?1:0)}),tot=v.reduce(function(a,b){return a+b},0);
   $('#tmNx').innerHTML=TNEXT.map(function(o,i){var pc=Math.round(v[i]/tot*100);return '<button type="button" class="tm-vote'+(myV===o[0]?' on':'')+'" data-nv="'+i+'"'+(myV?' disabled':'')+'><span class="tv-b" style="width:'+(myV?pc:0)+'%"></span><b>'+o[0]+'</b><small>'+o[1]+'</small>'+(myV?'<em>'+pc+'%</em>':'')+'</button>'}).join('')+(myV?'<p class="tv-t">Thanks for voting. I’ll post photos when I go.</p>':'')}
- $('#tmNx').addEventListener('click',function(e){var b=e.target.closest('[data-nv]');if(!b||myV)return;myV=TNEXT[+b.dataset.nv][0];try{localStorage.setItem('ppNextVote',myV)}catch(er){}nxDraw()});
- /* modes */
+  /* modes */
  function setMode(m){mode=m;guessPt=null;gq.hidden=true;$$('.tm-modes button',el).forEach(function(b){b.setAttribute('aria-selected',String(b.dataset.m===m))});$$('[data-for]',el).forEach(function(d){d.hidden=d.dataset.for!==m});el.dataset.mode=m;
   if(m!=='journey')vShow(false);if(m==='journey'){show(ord[Math.max(0,k)].i,-1)}else if(m==='guess'){pinEls.forEach(function(b){b.classList.remove('on')});gStart()}else{flyTo([M.w/2,M.h/2],M.w);nxDraw()}draw()}
  el.addEventListener('click',function(ev){var mb=ev.target.closest('[data-m]');if(mb){setMode(mb.dataset.m);return}
