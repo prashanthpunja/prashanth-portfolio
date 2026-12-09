@@ -44,6 +44,22 @@
 .tv-ls{margin:0;font:400 13px/1.5 var(--sans);color:#C3CAD6;border-top:1px solid rgba(255,255,255,.08);padding-top:10px}
 .tv-ls i{display:block;font:500 11px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:#8E98AA;font-style:normal;margin-bottom:3px}
 @media (max-width:760px){.tmx-view{top:auto;left:10px;right:10px;bottom:10px;width:auto;max-height:78%}#alb.alb-tv .tm-stage{height:clamp(380px,64vh,560px)}.tv-main{aspect-ratio:16/10}#alb.alb-tv .tm-nx{left:10px;right:10px;width:auto;top:auto;bottom:10px}}
+
+/* coaching avatars */
+.ca-dec{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.ca-dec>div{background:#fff;border:1px solid #E6E0D5;border-radius:14px;padding:16px}
+.ca-dec b{display:block;font:600 15px/1.3 var(--sans);color:#14161B;margin-bottom:6px}
+#cs.cs-lt .cs .ca-dec span{display:block;font-size:13.5px;line-height:1.5;color:#5A6070}
+.ca-req .pr-rBeta,.ca-req span.pr-rbeta{background:#E5F0FF;color:#1E4FA0}
+.ca-req .pr-r80{background:#FFF1DC;color:#8A5300}.ca-req .pr-r90{background:#EFE7FF;color:#5B3BA8}
+.ca-steps{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;counter-reset:s}
+.ca-steps li{counter-increment:s;background:#fff;border:1px solid #E6E0D5;border-radius:14px;padding:16px}
+.ca-steps li::before{content:counter(s,decimal-leading-zero);display:block;font:600 11px var(--mono);letter-spacing:.1em;color:#A85F0C;margin-bottom:8px}
+.ca-steps b{display:block;font:600 15px/1.3 var(--sans);color:#14161B;margin-bottom:6px}
+#cs.cs-lt .cs .ca-steps span{display:block;font-size:13.5px;line-height:1.5;color:#5A6070}
+.ca-gf figcaption b:empty{display:none}
+@media (max-width:900px){.ca-dec,.ca-steps{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.ca-dec,.ca-steps{grid-template-columns:1fr}}
 </style><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <meta charset="utf-8">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=3"><link rel="icon" type="image/png" sizes="64x64" href="/favicon-64.png?v=3"><link rel="icon" href="/favicon.ico?v=3" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3"><meta name="theme-color" content="#141A2E">
@@ -2539,6 +2555,63 @@ document.addEventListener('click',function(e){var t=e.target.closest&&e.target.c
  CASES.unshift({title:'AI presentation platform',client:'Prezent.ai',year:'2025–26',tags:['AI','B2B SaaS','Life sciences'],metric:'Used by 45 of the top 50 biopharma companies',kind:'dashboard',pal:['#EEF3FB','#1E6FD9','#F4B860','#0B1F3A'],imgs:[B+'editor.webp',B+'home.webp',B+'prompt.webp'],url:null,k:'prezent',d:d,summary:d.lede});
  PHASES.prezent={flat:1,phases:[['Steps',[{i:[0],lab:'',s:'Problem'},{i:[1],lab:'',s:'Process'},{i:[2,3],t:'From PM requirements to use cases and user flows',lab:'01',s:'Requirements'},{i:[4],lab:'02',s:'Benchmarking'},{i:[5],lab:'03',s:'Design system'},{i:[6],lab:'04',s:'Iterations'},{i:[7,8,9,10,11],t:'Fine-tuned designs in Figma, with Figma MCP',lab:'05',s:'Final designs'},{i:[12],lab:'06',s:'Handover'},{i:[13],lab:'07',s:'QA testing'}]]]};
 })();
+/* ---------- Coaching Avatars case study ---------- */
+(function(){var B='/cs/coach/',F=function(c,f){return [c,B+f+'.webp']};
+ var flowHTML='<div class="pz-flow ca-flow"><p class="pz-fh">How a coaching session works</p><ol>'+[['Step 1','Pick a coach','An AI avatar of a real expert, or Astrid'],['Step 2','Choose a mode','Interact to talk it through, or Practice to rehearse'],['Step 3','Bring your deck','Pick one from Prezent or upload your own'],['Step 4','Present and stop','Camera and mic on, the coach listens'],['Step 5','Review insights','Design, content and delivery, minute by minute']].map(function(x){return '<li><small>'+x[0]+'</small><b>'+x[1]+'</b><span>'+x[2]+'</span></li>'}).join('')+'</ol></div>';
+ var issuesHTML='<div class="pz-issues"><p>Current issues</p><div>'+[['Coaching does not scale','Expert coaches have limited hours, so only a few senior people ever get one.'],['Feedback is late and vague','Notes arrive after the meeting, and “slow down” does not say which minute went wrong.'],['Deck and delivery apart','People fixed slides in one tool and practised talks somewhere else.'],['Rehearsal feels exposed','Senior people do not want colleagues watching them practise.']].map(function(x){return '<div><b>'+x[0]+'</b><span>'+x[1]+'</span></div>'}).join('')+'</div></div>';
+ var reqHTML='<div class="pz-req ca-req"><table><thead><tr><th>Area</th><th>Requirement</th><th>Release</th></tr></thead><tbody>'+[
+  ['Landing','Full-screen coach video by default, with Astrid as the default coach','Beta'],
+  ['Interact','Talk to the coach in real time, with a live transcript and insights','Beta'],
+  ['Practice','Present a deck from the Prezent library or an upload, with slide navigation and speaker notes','Beta'],
+  ['Video','See the coach and your own camera beside the slides, and minimise or close either','Beta'],
+  ['Insights report','Session duration, slides presented, and design, content and delivery insights','Beta'],
+  ['Downloads','Download the insights report, the transcript and the session recording','Beta'],
+  ['Select coach','Search coaches, see photo, expertise and about, and favourite a coach','Beta'],
+  ['Target audience','Pick an audience, and the insights change to match their preferences','Beta'],
+  ['Session history','Every past session with coach, date, duration and downloads','Beta'],
+  ['Settings','Audio and video devices, auto save and auto delete for transcripts','Beta'],
+  ['Feedback and usage','Thumbs up or down after a session, and a banner before minutes run out','Beta'],
+  ['Coach tiles','Tile view instead of a dropdown, with a default coach you can pin','8.0'],
+  ['Create your own avatar','Photo, voice, expertise and context, then share it with your team','9.0'],
+  ['Avatar library','View, edit, hide and delete the avatars you created','9.0']
+ ].map(function(r){return '<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td><span class="pr-r'+r[2].replace('.','')+'">'+r[2]+'</span></td></tr>'}).join('')+'</tbody></table></div>';
+ var decHTML='<div class="ca-dec">'+[
+  ['Controls sit on the video','Coach, mode and target audience moved to the top-left of the video, each with a short tooltip, so setup happens where people are already looking.'],
+  ['Calm, branded actions','End and stop-sharing buttons became Prezent blue instead of red, so ending a rehearsal does not feel like an error.'],
+  ['Transcript as a side pane','A show or hide icon opens the transcript in the same side pane as coach selection and history, instead of a layout switch.'],
+  ['Audio first for beta','The insights page plays an audio bar in place of video, and one Summary replaces “done well” and “development areas”.'],
+  ['Privacy you can see','Auto save and auto delete settings, no download buttons when nothing is kept, and a “transcript deleted” mark in history.'],
+  ['Nothing lost by accident','A confirmation before each delete, and a prompt if you leave practice mode without saving the insights report.']
+ ].map(function(x){return '<div><b>'+x[0]+'</b><span>'+x[1]+'</span></div>'}).join('')+'</div>';
+ var avatarHTML='<ol class="ca-steps">'+[['Capture or upload a photo','With framing guidance: face centred, looking at the camera, a neutral expression and shoulders in frame, in a 3:2 or 16:9 image of at least 720 × 480.'],['Name the avatar','The name people will see when they pick a coach.'],['Record the voice','Read a short script shown on screen, or upload a 30 to 60 second recording, then replay or re-record.'],['Choose expertise','Preset areas such as storytelling or executive presence, or a custom one.'],['Add context','Pick leading characteristics instead of writing a prompt, and add PDFs, slides or links to build what the avatar knows.'],['Share and save','Share it with the team, and find it in the coach list and the avatar library.']].map(function(x){return '<li><b>'+x[0]+'</b><span>'+x[1]+'</span></li>'}).join('')+'</ol>';
+ var d={lede:'',
+  glance:[['Company','Prezent.ai'],['Product','Coaching Avatars, the AI presentation coach'],['My role','Principal UX Designer'],['Team','2 product managers and the engineering team'],['Duration','2025 – 26'],['Tools','Figma, FigJam, Lovable'],['Audience','B2B enterprise: leaders and teams who present']],
+  skills:['AI product design','Conversational UX','Interaction design','AI prototyping','Privacy by design'],
+  highlights:[['2','modes: Interact and Practice'],['3','insight lenses: design, content, delivery'],['24/7','coaching, with no booking needed'],['3','AI coaches at launch, with your own next']],
+  tldr:{challenge:'People rehearse high-stakes presentations alone, and expert coaching is costly, hard to book and rarely points to the exact moment that went wrong.',
+   did:'Designed AI avatars of real coaches that you can talk to or present to, and an insights report on design, content and delivery tied to timestamps.',
+   outcome:'Anyone can rehearse privately with an expert-style coach, see what to fix and when, and fix the deck in the same platform.'},
+  sections:[
+   {h:'Problem statement',p:'Prezent already offered workshops and one-to-one sessions with expert communication coaches. People loved them, but coaches have limited hours, feedback came after the meeting, and practising a talk happened far from the deck itself.',html:function(){return issuesHTML}},
+   {h:'The idea: a coach you can rehearse with any time',p:'Coaching Avatars are AI versions of real coaches, grouped by what they are good at, from storytelling to executive presence. You talk to them on camera, or present your deck while they listen. When you stop, the session is analysed and you get a review of the deck design, the content and your delivery, with each issue pinned to the minute it happened.',html:flowHTML},
+   {h:'Requirement gathering and finalisation with the product managers',p:'I worked through the requirement document with the product managers and split it into the beta, the 8.0 update and the 9.0 release, so the first version could ship while bigger pieces like create-your-own avatar followed.',html:reqHTML},
+   {h:'Design decisions from reviews',p:'Each review round with the product managers turned into clear design decisions.',html:decHTML},
+   {h:'Coaches and discovery',p:'The Coaches page shows each coach as a card with their photo, expertise and a short bio. People can try the AI avatar straight away, or request a call or workshop with the real expert.',figs:[F('Coaches page: real experts and Astrid, each with an AI avatar','coaches'),F('Search across coaches, courses and workshops','search'),F('Request a call or a workshop with the expert','request-call')]},
+   {h:'Interact: talk it through with the coach',p:'In Interact mode the coach greets you and asks what you are working on. The conversation is transcribed live in a side pane, and when the session ends you can download the transcript and rate the session.',figs:[F('Choose a mode: Interact or Practice','mode'),F('Select a coach by expertise','select-coach'),F('A live conversation with the real-time transcript','interact'),F('Session ended, with feedback and transcript download','interact-end')]},
+   {h:'Practice: present your deck while the coach listens',p:'In Practice mode you pick a deck from your Prezent workspace or upload one, then present it slide by slide. The coach stays in listening mode beside your slides, and a timer and usage limit stay in view.',figs:[F('Pick a deck from My Workspace or upload one','practice-deck'),F('Presenting, with the coach listening beside the slides','practice-live'),F('Insights are generated after the session','insights-loading')]},
+   {h:'Insights: what to fix, and when',p:'The insights report plays back the session audio with a timeline, so every note can be traced to the moment it happened. Overall insights give the headline fixes, and detailed insights break the talk down into areas like tone, with specific actions. If a slide needs work, it can be redesigned in Prezent.',figs:[F('Overall insights with the session playback','insights-overall'),F('Detailed insights by area, such as tone','insights-detail')]},
+   {h:'Privacy, history and settings',p:'Rehearsals can be sensitive, so people choose whether transcripts and reports are kept, for how long, and can delete them at any time. Session history keeps a log of every session, with its type and downloads.',figs:[F('Session history with insights and transcript downloads','history'),F('Auto delete: keep, remove after a month, or set a custom period','auto-delete'),F('Audio settings and auto save','audio-settings'),F('Tutorials in the same side pane','tutorials')]},
+   {h:'Courses from the same coaches',p:'Next to the avatars, each coach offers short self-paced courses with videos, quizzes and a certificate, so people can learn the skill and then practise it.',figs:[F('Courses by skill','courses'),F('A course with modules and progress','course'),F('Quiz to check understanding','quiz'),F('Certificate on completion','certificate')]},
+   {h:'Exploring the next version with AI prototypes',p:'For the next version we explored a coach profile page and a guided rehearsal flow as working AI prototypes in Lovable, so stakeholders could click through them before we committed to Figma.',figs:[F('Coach profile as the entry point','x-profile'),F('Coach page with modes and past sessions','x-coach-page'),F('Practice setup: choose a deck and start','x-practice-setup'),F('Rehearsal view with tabs for coach, rehearsal, insights and history','x-rehearsal'),F('Session complete, ready for insights','x-complete')]},
+   {h:'Create your own avatar',p:'The 9.0 release lets anyone turn themselves, or a leader in their company, into a coaching avatar. The flow keeps each step simple, with progress shown at the top.',html:avatarHTML}],
+  proto:1,noLede:1,noCtx:1,noDec:1,glanceFig:F('Interact mode: a live session with an AI coach and the real-time transcript','interact'),
+  clientHtml:'<p>Prezent.ai is an AI presentation platform for enterprise teams, used by 150+ life sciences companies. Alongside building decks, Prezent helps people present them well, through expert coaches, workshops and courses.</p>',
+  challenges:['AI avatars that talked too much and ended the call when people paused to think','Making feedback specific enough to act on, not generic advice','Keeping sensitive rehearsals private while still useful to revisit','Shipping a beta fast while bigger features waited for later releases'],
+  learnings:['Feedback tied to a timestamp is trusted far more than a score','People need to see and control what is stored before they will rehearse openly','Working AI prototypes settle flow debates faster than static screens'],
+  next:['Non-verbal cues such as fidgeting and eyebrow movement, in both modes','A branded PDF transcript, matching the insights report','Create-your-own avatars with a team avatar library','Video insights after the audio-only beta']};
+ CASES.splice(1,0,{title:'AI presentation coach',client:'Prezent.ai',year:'2025–26',tags:['AI','Coaching','B2B SaaS'],metric:'Rehearse with AI coaches, get feedback by the minute',kind:'dashboard',pal:['#EEF3FB','#1E6FD9','#F4B860','#0B1F3A'],imgs:[B+'interact.webp',B+'practice-live.webp',B+'insights-detail.webp'],url:null,k:'coach',d:d,summary:d.tldr.did});
+ PHASES.coach={flat:1,phases:[['Steps',[{i:[0],lab:'',s:'Problem'},{i:[1],lab:'',s:'The idea'},{i:[2],lab:'01',s:'Requirements'},{i:[3],lab:'02',s:'Decisions'},{i:[4,5,6,7,8,9],t:'Final designs in Figma',lab:'03',s:'Final designs'},{i:[10],lab:'04',s:'AI prototypes'},{i:[11],lab:'05',s:'Own avatar'}]]]};
+})();
 var PHSUM={Discover:'Understand the problem, the users and the context',Define:'Decide who we design for and what to build',Design:'Shape the flows, the interface and the details',Validate:'Test it with real people and refine',Screens:'A selection of shipped B2B screens'};
 
 var CLIENTS=[['Prezent','AI presentation platform','Employer'],['PharmEasy','Online pharmacy & diagnostics','Employer'],['Pepper Square','UX design & tech studio','Employer'],['Texas Instruments','Dashboards & web UI'],['Adobe','Creative & document software'],['Akshayakalpa Organic','Organic dairy eCommerce app'],['Soliton','IoT & device UI'],['Retailio','B2B pharmacy app'],['Thyrocare','Diagnostics & lab tests'],['Sun Mobility','EV battery-swap app'],['Analog Devices','Semiconductors & sensors'],['National Fitness Campaign','Fitness Court app']];
@@ -3127,7 +3200,7 @@ function stepBody(sc,fn,ui){var x='';
  if(sc.links)x+='<div class="cs-links">'+sc.links.map(function(l){return '<a href="'+l[1]+'" target="_blank" rel="noopener">'+esc(l[0])+' ↗</a>'}).join('')+'</div>';
  return x+figsHTML(sc.figs,fn,ui)}
 function partsHTML(secs,idx,fn,ui){return idx.length===1?stepBody(secs[idx[0]],fn,ui):idx.map(function(si,j){return '<div class="cs-part"><h5>'+esc(secs[si].h)+'</h5>'+stepBody(secs[si],fn+String.fromCharCode(97+j),ui)+'</div>'}).join('')}
-var SOLVE={prezent:['Prezent · Astrid AI','From an overnight design service to instant, audience-aware AI decks'],credit:['RIO Credit','Clear, invoice-by-invoice repayments for pharmacy retailers'],
+var SOLVE={coach:['Prezent · Coaching Avatars','An AI coach you can rehearse with, reviewing every minute of your talk'],prezent:['Prezent · Astrid AI','From an overnight design service to instant, audience-aware AI decks'],credit:['RIO Credit','Clear, invoice-by-invoice repayments for pharmacy retailers'],
  supply:['PharmEasy Warehouse','Procurement redesigned around how warehouse staff really work'],
  energy:['Sun Mobility','Helping EV drivers find stations, swap batteries and plan trips'],
  fitness:['Fitness Court','Turning outdoor workouts into social challenges, +40% downloads'],
@@ -3137,8 +3210,8 @@ var SOLVE={prezent:['Prezent · Astrid AI','From an overnight design service to 
  finance:['Monkey finance planner','Money planning made simple, rewarding and social'],
  dash:['B2B web dashboards','Dense operational data turned into clear, actionable screens']};
 $$('#track .chan').forEach(function(b,i){var cs=CASES[i],sv=cs&&SOLVE[cs.k];if(sv&&!b.querySelector('.sv')){var h=b.querySelector('h3');h.textContent=sv[1];b.setAttribute('aria-label','Open case study: '+sv[1])}});
-var LIGHT={},HEAD2={prezent:1,credit:1,supply:1,energy:1,fitness:1,farm:1,dairy:1,iot:1,finance:1,dash:1};
-var HERO2={prezent:'full',credit:'full',supply:'full',energy:'full',fitness:'full',farm:'full',dairy:'full',iot:'full',finance:'full',dash:'full'};
+var LIGHT={},HEAD2={coach:1,prezent:1,credit:1,supply:1,energy:1,fitness:1,farm:1,dairy:1,iot:1,finance:1,dash:1};
+var HERO2={coach:'full',prezent:'full',credit:'full',supply:'full',energy:'full',fitness:'full',farm:'full',dairy:'full',iot:'full',finance:'full',dash:'full'};
 function heroSplit(m){var q=function(x){return csIn.querySelector(x)},head=q('.cs-head'),cover=q('.cs-cover'),hl=q('.impact.hl');if(!head||!cover)return;
  var w=document.createElement('div');w.className='cs-hero2';head.before(w);w.appendChild(head);
  if(m==='full'){w.after(cover);cover.classList.add('cs-pin');var ov=document.createElement('div');ov.className='cs-over';while(cover.nextSibling)ov.appendChild(cover.nextSibling);cover.after(ov);var ld=head.querySelector('.lede');if(ld){ld.classList.add('cs-ex');ov.insertBefore(ld,ov.firstChild)}if(hl)ov.insertBefore(hl,ov.firstChild);csDemo();csPhones();csSide(ov,hl);csPin()}
@@ -3171,7 +3244,7 @@ function openCase(i){csIdx=i;var cs=CASES[i],d=cs.d;FPAL=cs.pal||FPAL;if(csEl.hi
  if(d.skills)h+='<div class="cs-skills"><span>Skills</span><div class="cs-chips">'+d.skills.map(function(t){return '<span>'+esc(t)+'</span>'}).join('')+'</div></div>';h+='</div>';
  if(!gal){var xcap=function(f){return typeof f==='string'?f:f[0]},cov=(d.extrafigs||[]).filter(function(f){return /cover|closing/i.test(xcap(f))})[0],extras=(d.extrafigs||[]).filter(function(f){return !/cover|closing/i.test(xcap(f))});
   h+='<div class="cs-show"><div class="cs-cover"><canvas class="cs-hero" width="1600" height="900"></canvas><span class="ph-tag">Cover · 1920 × 1080 · 16:9 · '+(cov?'use the '+esc(xcap(cov).toLowerCase())+' from your original case study':'hero shot of the final product')+'</span></div>';
-  h+=(d.proto&&d.tldr?'<div class="cs-keys pz-glance"'+sec('tldr','Overview')+'><p class="kicker">At a glance</p><div class="pz-gl"><div class="pz-gl-t"><div><span>The challenge</span><p>'+esc(d.tldr.challenge)+'</p></div><div><span>What I did</span><p>'+esc(d.tldr.did)+'</p></div><div><span>The outcome</span><p>'+esc(d.tldr.outcome)+'</p></div></div><div class="pz-gl-p">'+pzpHTML('all')+'</div></div>':'<div class="cs-keys"><p class="kicker">Final design at a glance</p>')+(d.proto?'':d.keys?'<div class="keys keys-w">'+figOne('web',d.keys[0],'Key 1',FPAL,d.ui,0,' k2')+figOne('web',d.keys[1],'Key 2',FPAL,d.ui,0,' k4')+'</div>':keysHTML(d.ui))+'</div></div>'}
+  h+=(d.proto&&d.tldr?'<div class="cs-keys pz-glance"'+sec('tldr','Overview')+'><p class="kicker">At a glance</p><div class="pz-gl"><div class="pz-gl-t"><div><span>The challenge</span><p>'+esc(d.tldr.challenge)+'</p></div><div><span>What I did</span><p>'+esc(d.tldr.did)+'</p></div><div><span>The outcome</span><p>'+esc(d.tldr.outcome)+'</p></div></div><div class="pz-gl-p">'+(d.glanceFig?figOne('web',d.glanceFig,'',FPAL,'web',0,' ca-gf'):pzpHTML('all'))+'</div></div>':'<div class="cs-keys"><p class="kicker">Final design at a glance</p>')+(d.proto?'':d.keys?'<div class="keys keys-w">'+figOne('web',d.keys[0],'Key 1',FPAL,d.ui,0,' k2')+figOne('web',d.keys[1],'Key 2',FPAL,d.ui,0,' k4')+'</div>':keysHTML(d.ui))+'</div></div>'}
  if(d.tldr&&gal){h+='<p class="cs-galtx">'+esc(d.tldr.challenge)+' '+esc(d.tldr.did)+(d.highlights?' '+d.highlights.map(function(m){return m[0]+': '+m[1]}).join(' · ')+'.':'')+'</p>'}
  else if(d.tldr){h+='<section class="cs-30"'+(d.proto?'>':sec('tldr','In 30 seconds')+'><p class="kicker">In 30 seconds</p>')+'<div class="cs-tldr"'+(d.proto?' hidden':'')+'><div><span>The challenge</span><p>'+esc(d.tldr.challenge)+'</p></div><div><span>What I did</span><p>'+esc(d.tldr.did)+'</p></div><div><span>The outcome</span><p>'+esc(d.tldr.outcome)+'</p></div></div>';
   var ctx='';if(d.about)ctx+='<p><b>About the client.</b> '+esc(d.about)+'</p>';if(d.goal)ctx+='<p><b>Goal.</b> '+esc(d.goal)+'</p>';if(d.audience)ctx+='<p><b>Audience.</b> '+esc(d.audience)+'</p>';
@@ -3224,7 +3297,7 @@ addEventListener('keydown',function(e){if(csEl.hidden||!$('#lb').hidden||e.altKe
 csEl.addEventListener('scroll',csSpy,{passive:true});
 function closeCase(){csEl.hidden=true;document.body.style.overflow='';if(opener&&opener.focus)opener.focus({preventScroll:true})}
 /* ---------- dedicated case study URLs: /work/<slug> ---------- */
-var CSLUG={prezent:'prezent',credit:'rio-credit',supply:'pharmeasy-warehouse',energy:'sun-mobility',fitness:'fitness-court',farm:'my-dream-garden',dairy:'akshayakalpa',iot:'iot-control-tower',finance:'monkey-finance',dash:'b2b-dashboards'},TITLE0=document.title,csRoute=false;
+var CSLUG={coach:'coaching-avatars',prezent:'prezent',credit:'rio-credit',supply:'pharmeasy-warehouse',energy:'sun-mobility',fitness:'fitness-court',farm:'my-dream-garden',dairy:'akshayakalpa',iot:'iot-control-tower',finance:'monkey-finance',dash:'b2b-dashboards'},TITLE0=document.title,csRoute=false;
 function slugIdx(p){var m=/^\/work\/([a-z0-9-]+)\/?$/.exec(p||location.pathname);if(!m)return -1;for(var i=0;i<CASES.length;i++)if(CSLUG[CASES[i].k]===m[1])return i;return -1}
 function csSetUrl(path,title){try{if(location.protocol!=='file:'&&location.pathname!==path)history.pushState({},'',path+location.search)}catch(e){}document.title=title}
 (function(){var o=openCase,c=closeCase;
