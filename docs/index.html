@@ -95,6 +95,8 @@
 @media (min-width:761px){#cs .cs-skills .cs-chips{flex-wrap:nowrap}#cs .cs-skills .cs-chips span{white-space:nowrap}}
 
 #cs .cs-skills{margin-bottom:56px}@media (max-width:760px){#cs .cs-skills{margin-bottom:36px}}
+
+.fc-board .fc-track{grid-auto-columns:84%}@media (max-width:760px){.fc-board .fc-track{grid-auto-columns:90%}}
 </style><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <meta charset="utf-8">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=3"><link rel="icon" type="image/png" sizes="64x64" href="/favicon-64.png?v=3"><link rel="icon" href="/favicon.ico?v=3" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3"><meta name="theme-color" content="#141A2E">
@@ -3209,7 +3211,7 @@ function figsHTML(figs,si,ui){if(!figs||!figs.length)return '';var P=FPAL,i=0,gr
   var t=figType(c,ui),g=groups[groups.length-1];if(g&&g.t===t&&g.items)g.items.push([figs[i],i]);else groups.push({t:t,items:[[figs[i],i]]});i++}
  var num=function(j){return 'Fig '+si+'.'+(j+1)},last='',once=function(n){if(n===last)return '';last=n;return n};
  return groups.map(function(g){if(g.t==='compare'){var st=ui==='mobile'?'phones':'web';return cmpHTML(st,g.a,g.b,g.la,g.lb,num(g.idx),P,g.wire)+once('<p class="fg-note"><b>Before / after</b> · '+(st==='phones'?'1080 × 2340':'1600 × 1000')+' px each · '+FT.compare[3]+'</p>')}
-  var t=g.t,n=g.items.length,car=!FGAL&&((t==='phones'&&n>3)||(t==='web'&&n>1)),clip=!car&&n>4,sp=FT[t];
+  var t=g.t,n=g.items.length,car=!FGAL&&((t==='phones'&&n>3)||((t==='web'||t==='board')&&n>1)),clip=!car&&n>4,sp=FT[t];
   var items=g.items.map(function(it,k){return figOne(t,it[0],num(it[1]),P,ui,k===0&&(t==='phones'||t==='web'),clip&&k>=3?' xtra':'')}).join('');
   var h=car?'<div class="fc fc-'+t+'"><div class="fc-track">'+items+'</div><div class="fc-ctl"><button type="button" class="fc-b fc-prev" aria-label="Previous screen">←</button><span class="fc-n">1 / '+n+'</span><button type="button" class="fc-b fc-next" aria-label="Next screen">→</button><span class="fc-tip">Drag or swipe</span></div></div>'
    :'<div class="fg-grid fg-g-'+t+' n'+Math.min(n,4)+(clip?' clip':'')+'">'+items+'</div>'+(clip?'<button class="cs-more" type="button">Show all '+n+' images</button>':'');
