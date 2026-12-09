@@ -97,6 +97,24 @@
 #cs .cs-skills{margin-bottom:56px}@media (max-width:760px){#cs .cs-skills{margin-bottom:36px}}
 
 .fc-board .fc-track{grid-auto-columns:84%}@media (max-width:760px){.fc-board .fc-track{grid-auto-columns:90%}}
+
+.ds{display:grid;grid-template-columns:1.25fr 1fr;gap:14px;margin-top:18px;font-family:Lato,sans-serif;color:#033562}
+.ds-c{background:#fff;border:1px solid #E6E0D5;border-radius:16px;padding:20px}.ds-c:first-child{grid-row:span 2}
+.ds-h{display:block;font:600 11px/1 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:#8a7f70;margin-bottom:16px}
+.ds-sw{display:grid;grid-template-columns:1fr 1fr;gap:14px}.ds-sw i{display:block;height:64px;border-radius:10px;margin-bottom:8px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}.ds-sw b{display:block;font-size:14px}.ds-sw small{font-size:12px;color:#5A718A}
+.ds-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:14px}.ds-row em{font-style:normal;font-size:12px;color:#5A718A;width:100%}
+.ds-b{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 18px;border-radius:20px;font-size:14px;border:1px solid transparent;white-space:nowrap}
+.ds-b.p{background:#21A7E0;color:#fff!important}.ds-b.ds-hov{background:#1F86BE;color:#fff!important}.ds-b.ds-dis{background:#E6EAEE;color:#9AA7B4!important}.ds-b.s{border-color:#21A7E0;color:#21A7E0;background:#fff}.ds-b.d{background:#033562;color:#fff!important}.ds-b.t{color:#21A7E0;padding:0 4px}
+.ds-ty p{margin:0 0 10px;line-height:1.25}
+@media (max-width:760px){.ds{grid-template-columns:1fr}.ds-c:first-child{grid-row:auto}}
+
+.pz-iv{margin-top:18px}.pz-ivt{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.pz-ivt button{position:relative;text-align:left;background:#fff;border:1px solid #E6E0D5;border-radius:12px;padding:12px 14px;cursor:pointer;font:inherit;color:#5c544a}
+.pz-ivt button b{display:block;font:600 12px/1 'JetBrains Mono',monospace;letter-spacing:.08em;margin-bottom:6px;color:#8a7f70}.pz-ivt button span{font-size:14px}
+.pz-ivt button.on{border-color:#B5651D;box-shadow:0 0 0 1px #B5651D;color:#1d1a16}.pz-ivt button.on b{color:#B5651D}
+.pz-ivt button i{position:absolute;top:10px;right:10px;font:600 10px/1 'JetBrains Mono',monospace;letter-spacing:.06em;text-transform:uppercase;font-style:normal;background:#B5651D;color:#fff;padding:4px 7px;border-radius:20px}
+.pz-iv .pz-why{margin-top:16px}
+@media (max-width:760px){.pz-ivt{grid-template-columns:1fr 1fr}}
 </style><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <meta charset="utf-8">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=3"><link rel="icon" type="image/png" sizes="64x64" href="/favicon-64.png?v=3"><link rel="icon" href="/favicon.ico?v=3" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3"><meta name="theme-color" content="#141A2E">
@@ -105,7 +123,7 @@
 <meta name="description" content="Prashanth Punja, Principal UX Designer in Bengaluru. A scroll-driven journey from boarding gate to baggage claim.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Caveat:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Caveat:wght@500;600;700&family=Lato:wght@400;700&display=swap">
 <style>
 /* Layout: 13 scroll-scrubbed scenes, each a tall section with a sticky 100vh stage. A fixed sky canvas carries the time of day.
    Single committed look: realistic cabin and airport materials, dusk → night → dawn. */
@@ -2541,9 +2559,15 @@ document.addEventListener('click',function(e){var t=e.target.closest&&e.target.c
  var bench=[
   ['logo-beautifulai.png','Beautiful.ai','Smart templates that keep slides tidy as content changes.','Generic business use. No life-sciences context or audience tailoring.'],
   ['logo-gamma.svg','Gamma','Prompt to a deck, doc or web page in one flow, with flexible cards.','Fast first drafts, but light on enterprise brand governance and domain depth.'],
-  ['','Deckopus','An AI deck builder focused on quick pitch decks.','Single-author focus. Not built for heavy, multi-document inputs.']];
+  ['logo-decktopus.png','Decktopus','An AI deck builder focused on quick pitch decks.','Single-author focus. Not built for heavy, multi-document inputs.']];
  var benchHTML='<div class="pz-bench">'+bench.map(function(b){return '<div class="pz-bc"><div class="pz-bl">'+(b[0]?'<img src="'+B+b[0]+'" alt="" width="40" height="40">':'<span class="pz-lm">D</span>')+'<b>'+b[1]+'</b></div><dl><dt>Does well</dt><dd>'+b[2]+'</dd><dt>Gap for our users</dt><dd>'+b[3]+'</dd></dl></div>'}).join('')+
   '</div>';
+
+ var dsHTML=(function(){var sw=[['#21A7E0','Primary blue','Main actions, links'],['#033562','Navy','Headings, strong buttons'],['#1F86BE','Active blue','Selected, focus'],['#78BAEA','Light blue','Highlights, progress'],['#5A718A','Slate','Secondary text'],['#E8F4FB','Tint','Selected backgrounds']];
+  var btn=function(c,l){return '<span class="ds-b '+c+'">'+l+'</span>'};
+  return '<div class="ds"><div class="ds-c"><span class="ds-h">Colour</span><div class="ds-sw">'+sw.map(function(s){return '<div><i style="background:'+s[0]+'"></i><b>'+s[1]+'</b><small>'+s[0]+' · '+s[2]+'</small></div>'}).join('')+'</div></div>'+
+  '<div class="ds-c"><span class="ds-h">Buttons</span><div class="ds-row"><em>Primary</em>'+btn('p','Generate')+btn('p ds-hov','Hover')+btn('p ds-dis','Disabled')+'</div><div class="ds-row"><em>Secondary</em>'+btn('s','Retake session')+btn('d','Download report')+'</div><div class="ds-row"><em>Text and icon</em>'+btn('t','Back')+btn('s ds-ic','<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg>AI Builder')+'</div></div>'+
+  '<div class="ds-c"><span class="ds-h">Type · Lato</span><div class="ds-ty"><p style="font-size:28px;font-weight:700">Heading 1 · 28 / Bold</p><p style="font-size:20px;font-weight:700">Heading 2 · 20 / Bold</p><p style="font-size:16px">Body · 16 / Regular</p><p style="font-size:12px;color:#5A718A">Caption · 12 / Regular</p></div></div></div>'})();
  var clients=[['OncoHost','395 hrs','saved every year'],['Workday','$675K+','saved rebranding 23K slides'],['Cold Chain Technologies','70%','less presentation time']];
  var clientHTML='<p class="pz-lead">More results clients have shared, alongside Cisco and a Fortune 100 biotech above:</p><div class="pz-cl">'+clients.map(function(c){return '<div><small>'+c[0]+'</small><strong>'+c[1]+'</strong><span>'+c[2]+'</span></div>'}).join('')+'</div><p class="pz-src">Client results as published on prezent.ai/customers.</p>';
  var tools='<div class="pz-tools">'+fig('tool-audience.webp','Audience: tailor the deck to a person’s Fingerprint','Fig 5d.1')+fig('tool-layouts.webp','Layouts: recommended, data light or data heavy','Fig 5d.2')+fig('tool-advanced.webp','Advanced layouts (beta): two, three or four diagrams','Fig 5d.3')+fig('tool-template.webp','Template: switch to any approved brand template','Fig 5d.4')+'</div>';
@@ -2554,8 +2578,11 @@ document.addEventListener('click',function(e){var t=e.target.closest&&e.target.c
  var WF=['PM requirements to use cases and user flows','Benchmarking AI deck tools','Crafted the design system with AI','Iterated post-gen designs in Claude','Fine-tuned designs in Figma, with Figma MCP','Handed over the Claude prototype to developers','Tested with QA before release'];
  var flowHTML='<ol class="pz-wf">'+WF.map(function(t,i){return '<li><a href="#cs-step'+(i+3)+'"><b>'+String(i+1).padStart(2,'0')+'</b><span>'+t+'</span></a></li>'}).join('')+'</ol>';
  var iterHTML=function(){var f=function(c,n){return figOne('web',c,n,FPAL,'web',0,'')};
-  return '<div class="pz-iter">'+f('Iteration 1: chat-first, slides as cards','Fig 4.1')+f('Iteration 2: canvas-first, chat in a drawer','Fig 4.2')+f('Iteration 3: split view with a page strip','Fig 4.3')+f('Iteration 4: pages, canvas and Astrid side by side','Fig 4.4')+'</div>'+
-  '<div class="pz-pick"><div>'+f('Iteration 4 (post-gen): the layout we shipped','Fig 4.5')+'</div><div class="pz-why"><p>Why iteration 4</p><ul><li>The canvas stays the hero, so people judge the deck, not the chat</li><li>Astrid sits beside the slide, so a change and its result are seen together</li><li>The page strip makes long decks easy to scan and reorder</li><li>Smart tools open in the same side panel, with no new screens to learn</li><li>Stakeholders preferred it in review, and it reused most design system parts</li></ul></div></div>'};
+  var its=[['V1','Chat-first','Iteration 1: chat-first, slides as cards'],['V2','Canvas-first','Iteration 2: canvas-first, chat in a drawer'],['V3','Split view','Iteration 3: split view with a page strip'],['V4','Side by side','Iteration 4: pages, canvas and Astrid side by side']];
+  return '<div class="pz-iv"><div class="pz-ivt" role="tablist">'+its.map(function(x,k){return '<button type="button" role="tab" data-iv="'+k+'" aria-selected="'+(k===3)+'"'+(k===3?' class="on"':'')+'><b>'+x[0]+'</b><span>'+x[1]+'</span>'+(k===3?'<i>Selected</i>':'')+'</button>'}).join('')+'</div>'+
+  '<div class="pz-ivp">'+its.map(function(x,k){return '<div class="pz-ivs"'+(k===3?'':' hidden')+'>'+f(x[2],'Fig 4.'+(k+1))+'</div>'}).join('')+'</div>'+
+  '<div class="pz-why"><p>Why we chose V4</p><ul><li>The canvas stays the hero, so people judge the deck, not the chat</li><li>Astrid sits beside the slide, so a change and its result are seen together</li><li>The page strip makes long decks easy to scan and reorder</li><li>Smart tools open in the same side panel, with no new screens to learn</li><li>Stakeholders preferred it in review, and it reused most design system parts</li></ul></div></div>'};
+ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-iv]');if(!b)return;var r=b.closest('.pz-iv'),k=+b.dataset.iv;r.querySelectorAll('[data-iv]').forEach(function(x,n){x.classList.toggle('on',n===k);x.setAttribute('aria-selected',n===k)});r.querySelectorAll('.pz-ivs').forEach(function(s,n){s.hidden=n!==k})});
  var d={lede:'Prezent built decks overnight with 80+ designers. I led the design of Astrid AI, which turns long, domain-heavy files into on-brand, audience-aware decks in minutes.',
   glance:[['Company','Prezent.ai'],['My role','Principal UX Designer'],['Team','6 designers and editors, 2 PMs'],['Duration','8 months'],['Tools','Figma, FigJam, Claude Code'],['Audience','Life sciences enterprises']],
   skills:['Prompt-to-deck UX','AI workflow design','Human-in-the-loop editing','Audience personalisation'],
@@ -2572,8 +2599,8 @@ document.addEventListener('click',function(e){var t=e.target.closest&&e.target.c
    {h:'Our process: an AI-first design workflow',p:'This is the process we followed. To move fast with stakeholders, we iterated in AI tools first and saved Figma polish for what was agreed. Each step below opens up in detail.',html:flowHTML},
    {h:'Requirement gathering and finalisation with the product manager',p:'I worked with the product manager to gather the requirements for the first release, then finalised them by user need and priority before any design started.',html:reqHTML},
    {h:'Use cases and user flows',p:'We then created the use cases and user flows in FigJam, covering each user type from the first prompt to an approved deck, such as a medical science liaison building an advisory deck from a new paper, or a commercial lead building a quarterly review from data files.'},
-   {h:'Benchmarking AI deck tools',p:'We benchmarked three AI deck tools, Beautiful.ai, Gamma and Deckopus, to see what people now expect from prompt-to-deck and where enterprise life-sciences teams were left out.',html:benchHTML},
-   {h:'Crafted the design system with AI',p:'We generated the design system with AI, turned it into tokens and brought those tokens into Figma, so every later screen used the same colours, type and components.',figs:['Design system glimpse: components and tokens, made with AI']},
+   {h:'Benchmarking AI deck tools',p:'We benchmarked three AI deck tools, Beautiful.ai, Gamma and Decktopus, to see what people now expect from prompt-to-deck and where enterprise life-sciences teams were left out.',html:benchHTML},
+   {h:'Crafted the design system with AI',p:'We generated the design system with AI, turned it into tokens and brought those tokens into Figma, so every later screen used the same colours, type and components.',html:dsHTML},
    {h:'Iterated post-gen designs in Claude to validate with stakeholders',p:'Instead of polishing every idea in Figma, we built quick working versions of the post-generation screen in Claude and reviewed them with stakeholders. Four rounds got us to a layout everyone agreed on.',html:iterHTML},
    {h:'Fingerprint prototype',p:'Fingerprint captures how each stakeholder likes to receive information: visual preference, story choice and data style. Astrid uses it to shape the deck for the person it is meant for, from a CEO to an engineering lead.',html:function(){return pzpHTML(4)}},
    {h:'Pre-gen prototype and loader',p:'One prompt box for presentations and posters. People add files, links, screenshots, workspace content or connected apps, and tag people, templates and audiences right inside the prompt. A loader then shows Astrid’s progress while the deck is built.',html:function(){return pzpHTML(0)}},
