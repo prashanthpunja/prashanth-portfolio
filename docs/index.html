@@ -3643,7 +3643,7 @@ function openCase(i){csIdx=i;var cs=CASES[i],d=cs.d;FPAL=cs.pal||FPAL;if(csEl.hi
  var dec=[];secs.forEach(function(sc,si){if(!stepOf[si])return;if(sc.callout&&!/issues to address|^learning/i.test(sc.callout[0]))dec.push([sc.callout[0],sc.callout[1],stepOf[si]]);if(sc.subs&&!sc.callout&&/conflict|decision|moved to phase|solution/i.test(sc.h))dec.push([sc.h,sc.subs.map(function(q){return q[1]}).filter(Boolean).slice(-1)[0]||'',stepOf[si]])});
  if(dec.length&&!d.noDec)h+='<section class="cs-sec"'+sec('decisions','Key decisions')+'><h3>Key decisions</h3><div class="cs-dec">'+dec.map(function(x){return '<a href="#cs-step'+x[2]+'" class="cs-decc"><b>'+esc(x[0])+'</b><span>'+esc(x[1])+'</span><small>See step '+labOf[x[2]]+' ↓</small></a>'}).join('')+'</div></section>';
  if(secs.length){
-  if(!gal&&P.phases.length>1)h+='<nav class="cs-stepper" aria-label="Process phases">'+P.phases.map(function(ph,pi){return '<a href="#cs-ph'+pi+'"><b>'+String(pi+1).padStart(2,'0')+'</b><span>'+esc(ph[0])+'</span><small>'+ph[1].length+' step'+(ph[1].length>1?'s':'')+'</small></a>'}).join('')+'</nav>';
+
   h+=P.phases.map(function(ph,pi){if(!P.flat)toc.push(['ph'+pi,ph[0]]);
    return '<div class="cs-phase" id="cs-ph'+pi+'" data-toc="ph'+pi+'">'+(gal||P.flat?'':'<div class="cs-ph-h"><div><span class="cs-ph-n">Phase '+String(pi+1).padStart(2,'0')+' of '+String(P.phases.length).padStart(2,'0')+'</span><h3>'+esc(ph[0])+'</h3><p>'+esc(PHSUM[ph[0]]||'')+'</p></div></div>')+
     ph[1].map(function(g){var t=g.t||secs[g.i[0]].h,body=partsHTML(secs,g.i,g.lab===''?String.fromCharCode(64+g.n):(g.lab?+g.lab:g.n),d.ui),num=g.lab!==undefined?g.lab:String(g.n).padStart(2,'0');
