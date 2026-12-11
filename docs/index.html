@@ -3110,7 +3110,7 @@ iot:{ui:'web',t:'From sign-in to a live dashboard',s:[
 ['iot/19','The live dashboard',[53,45,44,45],'Open humidity recording'],
 ['iot/22','Details, with comments on the graph']]}};
 function demoHTML(k){var D=DEMO[k],n=D.s.length;
- var scr=D.s.map(function(x,i){var h=x[2]?'<button type="button" class="dm-hot'+(x[2][0]+x[2][2]/2<22?' dm-hl':x[2][0]+x[2][2]/2>78?' dm-hr':'')+'" data-go="'+(i+1)+'" style="left:'+x[2][0]+'%;top:'+x[2][1]+'%;width:'+x[2][2]+'%;height:'+x[2][3]+'%" aria-label="'+esc(x[3])+'"><span>'+esc(x[3])+'</span></button>':'';
+ var scr=D.s.map(function(x,i){var h=x[2]?'<button type="button" class="dm-hot'+(x[2][0]+x[2][2]/2<22?' dm-hl':x[2][0]+x[2][2]/2>78?' dm-hr':'')+'" data-go="'+(i+1)+'" style="left:'+x[2][0]+'%;top:'+x[2][1]+'%;width:'+x[2][2]+'%;height:'+x[2][3]+'%" aria-label="'+esc(x[3])+'"></button>':'';
   return '<div class="dm-pg'+(i?'':' on')+'" data-i="'+i+'"><div class="dm-in"><img '+(i?'data-src':'src')+'="/cs/'+x[0]+'.webp" alt="'+esc(x[1])+'" draggable="false">'+h+'</div></div>'}).join('');
  var end='<div class="dm-end" hidden><p>End of the flow</p><button type="button" class="dm-rs">Restart the demo ↺</button></div>';
  var dev=D.ui==='phone'?'<div class="dm-dev dm-phone"><i class="dm-notch"></i><div class="dm-scr">'+scr+end+'</div></div>':'<div class="dm-dev dm-brw"><div class="dm-bar"><i></i><i></i><i></i></div><div class="dm-scr">'+scr+end+'</div></div>';
