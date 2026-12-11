@@ -4705,6 +4705,18 @@ function fill(){var cards=[].slice.call(document.querySelectorAll('#s-words .s-p
 @media (min-width:900px){#alb.alb-tv .tmx-paper{max-width:calc((100svh - 300px)*1.97);margin-left:auto!important;margin-right:auto!important}#alb.alb-tv .tm-stage{height:min(580px,calc(100svh - 300px))!important;min-height:300px}}
 </style><script id="tvCap">(function(){var a=document.getElementById('alb');if(!a)return;function fit(){if(a.hidden||!a.classList.contains('alb-tv'))return;var st=a.querySelector('.tm-stage'),f=a.querySelector('.tm-fold3.open'),c=a.querySelector('.tm-cap');if(!st||!c)return;c.style.marginTop='';if(!f)return;var d=f.getBoundingClientRect().bottom-st.getBoundingClientRect().bottom;if(d>0)c.style.marginTop=(d+12)+'px'}
 var tm=0;function q(){clearTimeout(tm);tm=setTimeout(fit,80)}new MutationObserver(function(){q();setTimeout(fit,700);setTimeout(fit,1600)}).observe(a,{attributes:true,subtree:true,attributeFilter:['hidden','class']});addEventListener('resize',q)})();</script><style id="auditFix">
+/* reel caption: option B, a plate the width of the active screen, tucked under it */
+html body #s-work.reel .s-cases{top:calc(50% - 105px)!important}
+html body #s-work.reel .s-case{width:min(56vw,760px,calc((100vh - 430px)*1.6))!important}
+html body .reel-floor{display:none}
+html body #s-work .reel-cap{left:50%!important;right:auto!important;bottom:auto!important;top:calc(50% - 91px + min(56vw,760px,calc((100vh - 430px)*1.6))/3.2)!important;transform:translateX(-50%);width:min(56vw,760px,calc((100vh - 430px)*1.6))!important;background:#fff;border-radius:18px;padding:18px 24px!important;box-shadow:0 1px 2px rgba(22,33,62,.06),0 18px 44px rgba(42,64,120,.14);gap:28px!important;align-items:center!important;border:1px solid rgba(22,33,62,.06);pointer-events:auto!important}
+html body #s-work .reel-cap::before{display:none!important}
+html body #s-work .reel-cap .l{max-width:none!important;flex:1 1 55%!important;min-width:0}
+html body #s-work .reel-cap .r{flex:1 1 45%!important;max-width:none!important;border-left:1px solid #E3E8F2;padding-left:24px}
+html body #s-work .reel-cap .l b{font-size:clamp(20px,1.8vw,27px)!important}
+html body #s-work .reel-cap .r p{font-size:13.5px!important;display:block!important}
+html body #s-work .reel-cap .s-tags{margin-top:10px!important}
+
 #cs .fc img[src*="/cs/farm/hf-"],#cs .fg img[src*="/cs/farm/hf-"]{aspect-ratio:390/844;object-fit:cover;object-position:top;height:auto}
 #cs .fc-track:has(img[src*="/cs/farm/hf-"]){align-items:start}
 
