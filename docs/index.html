@@ -2371,7 +2371,7 @@ html.static body{background:#070A12}
   <div class="climbcl" id="cl1"></div><div class="climbcl" id="cl2"></div><div class="climbcl" id="cl3"></div><div class="fogx" id="toFog"><p class="fogt">Passing 12,000 ft<em>through the clouds</em></p></div>
   <div class="cap hero-cap" id="heroCap">
    <p class="kicker">Principal UX Designer · 9+ years · Bengaluru</p>
-   <h1>Prashanth <em>Punja</em></h1>
+   <h1><span class="s-hi">Hi, I’m</span>Prashanth <em>Punja</em></h1>
    <p id="heroTx" data-fly="I turn complex problems into simple, human-centred products." data-static="I turn complex problems into simple, human-centred products.">I turn complex problems into simple, human-centred products.</p>
    <div class="row"><button class="btn solid" type="button" data-go="sc-ife">See the work</button><button class="btn" type="button" id="skipBtn2">Skip the flight</button></div>
    <dl class="hero-facts"><div><dt>~10 yrs</dt><dd>designing products</dd></div><div><dt>6</dt><dd>industries · health, fintech, IoT and more</dd></div><div><dt>B2B · B2C</dt><dd>enterprise and consumer products</dd></div><div><dt>Bengaluru</dt><dd>home base since 2011</dd></div></dl>
@@ -3493,7 +3493,7 @@ function update(){if(root.classList.contains('static'))return;var mid=VH*.5,curS
  drawSky(t,sea,scrollY*.15);var a=ALT[id](curP);$('#altV').textContent=a[0]>0?(Math.round(a[0]/10)*10).toLocaleString('en-IN'):'0';$('#phV').textContent=a[1];
  var ci=scenes.indexOf(curSc);scenes.forEach(function(sc,i){sc._b.classList.toggle('on',i<=ci);sc._b.classList.toggle('cur',i===ci)});if(id!=='sc-takeoff'&&Snd.on&&Snd.hum)Snd.engine(/^sc-(arrive|immig|bag|exit)$/.test(id)?0:id==='sc-descent'?.35*(1-sm((curP-.86)/.12)):.18)}
 addEventListener('scroll',req,{passive:true});
-var rT=null;var rw=innerWidth;addEventListener('resize',function(){clearTimeout(rT);rT=setTimeout(function(){if(innerWidth===rw&&Math.abs(innerHeight-VH)<160)return;rw=innerWidth;sizeCanvas();sizeScenes();lastSky='';update();if(root.classList.contains('static'))siteSpy()},120)});
+var rT=null;var rw=innerWidth;addEventListener('resize',function(){clearTimeout(rT);rT=setTimeout(function(){if(innerWidth===rw&&Math.abs(innerHeight-VH)<160&&matchMedia('(pointer:coarse)').matches)return;rw=innerWidth;sizeCanvas();sizeScenes();sizeCanvas();lastSky='';update();if(root.classList.contains('static'))siteSpy()},120)});
 (function aur(t){requestAnimationFrame(aur);if(auroraOn&&!reduce)drawAurora(t)})(0);
 
 /* ===== 3D layer: depth parallax, object tilt, fly-through clouds, low-poly plane (no libraries) ===== */
@@ -3528,9 +3528,9 @@ var rT=null;var rw=innerWidth;addEventListener('resize',function(){clearTimeout(
  function Fly(host,z,c1,c2,c3){if(!host)return null;var cv=document.createElement('canvas');cv.setAttribute('aria-hidden','true');cv.style.cssText='position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:'+z;host.appendChild(cv);
   var sp=sprite(c1,c2,c3),N=LOW?6:12,C=[];for(var i=0;i<N;i++){var u=Math.sin((i+1)*78.233)*43758.5453%1;C.push({x:(Math.abs(u)*2-1)*1.4,y:(Math.abs(Math.sin((i+1)*12.9898)*43758.5453%1)*2-1)*.55,z:(i+.5)/N,s:.7+Math.abs(Math.sin(i*3.1))*.8})}
   var dpr=.5,w=0,h=0,last=-1,lt=-9;
-  return function(t,a,dir){if(RED)a*=.5;if(Math.abs(t-lt)<.0015&&last===1)return;lt=t;if(a<=.002){if(last!==0){cv.getContext('2d').clearRect(0,0,cv.width,cv.height);last=0}return}last=1;
-   if(cv.width!==Math.round(host.clientWidth*dpr)){w=host.clientWidth;h=host.clientHeight;cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr)}
-   var x=cv.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,w,h);var f=Math.min(w,h)*.9;
+  return function(t,a,dir){if(RED)a*=.5;if(Math.abs(t-lt)<.0015&&last===1)return;lt=t;if(a<=.002){if(last!==0){var x0=cv.getContext('2d');x0.setTransform(1,0,0,1,0,0);x0.clearRect(0,0,cv.width,cv.height);last=0}return}last=1;
+   if(cv.width!==Math.round(host.clientWidth*dpr)||cv.height!==Math.round(host.clientHeight*dpr)){w=host.clientWidth;h=host.clientHeight;cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr)}
+   var x=cv.getContext('2d');x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,cv.width,cv.height);x.setTransform(dpr,0,0,dpr,0,0);var f=Math.min(w,h)*.9;
    C.map(function(c){var zz=((c.z-t*1.6)%1+1)%1;return [c,.06+zz*1.2]}).sort(function(p,q){return q[1]-p[1]}).forEach(function(pz){var c=pz[0],Z=pz[1],sx=w/2+c.x/Z*f*.5,sy=h*(dir>0?.55:.5)+(c.y+(dir>0?.25:-.1))/Z*f*.5,S=c.s*f*.9/Z;
     var al=a*Math.min(1,(1.26-Z)/.4)*Math.min(1,(Z-.22)/.2);if(Z<.22||al<=.01||sx+S<0||sx-S>w||sy+S<0||sy-S>h)return;x.globalAlpha=Math.min(.75,al);x.drawImage(sp,sx-S,sy-S*.6,S*2,S*1.2)});x.globalAlpha=1}}
  var toFly=Fly(document.querySelector('#sc-takeoff .stick'),7,'rgba(255,255,255,.9)','rgba(246,248,252,.45)','rgba(255,255,255,0)'),
@@ -4052,7 +4052,7 @@ function buildSite(){
   '<nav class="s-nav" id="sNav" aria-label="Sections"><a href="#s-work" data-s="work">Work</a><a href="#s-about" data-s="about">About</a><a href="#s-contact" data-s="contact">Contact</a><a class="s-mob" href="'+RESUME+'" target="_blank" rel="noopener">Résumé ↗</a><button class="s-mob s-flyb" type="button">'+PLANE+'Flight version</button></nav>'+
   '<div class="s-act"><a class="btn sm solid s-cv" href="'+RESUME+'" target="_blank" rel="noopener">Résumé ↗</a><button class="btn sm s-fly s-flyb" type="button" title="Switch to the scroll-driven flight version">'+PLANE+'<span>Flight version</span></button><button class="s-menu" id="sMenu" type="button" aria-expanded="false" aria-controls="sNav" aria-label="Menu"><span></span><span></span></button></div></div></header>';
  h+='<main class="s-main" id="sMain">';
- h+='<section class="s-hero" id="s-hero" data-nav=""><div class="s-hero-bg" aria-hidden="true"><i class="o1"></i><i class="o2"></i><i class="o3"></i><span class="s-hgrid"></span></div><div class="s-wrap"><div class="s-hero-g"><div class="s-hero-t"><p class="s-eye"><i></i>Principal UX Designer at Prezent · Bengaluru</p><h1>Prashanth <em>Punja</em></h1><p class="s-lead">Nearly 10 years turning complex problems into simple, human-centred products.</p><div class="s-cta"><button class="btn solid s-boardbtn s-flyb" type="button">'+PLANE+'<span>Board the flight</span></button><a class="btn" href="'+RESUME+'" target="_blank" rel="noopener">View résumé ↗</a></div><p class="s-board-h">A 2-minute scroll journey through my work and career.</p></div>'+
+ h+='<section class="s-hero" id="s-hero" data-nav=""><div class="s-hero-bg" aria-hidden="true"><i class="o1"></i><i class="o2"></i><i class="o3"></i><span class="s-hgrid"></span></div><div class="s-wrap"><div class="s-hero-g"><div class="s-hero-t"><p class="s-eye"><i></i>Principal UX Designer at Prezent · Bengaluru</p><h1><span class="s-hi">Hi, I’m</span>Prashanth <em>Punja</em></h1><p class="s-lead">Nearly 10 years turning complex problems into simple, human-centred products.</p><div class="s-cta"><button class="btn solid s-boardbtn s-flyb" type="button">'+PLANE+'<span>Board the flight</span></button><a class="btn" href="'+RESUME+'" target="_blank" rel="noopener">View résumé ↗</a></div><p class="s-board-h">A 2-minute scroll journey through my work and career.</p></div>'+
   '<figure class="s-isl" aria-label="A cartoon of Prashanth sitting on the deck of a floating studio island, with a camera, a suitcase and a small plane"><div class="s-isl-m"><img src="/cs/hero-island.webp?v=2" alt="" width="1000" height="933" fetchpriority="high"></div><span class="s-isl-sh" aria-hidden="true"></span></figure></div>'+
   '</div></section>';
  var bl=CLIENTS.map(function(c){var lg=LOGOS[c[0]];return '<span class="mq-i">'+(lg?'<img src="'+lg+'" alt="'+esc(c[0])+'"'+(c[0]==='National Fitness Campaign'||c[0]==='Pepper Square'?' class="sq"':'')+'>':'<b>'+esc(c[0])+'</b>')+'</span>'}).join('');
@@ -4801,13 +4801,14 @@ html body .reel-num{top:96px!important;right:max(clamp(20px,4vw,48px),calc((100%
 .s-k>i{display:none!important}
 html body #s-hero{min-height:0!important;height:max(600px,calc(100vh - 118px));height:max(600px,calc(100svh - 118px));padding-top:clamp(96px,13vh,140px)!important;padding-bottom:clamp(110px,17vh,190px)!important}
 @media (max-width:899px){html body #s-hero{height:auto}}
-html body #s-hero .s-isl{transform:translateY(-24px) scale(.92);transform-origin:50% 0}
+html body #s-hero .s-isl{transform:scale(1.06);transform-origin:50% 50%;margin-top:0!important;margin-bottom:0!important;align-self:center}
 html body #s-hero .s-isl-sh{opacity:0!important}
-@media (min-width:900px){html body #s-hero .s-isl-m{width:min(100%,calc(100vh*.46));margin:0 auto}html body #s-hero .sky-mtn{width:130%!important;left:-6%!important}}
+@media (min-width:900px){html body #s-hero .s-isl-m{width:min(100%,calc(100vh*.58));margin:0 auto}html body #s-hero .sky-mtn{width:130%!important;left:-6%!important}}
 html body #s-hero .s-isl::after{content:'';position:absolute;left:14%;right:6%;bottom:-2%;height:60px;background:radial-gradient(40% 60% at 30% 55%,rgba(255,255,255,.45),transparent 70%),radial-gradient(35% 55% at 62% 45%,rgba(235,240,255,.42),transparent 70%),radial-gradient(30% 50% at 85% 60%,rgba(255,255,255,.32),transparent 70%);filter:blur(10px);pointer-events:none;animation:islS 6s ease-in-out infinite}
 @media (max-width:899px){html body #s-hero .s-isl{transform:none}}
 html body #s-work .reel-cap .go-ar{display:none!important}
-</style><script id="brandLogo">(function(){var a=document.querySelector('a.brand');if(!a||a.querySelector('.brand-logo'))return;var i=document.createElement('img');i.className='brand-logo';i.src='/img/2c9b742c0024.png';i.alt='';i.width=28;i.height=28;a.insertBefore(i,a.firstChild)})();</script><script id="floatFix">(function(){var P=[0.38,0.418,0.484,0.436,0.414,0.393,0.398,0.448,0.48,0.511,0.537,0.568,0.602,0.595,0.532,0.468,0.409,0.368,0.341,0.268,0.277,0.321,0.357,0.384,0.412,0.443,0.527,0.552,0.584,0.641,0.593,0.537,0.45,0.414,0.366,0.289,0.263,0.282,0.311,0.382,0.409,0.436,0.507,0.466,0.443,0.464,0.504,0.512,0.489,0.504,0.552,0.573,0.605,0.639,0.6,0.571,0.557,0.518,0.525,0.546,0.527,0.493,0.464,0.446],GAP=36,MAXD=60;
+h1 .s-hi{display:block;font-size:.4em;line-height:1.1;font-style:italic;letter-spacing:0;color:rgba(255,255,255,.78);margin:0 0 .18em;font-weight:400}
+</style><script id="brandLogo">(function(){var a=document.querySelector('a.brand');if(!a||a.querySelector('.brand-logo'))return;var i=document.createElement('img');i.className='brand-logo';i.src='/img/2c9b742c0024.png';i.alt='';i.width=28;i.height=28;a.insertBefore(i,a.firstChild)})();</script><script id="floatFix">(function(){var P=[0.38,0.418,0.484,0.436,0.414,0.393,0.398,0.448,0.48,0.511,0.537,0.568,0.602,0.595,0.532,0.468,0.409,0.368,0.341,0.268,0.277,0.321,0.357,0.384,0.412,0.443,0.527,0.552,0.584,0.641,0.593,0.537,0.45,0.414,0.366,0.289,0.263,0.282,0.311,0.382,0.409,0.436,0.507,0.466,0.443,0.464,0.504,0.512,0.489,0.504,0.552,0.573,0.605,0.639,0.6,0.571,0.557,0.518,0.525,0.546,0.527,0.493,0.464,0.446],GAP=36,MAXD=50;
 function run(){var im=document.querySelector('#s-hero .s-isl-m img'),m=document.querySelector('#s-hero .sky-mtn'),isl=document.querySelector('#s-hero .s-isl');if(!im||!m)return false;
  if(matchMedia('(max-width:899px)').matches){m.style.translate='';isl.style.translate='';return true}
  if(!im.complete||!im.naturalWidth){im.addEventListener('load',run,{once:true});return true}
@@ -4815,8 +4816,8 @@ function run(){var im=document.querySelector('#s-hero .s-isl-m img'),m=document.
  var bot=r.top+lift+r.height*.955+16,L=r.left+r.width*.06,R=r.right-r.width*.06,vw=innerWidth,best=null;
  for(var s=-22;s<=6;s++){var dx=s*vw/100,min=1e9;for(var k=0;k<P.length;k++){var x0=left0+dx+mr.width*k/P.length,x1=x0+mr.width/P.length;if(x1<L||x0>R)continue;min=Math.min(min,top+Math.max(P[k],.08)*mr.height)}
   var need=Math.max(0,bot+GAP-min),score=need+Math.abs(s)*1.5;if(!best||score<best.score)best={score:score,need:need,dx:dx}}
- var d=Math.min(MAXD,Math.ceil(best.need)),rest=Math.ceil(Math.max(0,best.need-d)),up=Math.min(rest,Math.max(0,Math.floor(r.top+lift-84)));d+=rest-up;
- m.dataset.dx=best.dx;m.dataset.drop=d;m.style.translate=best.dx.toFixed(1)+'px '+d+'px';isl.dataset.lift=up;isl.style.translate='0 '+(-up)+'px';return true}
+ var d=Math.min(MAXD,Math.ceil(best.need)),rest=Math.ceil(Math.max(0,best.need-d)),up=0;
+ m.dataset.dx=best.dx;m.dataset.drop=d;m.style.translate=best.dx.toFixed(1)+'px '+d+'px';var V='linear-gradient(transparent,#000 24%),linear-gradient(90deg,rgba(0,0,0,.55),rgba(0,0,0,.7) 45%,#000 70%)';if(rest>0){var mx=(L+R)/2-(left0+best.dx),my=bot+GAP-(top+d),rx=(R-L)*.62,ry=rest*2.2+90;V+=',radial-gradient('+rx.toFixed(0)+'px '+ry.toFixed(0)+'px at '+mx.toFixed(0)+'px '+my.toFixed(0)+'px,transparent 0,transparent 42%,#000 100%)'}['mask-image','-webkit-mask-image'].forEach(function(k){m.style.setProperty(k,V,'important')});m.style.setProperty('mask-composite','intersect','important');m.style.setProperty('-webkit-mask-composite','source-in','important');isl.dataset.lift=up;isl.style.translate='0 '+(-up)+'px';return true}
 var t;function q(){clearTimeout(t);t=setTimeout(run,120)}
 (function w(n){if(!run()&&n<60)setTimeout(function(){w(n+1)},150)})(0);addEventListener('resize',q);addEventListener('load',q);if(document.fonts)document.fonts.ready.then(q)})();</script>
 </body></html>
