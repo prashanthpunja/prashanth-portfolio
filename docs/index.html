@@ -3125,7 +3125,7 @@ function demoHTML(k){var D=DEMO[k],n=D.s.length;
  var scr=D.s.map(function(x,i){var h=x[2]?'<button type="button" class="dm-hot'+(x[2][0]+x[2][2]/2<22?' dm-hl':x[2][0]+x[2][2]/2>78?' dm-hr':'')+'" data-go="'+(i+1)+'" style="left:'+x[2][0]+'%;top:'+x[2][1]+'%;width:'+x[2][2]+'%;height:'+x[2][3]+'%" aria-label="'+esc(x[3])+'"></button>':'';
   return '<div class="dm-pg'+(i?'':' on')+'" data-i="'+i+'"><div class="dm-in"><img '+(i?'data-src':'src')+'="/cs/'+x[0]+'.webp" alt="'+esc(x[1])+'" draggable="false">'+h+'</div></div>'}).join('');
  var end='<div class="dm-end" hidden><p>End of the flow</p><button type="button" class="dm-rs">Restart the demo ↺</button></div>';
- var dev=D.ui==='phone'?'<div class="dm-dev dm-phone"><i class="dm-notch"></i><div class="dm-scr">'+scr+end+'</div></div>':'<div class="dm-dev dm-brw"><div class="dm-bar"><i></i><i></i><i></i></div><div class="dm-scr">'+scr+end+'</div></div>';
+ var dev=D.ui==='phone'?'<div class="dm-dev dm-phone"><i class="dm-notch"></i><div class="dm-scr">'+scr+end+'</div></div>':'<div class="dm-dev dm-brw"><div class="dm-bar"><i></i><i></i><i></i></div><div class="dm-scr"'+(D.ar?' style="aspect-ratio:'+D.ar+'"':'')+'>'+scr+end+'</div></div>';
  var steps='<ol class="dm-steps">'+D.s.map(function(x,i){return '<li><button type="button" data-go="'+i+'"'+(i?'':' aria-current="step"')+'><b>'+String(i+1).padStart(2,'0')+'</b><span>'+esc(x[1])+'</span></button></li>'}).join('')+'</ol>';
  return '<div class="dm dmw-'+D.ui+'" data-k="'+k+'" data-i="0"><div class="dm-stage">'+dev+'</div><div class="dm-side"><p class="dm-k"><i></i>Interactive demo</p><h4>'+esc(D.t)+'</h4><p class="dm-help">Tap the highlighted spot on the screen to move through the flow, or pick a step.</p>'+steps+'<div class="dm-ctl"><button type="button" class="dm-pv" aria-label="Previous screen">←</button><span class="dm-ct">1 / '+n+'</span><button type="button" class="dm-nx" aria-label="Next screen">→</button><button type="button" class="dm-rs dm-rs2">Restart ↺</button></div></div></div>'}
 (function(){function show(dm,i){var pgs=dm.querySelectorAll('.dm-pg'),n=pgs.length,end=dm.querySelector('.dm-end');
@@ -3140,6 +3140,42 @@ function demoHTML(k){var D=DEMO[k],n=D.s.length;
   if(e.target.closest('.dm-pv')){show(dm,i-1);return}if(e.target.closest('.dm-nx')){show(dm,i+1);return}
   if(e.target.closest('.dm-pg')){var h=dm.querySelectorAll('.dm-pg')[i].querySelector('.dm-hot');if(h){h.classList.remove('dm-ping');void h.offsetWidth;h.classList.add('dm-ping')}}});
 })();
+/* Create-your-own-avatar: clickable prototype instead of screenshots */
+DEMO.coachAv={ui:'web',ar:'16/10',t:'Creating your own coaching avatar',s:[
+['coach/av-library','Avatar library: start a new avatar',[87.8,24.4,9.6,4.2],'Create avatar'],
+['coach/av-photo','Photo with framing guides',[90.7,94.1,6.8,4.2],'Continue'],
+['coach/av-voice','Name the avatar and record the voice',[90.7,94.1,6.8,4.2],'Continue'],
+['coach/av-context','Expertise, characteristics and context',[90.7,94.1,6.8,4.2],'Continue'],
+['coach/av-library','Saved to your library, ready to share']]};
+DEMO.coachDisc={ui:'web',ar:'16/10',t:'Finding a coach and asking for a call',s:[
+['coach/coaches','Coaches page: real experts and Astrid',[8.6,20.4,28.4,4.6],'Search'],
+['coach/search','Search across coaches, courses and workshops',[12.4,75.9,10.4,4.4],'Request a Call'],
+['coach/request-call','Request a call or a workshop with the expert']]};
+DEMO.coachInt={ui:'web',ar:'16/10',t:'Talking it through with the coach',s:[
+['coach/mode','Choose a mode: Interact or Practice',[80,20.4,9.4,5.4],'Interact'],
+['coach/select-coach','Pick a coach by expertise, then start',[32,76.1,11.6,4.8],'Start Interaction'],
+['coach/interact','Live conversation with a real-time transcript',[37,76.4,10.6,5.2],'End interaction'],
+['coach/interact-end','Session ended, with feedback and transcript download']]};
+DEMO.coachPr={ui:'web',ar:'16/10',t:'Presenting a deck while the coach listens',s:[
+['coach/practice-deck','Pick a deck from My Workspace or upload one',[88,92.4,9.2,5.2],'Start presenting'],
+['coach/practice-live','Presenting, with the coach listening',[40,90.8,10.6,5.2],'End session'],
+['coach/insights-loading','Insights are generated after the session']]};
+DEMO.coachIns={ui:'web',ar:'16/10',t:'Reading the insights',s:[
+['coach/insights-overall','Overall insights with the session playback',[46.7,21.6,10,5.2],'Detailed insights'],
+['coach/insights-detail','Detailed insights by area, such as tone']]};
+DEMO.coachCo={ui:'web',ar:'16/10',t:'Taking a course from the same coach',s:[
+['coach/courses','Courses by skill',[8.6,76.2,28.6,6.4],'Open course'],
+['coach/course','A course with modules and progress',[13.6,56.6,18,5.4],'Open lesson'],
+['coach/quiz','Quiz to check understanding',[46.3,96,13.5,3.6],'Check answers'],
+['coach/certificate','Certificate on completion']]};
+DEMO.coachX={ui:'web',ar:'16/10',t:'The next version, as an AI prototype',s:[
+['coach/x-profile','Coach profile as the entry point',[41,65.6,13,5.8],'Try AI Avatar'],
+['coach/x-coach-page','Coach page with modes and past sessions',[67.4,40.6,26.4,7],'Practice'],
+['coach/x-practice-setup','Practice setup: choose a deck and start',[65.5,82.2,27.4,5],'Start Session'],
+['coach/x-rehearsal','Rehearsal with the coach listening',[87.6,15.9,10.4,4],'Stop Presenting'],
+['coach/x-complete','Session complete, ready for insights']]};
+var DSEC={'Create your own avatar':'coachAv','Coaches and discovery':'coachDisc','Interact: talk it through with the coach':'coachInt','Practice: present your deck while the coach listens':'coachPr','Insights: what to fix, and when':'coachIns','Courses from the same coaches':'coachCo','Exploring the next version with AI prototypes':'coachX'};
+(CASES||[]).forEach(function(c){(((c.d||{}).sections)||[]).forEach(function(x){var dk=DSEC[x.h];if(dk&&DEMO[dk]){var old=x.html;x.figs=null;x.html=function(){return (typeof old==='function'?old():old||'')+demoHTML(dk)}}})});
 var PHSUM={Discover:'Understand the problem, the users and the context',Define:'Decide who we design for and what to build',Design:'Shape the flows, the interface and the details',Validate:'Test it with real people and refine',Screens:'A selection of shipped B2B screens'};
 
 var CLIENTS=[['Prezent','AI presentation platform','Employer'],['PharmEasy','Online pharmacy & diagnostics','Employer'],['Pepper Square','UX design & tech studio','Employer'],['Texas Instruments','Dashboards & web UI'],['Adobe','Creative & document software'],['Akshayakalpa Organic','Organic dairy eCommerce app'],['Soliton','IoT & device UI'],['Retailio','B2B pharmacy app'],['Thyrocare','Diagnostics & lab tests'],['Sun Mobility','EV battery-swap app'],['Analog Devices','Semiconductors & sensors'],['National Fitness Campaign','Fitness Court app']];
