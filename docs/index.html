@@ -2941,12 +2941,12 @@ var CAP={coaches:{img:'coaches',tip:'Pick a coach. Try Rajat’s AI avatar',hs:[
 var CAPO=['coaches','mode','interact','ended','deck','live','load','overall','detail'];
 function capHTML(){return '<div class="cvp"><div class="pzp-frame"><div class="pzp-bar"><i></i><i></i><i></i><span>app.prezent.ai/coaches</span><button type="button" class="pzp-re sm" data-cre>Restart ↺</button></div><div class="pzp-scr cap-scr"></div></div><div class="pzp-foot"><p class="pzp-tip"></p><span class="pzp-dots"></span></div></div>'}
 function capGo(r,id){clearTimeout(r._t);var S=CAP[id],scr=r.querySelector('.cap-scr');
- scr.innerHTML='<div class="cap-img"><img src="/cs/coach/'+S.img+'.webp?v=5" alt="">'+(S.hs||[]).map(function(x){return '<button type="button" class="pzp-hs'+(x[0]>80?' r':'')+'" style="left:'+x[0]+'%;top:'+x[1]+'%" data-cgo="'+x[3]+'" aria-label="'+x[2]+'"><span>'+x[2]+'</span></button>'}).join('')+'</div>';
+ scr.innerHTML='<div class="cap-img"><img src="/cs/coach/'+S.img+'.webp?v=6" alt="">'+(S.hs||[]).map(function(x){return '<button type="button" class="pzp-hs'+(x[0]>80?' r':'')+'" style="left:'+x[0]+'%;top:'+x[1]+'%" data-cgo="'+x[3]+'" aria-label="'+x[2]+'"><span>'+x[2]+'</span></button>'}).join('')+'</div>';
  r.querySelector('.pzp-tip').textContent=S.tip;r.querySelector('.pzp-dots').innerHTML=CAPO.map(function(k){return '<i class="'+(k===id?'on':'')+'"></i>'}).join('');
  if(S.auto)r._t=setTimeout(function(){capGo(r,S.auto[0])},S.auto[1])}
 document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-cgo],[data-cre]');var r=t&&t.closest('.cvp');if(!r)return;capGo(r,t.hasAttribute('data-cre')?'coaches':t.dataset.cgo)});
 /* ---------- Coaching Avatars case study ---------- */
-(function(){var B='/cs/coach/',F=function(c,f){return [c,B+f+'.webp?v=5']};
+(function(){var B='/cs/coach/',F=function(c,f){return [c,B+f+'.webp?v=6']};
  var flowHTML='<div class="pz-flow ca-flow"><p class="pz-fh">How a coaching session works</p><ol>'+[['Step 1','Pick a coach','An AI avatar of a real expert, or Astrid'],['Step 2','Choose a mode','Interact to talk it through, or Practice to rehearse'],['Step 3','Bring your deck','Pick one from Prezent or upload your own'],['Step 4','Present and stop','Camera and mic on, the coach listens'],['Step 5','Review insights','Design, content and delivery, minute by minute']].map(function(x){return '<li><small>'+x[0]+'</small><b>'+x[1]+'</b><span>'+x[2]+'</span></li>'}).join('')+'</ol></div>';
  var issuesHTML='<div class="pz-issues"><p>Current issues</p><div>'+[['Coaching does not scale','Expert coaches have limited hours, so only a few senior people ever get one.'],['Feedback is late and vague','Notes arrive after the meeting, and “slow down” does not say which minute went wrong.'],['Deck and delivery apart','People fixed slides in one tool and practised talks somewhere else.'],['Rehearsal feels exposed','Senior people do not want colleagues watching them practise.']].map(function(x){return '<div><b>'+x[0]+'</b><span>'+x[1]+'</span></div>'}).join('')+'</div></div>';
  var reqHTML='<div class="pz-req ca-req"><table><thead><tr><th>Area</th><th>Requirement</th><th>Release</th></tr></thead><tbody>'+[
@@ -4820,6 +4820,12 @@ html body .tmx-view .tv-main{aspect-ratio:4/5!important;max-height:min(52svh,460
 html body .tmx-view .tv-strip{overflow-x:auto;overflow-y:hidden;flex:none}
 html body .tmx-view .tv-ls{flex:none}
 @media (max-height:760px){html body .tmx-view .tv-ls{display:none}html body .tmx-view .tv-th{width:44px;height:44px}}
+.pzp-hs span,.dm-hot span{display:none!important}
+#cs .fc-track,#cs [class*="track"],#cs [class*="strip"],#cs .cs-keys,#cs .dm-steps{scrollbar-width:none!important;-ms-overflow-style:none}
+#cs .fc-track::-webkit-scrollbar,#cs [class*="track"]::-webkit-scrollbar,#cs [class*="strip"]::-webkit-scrollbar,#cs .cs-keys::-webkit-scrollbar,#cs .dm-steps::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}
+html body #cs .fg-m,html body #cs .fg:hover .fg-m,html body #cs .fg:focus-visible .fg-m{box-shadow:none!important;border:1px solid rgba(22,33,62,.08)}
+html body #cs .fg-phones .fg-m,html body #cs .fv-phones .fg-m{box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.14)!important;border:0}
+html body #cs .fg:hover .fg-m{border-color:rgba(53,87,200,.4)}
 </style><script id="brandLogo">(function(){var a=document.querySelector('a.brand');if(!a||a.querySelector('.brand-logo'))return;var i=document.createElement('img');i.className='brand-logo';i.src='/img/2c9b742c0024.png';i.alt='';i.width=28;i.height=28;a.insertBefore(i,a.firstChild)})();</script><script id="floatFix">(function(){var P=[0.38,0.418,0.484,0.436,0.414,0.393,0.398,0.448,0.48,0.511,0.537,0.568,0.602,0.595,0.532,0.468,0.409,0.368,0.341,0.268,0.277,0.321,0.357,0.384,0.412,0.443,0.527,0.552,0.584,0.641,0.593,0.537,0.45,0.414,0.366,0.289,0.263,0.282,0.311,0.382,0.409,0.436,0.507,0.466,0.443,0.464,0.504,0.512,0.489,0.504,0.552,0.573,0.605,0.639,0.6,0.571,0.557,0.518,0.525,0.546,0.527,0.493,0.464,0.446],GAP=36,MAXD=50;
 function run(){var im=document.querySelector('#s-hero .s-isl-m img'),m=document.querySelector('#s-hero .sky-mtn'),isl=document.querySelector('#s-hero .s-isl');if(!im||!m)return false;
  if(matchMedia('(max-width:899px)').matches){m.style.translate='';isl.style.translate='';var au0=document.querySelector('#s-hero .aur');if(au0)au0.style.removeProperty('height');return true}
