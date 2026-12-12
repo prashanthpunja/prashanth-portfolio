@@ -3174,8 +3174,22 @@ DEMO.coachX={ui:'web',ar:'16/10',t:'The next version, as an AI prototype',s:[
 ['coach/x-practice-setup','Practice setup: choose a deck and start',[65.5,82.2,27.4,5],'Start Session'],
 ['coach/x-rehearsal','Rehearsal with the coach listening',[87.6,15.9,10.4,4],'Stop Presenting'],
 ['coach/x-complete','Session complete, ready for insights']]};
-var DSEC={'Create your own avatar':'coachAv','Coaches and discovery':'coachDisc','Interact: talk it through with the coach':'coachInt','Practice: present your deck while the coach listens':'coachPr','Insights: what to fix, and when':'coachIns','Courses from the same coaches':'coachCo','Exploring the next version with AI prototypes':'coachX'};
-(CASES||[]).forEach(function(c){(((c.d||{}).sections)||[]).forEach(function(x){var dk=DSEC[x.h];if(dk&&DEMO[dk]){var old=x.html;x.figs=null;x.html=function(){return (typeof old==='function'?old():old||'')+demoHTML(dk)}}})});
+DEMO.fpReal={ui:'web',ar:'3/2',t:'Creating a stakeholder fingerprint',s:[
+['prezent/fp-00','Start: what the fingerprint captures',[42,58.8,16,4.6],'Start fingerprint assessment'],
+['prezent/fp-01','Pick the audience’s role',[37.9,31,24,19.6],'Manager or Team Lead'],
+['prezent/fp-02','Choose who can use this fingerprint',[30.6,35.6,16,5.4],'Share with'],
+['prezent/fp-03','Which slide do you like more: images',[11.9,37,36.9,30.5],'Pick a slide'],
+['prezent/fp-04','Which slide do you like more: colour',[11.9,37,36.9,30.5],'Pick a slide'],
+['prezent/fp-05','Which slide do you like more: illustration',[11.9,37,36.9,30.5],'Pick a slide'],
+['prezent/fp-06','Preferences captured',[38.5,37.5,24,28],'Continue'],
+['prezent/fp-07','Personal preferences others should know',[47.4,81.6,5.2,4.2],'Next'],
+['prezent/fp-08','Preferences picked, plus your own',[47.4,88.2,5.2,4.2],'Next'],
+['prezent/fp-09','Analysing similar profiles',[38,39,24.5,28],'Continue'],
+['prezent/fp-10','Evaluating audience preferences',[38,39,24.5,28],'Continue'],
+['prezent/fp-11','Generating the audience fingerprint',[38,39,24.5,28],'Continue'],
+['prezent/fp-12','The fingerprint: Performer, with preferences']]};
+var DSEC={'Fingerprint prototype':'fpReal','Create your own avatar':'coachAv','Coaches and discovery':'coachDisc','Interact: talk it through with the coach':'coachInt','Practice: present your deck while the coach listens':'coachPr','Insights: what to fix, and when':'coachIns','Courses from the same coaches':'coachCo','Exploring the next version with AI prototypes':'coachX'};
+(CASES||[]).forEach(function(c){(((c.d||{}).sections)||[]).forEach(function(x){var dk=DSEC[x.h];if(dk&&DEMO[dk]){var old=dk==='fpReal'?'':x.html;x.figs=null;x.html=function(){return (typeof old==='function'?old():old||'')+demoHTML(dk)}}})});
 var PHSUM={Discover:'Understand the problem, the users and the context',Define:'Decide who we design for and what to build',Design:'Shape the flows, the interface and the details',Validate:'Test it with real people and refine',Screens:'A selection of shipped B2B screens'};
 
 var CLIENTS=[['Prezent','AI presentation platform','Employer'],['PharmEasy','Online pharmacy & diagnostics','Employer'],['Pepper Square','UX design & tech studio','Employer'],['Texas Instruments','Dashboards & web UI'],['Adobe','Creative & document software'],['Akshayakalpa Organic','Organic dairy eCommerce app'],['Soliton','IoT & device UI'],['Retailio','B2B pharmacy app'],['Thyrocare','Diagnostics & lab tests'],['Sun Mobility','EV battery-swap app'],['Analog Devices','Semiconductors & sensors'],['National Fitness Campaign','Fitness Court app']];
