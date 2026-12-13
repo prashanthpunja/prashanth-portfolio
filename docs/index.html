@@ -4913,6 +4913,9 @@ html body #s-work.cw-on{min-height:100vh;min-height:100svh;display:flex;flex-dir
 @keyframes ndaIn{from{transform:rotate(-14deg) scale(1.6);opacity:0}to{transform:rotate(-14deg) scale(1);opacity:.86}}
 @media (max-width:760px){#cs .cs-nda{position:relative;right:auto;top:auto;width:104px;margin:12px 0 0 auto}}
 @media (prefers-reduced-motion:reduce){#cs .cs-nda{animation:none}}
+html body .s-route li::before{box-sizing:border-box;z-index:2}
+html body .s-route::before{left:9px;top:14px;bottom:var(--tail,30px);z-index:0}
+html body .s-route::after{left:9px;top:14px;height:calc((100% - 14px - var(--tail,30px)) * var(--p,0));z-index:1}
 </style><script id="brandLogo">(function(){var a=document.querySelector('a.brand');if(!a||a.querySelector('.brand-logo'))return;var i=document.createElement('img');i.className='brand-logo';i.src='/img/2c9b742c0024.png';i.alt='';i.width=28;i.height=28;a.insertBefore(i,a.firstChild)})();</script><script id="floatFix">(function(){var P=[0.38,0.418,0.484,0.436,0.414,0.393,0.398,0.448,0.48,0.511,0.537,0.568,0.602,0.595,0.532,0.468,0.409,0.368,0.341,0.268,0.277,0.321,0.357,0.384,0.412,0.443,0.527,0.552,0.584,0.641,0.593,0.537,0.45,0.414,0.366,0.289,0.263,0.282,0.311,0.382,0.409,0.436,0.507,0.466,0.443,0.464,0.504,0.512,0.489,0.504,0.552,0.573,0.605,0.639,0.6,0.571,0.557,0.518,0.525,0.546,0.527,0.493,0.464,0.446],GAP=36,MAXD=50;
 function run(){var im=document.querySelector('#s-hero .s-isl-m img'),m=document.querySelector('#s-hero .sky-mtn'),isl=document.querySelector('#s-hero .s-isl');if(!im||!m)return false;
  if(matchMedia('(max-width:899px)').matches){m.style.translate='';isl.style.translate='';var au0=document.querySelector('#s-hero .aur');if(au0)au0.style.removeProperty('height');return true}
@@ -4962,4 +4965,5 @@ function build(){var sec=document.getElementById('s-work');if(!sec)return false;
  stg.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){go(1);e.preventDefault()}else if(e.key==='ArrowLeft'){go(-1);e.preventDefault()}});
  size();render();addEventListener('resize',function(){size();target=snap(target);pos=target;render()});return true}
 (function w(k){if(!build()&&k<80)setTimeout(function(){w(k+1)},120)})(0)})();</script>
+<script id="routeTail">(function(){function f(){document.querySelectorAll('.s-route').forEach(function(u){var l=u.lastElementChild;if(l)u.style.setProperty('--tail',(l.offsetHeight-14)+'px')})}f();addEventListener('load',f);addEventListener('resize',f);if(document.fonts)document.fonts.ready.then(f);setTimeout(f,1500)})();</script>
 </body></html>
