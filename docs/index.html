@@ -4346,7 +4346,7 @@ addEventListener('scroll',function(){if(root.classList.contains('static'))siteRe
 
 
 <script>(function(){var r=matchMedia('(prefers-reduced-motion:reduce)').matches;if(r)return;document.addEventListener('pointermove',function(e){var m=document.querySelector('.s-isl-m');if(!m||e.pointerType!=='mouse')return;var x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;m.style.setProperty('--ry',(x*10).toFixed(2)+'deg');m.style.setProperty('--rx',(-y*6).toFixed(2)+'deg')},{passive:true})})();</script>
-<script>window.__curveOn=1</script><script id="reelJs">
+<script>window.__curveOn=1;/* Hidden for now, not deleted. To bring Lastlap back, remove 'finance' from this list. */window.HIDE_CASES=['finance'];</script><script id="reelJs">
 (function(){
  function setup(){
   var sec=document.getElementById('s-work');if(!sec||sec.classList.contains('reel'))return !!sec;if(window.__curveOn)return true;
@@ -4933,7 +4933,7 @@ var t;function q(){clearTimeout(t);t=setTimeout(run,120)}
 <script id="curveWork">window.__curveOn=1;(function(){
 var RT=[7,8,3,10,3,4,6,5,3,7,2],DEMO_=[1,1,1,1,1,1,1,1,1,0,0];
 function build(){var sec=document.getElementById('s-work');if(!sec)return false;var list=sec.querySelector('.s-cases');if(!list||!list.children.length)return false;if(sec.classList.contains('cw-on'))return true;
- var src=[].slice.call(list.querySelectorAll('[data-case]')).filter(function(c){return c.classList.contains('s-case')});if(!src.length)return false;
+ var HC=window.HIDE_CASES||[],CK=window.__CASES||[];var src=[].slice.call(list.querySelectorAll('[data-case]')).filter(function(c){var k=(CK[+c.dataset.case]||{}).k;return c.classList.contains('s-case')&&HC.indexOf(k)<0});if(!src.length)return false;
  sec.classList.add('cw-on');var wrap=list.parentNode,head=sec.querySelector('.s-head');
  var ctl=document.createElement('div');ctl.className='cw-ctl';ctl.innerHTML='<span>Drag, swipe or use the arrows</span><button type="button" class="cw-nb" data-d="-1" aria-label="Previous case study">←</button><button type="button" class="cw-nb" data-d="1" aria-label="Next case study">→</button>';if(head)head.appendChild(ctl);
  var stg=document.createElement('div');stg.className='cw-stage';stg.setAttribute('role','region');stg.setAttribute('aria-label','Case studies');
@@ -4967,4 +4967,5 @@ function build(){var sec=document.getElementById('s-work');if(!sec)return false;
  size();render();addEventListener('resize',function(){size();target=snap(target);pos=target;render()});return true}
 (function w(k){if(!build()&&k<80)setTimeout(function(){w(k+1)},120)})(0)})();</script>
 <script id="routeTail">(function(){function f(){document.querySelectorAll('.s-route').forEach(function(u){var l=u.lastElementChild;if(l)u.style.setProperty('--tail',(l.offsetHeight-14)+'px')})}f();addEventListener('load',f);addEventListener('resize',f);if(document.fonts)document.fonts.ready.then(f);setTimeout(f,1500)})();</script>
+<script id="hideCases">(function(){function f(){var HC=window.HIDE_CASES||[],CK=window.__CASES||[];if(!CK.length)return setTimeout(f,150);document.querySelectorAll('[data-case]').forEach(function(e){var c=CK[+e.getAttribute('data-case')];if(c&&HC.indexOf(c.k)>-1&&!e.closest('#cs'))e.style.display='none'})}f();setTimeout(f,1500);setTimeout(f,4000)})();</script>
 </body></html>
