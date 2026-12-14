@@ -1,5 +1,5 @@
 <!doctype html><html><head>
-<script>/* Case study settings. Lastlap is hidden for now, not deleted: remove 'finance' from HIDE_CASES to bring it back. */window.HIDE_CASES=['finance'];window.CASE_FIRST=['prezent','coach','supply'];</script><script>try{var q=location.search+location.hash,m=null;try{m=localStorage.getItem('ppMode')}catch(e){}if(!(/[?&#]flight\b/.test(q)||(m==='flight'&&!/[?&#](site|static)\b/.test(q))))document.documentElement.classList.add('boot-site')}catch(e){}</script><style>html.boot-site body>main{visibility:hidden}
+<script>/* Case study settings. Lastlap is hidden for now, not deleted: remove 'finance' from HIDE_CASES to bring it back. */window.HIDE_CASES=['finance'];window.CASE_FIRST=['prezent','coach','supply'];</script><script>try{var q=location.pathname+location.search+location.hash,m=null;try{m=localStorage.getItem('ppMode')}catch(e){}if(!(/[?&#\/]flight\b/.test(q)||(m==='flight'&&!/[?&#](site|static)\b/.test(q))))document.documentElement.classList.add('boot-site')}catch(e){}</script><style>html.boot-site body>main{visibility:hidden}
 /* travel page: end-to-end map, pin-click photo viewer */
 #alb.alb-tv #albK{color:#F4B860}
 #alb.alb-tv #albT{font-size:clamp(40px,6vw,72px);line-height:1;letter-spacing:-.02em;margin-top:6px}
@@ -3667,7 +3667,7 @@ var rT=null;var rw=innerWidth;addEventListener('resize',function(){clearTimeout(
 
 /* ---------- skip the flight ---------- */
 function staticRender(){S['sc-board'](0);S['sc-cockpit'](1);S['sc-mag'](.5);S['sc-window'](.4);S['sc-arrive'](1);S['sc-bag'](1);drawSky(.05,0,0);lastSky=''}
-function setStatic(on){try{localStorage.setItem('ppMode',on?'site':'flight')}catch(e){}root.classList.toggle('static',on);var ht=$('#heroTx');ht.textContent=on?ht.dataset.static:ht.dataset.fly;['#skipBtn','#skipBtn2'].forEach(function(s){$(s).textContent=on?'Take the flight':'Skip the flight';$(s).setAttribute('aria-pressed',String(on))});siteMode(on);sizeScenes();scrollTo({top:0});if(on)siteSpy();else{once={};update()}}
+function setStatic(on){try{localStorage.setItem('ppMode',on?'site':'flight')}catch(e){}try{var pth=on?'/':'/flight';if(location.pathname!==pth&&!/[?&](flight|site|static)/.test(location.search))history.replaceState(null,'',pth+location.hash)}catch(e){}root.classList.toggle('static',on);var ht=$('#heroTx');ht.textContent=on?ht.dataset.static:ht.dataset.fly;['#skipBtn','#skipBtn2'].forEach(function(s){$(s).textContent=on?'Take the flight':'Skip the flight';$(s).setAttribute('aria-pressed',String(on))});siteMode(on);sizeScenes();scrollTo({top:0});if(on)siteSpy();else{once={};update()}}
 $('#skipBtn').addEventListener('click',function(){setStatic(!root.classList.contains('static'))});$('#skipBtn2').addEventListener('click',function(){setStatic(!root.classList.contains('static'))});
 $('#flyAgain').addEventListener('click',function(){scrollTo({top:0,behavior:reduce||root.classList.contains('static')?'auto':'smooth'})});
 
@@ -4381,8 +4381,8 @@ addEventListener('scroll',function(){if(root.classList.contains('static'))siteRe
  var oa=ALT;ALT['sc-immig']=function(p){return[0,p<.67?'Arrivals · Immigration':'Arrivals · Admitted']};
  sizeScenes();update()})();
 /* ---------- default mode: the static site, unless ?flight or the visitor chose the flight ---------- */
-(function(){var q=location.search+location.hash,mem=null;try{mem=localStorage.getItem('ppMode')}catch(e){}
- var fly=/[?&#]flight\b/.test(q)||(mem==='flight'&&!/[?&#](site|static)\b/.test(q));
+(function(){var q=location.pathname+location.search+location.hash,mem=null;try{mem=localStorage.getItem('ppMode')}catch(e){}
+ var fly=/[?&#\/]flight\b/.test(q)||(mem==='flight'&&!/[?&#](site|static)\b/.test(q));
  if(!fly){setStatic(true);setTimeout(function(){if(document.activeElement)document.activeElement.blur()},5);}
  {var ci=slugIdx();if(ci>=0){csRoute=true;openCase(ci);csRoute=false}}
  {var am=/^\/life\/([a-z-]+)/.exec(location.pathname),ai=am?ASLUG.indexOf(am[1]):-1;if(ai>=0){albRoute=true;openAlbum(ai);albRoute=false}}
