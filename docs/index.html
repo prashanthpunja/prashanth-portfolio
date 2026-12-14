@@ -3866,7 +3866,7 @@ function csSide(ov,hl){var toc=csIn.querySelector('.cs-toc');if(!toc)return;var 
 function csPin(){var c=csIn.querySelector('.cs-pin'),o=csIn.querySelector('.cs-over');if(!c||!o)return;var top=parseFloat(getComputedStyle(c).top)||0,h=c.offsetHeight||1,gap=parseFloat(getComputedStyle(o).marginTop)||0,t=clamp((top+h+gap-o.getBoundingClientRect().top)/h,0,1);
  c.style.transform=reduce?'':'scale('+(1-.08*t).toFixed(4)+')';c.style.filter='brightness('+(1-.6*t).toFixed(3)+')'}
 csEl.addEventListener('scroll',function(){if(csIn.classList.contains('hm-full'))csPin()},{passive:true});
-function openCase(i){csIdx=i;var cs=CASES[i],d=cs.d;try{gaEv('case_open',{case_study:cs.k||String(i)})}catch(e){}FPAL=cs.pal||FPAL;if(csEl.hidden)opener=document.activeElement;
+function openCase(i){csIdx=i;var cs=CASES[i],d=cs.d;try{gaEv('case_open',{case_study:cs.k||String(i)})}catch(e){}window.__ckT0=performance.now();window.__ckK=cs.k||String(i);FPAL=cs.pal||FPAL;if(csEl.hidden)opener=document.activeElement;
  if(!d){d={lede:cs.summary,glance:[['My role',cs.role],['Team',cs.team],['Timeline',cs.timeline],['Platform',cs.platform]],skills:cs.tags,highlights:cs.impact,tldr:{challenge:cs.problem,did:cs.research,outcome:cs.solution},sections:[{h:'Process',olist:cs.process}],ui:'mobile'}}
  var secs=d.sections||[],P=PHASES[cs.k]||{phases:[['Process',secs.map(function(_,j){return {i:[j]}})]]},gal=!!P.gallery;FGAL=gal;
  var used={};(P.intro||[]).concat(P.res||[]).forEach(function(j){used[j]=1});P.phases.forEach(function(ph){ph[1].forEach(function(g){g.i.forEach(function(j){used[j]=1})})});
@@ -3931,7 +3931,7 @@ var csCur=null;function csSpy(){var b=$('#csBar');if(!b)return;var vh=innerHeigh
  if(cur!==csCur){csCur=cur;$$('.cs-toc a,.cs-bar-c a',csIn).forEach(function(a){var on=a.getAttribute('data-t')===cur;a.classList.toggle('on',on);if(on&&a.parentNode.classList.contains('cs-bar-c')){var p=a.parentNode;p.scrollTo({left:a.getBoundingClientRect().left-p.getBoundingClientRect().left+p.scrollLeft-p.clientWidth/2+a.offsetWidth/2,behavior:'smooth'})}})}}
 addEventListener('keydown',function(e){if(csEl.hidden||!$('#lb').hidden||e.altKey||e.metaKey||e.ctrlKey)return;var t=e.target;if(t&&(/INPUT|TEXTAREA|SELECT/.test(t.tagName)||t.isContentEditable))return;if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();openCase((csIdx+(e.key==='ArrowRight'?1:CASES.length-1))%CASES.length);csEl.scrollTop=0}});
 csEl.addEventListener('scroll',csSpy,{passive:true});
-function closeCase(){csEl.hidden=true;document.body.style.overflow='';if(opener&&opener.focus)opener.focus({preventScroll:true})}
+function closeCase(){try{if(window.__ckT0){gaEv('case_time',{case_study:window.__ckK,seconds:Math.round((performance.now()-window.__ckT0)/1000)});window.__ckT0=0}}catch(e){}csEl.hidden=true;document.body.style.overflow='';if(opener&&opener.focus)opener.focus({preventScroll:true})}
 /* ---------- dedicated case study URLs: /work/<slug> ---------- */
 var CSLUG={coach:'coaching-avatars',prezent:'prezent',credit:'rio-credit',supply:'pharmeasy-warehouse',energy:'sun-mobility',fitness:'fitness-court',farm:'my-dream-garden',dairy:'akshayakalpa',iot:'iot-control-tower',finance:'monkey-finance',dash:'b2b-dashboards'},TITLE0=document.title,csRoute=false;
 function slugIdx(p){var m=/^\/work\/([a-z0-9-]+)\/?$/.exec(p||location.pathname);if(!m)return -1;for(var i=0;i<CASES.length;i++)if(CSLUG[CASES[i].k]===m[1])return i;return -1}
@@ -5121,4 +5121,35 @@ function watch(id,test,ev){var el=document.getElementById(id);if(!el)return;new 
 var tries=0,iv=setInterval(function(){var pf=document.getElementById('pSend')&&document.getElementById('pSend').form;if(pf&&!pf._w){pf._w=1;new MutationObserver(function(){if(pf.classList.contains('sent'))gaEv('postcard_sent')}).observe(pf,{attributes:true,attributeFilter:['class']})}
  if(document.getElementById('aDone')&&!document.getElementById('aDone')._w){document.getElementById('aDone')._w=1;watch('aDone',function(el){return !el.hidden},'arrival_card_sent')}
  if(++tries>40)clearInterval(iv)},1000)})();</script>
+<script id="gaDeep">(function(){
+ var root=document.documentElement;
+ function mode(){return root.classList.contains('static')?'static':'flight'}
+ function sec(el){var x=el.closest&&el.closest('section,[data-name]');return x?(x.id||x.getAttribute('data-name')||'').slice(0,60):''}
+ var dwell=new Map(),seen={},fStart=0,fScenes={},lastScene='',fMax=0;
+ function label(el){var a=el.closest('a,button,[role=button],input,label,summary')||el;return ((a.getAttribute('aria-label')||a.textContent||a.getAttribute('href')||a.id||'').replace(/\s+/g,' ').trim()).slice(0,80)}
+ /* section + scene dwell: whichever block sits at the middle of the screen */
+ var cur=null,curT=0,curK='',curIsScene=false;
+ function fire(){var el=cur;if(!el)return;var k=el.id||el.getAttribute('data-name')||'';var sc=Math.round((performance.now()-curT)/1000);if(sc>=2)gaEv(curIsScene?'scene_time':'section_time',{section_id:k,seconds:sc,mode:mode()})}
+ function pick(){var H=innerHeight,m=H*.5,list=mode()==='flight'?document.querySelectorAll('section.scene'):document.querySelectorAll('section[id^="s-"]'),hit=null;
+   for(var i=0;i<list.length;i++){var r=list[i].getBoundingClientRect();if(r.top<=m&&r.bottom>=m){hit=list[i];break}}return hit}
+ var seenSec={},ticking=0;
+ function tick(){ticking=0;var el=pick();if(el===cur)return;
+   if(cur)fire();cur=el;curT=performance.now();
+   if(el){var k=el.id||el.getAttribute('data-name')||'';curIsScene=el.classList.contains('scene');
+     if(curIsScene){lastScene=k;var idx=[].indexOf.call(document.querySelectorAll('section.scene'),el);if(idx>fMax)fMax=idx;if(!fStart)fStart=performance.now()}
+     if(!seenSec[k]){seenSec[k]=1;gaEv(curIsScene?'scene_view':'section_view',{section_id:k,mode:mode()})}}}
+ addEventListener('scroll',function(){if(!ticking){ticking=1;requestAnimationFrame(tick)}},{passive:true});
+ addEventListener('resize',function(){if(!ticking){ticking=1;requestAnimationFrame(tick)}});
+ setTimeout(tick,800);
+ addEventListener('pagehide',function(){if(mode()==='static')fire()});
+ /* flight exit: where people leave the flight, and how far they got */
+ var exited=0;function exit(why){if(exited||!fStart)return;exited=1;gaEv('flight_exit',{last_scene:lastScene,furthest_index:fMax,total_scenes:document.querySelectorAll('section.scene').length,seconds:Math.round((performance.now()-fStart)/1000),why:why})}
+ addEventListener('pagehide',function(){if(mode()==='flight')exit('leave_page')});
+ document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden'&&mode()==='flight')exit('tab_hidden')});
+ var prevStatic=root.classList.contains('static');new MutationObserver(function(){var n=root.classList.contains('static');if(n&&!prevStatic){exit('switched_to_static');fStart=0;if(cur){cur=null}}if(!n&&prevStatic){exited=0;fStart=0;fMax=0}prevStatic=n}).observe(root,{attributes:true,attributeFilter:['class']});
+ /* case study time */
+/* every click: label + section */
+ document.addEventListener('click',function(e){var el=e.target;if(!el||!el.closest)return;var a=el.closest('a,button,[role=button],summary,label');if(!a)return;
+   var l=label(a);if(!l)return;gaEv('ui_click',{label:l,section:sec(a),mode:mode(),href_host:(a.href&&a.host)?a.host:''})},true);
+})();</script>
 </body></html>
