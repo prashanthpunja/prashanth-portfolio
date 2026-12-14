@@ -1,4 +1,9 @@
 <!doctype html><html><head>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-8RF5PYSNCH"></script><script id="ga4">window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}
+var GA_ID='G-8RF5PYSNCH',GA_OK=0;try{GA_OK=localStorage.getItem('ppConsent')==='yes'}catch(e){}
+gtag('consent','default',{analytics_storage:GA_OK?'granted':'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+gtag('js',new Date());gtag('config',GA_ID,{anonymize_ip:true,allow_google_signals:false,site_mode:/[?&#\/]flight\b/.test(location.pathname+location.search+location.hash)?'flight':'static'});
+function gaEv(n,o){try{gtag('event',n,o||{})}catch(e){}}</script>
 <script>/* Case study settings. Lastlap is hidden for now, not deleted: remove 'finance' from HIDE_CASES to bring it back. */window.HIDE_CASES=['finance'];window.CASE_FIRST=['prezent','coach','supply'];</script><script>try{var q=location.pathname+location.search+location.hash,m=null;try{m=localStorage.getItem('ppMode')}catch(e){}if(!(/[?&#\/]flight\b/.test(q)||(m==='flight'&&!/[?&#](site|static)\b/.test(q))))document.documentElement.classList.add('boot-site')}catch(e){}</script><style>html.boot-site body>main{visibility:hidden}
 /* travel page: end-to-end map, pin-click photo viewer */
 #alb.alb-tv #albK{color:#F4B860}
@@ -3861,7 +3866,7 @@ function csSide(ov,hl){var toc=csIn.querySelector('.cs-toc');if(!toc)return;var 
 function csPin(){var c=csIn.querySelector('.cs-pin'),o=csIn.querySelector('.cs-over');if(!c||!o)return;var top=parseFloat(getComputedStyle(c).top)||0,h=c.offsetHeight||1,gap=parseFloat(getComputedStyle(o).marginTop)||0,t=clamp((top+h+gap-o.getBoundingClientRect().top)/h,0,1);
  c.style.transform=reduce?'':'scale('+(1-.08*t).toFixed(4)+')';c.style.filter='brightness('+(1-.6*t).toFixed(3)+')'}
 csEl.addEventListener('scroll',function(){if(csIn.classList.contains('hm-full'))csPin()},{passive:true});
-function openCase(i){csIdx=i;var cs=CASES[i],d=cs.d;FPAL=cs.pal||FPAL;if(csEl.hidden)opener=document.activeElement;
+function openCase(i){csIdx=i;var cs=CASES[i],d=cs.d;try{gaEv('case_open',{case_study:cs.k||String(i)})}catch(e){}FPAL=cs.pal||FPAL;if(csEl.hidden)opener=document.activeElement;
  if(!d){d={lede:cs.summary,glance:[['My role',cs.role],['Team',cs.team],['Timeline',cs.timeline],['Platform',cs.platform]],skills:cs.tags,highlights:cs.impact,tldr:{challenge:cs.problem,did:cs.research,outcome:cs.solution},sections:[{h:'Process',olist:cs.process}],ui:'mobile'}}
  var secs=d.sections||[],P=PHASES[cs.k]||{phases:[['Process',secs.map(function(_,j){return {i:[j]}})]]},gal=!!P.gallery;FGAL=gal;
  var used={};(P.intro||[]).concat(P.res||[]).forEach(function(j){used[j]=1});P.phases.forEach(function(ph){ph[1].forEach(function(g){g.i.forEach(function(j){used[j]=1})})});
@@ -5098,4 +5103,22 @@ var cs=document.getElementById('cs');if(!cs)return;var t;new MutationObserver(fu
 <script id="learnAdd">/* Learnings drafted for review */(function(){var C=window.__CASES||[];function g(k){return (C.find(function(c){return c.k===k})||{}).d}
 var c=g('credit');if(c&&!c.learnings)c.learnings=['Talking to support and developers early showed that the real problem was visibility, not payment speed','Showing money in the user’s own terms, invoice by invoice with due dates, builds more trust than a single lump sum','Small rules, like no custom lump-sum repayments, can remove a whole class of manual reconciliation work'];
 var e=g('energy');if(e&&!e.learnings)e.learnings=['Riding along with drivers taught more than any survey: they use the app in seconds, between rides','Designing for low-literacy users means icons, colour and numbers first, text second','A clear swap flow matters more than features when every minute off the road costs the driver money'];})();</script>
+<style id="gaBarCss">#gaBar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:99999;display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:center;max-width:min(560px,calc(100vw - 32px));padding:12px 14px;border-radius:14px;background:#14213D;color:#F4F1EA;font:14px/1.4 system-ui,sans-serif;box-shadow:0 8px 30px rgba(0,0,0,.35)}#gaBar[hidden]{display:none}#gaBar span{flex:1 1 220px}#gaBar button{font:600 13px system-ui,sans-serif;padding:8px 14px;border-radius:999px;cursor:pointer;border:1px solid #F4F1EA;background:transparent;color:#F4F1EA}#gaBar button.y{background:#F4F1EA;color:#14213D}</style>
+<div id="gaBar" role="dialog" aria-label="Analytics consent" hidden><span>I use Google Analytics to see which case studies get read. No ads, no personal data.</span><button class="y" type="button" data-c="yes">Okay</button><button type="button" data-c="no">No thanks</button></div>
+<script id="gaTrack">(function(){var bar=document.getElementById('gaBar'),st=null;try{st=localStorage.getItem('ppConsent')}catch(e){}
+if(!st)bar.hidden=false;
+bar.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var y=b.dataset.c==='yes';try{localStorage.setItem('ppConsent',b.dataset.c)}catch(x){}gtag('consent','update',{analytics_storage:y?'granted':'denied'});bar.hidden=true});
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a,button');if(!a)return;var h=a.getAttribute('href')||'',t=(a.textContent||'').trim();
+ if(/résumé/i.test(t))gaEv('resume_click',{where:a.id||t.slice(0,24)});
+ else if(/^Let.s connect/i.test(t)||h==='#s-contact')gaEv('connect_click');
+ else if(/linkedin\.com/.test(h))gaEv('social_click',{network:'linkedin'});
+ else if(/instagram\.com/.test(h))gaEv('social_click',{network:'instagram'});
+ else if(/youtube\.com/.test(h))gaEv('social_click',{network:'youtube'});
+ else if(/^mailto:/.test(h))gaEv('email_click');
+ else if(/Skip the flight|Take the flight|Fly again/i.test(t))gaEv('mode_switch',{to:/Skip/i.test(t)?'static':'flight'})},true);
+var root=document.documentElement,was=root.classList.contains('static');new MutationObserver(function(){var n=root.classList.contains('static');if(n!==was){was=n;gaEv('mode_view',{mode:n?'static':'flight'})}}).observe(root,{attributes:true,attributeFilter:['class']});
+function watch(id,test,ev){var el=document.getElementById(id);if(!el)return;new MutationObserver(function(){if(test(el)&&!el._g){el._g=1;gaEv(ev)}else if(!test(el))el._g=0}).observe(el,{attributes:true,attributeFilter:['class','hidden']})}
+var tries=0,iv=setInterval(function(){var pf=document.getElementById('pSend')&&document.getElementById('pSend').form;if(pf&&!pf._w){pf._w=1;new MutationObserver(function(){if(pf.classList.contains('sent'))gaEv('postcard_sent')}).observe(pf,{attributes:true,attributeFilter:['class']})}
+ if(document.getElementById('aDone')&&!document.getElementById('aDone')._w){document.getElementById('aDone')._w=1;watch('aDone',function(el){return !el.hidden},'arrival_card_sent')}
+ if(++tries>40)clearInterval(iv)},1000)})();</script>
 </body></html>
