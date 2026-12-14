@@ -1,0 +1,29 @@
+# Portfolio rules (prashanthpunja.com)
+
+Standing rules from Prashanth. Follow them on every change.
+
+## Contrast (never skip)
+- Every tag, badge, chip, pill, label or button must meet WCAG AA contrast:
+  4.5:1 for normal text, 3:1 for large text (18.5px+, or 14px+ bold).
+- Set BOTH background and text colour explicitly on tags, with `!important`
+  when the tag sits inside `#cs` or another area with inherited colour rules,
+  so a parent style can never repaint the text (example of the bug: the
+  "Selected" pill showed dark text on blue).
+- After adding or restyling any tag, check it in a rendered screenshot and run
+  a contrast check on the computed colours before deploying.
+- Exception: screens that reproduce a real product's UI (e.g. the Prezent
+  design-system buttons) keep the product's real colours.
+
+## Images
+- Side-by-side images in a row must have equal heights (photo grids use a
+  fixed aspect ratio with object-fit: cover).
+- Phone screens in one set share one frame size; long screens scroll inside
+  the frame with the bottom button fixed.
+- Never upscale low-res screenshots into big frames without telling Prashanth;
+  ask for higher-res originals.
+
+## Process
+- Ask before deleting or rearranging anything substantial.
+- Static version first; the flight version (`/?flight`) is updated later only
+  when asked.
+- Lastlap finance stays hidden (`HIDE_CASES`) until he says "last lap finance app".
