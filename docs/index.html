@@ -2257,7 +2257,7 @@ html.static body{background:#070A12}
     <a href="#" data-go="sc-ife">Work</a>
     <a href="#" data-go="sc-bag">Résumé</a>
     <a href="#" data-go="sc-immig">Contact</a>
-    <button class="skip" type="button" id="skipBtn" aria-pressed="false">Skip the flight</button>
+    <button class="skip" type="button" id="skipBtn" aria-pressed="false">Minimal portfolio</button>
   </nav>
 </header>
 
@@ -2383,7 +2383,7 @@ html.static body{background:#070A12}
    <p class="kicker">Principal UX Designer · 9+ years · Bengaluru</p>
    <h1><span class="s-hi">Hi, I’m</span>Prashanth <em>Punja</em></h1>
    <p id="heroTx" data-fly="I turn complex problems into simple, human-centred products." data-static="I turn complex problems into simple, human-centred products.">I turn complex problems into simple, human-centred products.</p>
-   <div class="row"><button class="btn solid" type="button" data-go="sc-ife">See the work</button><button class="btn" type="button" id="skipBtn2">Skip the flight</button></div>
+   <div class="row"><button class="btn solid" type="button" data-go="sc-ife">See the work</button><button class="btn" type="button" id="skipBtn2">Minimal portfolio</button></div>
    <dl class="hero-facts"><div><dt>~10 yrs</dt><dd>designing products</dd></div><div><dt>6</dt><dd>industries · health, fintech, IoT and more</dd></div><div><dt>B2B · B2C</dt><dd>enterprise and consumer products</dd></div><div><dt>Bengaluru</dt><dd>home base since 2011</dd></div></dl>
    <span class="cue"><i></i>Scroll to take off</span>
   </div>
@@ -3673,7 +3673,7 @@ var rT=null;var rw=innerWidth;addEventListener('resize',function(){clearTimeout(
 
 /* ---------- skip the flight ---------- */
 function staticRender(){S['sc-board'](0);S['sc-cockpit'](1);S['sc-mag'](.5);S['sc-window'](.4);S['sc-arrive'](1);S['sc-bag'](1);drawSky(.05,0,0);lastSky=''}
-function setStatic(on){try{localStorage.setItem('ppMode',on?'site':'flight')}catch(e){}try{var pth=on?'/':'/flight';if(location.pathname!==pth&&!/[?&](flight|site|static)/.test(location.search))history.replaceState(null,'',pth+location.hash)}catch(e){}root.classList.toggle('static',on);var ht=$('#heroTx');ht.textContent=on?ht.dataset.static:ht.dataset.fly;['#skipBtn','#skipBtn2'].forEach(function(s){$(s).textContent=on?'Take the flight':'Skip the flight';$(s).setAttribute('aria-pressed',String(on))});siteMode(on);sizeScenes();scrollTo({top:0});if(on)siteSpy();else{once={};update()}}
+function setStatic(on){try{localStorage.setItem('ppMode',on?'site':'flight')}catch(e){}try{var pth=on?'/':'/flight';if(location.pathname!==pth&&!/[?&](flight|site|static)/.test(location.search))history.replaceState(null,'',pth+location.hash)}catch(e){}root.classList.toggle('static',on);var ht=$('#heroTx');ht.textContent=on?ht.dataset.static:ht.dataset.fly;['#skipBtn','#skipBtn2'].forEach(function(s){$(s).textContent=on?'Take the flight':'Minimal portfolio';$(s).setAttribute('aria-pressed',String(on))});siteMode(on);sizeScenes();scrollTo({top:0});if(on)siteSpy();else{once={};update()}}
 $('#skipBtn').addEventListener('click',function(){setStatic(!root.classList.contains('static'))});$('#skipBtn2').addEventListener('click',function(){setStatic(!root.classList.contains('static'))});
 $('#flyAgain').addEventListener('click',function(){scrollTo({top:0,behavior:reduce||root.classList.contains('static')?'auto':'smooth'})});
 
@@ -5116,7 +5116,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
  else if(/instagram\.com/.test(h))gaEv('social_click',{network:'instagram'});
  else if(/youtube\.com/.test(h))gaEv('social_click',{network:'youtube'});
  else if(/^mailto:/.test(h))gaEv('email_click');
- else if(/Skip the flight|Take the flight|Fly again/i.test(t))gaEv('mode_switch',{to:/Skip/i.test(t)?'static':'flight'})},true);
+ else if(/Minimal portfolio|Skip the flight|Take the flight|Fly again/i.test(t))gaEv('mode_switch',{to:/Minimal|Skip/i.test(t)?'static':'flight'})},true);
 var root=document.documentElement,was=root.classList.contains('static');new MutationObserver(function(){var n=root.classList.contains('static');if(n!==was){was=n;gaEv('mode_view',{mode:n?'static':'flight'})}}).observe(root,{attributes:true,attributeFilter:['class']});
 function watch(id,test,ev){var el=document.getElementById(id);if(!el)return;new MutationObserver(function(){if(test(el)&&!el._g){el._g=1;gaEv(ev)}else if(!test(el))el._g=0}).observe(el,{attributes:true,attributeFilter:['class','hidden']})}
 var tries=0,iv=setInterval(function(){var pf=document.getElementById('pSend')&&document.getElementById('pSend').form;if(pf&&!pf._w){pf._w=1;new MutationObserver(function(){if(pf.classList.contains('sent'))gaEv('postcard_sent')}).observe(pf,{attributes:true,attributeFilter:['class']})}
