@@ -29,6 +29,6 @@ Standing rules from Prashanth. Follow them on every change.
 - Lastlap finance stays hidden (`HIDE_CASES`) until he says "last lap finance app".
 
 ## Header (static version)
-- Desktop header: logo-only pill at the top of the page; the name appears in the pill only after the hero banner has scrolled past.
+- Desktop header: at the top of the page show only the logo tile (its own rounded edge, no pill behind it). After the hero banner scrolls past, the pill appears with the name, and the logo drops its own edge inside it. One boundary at a time, never a tile inside a pill.
 - Nav pill holds Work, About, Contact and Résumé. The action pill holds only the single gold "Interactive portfolio" chip.
 - Never leave the name showing on the landing view, and never put Résumé in the action pill.
