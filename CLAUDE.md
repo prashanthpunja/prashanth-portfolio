@@ -27,3 +27,8 @@ Standing rules from Prashanth. Follow them on every change.
 - Static version first; the flight version (`/?flight`) is updated later only
   when asked.
 - Lastlap finance stays hidden (`HIDE_CASES`) until he says "last lap finance app".
+
+## Header (static version)
+- Desktop header: logo-only pill at the top of the page; the name appears in the pill only after the hero banner has scrolled past.
+- Nav pill holds Work, About, Contact and Résumé. The action pill holds only the single gold "Interactive portfolio" chip.
+- Never leave the name showing on the landing view, and never put Résumé in the action pill.
