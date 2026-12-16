@@ -5699,4 +5699,9 @@ var els=[].slice.call(document.querySelectorAll('.s-gr'));if(!els.length)return;
 try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return}catch(e){}
 var k=0;setInterval(function(){k=(k+1)%W.length;els.forEach(function(el){el.classList.add('out');setTimeout(function(){el.textContent=W[k][0];el.style.setProperty('--c',W[k][1]);el.classList.remove('out')},350)})},2000)})();
 </script>
+<style id="photo3RowCss">
+#cs .fg-g-photo.n3{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:12px!important}
+#cs .fg-g-photo.n3>.fg:first-child{grid-column:auto!important}
+@media (max-width:640px){#cs .fg-g-photo.n3{grid-template-columns:minmax(0,1fr)!important}}
+</style>
 </body></html>
