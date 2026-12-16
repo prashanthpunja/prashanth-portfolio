@@ -2388,7 +2388,7 @@ html.static body{background:#070A12}
   <div class="climbcl" id="cl1"></div><div class="climbcl" id="cl2"></div><div class="climbcl" id="cl3"></div><div class="fogx" id="toFog"><p class="fogt">Passing 12,000 ft<em>through the clouds</em></p></div>
   <div class="cap hero-cap" id="heroCap">
    <p class="kicker">Welcome aboard</p>
-   <h1><span class="s-hi"><span class="s-gr" aria-hidden="true" style="--c:#FFD166">Hello</span><span class="sr-only">Hi,</span> I’m</span>Prashanth <em>Punja</em></h1>
+   <h1><span class="s-hi"><span class="s-gr" aria-hidden="true" style="--c:#FFD166">Hello</span><span class="sr-only">Hi,</span></span><span class="s-im">I’m </span>Prashanth <em>Punja</em></h1>
    <p id="heroTx" data-fly="I’ll be your captain for this journey through my work and career." data-static="I’ll be your captain for this journey through my work and career.">I’ll be your captain for this journey through my work and career.</p>
    <dl class="hero-facts"><div><dt>~10 yrs</dt><dd>designing products</dd></div><div><dt>6</dt><dd>industries · health, fintech, IoT and more</dd></div><div><dt>B2B · B2C</dt><dd>enterprise and consumer products</dd></div><div><dt>Bengaluru</dt><dd>home base since 2011</dd></div></dl>
    <span class="cue"><i></i>Scroll to take off with me</span>
@@ -4178,7 +4178,7 @@ function buildSite(){
   '<nav class="s-nav" id="sNav" aria-label="Sections"><a href="#s-work" data-s="work">Work</a><a href="#s-contact" data-s="contact">Contact</a><a class="s-mob s-cvm" href="'+RESUME+'" target="_blank" rel="noopener">Résumé ↗</a><button class="s-mob s-flyb" type="button">'+PLANE+'Interactive portfolio</button></nav>'+
   '<div class="s-act"><button class="btn sm solid s-fly s-flyb" type="button" title="Switch to the scroll-driven flight version">'+PLANE+'<span>Interactive portfolio</span></button><button class="s-menu" id="sMenu" type="button" aria-expanded="false" aria-controls="sNav" aria-label="Menu"><span></span><span></span></button></div></div></header>';
  h+='<main class="s-main" id="sMain">';
- h+='<section class="s-hero" id="s-hero" data-nav=""><div class="s-hero-bg" aria-hidden="true"><i class="o1"></i><i class="o2"></i><i class="o3"></i><span class="s-hgrid"></span></div><div class="s-wrap"><div class="s-hero-g"><div class="s-hero-t"><h1><span class="s-hi"><span class="s-gr" aria-hidden="true" style="--c:#FFD166">Hello</span><span class="sr-only">Hi,</span> I’m</span>Prashanth <em>Punja</em></h1><p class="s-lead">Nearly 10 years turning complex problems into simple, human-centred products.</p></div>'+
+ h+='<section class="s-hero" id="s-hero" data-nav=""><div class="s-hero-bg" aria-hidden="true"><i class="o1"></i><i class="o2"></i><i class="o3"></i><span class="s-hgrid"></span></div><div class="s-wrap"><div class="s-hero-g"><div class="s-hero-t"><h1><span class="s-hi"><span class="s-gr" aria-hidden="true" style="--c:#FFD166">Hello</span><span class="sr-only">Hi,</span></span><span class="s-im">I’m </span>Prashanth <em>Punja</em></h1><p class="s-lead">Nearly 10 years turning complex problems into simple, human-centred products.</p></div>'+
   '<figure class="s-isl" aria-label="A cartoon of Prashanth sitting on the deck of a floating studio island, with a camera, a suitcase and a small plane"><div class="s-isl-m"><img src="/cs/hero-island.webp?v=2" alt="" width="1000" height="933" fetchpriority="high"></div><span class="s-isl-sh" aria-hidden="true"></span></figure></div>'+
   '</div></section>';
  var bl=CLIENTS.map(function(c){var lg=LOGOS[c[0]];return '<span class="mq-i">'+(lg?'<img src="'+lg+'" alt="'+esc(c[0])+'"'+(c[0]==='National Fitness Campaign'||c[0]==='Pepper Square'?' class="sq"':'')+'>':'<b>'+esc(c[0])+'</b>')+'</span>'}).join('');
@@ -4941,6 +4941,7 @@ html body #s-hero .s-isl-sh{opacity:0!important}
 html body #s-hero .s-isl::after{content:'';position:absolute;left:14%;right:6%;bottom:-2%;height:60px;background:radial-gradient(40% 60% at 30% 55%,rgba(255,255,255,.45),transparent 70%),radial-gradient(35% 55% at 62% 45%,rgba(235,240,255,.42),transparent 70%),radial-gradient(30% 50% at 85% 60%,rgba(255,255,255,.32),transparent 70%);filter:blur(10px);pointer-events:none;animation:islS 6s ease-in-out infinite}
 @media (max-width:899px){html body #s-hero .s-isl{transform:none}}
 html body #s-work .reel-cap .go-ar{display:none!important}
+h1 .s-im{font-size:.4em;font-style:italic;font-weight:400;letter-spacing:0;color:rgba(255,255,255,.78);margin-right:.15em}
 h1 .s-hi{display:block;font-size:.4em;line-height:1.1;font-style:italic;letter-spacing:0;color:rgba(255,255,255,.78);margin:0 0 .18em;font-weight:400}
 #s-work.reel .reel-intro{display:none!important}
 html body #alb.alb-tv.alb-tv .tm-open .tm-stage,html body #alb.alb-tv .tm-stage{margin-top:0!important}
