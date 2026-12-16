@@ -3686,7 +3686,7 @@ var rT=null;var rw=innerWidth;addEventListener('resize',function(){clearTimeout(
 
 /* ---------- skip the flight ---------- */
 function staticRender(){S['sc-board'](0);S['sc-cockpit'](1);S['sc-mag'](.5);S['sc-window'](.4);S['sc-arrive'](1);S['sc-bag'](1);drawSky(.05,0,0);lastSky=''}
-function setStatic(on){try{localStorage.setItem('ppMode',on?'site':'flight')}catch(e){}try{var pth=on?'/':'/flight';if(location.pathname!==pth&&!/[?&](flight|site|static)/.test(location.search))history.replaceState(null,'',pth+location.hash)}catch(e){}root.classList.toggle('static',on);var ht=$('#heroTx');ht.textContent=on?ht.dataset.static:ht.dataset.fly;['#skipBtn'].forEach(function(s){$(s).textContent=on?'Take the flight':'Minimal portfolio';$(s).setAttribute('aria-pressed',String(on))});siteMode(on);sizeScenes();scrollTo({top:0});if(on)siteSpy();else{once={};update()}}
+function setStatic(on){try{localStorage.setItem('ppMode',on?'site':'flight')}catch(e){}try{var pth=on?'/':'/flight';if(location.pathname!==pth&&!/^\/(work|life)\//.test(location.pathname)&&!/[?&](flight|site|static)/.test(location.search))history.replaceState(null,'',pth+location.hash)}catch(e){}root.classList.toggle('static',on);var ht=$('#heroTx');ht.textContent=on?ht.dataset.static:ht.dataset.fly;['#skipBtn'].forEach(function(s){$(s).textContent=on?'Take the flight':'Minimal portfolio';$(s).setAttribute('aria-pressed',String(on))});siteMode(on);sizeScenes();scrollTo({top:0});if(on)siteSpy();else{once={};update()}}
 $('#skipBtn').addEventListener('click',function(){setStatic(!root.classList.contains('static'))});
 $('#flyAgain').addEventListener('click',function(){scrollTo({top:0,behavior:reduce||root.classList.contains('static')?'auto':'smooth'})});
 
@@ -3909,7 +3909,7 @@ function openCase(i){csIdx=i;var cs=CASES[i],d=cs.d;try{gaEv('case_open',{case_s
    return '<div class="cs-phase" id="cs-ph'+pi+'" data-toc="ph'+pi+'">'+(gal||P.flat?'':'<div class="cs-ph-h"><div><span class="cs-ph-n">Phase '+String(pi+1).padStart(2,'0')+' of '+String(P.phases.length).padStart(2,'0')+'</span><h3>'+esc(ph[0])+'</h3><p>'+esc(PHSUM[ph[0]]||'')+'</p></div></div>')+
     ph[1].map(function(g){var t=g.t||secs[g.i[0]].h,body=partsHTML(secs,g.i,g.lab===''?String.fromCharCode(64+g.n):(g.lab?+g.lab:g.n),d.ui),num=g.lab!==undefined?g.lab:String(g.n).padStart(2,'0');
      if(gal)return '<section class="cs-step gal" id="cs-step'+g.n+'"><div class="cs-body">'+body+'</div></section>';
-     if(g.deep)return '<details class="cs-step cs-deep" id="cs-step'+g.n+'"><summary><span class="cs-num">'+num+'</span><span><small>Deep dive</small><b>'+esc(t)+'</b></span></summary><div class="cs-body">'+body+'</div></details>';
+     if(g.deep)return '<details class="cs-step cs-deep" open id="cs-step'+g.n+'"><summary><span class="cs-num">'+num+'</span><span><small>Deep dive</small><b>'+esc(t)+'</b></span></summary><div class="cs-body">'+body+'</div></details>';
      if(P.flat)toc.push(['step'+g.n,g.s||t]);return '<section class="cs-step" id="cs-step'+g.n+'"'+(P.flat?' data-toc="step'+g.n+'"':'')+'>'+(num?'<div class="cs-num">'+num+'</div>':'<div class="cs-num cs-nonum"></div>')+'<div class="cs-body"><h4>'+esc(t)+'</h4>'+body+'</div></section>'}).join('')+'</div>'}).join('')}
  if(d.features)h+='<section class="cs-sec"><h3>Also designed</h3><div class="cs-chips">'+d.features.map(function(t){return '<span>'+esc(t)+'</span>'}).join('')+'</div></section>';
  if(gal)var extras=[];
@@ -4190,7 +4190,7 @@ function buildSite(){
  h+='<section class="s-sec" id="s-exp" data-nav="exp"><div class="s-wrap s-split"><div class="s-head s-stick"><p class="s-k"><i>02</i>Experience</p><h2>From UX Designer <em>to Principal UX Designer</em></h2><p class="s-sub">I’ve collected a boarding pass for every role I’ve flown. Most recent first, each showing the scope I owned and what shipped.</p><a class="btn sm" href="'+RESUME+'" target="_blank" rel="noopener">View résumé ↗</a></div><div class="bp-stage" id="bpStage"><div class="bp-pin"><ol class="xp-tl s-xp" id="sXp"></ol></div></div></div></section>';
  var sk=SKILLS.map(function(k){var c=k.c==='var(--gold)'?'var(--sun)':k.c;return '<div class="s-skill" style="--c:'+c+'"><span class="s-ico"><svg viewBox="0 0 24 24" aria-hidden="true">'+(SICO[k.i]||'')+'</svg></span><b>'+esc(k.n)+'</b><span>'+esc(k.d)+'</span></div>'}).join('');
  var chips=function(l){return l.map(function(t){return '<span>'+esc(t)+'</span>'}).join('')};
- h+=sec('s-skills','exp','03','Skills','What I bring <em>to a team</em>','','<div class="s-skills">'+sk+'</div><div class="s-xwrap"><p class="sr-only">Tools: '+TOOLS.join(', ')+'. Industries: '+INDUSTRIES.join(', ')+'.</p><div class="s-xs a" aria-hidden="true"><span class="s-xr">'+TOOLS.map(function(t){return '<b>'+esc(t)+'</b><i>✦</i>'}).join('')+'</span><span class="s-xr">'+TOOLS.map(function(t){return '<b>'+esc(t)+'</b><i>✦</i>'}).join('')+'</span></div><div class="s-xs b" aria-hidden="true"><span class="s-xr">'+INDUSTRIES.map(function(t){return '<b>'+esc(t)+'</b><i>✦</i>'}).join('')+'</span><span class="s-xr">'+INDUSTRIES.map(function(t){return '<b>'+esc(t)+'</b><i>✦</i>'}).join('')+'</span></div></div>');
+ h+=sec('s-skills','exp','03','Skills','What I bring <em>to a team</em>','','<div class="s-skills">'+sk+'</div><div class="s-xwrap"><p class="sr-only">Tools: '+TOOLS.join(', ')+'. Industries: '+INDUSTRIES.join(', ')+'.</p><div class="s-xs a" aria-hidden="true"><span class="s-xr">'+TOOLS.concat(TOOLS).map(function(t){return '<b>'+esc(t)+'</b><i>✦</i>'}).join('')+'</span><span class="s-xr">'+TOOLS.concat(TOOLS).map(function(t){return '<b>'+esc(t)+'</b><i>✦</i>'}).join('')+'</span></div><div class="s-xs b" aria-hidden="true"><span class="s-xr">'+INDUSTRIES.concat(INDUSTRIES).map(function(t){return '<b>'+esc(t)+'</b><i>✦</i>'}).join('')+'</span><span class="s-xr">'+INDUSTRIES.concat(INDUSTRIES).map(function(t){return '<b>'+esc(t)+'</b><i>✦</i>'}).join('')+'</span></div></div>');
  h+=sec('s-words','about','04','Postcards','Kind words <em>from clients and colleagues</em>','','<p class="s-hint"><span class="s-hand h-fine">grab a postcard and rearrange it anywhere on the board</span><span class="s-hand h-coarse">press and hold a postcard, then drag it anywhere</span><button type="button" class="s-tidy" id="sTidy">Tidy up ↺</button></p><div class="s-board" id="sBoard">'+pcs+'</div>');
  h+='<section class="s-sec" id="s-about" data-nav="about"><div class="s-wrap"><div class="s-split"><div class="s-head s-stick"><p class="s-k"><i>05</i>About</p><h2>From the Gold City <em>to the Garden City</em></h2><p class="s-sub">Born in KGF, rooted in Mangaluru, building in Bengaluru.</p></div>'+
   '<ol class="s-route"><li><small>Born and raised</small><b>KGF, the Gold City</b><p>I grew up among mine headframes in multilingual KGF. Between KGF and Bengaluru I picked up languages along the way, from the South Indian languages to Hindi.</p></li><li><small>Hometown</small><b>Mangaluru</b><p>Where my family, food and culture come from, and where I spent summer holidays by the sea.</p></li><li><small>Home since 2011</small><b>Bengaluru</b><p>I came to study, then stayed to design. I’ve been designing products here since 2017.</p></li></ol></div>'+
@@ -4403,9 +4403,10 @@ addEventListener('scroll',function(){if(root.classList.contains('static'))siteRe
 /* ---------- default mode: the static site, unless ?flight or the visitor chose the flight ---------- */
 (function(){var q=location.pathname+location.search+location.hash,mem=null;try{mem=localStorage.getItem('ppMode')}catch(e){}
  var fly=/[?&#\/]flight\b/.test(q)||(mem==='flight'&&!/[?&#](site|static)\b/.test(q));
+ var ci=slugIdx();var am=/^\/life\/([a-z-]+)/.exec(location.pathname),ai=am?ASLUG.indexOf(am[1]):-1;
  if(!fly){setStatic(true);setTimeout(function(){if(document.activeElement)document.activeElement.blur()},5);}
- {var ci=slugIdx();if(ci>=0){csRoute=true;openCase(ci);csRoute=false}}
- {var am=/^\/life\/([a-z-]+)/.exec(location.pathname),ai=am?ASLUG.indexOf(am[1]):-1;if(ai>=0){albRoute=true;openAlbum(ai);albRoute=false}}
+ if(ci>=0){csRoute=true;openCase(ci);csRoute=false}
+ if(ai>=0){albRoute=true;openAlbum(ai);albRoute=false}
  if(!fly){var h=location.hash;if(/^#s-/.test(h)){var t=document.querySelector(h);if(t)setTimeout(function(){t.scrollIntoView()},60)}}
  root.classList.remove('boot-site')})();
 })();
@@ -4805,7 +4806,13 @@ function fill(){var cards=[].slice.call(document.querySelectorAll('#s-words .s-p
  c.classList.remove('kw-in');void c.offsetWidth;c.classList.add('kw-in')});var lb=document.getElementById('kwCount');if(lb)lb.textContent=(pg+1)+' / '+N}
 (function go(){var td=document.getElementById('sTidy');if(!td||!document.querySelector('#s-words .s-pc'))return setTimeout(go,200);if(document.getElementById('kwMore'))return;
  var bd=document.querySelector('#s-words .s-board');bd.insertAdjacentHTML('afterend','<div class="kw-bar"><span class="kw-count" id="kwCount"></span><button type="button" class="btn kw-more" id="kwMore">Show more →</button></div>');
- document.getElementById('kwMore').addEventListener('click',function(){pg=(pg+1)%N;var td2=document.getElementById('sTidy');if(td2)td2.click();fill()});fill()})()})();</script>
+ document.getElementById('kwMore').addEventListener('click',function(){pg=(pg+1)%N;var td2=document.getElementById('sTidy');if(td2)td2.click();fill()});fill();
+ /* auto-advance: every 6s the next three cards come in; pauses on hover/focus, off screen, or reduced motion */
+ (function(){var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;if(reduce)return;var hold=false,vis=true;
+  bd.addEventListener('mouseenter',function(){hold=true});bd.addEventListener('mouseleave',function(){hold=false});
+  bd.addEventListener('focusin',function(){hold=true});bd.addEventListener('focusout',function(){hold=false});
+  if('IntersectionObserver' in window){new IntersectionObserver(function(en){vis=en[0].isIntersecting}).observe(bd)}
+  setInterval(function(){if(hold||!vis||document.hidden)return;var b=document.getElementById('kwMore');if(b)b.click()},6000)})()})})();</script>
 <style id="kwCss">
 .kw-tag{display:inline-block;margin-right:8px;padding:2px 8px;border-radius:999px;font:600 10px/1.6 var(--mono,monospace);letter-spacing:.1em;text-transform:uppercase;vertical-align:1px}
 .kw-client{background:#E3EAFB;color:#2846AE}.kw-manager{background:#FBEBD2;color:#8A5510}.kw-mentor{background:#EDE4FA;color:#5B3CA0}.kw-colleague{background:#DFF2EA;color:#1E6E52}
@@ -5720,6 +5727,11 @@ var k=0;setInterval(function(){k=(k+1)%W.length;els.forEach(function(el){el.clas
 .s-xr b{font-weight:600}
 .s-xr i{font-style:normal;color:#9DB7F5}
 .s-xs .s-xr:nth-child(2){margin-left:0}
+.s-xs.a .s-xr{animation:sxL 40s linear infinite}
+.s-xs.b .s-xr{animation:sxR 40s linear infinite}
+@keyframes sxL{from{transform:translateX(0)}to{transform:translateX(-100%)}}
+@keyframes sxR{from{transform:translateX(-100%)}to{transform:translateX(0)}}
+@media (prefers-reduced-motion:reduce){.s-xs .s-xr{animation:none}}
 @media (max-width:700px){.s-xwrap{height:240px}.s-xs{font-size:10px;height:34px;margin-top:-17px}}
 </style>
 <style id="qTeaseCss">
