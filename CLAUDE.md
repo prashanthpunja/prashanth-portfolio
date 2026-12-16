@@ -23,6 +23,7 @@ Standing rules from Prashanth. Follow them on every change.
   ask for higher-res originals.
 
 ## Process
+- Commit and push to main automatically after each finished change (no need to ask). The only exception: when he asks for a mockup or preview, show it and do not commit or push until he approves.
 - Ask before deleting or rearranging anything substantial.
 - Static version first; the flight version (`/?flight`) is updated later only
   when asked.
