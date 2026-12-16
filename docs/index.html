@@ -5227,7 +5227,7 @@ addEventListener('scroll',frame,{passive:true});addEventListener('resize',functi
 .wp-pol:focus-visible{outline:3px solid #F4B860;outline-offset:3px}
 @media (min-width:761px){html:not(.static) #pcard{display:none!important}}
 @media (max-width:760px){#bkPol{display:none}}</style>
-<style id="cwStats">.cw-stage{height:calc(var(--cwh,470px) + 70px)!important}.cw-th{aspect-ratio:16/9!important}.cw-ti{margin:12px 4px 10px!important}.cw-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 10px}.cw-stats>span{display:flex;flex-direction:column;gap:2px;min-width:0;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1)}.cw-stats b{font:500 19px/1.05 var(--serif);color:#FFE2B5}.cw-stats i{font:500 12px/1.3 Inter,sans-serif;font-style:normal;color:#C9D1E6;white-space:normal;overflow:visible}.cw-ft{white-space:normal!important;flex-wrap:wrap;overflow:visible!important;row-gap:4px}.cw-ft span{white-space:normal!important;overflow:visible!important;text-overflow:clip!important}</style>
+<style id="cwStats">.cw-stage{height:calc(var(--cwh,470px) + 170px)!important}.cw-th{aspect-ratio:16/9!important}.cw-ti{margin:12px 4px 10px!important}.cw-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 10px}.cw-stats>span{display:flex;flex-direction:column;gap:2px;min-width:0;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1)}.cw-stats b{font:500 19px/1.05 var(--serif);color:#FFE2B5}.cw-stats i{font:500 12px/1.3 Inter,sans-serif;font-style:normal;color:#C9D1E6;white-space:normal;overflow:visible}.cw-ft{white-space:normal!important;flex-wrap:wrap;overflow:visible!important;row-gap:4px}.cw-ft span{white-space:normal!important;overflow:visible!important;text-overflow:clip!important}</style>
 <style id="introCss">
 #intro{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#1F2E55 0%,#2F4478 40%,#0B1026 100%);transition:opacity .7s ease;cursor:pointer}
 #intro img{width:104px;height:104px;opacity:0;transform:scale(.6);transition:opacity .6s ease,transform .9s cubic-bezier(.22,.8,.2,1)}
@@ -5725,10 +5725,10 @@ var k=0;setInterval(function(){k=(k+1)%W.length;els.forEach(function(el){el.clas
 #cs .cv2-logo .cs-eyebrow{display:none!important}
 </style>
 <style id="taleXCss">
-.s-xwrap{position:relative;height:280px;margin:8px 0 0 calc(50% - 50vw);width:100vw;max-width:100vw;overflow:hidden}
-.s-xs{position:absolute;left:-10%;top:50%;width:120%;height:40px;margin-top:-20px;background:#16213E;color:#FFFFFF;display:flex;align-items:center;overflow:hidden;white-space:nowrap;box-shadow:0 8px 18px rgba(22,33,62,.22);pointer-events:none;font:600 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase}
-.s-xs.a{transform:rotate(-8deg)}
-.s-xs.b{transform:rotate(8deg)}
+.s-xwrap{position:relative;height:clamp(280px,26vw,460px);margin:8px 0 0 calc(50% - 50vw);width:100vw;max-width:100vw;overflow:hidden}
+.s-xs{position:absolute;left:-34%;top:50%;width:140%;height:40px;margin-top:-20px;background:#16213E;color:#FFFFFF;display:flex;align-items:center;overflow:hidden;white-space:nowrap;box-shadow:0 8px 18px rgba(22,33,62,.22);pointer-events:none;font:600 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase}
+.s-xs.a{transform:rotate(-6deg);margin-top:-30px}
+.s-xs.b{transform:rotate(10deg);margin-top:-8px}
 .s-xr{display:inline-flex;align-items:center;gap:12px;padding-right:12px;flex:none}
 .s-xr b{font-weight:600}
 .s-xr i{font-style:normal;color:#9DB7F5}
@@ -5738,7 +5738,7 @@ var k=0;setInterval(function(){k=(k+1)%W.length;els.forEach(function(el){el.clas
 @keyframes sxL{from{transform:translateX(0)}to{transform:translateX(-100%)}}
 @keyframes sxR{from{transform:translateX(-100%)}to{transform:translateX(0)}}
 @media (prefers-reduced-motion:reduce){.s-xs .s-xr{animation:none}}
-@media (max-width:700px){.s-xwrap{height:240px}.s-xs{font-size:10px;height:34px;margin-top:-17px}}
+@media (max-width:700px){.s-xwrap{height:240px}.s-xs{font-size:10px;height:34px}.s-xs.a{margin-top:-24px}.s-xs.b{margin-top:-6px}}
 </style>
 <style id="nocapCss">#cs.cs-nocap .figs figcaption,#cs.cs-nocap .fg figcaption,#cs.cs-nocap .ph figcaption,#cs.cs-nocap .fg-g figcaption{display:none!important}</style>
 <style id="phoneBigCss">@media (min-width:761px){#cs .fg-g-phones.fg-grid.n2{grid-template-columns:repeat(2,minmax(0,280px))}#cs .fg-g-phones.fg-grid.n3{grid-template-columns:repeat(3,minmax(0,240px))}}</style>
