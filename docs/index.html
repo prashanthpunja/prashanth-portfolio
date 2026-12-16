@@ -4190,7 +4190,7 @@ function buildSite(){
  h+='<section class="s-sec" id="s-exp" data-nav="exp"><div class="s-wrap s-split"><div class="s-head s-stick"><p class="s-k"><i>02</i>Experience</p><h2>From UX Designer <em>to Principal UX Designer</em></h2><p class="s-sub">I’ve collected a boarding pass for every role I’ve flown. Most recent first, each showing the scope I owned and what shipped.</p><a class="btn sm" href="'+RESUME+'" target="_blank" rel="noopener">View résumé ↗</a></div><div class="bp-stage" id="bpStage"><div class="bp-pin"><ol class="xp-tl s-xp" id="sXp"></ol></div></div></div></section>';
  var sk=SKILLS.map(function(k){var c=k.c==='var(--gold)'?'var(--sun)':k.c;return '<div class="s-skill" style="--c:'+c+'"><span class="s-ico"><svg viewBox="0 0 24 24" aria-hidden="true">'+(SICO[k.i]||'')+'</svg></span><b>'+esc(k.n)+'</b><span>'+esc(k.d)+'</span></div>'}).join('');
  var chips=function(l){return l.map(function(t){return '<span>'+esc(t)+'</span>'}).join('')};
- h+=sec('s-skills','exp','03','Skills','What I bring <em>to a team</em>','','<div class="s-skills">'+sk+'</div><div class="s-chiprow"><small>Tools</small>'+chips(TOOLS)+'</div><div class="s-chiprow"><small>Industries</small>'+chips(INDUSTRIES)+'</div>');
+ h+=sec('s-skills','exp','03','Skills','What I bring <em>to a team</em>','','<div class="s-skills">'+sk+'</div><div class="s-xwrap"><p class="sr-only">Tools: '+TOOLS.join(', ')+'. Industries: '+INDUSTRIES.join(', ')+'.</p><div class="s-xs a" aria-hidden="true"><span class="s-xr">'+TOOLS.map(function(t){return '<b>'+esc(t)+'</b><i>✦</i>'}).join('')+'</span><span class="s-xr">'+TOOLS.map(function(t){return '<b>'+esc(t)+'</b><i>✦</i>'}).join('')+'</span></div><div class="s-xs b" aria-hidden="true"><span class="s-xr">'+INDUSTRIES.map(function(t){return '<b>'+esc(t)+'</b><i>✦</i>'}).join('')+'</span><span class="s-xr">'+INDUSTRIES.map(function(t){return '<b>'+esc(t)+'</b><i>✦</i>'}).join('')+'</span></div></div>');
  h+=sec('s-words','about','04','Postcards','Kind words <em>from clients and colleagues</em>','','<p class="s-hint"><span class="s-hand h-fine">grab a postcard and rearrange it anywhere on the board</span><span class="s-hand h-coarse">press and hold a postcard, then drag it anywhere</span><button type="button" class="s-tidy" id="sTidy">Tidy up ↺</button></p><div class="s-board" id="sBoard">'+pcs+'</div>');
  h+='<section class="s-sec" id="s-about" data-nav="about"><div class="s-wrap"><div class="s-split"><div class="s-head s-stick"><p class="s-k"><i>05</i>About</p><h2>From the Gold City <em>to the Garden City</em></h2><p class="s-sub">Born in KGF, rooted in Mangaluru, building in Bengaluru.</p></div>'+
   '<ol class="s-route"><li><small>Born and raised</small><b>KGF, the Gold City</b><p>I grew up among mine headframes in multilingual KGF. Between KGF and Bengaluru I picked up languages along the way, from the South Indian languages to Hindi.</p></li><li><small>Hometown</small><b>Mangaluru</b><p>Where my family, food and culture come from, and where I spent summer holidays by the sea.</p></li><li><small>Home since 2011</small><b>Bengaluru</b><p>I came to study, then stayed to design. I’ve been designing products here since 2017.</p></li></ol></div>'+
@@ -5710,5 +5710,16 @@ var k=0;setInterval(function(){k=(k+1)%W.length;els.forEach(function(el){el.clas
 </style>
 <style id="headerTextHideCss">
 #cs .cv2-logo .cs-eyebrow{display:none!important}
+</style>
+<style id="taleXCss">
+.s-xwrap{position:relative;height:280px;margin:8px 0 0;overflow:visible}
+.s-xs{position:absolute;left:-8%;top:50%;width:116%;height:40px;margin-top:-20px;background:#16213E;color:#FFFFFF;display:flex;align-items:center;overflow:hidden;white-space:nowrap;box-shadow:0 8px 18px rgba(22,33,62,.22);pointer-events:none;font:600 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase}
+.s-xs.a{transform:rotate(-8deg)}
+.s-xs.b{transform:rotate(8deg)}
+.s-xr{display:inline-flex;align-items:center;gap:12px;padding-right:12px;flex:none}
+.s-xr b{font-weight:600}
+.s-xr i{font-style:normal;color:#9DB7F5}
+.s-xs .s-xr:nth-child(2){margin-left:0}
+@media (max-width:700px){.s-xwrap{height:240px}.s-xs{font-size:10px;height:34px;margin-top:-17px}}
 </style>
 </body></html>
