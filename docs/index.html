@@ -4798,7 +4798,7 @@ function fill(){var cards=[].slice.call(document.querySelectorAll('#s-words .s-p
  var st=c.querySelector('.s-stamp span');if(st)st.textContent=q[4];var pm=c.querySelector('.s-pm b');if(pm)pm.innerHTML=q[5];
  c.classList.remove('kw-in');void c.offsetWidth;c.classList.add('kw-in')});var lb=document.getElementById('kwCount');if(lb)lb.textContent=(pg+1)+' / '+N}
 (function go(){var td=document.getElementById('sTidy');if(!td||!document.querySelector('#s-words .s-pc'))return setTimeout(go,200);if(document.getElementById('kwMore'))return;
- var bd=document.querySelector('#s-words .s-board');bd.insertAdjacentHTML('afterend','<div class="kw-bar"><span class="kw-count" id="kwCount"></span><button type="button" class="btn kw-more" id="kwMore">Show more kind words →</button></div>');
+ var bd=document.querySelector('#s-words .s-board');bd.insertAdjacentHTML('afterend','<div class="kw-bar"><span class="kw-count" id="kwCount"></span><button type="button" class="btn kw-more" id="kwMore">Show more →</button></div>');
  document.getElementById('kwMore').addEventListener('click',function(){pg=(pg+1)%N;var td2=document.getElementById('sTidy');if(td2)td2.click();fill()});fill()})()})();</script>
 <style id="kwCss">
 .kw-tag{display:inline-block;margin-right:8px;padding:2px 8px;border-radius:999px;font:600 10px/1.6 var(--mono,monospace);letter-spacing:.1em;text-transform:uppercase;vertical-align:1px}
