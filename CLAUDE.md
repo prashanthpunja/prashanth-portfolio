@@ -11,6 +11,10 @@ Standing rules from Prashanth. Follow them on every change.
   "Selected" pill showed dark text on blue).
 - After adding or restyling any tag, check it in a rendered screenshot and run
   a contrast check on the computed colours before deploying.
+- Coloured pills and badges (e.g. "Chosen", "Final", "Selected") always use
+  WHITE text on a dark blue fill (`#2846AE` or darker). Never dark or navy
+  text on blue, and never a light-blue or mid-blue fill that fails 4.5:1 on
+  black or on a photo. Check the computed colours, not just the look.
 - Exception: screens that reproduce a real product's UI (e.g. the Prezent
   design-system buttons) keep the product's real colours.
 
