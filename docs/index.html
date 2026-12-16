@@ -468,6 +468,26 @@ html body #cs .dm{background:none!important;border:0!important;box-shadow:none!i
 <style id="nowCss">
 #s-hero .s-now{margin:14px 0 0;font:600 13px/1.4 var(--mono,ui-monospace,monospace);letter-spacing:.14em;text-transform:uppercase;color:#2846AE!important;text-shadow:none!important}
 </style>
+<style id="scrubCss">
+#cs .scrub-stage{width:100%!important;min-width:0!important;grid-column:1/-1!important;display:block!important}#cs .scrub-pin{width:100%!important;box-sizing:border-box}#cs p.scrub-p{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif!important;text-transform:none!important;letter-spacing:-.005em!important;font-size:clamp(24px,2.6vw,34px)!important;line-height:1.42!important;font-weight:500!important;max-width:none!important;width:100%!important;margin:0}
+#cs .scrub-pin{position:sticky;top:0;min-height:100%;display:flex;align-items:center;padding:0 2px}
+#cs .scrub-p .sw{color:#5B6478!important;transition:color .25s ease;display:inline!important;text-transform:none!important;font:inherit!important;letter-spacing:inherit!important;background:none!important;border:0!important;padding:0!important;margin:0!important;box-shadow:none!important}
+#cs .scrub-p .sw.on{color:#14203F!important}
+@media (prefers-reduced-motion:reduce){#cs .scrub-p .sw{transition:none}}
+</style>
+<style id="wordsGapCss">
+#s-words{margin-top:clamp(28px,3.4vw,56px)!important;padding-top:clamp(40px,4.6vw,64px)!important}
+#s-skills .s-xwrap{height:clamp(170px,15vw,240px)!important;margin-top:clamp(8px,1vw,16px)!important}
+</style>
+<style id="footNoSkyCss">
+#sFoot .skyline2,.site .s-foot .skyline2{display:none!important}
+</style>
+<style id="footSimpleCss">
+html body .site .s-foot{background:#1A2545!important;min-height:0!important;padding-top:clamp(96px,12vh,140px)!important;padding-bottom:clamp(56px,7vh,80px)!important}
+html body .site .s-foot::before,html body .site .s-foot::after{display:none!important;content:none!important;background:none!important}
+html body .site .s-foot .s-foot-in p{text-shadow:none!important}
+html body #sFoot .sf-glow,html body #sFoot .sf-stars,html body #sFoot .sf-cl{display:none!important}
+</style>
 </head><body>
 <meta charset="utf-8">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=3"><link rel="icon" type="image/png" sizes="64x64" href="/favicon-64.png?v=3"><link rel="icon" href="/favicon.ico?v=3" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3"><meta name="theme-color" content="#141A2E">
@@ -4246,7 +4266,7 @@ function buildSite(){
  $$('.off-card',siteEl).forEach(function(b){b.addEventListener('click',function(){openAlbum(+b.dataset.off)})});
  $('#sXp').innerHTML=xpPasses();
  var pr=$('.press');if(pr){var ph=[].slice.call(pr.querySelectorAll('img')).map(function(i){return '<span class="mq-i"><img src="'+i.src+'" alt="'+esc(i.alt||'')+'"></span>'}).join('');var ps=$('#sPress');ps.innerHTML=ph+ph+ph+ph}
- var sk2=$('.exit .skyline2');if(sk2){var c2=strip(sk2.cloneNode(true));$('#sFoot').insertBefore(c2,$('#sFoot').firstChild)}
+ 
  $$('[data-scopy]',siteEl).forEach(function(b){b.addEventListener('click',function(){var el=$('#'+b.dataset.scopy);copyEl(el,b,el.textContent.replace(/\s(?=\d)/g,''))})});
  $$('a[href^="#s-"]',siteEl).forEach(function(a){a.addEventListener('click',function(e){var t=$(a.getAttribute('href'));if(!t)return;e.preventDefault();siteMenu(false);scrollTo({top:t.id==='s-hero'?0:t.getBoundingClientRect().top+scrollY-66,behavior:reduce?'auto':'smooth'})})});
  $$('.s-flyb',siteEl).forEach(function(b){b.addEventListener('click',function(){siteMenu(false);setStatic(false)})});
@@ -5405,6 +5425,19 @@ function build(){
   [].forEach.call(csIn.querySelectorAll('.cs-toc a[data-t],.cs-bar-c a[data-t]'),function(a){a.addEventListener('click',function(e){e.preventDefault();var t=csIn.querySelector(a.getAttribute('href'));if(t)csEl.scrollTo({top:t.getBoundingClientRect().top+csEl.scrollTop-72,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})})});
   [].forEach.call(csIn.querySelectorAll('.pv-lane a'),function(a){a.addEventListener('click',function(e){e.preventDefault();var t=csIn.querySelector(a.getAttribute('href'));if(t)csEl.scrollTo({top:t.getBoundingClientRect().top+csEl.scrollTop-72,behavior:'smooth'})})});
   csEl.dispatchEvent(new Event('scroll'));
+ }
+ /* scroll word reveal: process intro paragraph (grey to navy as you scroll, pinned) */
+ if(k==='prezent'){
+  var scP=null;[].forEach.call(csIn.querySelectorAll('p'),function(x){if(!scP&&/^To keep up with AI/.test(x.textContent))scP=x});
+  if(scP&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&!scP.closest('.scrub-stage')){
+   var scW=[];(function sp(nd){[].slice.call(nd.childNodes).forEach(function(n){if(n.nodeType===3){var f=document.createDocumentFragment();n.textContent.split(/(\s+)/).forEach(function(t){if(!t)return;if(/^\s+$/.test(t)){f.appendChild(document.createTextNode(t))}else{var sx=document.createElement('span');sx.className='sw';sx.textContent=t;scW.push(sx);f.appendChild(sx)}});n.parentNode.replaceChild(f,n)}else if(n.nodeType===1)sp(n)})})(scP);
+   var scSt=document.createElement('div');scSt.className='scrub-stage';var scPin=document.createElement('div');scPin.className='scrub-pin';
+   scP.parentNode.insertBefore(scSt,scP);scPin.appendChild(scP);scSt.appendChild(scPin);scP.classList.add('scrub-p');
+   var scUp=function(){var c=csEl.getBoundingClientRect(),r=scSt.getBoundingClientRect();var rng=Math.max(1,scSt.offsetHeight-c.height);var t=Math.min(1,Math.max(0,(c.top-r.top)/rng));var lit=Math.round(t*(scW.length+2));scW.forEach(function(w,i){w.classList.toggle('on',i<lit)})};
+   var scSz=function(){scSt.style.height=Math.round(csEl.clientHeight*(innerWidth<=700?1.15:1.6))+'px';scUp()};
+   if(csEl._scrubUp)csEl.removeEventListener('scroll',csEl._scrubUp);csEl._scrubUp=scUp;csEl.addEventListener('scroll',scUp,{passive:true});
+   if(csEl._scrubSz)removeEventListener('resize',csEl._scrubSz);csEl._scrubSz=scSz;addEventListener('resize',scSz);scSz();
+  }
  }
  /* next / previous screen cards */
  var od=order(),pos=od.indexOf(i),pv=C[od[(pos-1+od.length)%od.length]],nx=C[od[(pos+1)%od.length]];
