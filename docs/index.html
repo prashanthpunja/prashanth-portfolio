@@ -418,6 +418,8 @@ function gaEv(n,o){try{gtag('event',n,o||{})}catch(e){}}</script>
 .sky-mtn,#toWorld .him-svg{max-width:none!important}
 .sky-mtn{bottom:3%!important}
 .site .s-hero-bg::after{height:9%!important}
+#s-hero{background:linear-gradient(180deg,#1F2E55 0%,#2F4478 22%,#4D68A4 44%,#8AA2D2 66%,#C9D6EE 90%,#FFFFFF 100%)!important}
+#s-hero{padding-bottom:clamp(96px,14vh,150px)!important}
 
 .site #s-exp,.site #s-skills,.site #s-words,.site #s-about,.site #s-life,.site #s-contact{content-visibility:auto;contain-intrinsic-size:auto 1000px}
 
@@ -4163,7 +4165,7 @@ function buildSite(){
   '<nav class="s-nav" id="sNav" aria-label="Sections"><a href="#s-work" data-s="work">Work</a><a href="#s-about" data-s="about">About</a><a href="#s-contact" data-s="contact">Contact</a><a class="s-mob s-cvm" href="'+RESUME+'" target="_blank" rel="noopener">Résumé ↗</a><button class="s-mob s-flyb" type="button">'+PLANE+'Interactive portfolio</button></nav>'+
   '<div class="s-act"><button class="btn sm solid s-fly s-flyb" type="button" title="Switch to the scroll-driven flight version">'+PLANE+'<span>Interactive portfolio</span></button><button class="s-menu" id="sMenu" type="button" aria-expanded="false" aria-controls="sNav" aria-label="Menu"><span></span><span></span></button></div></div></header>';
  h+='<main class="s-main" id="sMain">';
- h+='<section class="s-hero" id="s-hero" data-nav=""><div class="s-hero-bg" aria-hidden="true"><i class="o1"></i><i class="o2"></i><i class="o3"></i><span class="s-hgrid"></span></div><div class="s-wrap"><div class="s-hero-g"><div class="s-hero-t"><h1><span class="s-hi">Hi, I’m</span>Prashanth <em>Punja</em></h1><p class="s-lead">Nearly 10 years turning complex problems into simple, human-centred products.</p><p class="s-board-h">A 2-minute scroll journey through my work and career.</p></div>'+
+ h+='<section class="s-hero" id="s-hero" data-nav=""><div class="s-hero-bg" aria-hidden="true"><i class="o1"></i><i class="o2"></i><i class="o3"></i><span class="s-hgrid"></span></div><div class="s-wrap"><div class="s-hero-g"><div class="s-hero-t"><h1><span class="s-hi">Hi, I’m</span>Prashanth <em>Punja</em></h1><p class="s-lead">Nearly 10 years turning complex problems into simple, human-centred products.</p></div>'+
   '<figure class="s-isl" aria-label="A cartoon of Prashanth sitting on the deck of a floating studio island, with a camera, a suitcase and a small plane"><div class="s-isl-m"><img src="/cs/hero-island.webp?v=2" alt="" width="1000" height="933" fetchpriority="high"></div><span class="s-isl-sh" aria-hidden="true"></span></figure></div>'+
   '</div></section>';
  var bl=CLIENTS.map(function(c){var lg=LOGOS[c[0]];return '<span class="mq-i">'+(lg?'<img src="'+lg+'" alt="'+esc(c[0])+'"'+(c[0]==='National Fitness Campaign'||c[0]==='Pepper Square'?' class="sq"':'')+'>':'<b>'+esc(c[0])+'</b>')+'</span>'}).join('');
