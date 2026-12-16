@@ -5371,7 +5371,7 @@ function build(){
  var hl=(d.highlights||cs.impact||[]).slice(0,4);
  var card=document.createElement('section');card.className='cv2-min';card.setAttribute('data-toc','tldr');card.id='cs-minute';
  if(tl.challenge||tl.did){
-  card.innerHTML='<div class="cv2-min-h"><h3>The one-minute version</h3><span>Skim this, or keep scrolling for the full story</span></div><div class="cv2-g"><div><span>The problem</span><p>'+esc(tl.challenge)+'</p></div><div><span>What I designed</span><p>'+esc(tl.did)+'</p></div><div><span>My ownership</span><p>'+esc(own||role)+'</p></div><div><span>The outcome</span><p>'+esc(tl.outcome)+'</p></div></div>'+(hl.length?'<div class="cv2-stats">'+hl.map(function(m){return '<div><strong>'+esc(m[0])+'</strong><em>'+esc(m[1])+'</em></div>'}).join('')+'</div>':'');
+  card.innerHTML='<div class="cv2-min-h"><h3>The one-minute version</h3></div><div class="cv2-g"><div><span>The problem</span><p>'+esc(tl.challenge)+'</p></div><div><span>What I designed</span><p>'+esc(tl.did)+'</p></div><div><span>My ownership</span><p>'+esc(own||role)+'</p></div><div><span>The outcome</span><p>'+esc(tl.outcome)+'</p></div></div>'+(hl.length?'<div class="cv2-stats">'+hl.map(function(m){return '<div><strong>'+esc(m[0])+'</strong><em>'+esc(m[1])+'</em></div>'}).join('')+'</div>':'');
   var m2=csIn.querySelector('.cs-main2'),old=csIn.querySelector('.cs-30'),pg=csIn.querySelector('.pz-glance');
   if(m2){var ld=m2.firstElementChild&&m2.firstElementChild.classList.contains('cs-ex')?m2.firstElementChild:null;m2.insertBefore(card,ld?ld.nextSibling:m2.firstChild)}else (old||head).parentNode.insertBefore(card,old||head.nextSibling);
  }
