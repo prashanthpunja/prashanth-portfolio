@@ -4184,7 +4184,7 @@ function buildSite(){
  h+=sec('s-work','work','01','Selected work','Case <em>studies</em>','','<div class="s-cases">'+cards+'</div>');
  var brands=CLIENTS.map(function(c){var lg=LOGOS[c[0]],e=c[2]==='Employer';return '<div class="s-brand-c"><span class="lg">'+(lg?'<img src="'+lg+'" alt="'+esc(c[0])+'"'+(c[0]==='National Fitness Campaign'||c[0]==='Pepper Square'?' class="sq"':'')+'>':'<span class="nm">'+esc(c[0])+'</span>')+'</span></div>'}).join('');
 
- var qs=QUOTES.map(function(q){var p=q[1].split(' · ');return '<figure class="s-q"><blockquote><p>'+esc(q[0])+'</p></blockquote><figcaption><b>'+esc(p[0])+'</b><span>'+esc(p[1]||'')+'</span><span class="co">'+esc(p[2]||'')+'</span></figcaption></figure>'}).join('');
+ var QTEASE=['Always there, even weekends','Learns new domains fast','Design and tech together'];var qs=QUOTES.map(function(q,qi){var p=q[1].split(' · ');return '<figure class="s-q"><p class="s-q-k">'+esc(QTEASE[qi]||'')+'</p><blockquote><p>'+esc(q[0])+'</p></blockquote><figcaption><b>'+esc(p[0])+'</b><span>'+esc(p[1]||'')+'</span><span class="co">'+esc(p[2]||'')+'</span></figcaption></figure>'}).join('');
  var PCM=[['EV','AUTO<br>EXPO<br>BLR'],['IOT','SOLITON<br>BLR'],['FIT','SAN<br>FRANCISCO']],PCP=[[3,8,-3],[35,36,2.5],[66,6,-2]];
  var pcs=QUOTES.map(function(q,i){var p=q[1].split(' · '),m=PCM[i]||['UX','BLR'],o=PCP[i]||[10+i*28,10,0];return '<figure class="s-pc" tabindex="0" style="left:'+o[0]+'%;top:'+o[1]+'%;--r:'+o[2]+'deg" data-l="'+o[0]+'" data-t="'+o[1]+'" data-r="'+o[2]+'"><i class="s-pin" aria-hidden="true"></i><span class="s-stamp" aria-hidden="true"><span>'+m[0]+'</span></span><span class="s-pm" aria-hidden="true"><b>'+m[1]+'</b></span><blockquote><p>“'+esc(q[0])+'”</p></blockquote><figcaption>'+esc(p[0])+' · '+esc(p[1]||'')+' · '+esc(p[2]||'')+'</figcaption></figure>'}).join('');
  h+='<section class="s-sec" id="s-exp" data-nav="exp"><div class="s-wrap s-split"><div class="s-head s-stick"><p class="s-k"><i>02</i>Experience</p><h2>From UX Designer <em>to Principal UX Designer</em></h2><p class="s-sub">I’ve collected a boarding pass for every role I’ve flown. Most recent first, each showing the scope I owned and what shipped.</p><a class="btn sm" href="'+RESUME+'" target="_blank" rel="noopener">View résumé ↗</a></div><div class="bp-stage" id="bpStage"><div class="bp-pin"><ol class="xp-tl s-xp" id="sXp"></ol></div></div></div></section>';
@@ -5721,5 +5721,8 @@ var k=0;setInterval(function(){k=(k+1)%W.length;els.forEach(function(el){el.clas
 .s-xr i{font-style:normal;color:#9DB7F5}
 .s-xs .s-xr:nth-child(2){margin-left:0}
 @media (max-width:700px){.s-xwrap{height:240px}.s-xs{font-size:10px;height:34px;margin-top:-17px}}
+</style>
+<style id="qTeaseCss">
+.s-q .s-q-k{margin:0;font:600 17px/1.3 var(--sans);color:var(--ink);white-space:nowrap}
 </style>
 </body></html>
