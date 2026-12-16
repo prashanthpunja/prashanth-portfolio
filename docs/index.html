@@ -5536,6 +5536,7 @@ var cs=document.getElementById('csIn');if(cs)new MutationObserver(function(){bui
 @media (max-width:900px){#cs .cs-pin.cs-vid-hero .cs-embed{height:auto;width:100%}}</style>
 <script id="heroVidJs">(function(){var K=['fitness','energy'];function run(){var cs=document.getElementById('csIn');if(!cs||K.indexOf(window.__ckK)<0)return;var c=cs.querySelector('.cs-pin'),d=cs.querySelector('.cs-demo');if(!c||!d||c.classList.contains('cs-vid-hero'))return;var f=d.querySelector('.cs-embed');if(!f)return;c.classList.add('cs-vid-hero');c.appendChild(f);d.remove();f.dataset.src+='&mute=1&playsinline=1';var pb=f.querySelector('.cs-play');setTimeout(function(){if(pb&&pb.isConnected)pb.click()},350)}
 var cs=document.getElementById('csIn');if(cs)new MutationObserver(run).observe(cs,{childList:true,subtree:true})})()</script>
+<style id="demoTallCss">#cs .dm:has(img[src*="/cs/supply/"]) .dm-scr{aspect-ratio:1280/800!important}#cs .dm:has(img[src*="/cs/supply/"]) .dm-pg{overflow:hidden}#cs .dm:has(img[src*="/cs/supply/"]) .dm-scr{background:#05070d}</style>
 <style id="resultsCss">#cs .cs .cs-results{margin-top:72px;padding-top:30px}
 #cs .cs .cs-results .cs-bigh{margin:0 0 22px!important}
 #cs .cs .cs-results>.cs-sec{margin-top:40px!important;padding:0!important}
