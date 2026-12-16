@@ -5489,6 +5489,7 @@ new MutationObserver(function(){if(!csEl.hidden||csIn.firstChild)setTimeout(buil
 #cs .cv2-role .rl-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px 56px;align-items:start}
 #cs .cv2-role h3{margin:0;font:400 clamp(34px,3.4vw,48px)/1.05 'Instrument Serif',serif;color:#16213E!important;letter-spacing:-.01em}
 #cs .cv2-role .rl-me{display:flex;align-items:center;gap:18px}#cs .cv2-role .rl-me img{width:96px;height:96px;border-radius:50%;object-fit:cover;flex:none;box-shadow:0 0 0 3px #fff,0 6px 18px rgba(22,33,62,.18)}
+#cs .cv2-role .rl-ctx{margin:-12px 0 18px;font:400 14.5px/1.5 Inter,sans-serif;color:#3D4966!important}#cs .cv2-role .rl-ctx b{color:#16213E!important;font-weight:600}#cs .cv2-role.rl-solo .rl-grid{grid-template-columns:1fr}#cs .cv2-role.rl-solo dl{grid-template-columns:1fr 1fr;column-gap:40px}#cs .cv2-role .rl-me:not(:has(img)){display:block}
 #cs .cv2-role .rl-sub{margin:10px 0 22px;font:500 16px/1.4 Inter,sans-serif;color:#3D4966!important}
 #cs .cv2-role dl{margin:0;display:grid;gap:0}
 #cs .cv2-role dl>div{display:grid;grid-template-columns:96px 1fr;gap:12px;padding:12px 0;border-top:1px solid #E3E8F2}
@@ -5502,16 +5503,21 @@ new MutationObserver(function(){if(!csEl.hidden||csIn.firstChild)setTimeout(buil
 #cs .cv2-role ol li b{font:600 12px/1.9 'JetBrains Mono',monospace;color:#2F4FB5!important}
 @media (max-width:900px){#cs .cv2-role .rl-grid{grid-template-columns:1fr}#cs .cv2-role ol{grid-template-columns:1fr}}
 </style>
-<script id="roleJs">(function(){var KEYS=['supply'];function esc(x){return String(x).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-function build(){var cs=document.getElementById('csIn');if(!cs||cs.querySelector('.cv2-role'))return;if(KEYS.indexOf(window.__ckK)<0)return;
-var f=cs.querySelector('.cs-facts'),dt=[].filter.call(cs.querySelectorAll('details.cs-more-d'),function(x){return /^My full role/.test(x.textContent.trim())})[0];if(!f||!dt||!cs.querySelector('.cv2-min'))return;
+<script id="roleJs">(function(){function esc(x){return String(x).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function build(){var cs=document.getElementById('csIn');if(!cs||cs.querySelector('.cv2-role'))return;
+var f=cs.querySelector('.cs-facts');if(!f||!cs.querySelector('.cv2-min'))return;
+var dt=[].filter.call(cs.querySelectorAll('details.cs-more-d'),function(x){return /full role/.test(x.querySelector('summary').textContent)})[0];
 var m={};[].forEach.call(f.querySelectorAll('dl.cs-meta>div'),function(r){m[r.querySelector('dt').textContent]=r.querySelector('dd').textContent});
 var chips=[].map.call(f.querySelectorAll('.cs-chips span'),function(x){return x.textContent});
-var items=[].map.call(dt.querySelectorAll('li'),function(x){return x.textContent});
-var rows=['Team','Duration','Research'].filter(function(k){return m[k]}).map(function(k){return '<div><dt>'+esc(k)+'</dt><dd>'+esc(m[k])+'</dd></div>'}).join('');
-var sec=document.createElement('section');sec.className='cv2-role';sec.id='cs-role';
-sec.innerHTML='<p class="rl-k">My role</p><div class="rl-grid"><div><div class="rl-me"><img src="/cs/supply/floor-me.webp" alt="Me on the warehouse floor in Peenya" width="96" height="96"><h3>'+esc(m['My role']||'')+'</h3></div><p class="rl-sub">'+esc([m.Company,m.Product].filter(Boolean).join(' · '))+'</p><dl>'+rows+'</dl>'+(chips.length?'<div class="rl-chips">'+chips.map(function(c){return '<span>'+esc(c)+'</span>'}).join('')+'</div>':'')+'</div><div><p class="rl-h">What I owned</p><ol>'+items.map(function(t,i){return '<li><b>'+String(i+1).padStart(2,'0')+'</b><span>'+esc(t)+'</span></li>'}).join('')+'</ol></div></div>';
-f.parentNode.replaceChild(sec,f);dt.remove();
+var items=dt?[].map.call(dt.querySelectorAll('li'),function(x){return x.textContent}):[];
+var ctxEl=dt&&dt.querySelector(':scope > div > p'),ctx=ctxEl?ctxEl.textContent.replace(/^About the client\.\s*/,''):'';
+var skip={'My role':1,Company:1,Client:1,Product:1};
+var rows=Object.keys(m).filter(function(k){return !skip[k]&&m[k]}).map(function(k){return '<div><dt>'+esc(k)+'</dt><dd>'+esc(m[k])+'</dd></div>'}).join('');
+var sub=[m.Client,m.Company,m.Product].filter(Boolean).join(' · ');
+var me=window.__ckK==='supply'?'<img src="/cs/supply/floor-me.webp" alt="Me on the warehouse floor in Peenya" width="96" height="96">':'';
+var sec=document.createElement('section');sec.className='cv2-role'+(items.length?'':' rl-solo');sec.id='cs-role';
+sec.innerHTML='<p class="rl-k">My role</p><div class="rl-grid"><div><div class="rl-me">'+me+'<h3>'+esc(m['My role']||'')+'</h3></div><p class="rl-sub">'+esc(sub)+'</p>'+(ctx?'<p class="rl-ctx"><b>About the client.</b> '+esc(ctx)+'</p>':'')+'<dl>'+rows+'</dl>'+(chips.length?'<div class="rl-chips">'+chips.map(function(c){return '<span>'+esc(c)+'</span>'}).join('')+'</div>':'')+'</div>'+(items.length?'<div><p class="rl-h">What I owned</p><ol>'+items.map(function(t,i){return '<li><b>'+String(i+1).padStart(2,'0')+'</b><span>'+esc(t)+'</span></li>'}).join('')+'</ol></div>':'')+'</div>';
+f.parentNode.replaceChild(sec,f);if(dt)dt.remove();
 [].forEach.call(cs.querySelectorAll('.cv2-g>div'),function(g){var sp=g.querySelector('span');if(sp&&sp.textContent==='My ownership')g.remove()})}
 var cs=document.getElementById('csIn');if(cs)new MutationObserver(function(){build()}).observe(cs,{childList:true,subtree:true});})()</script>
 <style id="qPeekCss">#cs .lede.cs-ex{display:none!important}
@@ -5529,6 +5535,28 @@ var cs=document.getElementById('csIn');if(cs)new MutationObserver(function(){bui
 #cs .cs-pin.cs-vid-hero .cs-embed iframe,#cs .cs-pin.cs-vid-hero .cs-embed .cs-play{width:100%;height:100%;border:0;display:block}
 @media (max-width:900px){#cs .cs-pin.cs-vid-hero .cs-embed{height:auto;width:100%}}</style>
 <script id="heroVidJs">(function(){var K=['fitness','energy'];function run(){var cs=document.getElementById('csIn');if(!cs||K.indexOf(window.__ckK)<0)return;var c=cs.querySelector('.cs-pin'),d=cs.querySelector('.cs-demo');if(!c||!d||c.classList.contains('cs-vid-hero'))return;var f=d.querySelector('.cs-embed');if(!f)return;c.classList.add('cs-vid-hero');c.appendChild(f);d.remove();f.dataset.src+='&mute=1&playsinline=1';var pb=f.querySelector('.cs-play');setTimeout(function(){if(pb&&pb.isConnected)pb.click()},350)}
+var cs=document.getElementById('csIn');if(cs)new MutationObserver(run).observe(cs,{childList:true,subtree:true})})()</script>
+<style id="resultsCss">#cs .cs .cs-results{margin-top:72px;padding-top:30px}
+#cs .cs .cs-results .cs-bigh{margin:0 0 22px!important}
+#cs .cs .cs-results>.cs-sec{margin-top:40px!important;padding:0!important}
+#cs .cs .cs-results>.cs-bigh+.cs-sec{margin-top:0!important}
+#cs .cs-results>.cs-sec>h3{margin:0 0 8px!important}
+#cs .cs-results .pz-lead{margin:0 0 18px!important}
+#cs .cs-results .pz-cl{display:grid;gap:14px;grid-template-columns:repeat(3,minmax(0,1fr))}
+#cs .cs-results .pz-cl:has(>div:nth-child(4):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
+#cs .cs-results .pz-cl>div{padding:20px 24px!important}
+#cs .cs-results .pz-cl strong{display:block;margin:4px 0 6px}
+@media (max-width:760px){#cs .cs-results .pz-cl,#cs .cs-results .pz-cl:has(>div:nth-child(4):last-child){grid-template-columns:1fr}}</style>
+<style id="noStepCss">#cs .cs-step>.cs-num,#cs .cs-ph>.cs-num,#cs .cs-phase .cs-num,#cs .cs-deep summary .cs-num{display:none!important}#cs .cs-step{grid-template-columns:minmax(0,1fr)!important}</style>
+<script id="storyJs">(function(){var T={credit:{1:"It began with a puzzle: why retailers weren't applying",2:"Then we found the repayment flow was holding them back",3:"So we agreed how we would know it worked",4:"The answer: pay by invoice"},
+supply:{2:"First, where Purchase Entry sits in the warehouse",3:"Then I planned a visit to the warehouse floor",4:"Preparing questions for every role",5:"Spending days on the floor",6:"What the current flow gets wrong",7:"Putting it together: ten gaps",8:"Then the click data showed what to cut",9:"Reworking the flow, start to finish",10:"The result: one linear screen"},
+energy:{1:"We started by listening to drivers",2:"Then we gave it a clear visual design"},
+fitness:{1:"We sketched and iterated the challenge screen",2:"Then we made rewards worth sharing",3:"Finally, the visual design and store listings"},
+farm:{1:"First, what users struggled with and how we would measure success",2:"Then a workshop to align with stakeholders",3:"A visit to the demo garden",4:"Ideas on the table",5:"A wireframe prototype, reviewed with stakeholders",6:"A decision conflict, resolved",7:"Making membership and plant care easy to understand",8:"From wireframes to a living app",9:"Finally, we tested it with users"},
+dairy:{1:"It started with a workshop with the stakeholders",2:"Then into the villages, to see how Akshayakalpa is different",3:"Listening to customers through a survey",5:"Where needs and experience did not match",6:"How people actually buy",7:"Organising it: the information architecture",8:"Sketching on paper, then building behaviour-first",9:"Giving it a look, and fixing the address flow",10:"And on to phase 2: a multi-product cart"},
+iot:{1:"We began with the product manager",2:"Then I got to know the physical device",4:"Who is it for? Personas and user stories",5:"Ideas on the table",6:"Giving it a style and a face"},
+coach:{3:"First, agreeing what it must do with the product managers",4:"Then shaping it through reviews",5:"The final designs",6:"And a look at what is next, with AI prototypes",7:"Making it yours: create your own avatar"}};
+function run(){var cs=document.getElementById('csIn'),m=T[window.__ckK];if(!cs||!m)return;Object.keys(m).forEach(function(n){var h=cs.querySelector('#cs-step'+n+'>.cs-body>h4');if(h&&h.dataset.story!=='1'){h.textContent=m[n];h.dataset.story='1'}})}
 var cs=document.getElementById('csIn');if(cs)new MutationObserver(run).observe(cs,{childList:true,subtree:true})})()</script>
 <script id="eagerJs">(function(){var cs=document.getElementById("csIn");if(!cs)return;new MutationObserver(function(){var i=cs.querySelector("#cs-step8 img[loading=lazy]");if(i&&/data-analysis/.test(i.src))i.loading="eager"}).observe(cs,{childList:true,subtree:true})})()</script>
 <script id="flatJs">(function(){var P={credit:[0,[2,3,4,6,7,10,11,13,15],0],supply:[0,[1,2,3,4,5,6],'x',0],energy:[0],fitness:[[1,2,3,5],0],farm:[0],dairy:[0,0,[2,3,5,7,8,10,11],[6,7]],iot:[0,0,[1,2,3,5,7,8,9,11]]};
