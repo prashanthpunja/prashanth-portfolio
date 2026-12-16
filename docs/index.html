@@ -448,6 +448,7 @@ html body #s-hero .s-hero-bg,html body #s-hero .s-hero-bg *{background:none!impo
 #s-hero .s-eye{color:#14203F!important;border-color:rgba(20,32,63,.25)!important;background:rgba(20,32,63,.05)!important}
 .site .s-top:not(.solid) .s-brand,.site .s-top:not(.solid) .s-nav a,.site .s-top:not(.solid) .s-nav button:not(.btn){color:#14203F!important}
 </style>
+<style id="noCkCss">#ldCk{display:none!important}</style>
 </head><body>
 <meta charset="utf-8">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=3"><link rel="icon" type="image/png" sizes="64x64" href="/favicon-64.png?v=3"><link rel="icon" href="/favicon.ico?v=3" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3"><meta name="theme-color" content="#141A2E">
@@ -3583,8 +3584,8 @@ S['sc-window']=function(p){var L=$('#bkL');if(!L._t){L._t=1;L.style.backgroundIm
 S['sc-descent']=function(p){
  var dc=(.32+.68*sm((p-.02)/.1))*(1-sm((p-.17)/.06));$('#dsCl').style.opacity=(dc*.7).toFixed(3);$('#dsCl').style.transform='translateY('+((1-sm(p/.12))*22).toFixed(2)+'%) scale('+(1+p*1.2).toFixed(3)+')';$('#dsFog').style.opacity=(1-sm(p/.1)).toFixed(3);$('#dsEnd').style.opacity='0';
  var aa=clamp(p/.30,0,1),bb=p<.30?0:p<.50?.6*(p-.30)/.20:.6+.25*clamp((p-.50)/.18,0,1);drawLand(aa,bb);
- var cf=Math.min(1,Math.abs(p-.24)/.03,Math.abs(p-.48)/.03,Math.abs(p-.66)/.03);$('.dc-cap').style.opacity=cf.toFixed(3);
- var ck=$('#ldCk'),ckIn=sm((p-.21)/.05),ckOut=sm((p-.46)/.06);ck.style.opacity=(ckIn*(1-ckOut)).toFixed(3);ck.style.transform='scale('+((1.08-ckIn*.08)+ckOut*.45).toFixed(3)+')';
+ var cf=Math.min(1,Math.abs(p-.48)/.03,Math.abs(p-.66)/.03);$('.dc-cap').style.opacity=cf.toFixed(3);
+ var ck=$('#ldCk'),ckIn=sm((p-.21)/.05),ckOut=sm((p-.46)/.06);ck.style.opacity='0';ck.style.transform='scale('+((1.08-ckIn*.08)+ckOut*.45).toFixed(3)+')';
  var alt=Math.round(lerp(32000,0,sm(p/.58))/10)*10;if(ckIn>0&&ckOut<1){$('#ldRA').textContent=alt.toLocaleString('en-US');var pa=$('#ldPfdAlt');if(pa)pa.textContent=String(alt);$('#ldHor').setAttribute('transform','translate(0 '+(Math.sin(p*40)*3).toFixed(1)+')')}
  var gd=p>.32;if(ck._g!==gd){ck._g=gd;$('#ldGearT').textContent=gd?'GEAR DOWN':'GEAR UP';$('#ldGearT').setAttribute('fill',gd?'#5BE08E':'#9AA3B5');$$('#ldGear rect').forEach(function(r){r.setAttribute('fill',gd?'#5BE08E':'#3A3D46')});var gl=$('#ldGearLever');if(gl)gl.setAttribute('transform',gd?'':'translate(0 -70)')}
  var ns=$('#ldNose'),nIn=sm((p-.46)/.07),nOut=sm((p-.63)/.05);ns.style.opacity=(nIn*(1-nOut)).toFixed(3);ns.style.transform='translateY('+((1-nIn)*35).toFixed(1)+'%)';
@@ -3594,7 +3595,7 @@ S['sc-descent']=function(p){
   $('#ldPlane').setAttribute('transform','translate('+pt.x.toFixed(1)+' '+pt.y.toFixed(1)+') rotate('+ang.toFixed(1)+')');var asp=innerWidth/innerHeight,vis=Math.min(1600,1000*asp),pan=asp<1.55?clamp(pt.x-800,-(1600-vis)/2,(1600-vis)/2+60):0;tp.firstElementChild.setAttribute('viewBox',pan.toFixed(1)+' 0 1600 1000');
   $('#ldJB').style.transform='scaleY('+(.45+.55*sm((p-.93)/.05)).toFixed(3)+')'}
  var k=$('#dcK'),hh=$('#dcH');
- if(p<.24){k.textContent='Descent · Bengaluru';hh.innerHTML='Cabin crew, <em>prepare for landing</em>'}else if(p<.48){k.textContent='Final approach · Runway 27';hh.innerHTML='Gear down, <em>lights on</em>'}else if(p<.66){k.textContent='Touchdown · Runway 27';hh.innerHTML='Wheels <em>on the ground</em>'}else{k.textContent='Taxi to Gate 17';hh.innerHTML='Welcome to <em>Bengaluru</em>'}
+ if(p<.48){k.textContent='Descent · Bengaluru';hh.innerHTML='Cabin crew, <em>prepare for landing</em>'}else if(p<.66){k.textContent='Touchdown · Runway 27';hh.innerHTML='Wheels <em>on the ground</em>'}else{k.textContent='Taxi to Gate 17';hh.innerHTML='Welcome to <em>Bengaluru</em>'}
  var A1="Ladies and gentlemen, good evening from the flight deck. This is your captain, Prashanth, speaking. We have now begun our descent into Bengaluru, and we expect to be on the ground in about fifteen minutes. On behalf of the crew, thank you for flying through nearly ten years of my work with us. Cabin crew, please prepare the cabin for landing.";
  var ist=new Date(Date.now()+(330+new Date().getTimezoneOffset())*60000),hh2=ist.getHours(),mm=('0'+ist.getMinutes()).slice(-2),lt=((hh2%12)||12)+':'+mm+(hh2<12?' a.m':' p.m');
  var A2="Ladies and gentlemen, welcome to Bengaluru. The local time is "+lt+". For your safety, please remain seated with your seatbelt fastened until the seatbelt sign has been switched off. Please have your passport ready for immigration. It has been a pleasure having you on board. Let's build something great together.";
@@ -3614,7 +3615,7 @@ var ALT={'sc-board':function(){return[0,'Gate 17 · Leh']},'sc-pass':function(){
  'sc-takeoff':function(p){return p<.16?[0,'Pushback and taxi']:p<.66?[0,'Take-off roll · runway 25']:[lerp(400,12000,(p-.66)/.34),'Climbing out']},
  'sc-cockpit':function(p){return[lerp(12000,37000,sm(p)),'Climb · flight deck']},'sc-ife':function(){return[37000,'Cruise · seat 17A']},'sc-map':function(){return[37000,'Cruise · moving map']},
  'sc-mag':function(){return[37000,'Cruise · seat pocket']},'sc-pa':function(){return[37000,'Cruise · cabin']},'sc-window':function(p){return[lerp(37000,34000,p),p<.3||p>.85?(p>.95?'Lights dimmed for landing':'Window seat'):['Night · over the city','Dawn · over a green town','Day · over the mountains'][Math.max(0,spotCur)]]},
- 'sc-descent':function(p){return[lerp(32000,0,sm(p/.58)),p<.24?'Descent':p<.48?'Final approach':p<.66?'Touchdown':'Taxi · Gate 17']},'sc-arrive':function(){return[0,'Arrivals · Bengaluru']},'sc-bag':function(){return[0,'Baggage claim · belt 3']},'sc-exit':function(){return[0,'Exit · Bengaluru']}};
+ 'sc-descent':function(p){return[lerp(32000,0,sm(p/.58)),p<.48?'Descent':p<.66?'Touchdown':'Taxi · Gate 17']},'sc-arrive':function(){return[0,'Arrivals · Bengaluru']},'sc-bag':function(){return[0,'Baggage claim · belt 3']},'sc-exit':function(){return[0,'Exit · Bengaluru']}};
 var rail=$('#rail');scenes.forEach(function(sc){var b=document.createElement('button');b.type='button';b.dataset.label=sc.dataset.name;b.setAttribute('aria-label','Go to '+sc.dataset.name);b.addEventListener('click',function(){goScene(sc)});rail.appendChild(b);sc._b=b});
 function goScene(sc){var top=sc.getBoundingClientRect().top+scrollY,p=root.classList.contains('static')?0:(sc.id==='sc-ife'?.3:sc.id==='sc-immig'?.92:sc.id==='sc-arrive'?.78:sc.id==='sc-bag'?.8:.02);scrollTo({top:top+p*Math.max(0,sc.offsetHeight-VH),behavior:reduce?'auto':'smooth'})}
 $$('[data-go]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();var t=a.dataset.go;if(t==='0'){scrollTo({top:0,behavior:reduce?'auto':'smooth'});return}goScene($('#'+t))})});
