@@ -35,5 +35,5 @@ Standing rules from Prashanth. Follow them on every change.
 
 ## Header (static version)
 - Desktop header: at the top of the page show only the logo tile (its own rounded edge, no pill behind it). After the hero banner scrolls past, the pill appears with the name, and the logo drops its own edge inside it. One boundary at a time, never a tile inside a pill.
-- Nav pill holds Work, Contact and Résumé (About is not required in the static nav). The action pill holds only the single gold "Interactive portfolio" chip.
-- Never leave the name showing on the landing view, and never put Résumé in the action pill.
+- Nav pill holds Work and Contact only; Résumé is not in the nav (About is not required in the static nav). The action pill holds only the single gold "Interactive portfolio" chip.
+- Never leave the name showing on the landing view, and never put Résumé in the action pill or the nav.
