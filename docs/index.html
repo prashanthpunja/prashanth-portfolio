@@ -2810,7 +2810,7 @@ var CASES=window.__CASES=[
  process:['Wireframes for Challenges and My Stats, iterated with the client','Designed the Challenge score feature showing the top users of the week or month','A personalised leaderboard filtered by vicinity or all users','Store screens and social posts written with a UX writer'],
  solution:'A redesigned Challenges page with personal stats, a leaderboard and challenge wins people can share on social media.',
  impact:[['+40%','app downloads after release'],['3 weeks','live before the Stanford demo'],['2 months','total timeline']]},
-{title:'Garden maintenance, automated',client:'My Dream Garden · at Pepper Square',year:'',tags:['Urban farming','Service design','Field research'],metric:'90% of manual processes automated',kind:'portal',pal:['#F0F7EC','#3E8A4F','#D4A017','#1D2A16'],url:GS+'urban-farming',
+{title:'Garden maintenance, automated',client:'My Dream Garden · at Pepper Square',year:'',tags:['Service design'],metric:'90% of manual processes automated',kind:'portal',pal:['#F0F7EC','#3E8A4F','#D4A017','#1D2A16'],url:GS+'urban-farming',
  summary:'Moving a leading urban farming company’s garden maintenance from whiteboards and phone calls to an app.',role:'UX Designer',team:'1 UX designer, 1 PM',timeline:'6 months',platform:'Mobile app',
  problem:'Maintenance ran on whiteboards, paper files, Excel and phone bookings. Customers lacked plant-care knowledge and time, struggled to pick plants and find supplies, and had little access to professionals.',
  research:'Visited the demo garden and interviewed the R&D team, the head of garden maintenance and a customer, then tested the prototype with 50 users.',
@@ -3268,7 +3268,7 @@ var SKILLS=[
  {n:'Product & data',d:'Mixpanel, Clarity, Google Analytics, A/B tests',i:'flag',c:'var(--coral)'},
  {n:'Human-centred thinking',d:'Design thinking, Lean UX, cognitive psychology, heuristics',i:'eye',c:'var(--gold)'},
  {n:'Team leadership',d:'Led UX, UI, visual and research designers end to end',i:'people',c:'var(--teal)'},
- {n:'Visual craft',d:'Visual design, infographics, decks, photography',i:'pen',c:'var(--coral)'}
+ {n:'Visual craft',d:'Visual design, photography',i:'pen',c:'var(--coral)'}
 ];
 var TOOLS=['Pencil + paper','Figma','FigJam','Sketch','Adobe XD','Photoshop','Illustrator','Mixpanel','Microsoft Clarity','Google Analytics'];
 var INDUSTRIES=['Artificial intelligence (AI)','Healthcare & fitness','Fintech','IoT & automation','Automobile & energy','Urban farming','Electricals & electronics','Pharma','Food & dairy'];
@@ -4209,7 +4209,7 @@ function buildSite(){
   '<div class="s-pdone" id="pDone" hidden><b>Stamped and ready to send.</b><span>Choose how you’d like to send it. Nothing goes out until you do.</span><div><a class="btn sm solid" id="pOpen" href="'+MAILTO+'" target="_blank" rel="noopener">Send with email app</a><a class="btn sm" id="pGmail" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=prashanthpunjadesign@gmail.com" target="_blank" rel="noopener">Send with Gmail ↗</a><button class="btn sm" type="button" id="pCopy">Copy message</button><button class="btn sm" type="button" id="pNew">Write another</button></div><textarea id="pNote" class="s-sr" readonly tabindex="-1" aria-hidden="true"></textarea></div></div>'+
   '<aside class="s-det" aria-label="Contact details"><div class="s-dc"><a id="sMail" href="'+MAILTO+'" target="_blank" rel="noopener">prashanthpunjadesign@gmail.com</a><button class="btn sm" type="button" data-scopy="sMail">Copy</button></div><div class="s-dc"><a id="sPhone" href="tel:+918904381550">+91 89043 81550</a><button class="btn sm" type="button" data-scopy="sPhone">Copy</button></div><p class="s-loc">Jayanagar, Bengaluru · <span id="sTime">IST</span></p>'+
   '<ul class="s-soc">'+SOC.map(function(x){return '<li><a href="'+x[2]+'" target="_blank" rel="noopener"><b>'+x[0]+'</b><span>'+x[1]+' ↗</span></a></li>'}).join('')+'</ul></aside></div></div></section>';
- h+='</main><footer class="s-foot" id="sFoot"><div class="s-wrap s-foot-in"><p>Got a hard problem worth simplifying?<br><em>Let’s design it together.</em></p><div class="s-foot-l"><a class="btn sm solid" href="#s-contact" style="color:#1A1206">Let’s connect →</a><a class="btn sm" href="#s-hero">Back to top ↑</a><button class="btn sm s-flyb" type="button">'+PLANE+'<span>Interactive portfolio</span></button></div><small>© 2026 Prashanth Punja · prashanthpunjadesign@gmail.com</small></div></footer><nav class="s-float" aria-label="Sections"><a href="#s-work">Work</a><a href="#s-about">About</a><a href="#s-contact">Contact</a><a href="'+RESUME+'" target="_blank" rel="noopener">Résumé ↗</a><button class="s-flyb" type="button" title="Switch to the scroll-driven flight version">'+PLANE+'<span>Interactive portfolio</span></button></nav><button class="s-totop" id="sTop2" type="button" aria-label="Back to top">↑</button>';
+ h+='</main><footer class="s-foot" id="sFoot"><div class="s-wrap s-foot-in"><p>Got a hard problem worth simplifying?<br><em>Let’s design it together.</em></p><div class="s-foot-l"><a class="btn sm solid" href="#s-contact" style="color:#1A1206">Let’s connect →</a><a class="btn sm" href="#s-hero">Back to top ↑</a><button class="btn sm s-flyb" type="button">'+PLANE+'<span>Interactive portfolio</span></button></div><small>© 2026 Prashanth Punja · prashanthpunjadesign@gmail.com</small></div></footer><nav class="s-float" aria-label="Sections"><a href="#s-work">Work</a><a href="#s-contact">Contact</a><a href="'+RESUME+'" target="_blank" rel="noopener">Résumé ↗</a><button class="s-flyb" type="button" title="Switch to the scroll-driven flight version">'+PLANE+'<span>Interactive portfolio</span></button></nav><button class="s-totop" id="sTop2" type="button" aria-label="Back to top">↑</button>';
  siteEl.innerHTML=h;
  $$('.s-case canvas',siteEl).forEach(function(cv){drawMock(cv.getContext('2d'),960,600,CASES[+cv.closest('.s-case').dataset.case])});
  $$('.s-case',siteEl).forEach(function(b){b.addEventListener('click',function(){openCase(+b.dataset.case)})});
@@ -5724,8 +5724,8 @@ var k=0;setInterval(function(){k=(k+1)%W.length;els.forEach(function(el){el.clas
 #cs .cv2-logo .cs-eyebrow{display:none!important}
 </style>
 <style id="taleXCss">
-.s-xwrap{position:relative;height:280px;margin:8px 0 0;overflow:visible}
-.s-xs{position:absolute;left:-8%;top:50%;width:116%;height:40px;margin-top:-20px;background:#16213E;color:#FFFFFF;display:flex;align-items:center;overflow:hidden;white-space:nowrap;box-shadow:0 8px 18px rgba(22,33,62,.22);pointer-events:none;font:600 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase}
+.s-xwrap{position:relative;height:280px;margin:8px 0 0 calc(50% - 50vw);width:100vw;max-width:100vw;overflow:hidden}
+.s-xs{position:absolute;left:-10%;top:50%;width:120%;height:40px;margin-top:-20px;background:#16213E;color:#FFFFFF;display:flex;align-items:center;overflow:hidden;white-space:nowrap;box-shadow:0 8px 18px rgba(22,33,62,.22);pointer-events:none;font:600 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase}
 .s-xs.a{transform:rotate(-8deg)}
 .s-xs.b{transform:rotate(8deg)}
 .s-xr{display:inline-flex;align-items:center;gap:12px;padding-right:12px;flex:none}
