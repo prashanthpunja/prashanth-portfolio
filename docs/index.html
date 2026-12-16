@@ -4260,7 +4260,7 @@ function buildSite(){
 {t:'Mapping',e:'how it works',tags:['User flows','Information architecture','Wireframes'],bg:'#EAF8F0',c:'#1F8A55',ic:'<path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/>'},
 {t:'Building',e:'one system',tags:['Component libraries','Style guides','Brand'],bg:'#FDF0F5',c:'#B3245E',ic:'<rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/>'},
 {t:'Testing',e:'before it ships',tags:['Rapid prototyping','Usability testing','UAT'],bg:'#FFF6E0',c:'#9A6A00',ic:'<path d="M9 3h6M10 3v6l-5 9a2 2 0 002 3h10a2 2 0 002-3l-5-9V3"/>'},
-{t:'Measuring',e:'what changes',tags:['Product analytics','A/B tests','Mixpanel','Clarity','Google Analytics'],bg:'#E9F7FA',c:'#0E7490',ic:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'},
+{t:'Measuring',e:'what changes',tags:['Product analytics','A/B tests','Mixpanel','Clarity'],bg:'#E9F7FA',c:'#0E7490',ic:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'},
 {t:'Thinking',e:'like the user',tags:['Design thinking','Lean UX','Cognitive psychology','Heuristics','Team leadership'],bg:'#F3EFFD',c:'#6841C9',w:2,ic:'<path d="M12 3a7 7 0 00-4 12.7V18h8v-2.3A7 7 0 0012 3z"/><path d="M9 21h6"/>'}
 ];
  var sk=BENTO.map(function(k){return '<div class="s-bt'+(k.w===2?' w2':'')+'" style="--bg:'+k.bg+';--c:'+k.c+'"><span class="s-bi"><svg viewBox="0 0 24 24" aria-hidden="true">'+k.ic+'</svg></span><h3>'+esc(k.t)+' <em>'+esc(k.e)+'</em></h3><div class="s-tg">'+k.tags.map(function(t){return '<span>'+esc(t)+'</span>'}).join('')+'</div></div>'}).join('');
