@@ -5477,7 +5477,10 @@ new MutationObserver(function(){if(!csEl.hidden||csIn.firstChild)setTimeout(buil
 </style>
 
 <style id="protoLean">#cs .dm-side h4,#cs .dm-ctl,#cs .pzp-re,#cs .dm-rs2,#cs .dm-end{display:none!important}#cs .dm-side{padding-top:2px}#cs .dm-k{margin:0}</style>
-<style id="roleCss">#cs .fg-flat.fg-g-phones{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:18px 16px}@media (max-width:760px){#cs .fg-flat.fg-g-phones{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+<style id="roleCss">#cs #cs-step8 .fg-m{height:250px;overflow:hidden;position:relative;-webkit-mask-image:linear-gradient(#000 60%,transparent);mask-image:linear-gradient(#000 60%,transparent)}
+#cs #cs-step8 .fg-m img{width:135%!important;max-width:none!important;height:auto!important;margin-left:-31.8%;transform:translateY(-62px);display:block}
+#cs #cs-step8 .fg figcaption{margin-top:6px}
+#cs .fg-flat.fg-g-phones{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:18px 16px}@media (max-width:760px){#cs .fg-flat.fg-g-phones{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 
 #cs .cv2-g>div:last-child:nth-child(odd){grid-column:1/-1}
 #cs .cv2-role{margin:56px 0 0;padding:36px 0 0;border-top:1px solid #DFE6F2;min-height:0}
@@ -5519,6 +5522,7 @@ var cs=document.getElementById('csIn');if(cs)new MutationObserver(function(){bui
 #cs .sp-iss tbody tr:nth-child(n+4){filter:blur(2.5px);opacity:.7}
 #cs #cs-step6 .cs-body{padding-bottom:0}</style>
 <script id="qPeekJs">(function(){var cs=document.getElementById('csIn');if(!cs)return;new MutationObserver(function(){[].forEach.call(cs.querySelectorAll('.sp-q details:not([open])'),function(d){d.open=true})}).observe(cs,{childList:true,subtree:true})})()</script>
+<script id="eagerJs">(function(){var cs=document.getElementById("csIn");if(!cs)return;new MutationObserver(function(){var i=cs.querySelector("#cs-step8 img[loading=lazy]");if(i&&/data-analysis/.test(i.src))i.loading="eager"}).observe(cs,{childList:true,subtree:true})})()</script>
 <script id="flatJs">(function(){var P={credit:[0,[2,3,4,6,7,10,11,13,15],0],supply:[0,[1,2,3,4,5,6],'x',0],energy:[0],fitness:[[1,2,3,5],0],farm:[0],dairy:[0,0,[2,3,5,7,8,10,11],[6,7]],iot:[0,0,[1,2,3,5,7,8,9,11]]};
 function run(){var cs=document.getElementById('csIn');if(!cs)return;var p=P[window.__ckK];if(!p)return;var fcs=[].slice.call(cs.querySelectorAll('.fc'));if(!fcs.length)return;
 fcs.forEach(function(fc,i){var pk=p[i];if(pk==='x'){fc.remove();return}var t=/fc-phones/.test(fc.className)?'phones':/fc-web/.test(fc.className)?'web':'board';var figs=[].slice.call(fc.querySelectorAll('.fc-track>.fg'));if(pk)figs=figs.filter(function(f,k){return pk.indexOf(k+1)>=0});
