@@ -482,6 +482,7 @@ p{margin:0}
 .top nav a,.top nav button{font:500 13px var(--sans);padding:7px 12px;border-radius:999px;border:0;background:transparent;text-decoration:none;color:var(--ink);cursor:pointer;white-space:nowrap}
 .top nav a:hover,.top nav button:hover{background:rgba(255,255,255,.12)}
 .top nav .skip{background:rgba(244,184,96,.18);color:#FFE2B5}
+@media (min-width:900px){.top nav a{display:none}.top nav .skip{background:#3557C8;color:#FFFFFF}.top nav .skip:hover{background:#2A46A8}}
 @media (max-width:700px){.top nav a{display:none}}
 
 
@@ -2263,6 +2264,7 @@ html.static body{background:#070A12}
     <button class="skip" type="button" id="skipBtn" aria-pressed="false">Minimal portfolio</button>
   </nav>
 </header>
+<nav class="s-float" aria-label="Scenes"><a href="#" data-go="sc-ife">Work</a><a href="#" data-go="sc-bag">Résumé</a><a href="#" data-go="sc-immig">Contact</a></nav>
 
 <canvas id="sky" aria-hidden="true"></canvas>
 <main>
@@ -2386,7 +2388,6 @@ html.static body{background:#070A12}
    <p class="kicker">Principal UX Designer · 9+ years · Bengaluru</p>
    <h1><span class="s-hi">Hi, I’m</span>Prashanth <em>Punja</em></h1>
    <p id="heroTx" data-fly="I turn complex problems into simple, human-centred products." data-static="I turn complex problems into simple, human-centred products.">I turn complex problems into simple, human-centred products.</p>
-   <div class="row"><button class="btn solid" type="button" data-go="sc-ife">See the work</button><button class="btn" type="button" id="skipBtn2">Minimal portfolio</button></div>
    <dl class="hero-facts"><div><dt>~10 yrs</dt><dd>designing products</dd></div><div><dt>6</dt><dd>industries · health, fintech, IoT and more</dd></div><div><dt>B2B · B2C</dt><dd>enterprise and consumer products</dd></div><div><dt>Bengaluru</dt><dd>home base since 2011</dd></div></dl>
    <span class="cue"><i></i>Scroll to take off</span>
   </div>
@@ -3678,8 +3679,8 @@ var rT=null;var rw=innerWidth;addEventListener('resize',function(){clearTimeout(
 
 /* ---------- skip the flight ---------- */
 function staticRender(){S['sc-board'](0);S['sc-cockpit'](1);S['sc-mag'](.5);S['sc-window'](.4);S['sc-arrive'](1);S['sc-bag'](1);drawSky(.05,0,0);lastSky=''}
-function setStatic(on){try{localStorage.setItem('ppMode',on?'site':'flight')}catch(e){}try{var pth=on?'/':'/flight';if(location.pathname!==pth&&!/[?&](flight|site|static)/.test(location.search))history.replaceState(null,'',pth+location.hash)}catch(e){}root.classList.toggle('static',on);var ht=$('#heroTx');ht.textContent=on?ht.dataset.static:ht.dataset.fly;['#skipBtn','#skipBtn2'].forEach(function(s){$(s).textContent=on?'Take the flight':'Minimal portfolio';$(s).setAttribute('aria-pressed',String(on))});siteMode(on);sizeScenes();scrollTo({top:0});if(on)siteSpy();else{once={};update()}}
-$('#skipBtn').addEventListener('click',function(){setStatic(!root.classList.contains('static'))});$('#skipBtn2').addEventListener('click',function(){setStatic(!root.classList.contains('static'))});
+function setStatic(on){try{localStorage.setItem('ppMode',on?'site':'flight')}catch(e){}try{var pth=on?'/':'/flight';if(location.pathname!==pth&&!/[?&](flight|site|static)/.test(location.search))history.replaceState(null,'',pth+location.hash)}catch(e){}root.classList.toggle('static',on);var ht=$('#heroTx');ht.textContent=on?ht.dataset.static:ht.dataset.fly;['#skipBtn'].forEach(function(s){$(s).textContent=on?'Take the flight':'Minimal portfolio';$(s).setAttribute('aria-pressed',String(on))});siteMode(on);sizeScenes();scrollTo({top:0});if(on)siteSpy();else{once={};update()}}
+$('#skipBtn').addEventListener('click',function(){setStatic(!root.classList.contains('static'))});
 $('#flyAgain').addEventListener('click',function(){scrollTo({top:0,behavior:reduce||root.classList.contains('static')?'auto':'smooth'})});
 
 /* ---------- arrival card ---------- */
@@ -3959,7 +3960,7 @@ function brandCheck(){var r=heroH.getBoundingClientRect(),o=parseFloat(getComput
 var bcq=0;addEventListener('scroll',function(){if(!bcq){bcq=1;setTimeout(function(){bcq=0;brandCheck()},60)}},{passive:true});addEventListener('resize',brandCheck);
 /* ---------- boot ---------- */
 sizeCanvas();if(reduce)root.classList.add('static');sizeScenes();
-if(reduce){['#skipBtn','#skipBtn2'].forEach(function(s){$(s).textContent='Take the flight';$(s).setAttribute('aria-pressed','true')});staticRender()}else{update()}
+if(reduce){['#skipBtn'].forEach(function(s){$(s).textContent='Take the flight';$(s).setAttribute('aria-pressed','true')});staticRender()}else{update()}
 drawSky(.03,0,0);lastSky='';update();brandCheck();setTimeout(brandCheck,300);
 
 /* ---------- static site (skip the flight) ---------- */
