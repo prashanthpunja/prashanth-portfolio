@@ -3152,7 +3152,7 @@ function demoHTML(k){var D=DEMO[k],n=D.s.length;
  var steps='<ol class="dm-steps">'+D.s.map(function(x,i){return '<li><button type="button" data-go="'+i+'"'+(i?'':' aria-current="step"')+'><b>'+String(i+1).padStart(2,'0')+'</b><span>'+esc(x[1])+'</span></button></li>'}).join('')+'</ol>';
  return '<div class="dm dmw-'+D.ui+'" data-k="'+k+'" data-i="0"><div class="dm-stage">'+dev+'</div><div class="dm-side"><p class="dm-k"><i></i>Interactive demo</p><h4>'+esc(D.t)+'</h4>'+'<div class="dm-ctl"><button type="button" class="dm-pv" aria-label="Previous screen">←</button><span class="dm-ct">1 / '+n+'</span><button type="button" class="dm-nx" aria-label="Next screen">→</button><button type="button" class="dm-rs dm-rs2">Restart ↺</button></div></div></div>'}
 (function(){function show(dm,i){var pgs=dm.querySelectorAll('.dm-pg'),n=pgs.length,end=dm.querySelector('.dm-end');
-  if(i>=n){end.hidden=false;dm.classList.add('dm-done');return}end.hidden=true;dm.classList.remove('dm-done');i=Math.max(0,Math.min(n-1,i));dm.dataset.i=i;
+  if(i>=n)i=0;end.hidden=true;dm.classList.remove('dm-done');i=Math.max(0,Math.min(n-1,i));dm.dataset.i=i;
   pgs.forEach(function(p,k){p.classList.toggle('on',k===i);var im=p.querySelector('img');if(im.dataset.src&&Math.abs(k-i)<=1){im.src=im.dataset.src;im.removeAttribute('data-src')}});
   var pg=pgs[i];pg.scrollTop=0;dm.querySelectorAll('.dm-steps button').forEach(function(b,k){if(k===i)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});
   dm.querySelector('.dm-ct').textContent=(i+1)+' / '+n;dm.querySelector('.dm-pv').disabled=i===0;dm.querySelector('.dm-nx').disabled=i===n-1;
@@ -5476,4 +5476,5 @@ new MutationObserver(function(){if(!csEl.hidden||csIn.firstChild)setTimeout(buil
 @media (max-width:900px){#cs .pv-flow{padding-top:0}#cs .pv-nodes{grid-template-columns:1fr;gap:16px}#cs .pv-nodes::before,#cs .pv-nodes::after{display:none!important}#cs .pv-nodes li{display:grid;grid-template-columns:44px 1fr;column-gap:14px;text-align:left;align-items:start;padding:0}#cs .pv-nodes li>i{grid-row:1 / span 3;margin:0}#cs .pv-nodes li::after,#cs .pv-nodes li::before,#cs .pv-night,#cs .pv-loop{display:none!important}#cs .pv-issues>div,#cs .pv-uc>div{grid-template-columns:1fr 1fr}#cs .pv-lane ol{grid-template-columns:1fr;gap:12px}#cs .pv-lane.b li:nth-child(n){grid-column:auto}#cs .pv-lane li::after{display:none!important}#cs .pv-turn{display:none}#cs .pv-req,#cs .pv-final,#cs .pv-ship{grid-template-columns:1fr}#cs .pv-tried{grid-template-columns:1fr 1fr}}
 </style>
 
+<style id="protoLean">#cs .dm-side h4,#cs .dm-ctl,#cs .pzp-re,#cs .dm-rs2,#cs .dm-end{display:none!important}#cs .dm-side{padding-top:2px}#cs .dm-k{margin:0}</style>
 </body></html>
