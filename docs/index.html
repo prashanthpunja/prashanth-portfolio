@@ -3245,6 +3245,11 @@ DEMO.pzPoster={ui:'web',ar:'1460/914',t:'Refining a poster with the AI editor',s
 ['prezent/az-followup-16','The poster updated, ready to refine further']]};
 var DSEC={'Fingerprint prototype':'fpReal','Create your own avatar':'coachAv','Coaches and discovery':'coachDisc','Interact: talk it through with the coach':'coachInt','Practice: present your deck while the coach listens':'coachPr','Insights: what to fix, and when':'coachIns','Courses from the same coaches':'coachCo','Exploring the next version with AI prototypes':'coachX'};
 (CASES||[]).forEach(function(c){(((c.d||{}).sections)||[]).forEach(function(x){var dk=DSEC[x.h];if(dk&&DEMO[dk]){var old=dk==='fpReal'?'':x.html;x.figs=null;x.html=function(){return (typeof old==='function'?old():old||'')+demoHTML(dk)}}})});
+/* light / dark slider on the Measureware (iot) visual design section */
+(function(){var c=CASES.filter(function(x){return x.k==='iot'})[0];if(!c||!c.d||!c.d.sections)return;
+ c.d.sections.forEach(function(x){if(x.h!=='Visual design')return;var old=x.html;
+  x.html=function(){return '<div class="lds" style="--p:50%"><img src="/cs/iot/20.webp?v=1" alt="Measureware Control Tower dashboard in light mode" loading="lazy"><img class="dk" src="/cs/iot/21.webp?v=1" alt="Measureware Control Tower dashboard in dark mode" loading="lazy"><span class="tag t-l">Light</span><span class="tag t-d">Dark</span><span class="bar"></span><span class="knob" aria-hidden="true">&#8596;</span><input type="range" min="0" max="100" value="50" aria-label="Drag to compare light and dark mode"></div><p class="figs-note">Drag to compare light and dark mode</p>'+(typeof old==='function'?old():old||'')}})})();
+document.addEventListener('input',function(e){var r=e.target;if(r.matches&&r.matches('.lds input[type=range]')){r.parentNode.style.setProperty('--p',r.value+'%')}});
 var PHSUM={Discover:'Understand the problem, the users and the context',Define:'Decide who we design for and what to build',Design:'Shape the flows, the interface and the details',Validate:'Test it with real people and refine',Screens:'A selection of shipped B2B screens'};
 
 var CLIENTS=[['Prezent','AI presentation platform','Employer'],['PharmEasy','Online pharmacy & diagnostics','Employer'],['Pepper Square','UX design & tech studio','Employer'],['Texas Instruments','Dashboards & web UI'],['Adobe','Creative & document software'],['Akshayakalpa Organic','Organic dairy eCommerce app'],['Soliton','IoT & device UI'],['Retailio','B2B pharmacy app'],['Thyrocare','Diagnostics & lab tests'],['Sun Mobility','EV battery-swap app'],['Analog Devices','Semiconductors & sensors'],['National Fitness Campaign','Fitness Court app']];
@@ -3927,7 +3932,7 @@ function openCase(i){csIdx=i;var cs=CASES[i],d=cs.d;try{gaEv('case_open',{case_s
  h+='<div class="cs-pnw"><nav class="cs-pn" aria-label="More case studies"><div class="cs-pnc"><span class="cs-pnd">← Previous</span><button type="button" class="cs-pv" id="csPrev"><small>'+esc(pnE(pv))+'</small><b>'+esc(pnT(pv))+'</b></button></div><div class="cs-pnc nx"><span class="cs-pnd">Next →</span><button type="button" class="cs-nx" id="csNext"><small>'+esc(pnE(nx))+'</small><b>'+esc(pnT(nx))+'</b></button></div></nav></div>';
  h+='<aside class="cs-toc" aria-label="On this page">'+toc.map(function(t){return '<a href="#cs-'+t[0]+'" data-t="'+t[0]+'">'+esc(t[1])+'</a>'}).join('')+'</aside>';
  h+='<nav class="cs-bar" id="csNav" aria-label="Sections in this case study"><div><b class="cs-bar-t">'+esc(SOLVE[cs.k]?SOLVE[cs.k][0]:cs.title)+'</b><div class="cs-bar-c">'+toc.map(function(t){return '<a href="#cs-'+t[0]+'" data-t="'+t[0]+'">'+esc(t[1])+'</a>'}).join('')+'</div></div></nav><button type="button" class="cs-top" id="csTop" aria-label="Back to top">↑</button>';
- csIn.innerHTML=h;csCur=null;$$('.pzp',csIn).forEach(function(r){pzpGo(r,+r.dataset.f0,0)});$$('.cvp',csIn).forEach(function(r){capGo(r,'coaches')});csEl.classList.add('cs-lt');csEl.classList.toggle('cs-airy',cs.k==='coach');csEl.classList.toggle('blend',cs.k==='fitness');csIn.classList.toggle('hd2',!!HEAD2[cs.k]);csIn.classList.toggle('h2on',!!HERO2[cs.k]);['strip','stretch','full'].forEach(function(m){csIn.classList.toggle('hm-'+m,HERO2[cs.k]===m)});if(HERO2[cs.k])heroSplit(HERO2[cs.k]);
+ csIn.innerHTML=h;csCur=null;$$('.pzp',csIn).forEach(function(r){pzpGo(r,+r.dataset.f0,0)});$$('.cvp',csIn).forEach(function(r){capGo(r,'coaches')});csEl.classList.add('cs-lt');csEl.classList.toggle('cs-airy',cs.k==='coach');csEl.classList.toggle('cs-nocap',cs.k==='iot');csEl.classList.toggle('blend',cs.k==='fitness');csIn.classList.toggle('hd2',!!HEAD2[cs.k]);csIn.classList.toggle('h2on',!!HERO2[cs.k]);['strip','stretch','full'].forEach(function(m){csIn.classList.toggle('hm-'+m,HERO2[cs.k]===m)});if(HERO2[cs.k])heroSplit(HERO2[cs.k]);
  $('#csTop').addEventListener('click',function(){csEl.scrollTo({top:0,behavior:reduce?'auto':'smooth'})});
  if(!reduce)$$('.cs-step,.cs-ph-h,.cs-results,.cs-reflect,.cs-stepper,.cs-30,.cs-pn',csIn).forEach(function(el){el.classList.add('rv')});
  var words=(csIn.textContent||'').split(/\s+/).length;$('#csRt').textContent=Math.max(2,Math.round(words/220))+' min read';
@@ -5733,6 +5738,19 @@ var k=0;setInterval(function(){k=(k+1)%W.length;els.forEach(function(el){el.clas
 @keyframes sxR{from{transform:translateX(-100%)}to{transform:translateX(0)}}
 @media (prefers-reduced-motion:reduce){.s-xs .s-xr{animation:none}}
 @media (max-width:700px){.s-xwrap{height:240px}.s-xs{font-size:10px;height:34px;margin-top:-17px}}
+</style>
+<style id="nocapCss">#cs.cs-nocap .figs figcaption,#cs.cs-nocap .fg figcaption,#cs.cs-nocap .ph figcaption,#cs.cs-nocap .fg-g figcaption{display:none!important}</style>
+<style id="phoneBigCss">@media (min-width:761px){#cs .fg-g-phones.fg-grid.n2{grid-template-columns:repeat(2,minmax(0,280px))}#cs .fg-g-phones.fg-grid.n3{grid-template-columns:repeat(3,minmax(0,240px))}}</style>
+<style id="ldsCss">
+#cs .lds{position:relative;width:100%;max-width:960px;aspect-ratio:1280/698;border-radius:14px;overflow:hidden;border:1px solid #DCE3F0;background:#0B1F3A;margin:18px 0 6px;--p:50%}
+#cs .lds img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;user-select:none;-webkit-user-drag:none;max-width:none;border-radius:0}
+#cs .lds .dk{clip-path:inset(0 0 0 var(--p))}
+#cs .lds .bar{position:absolute;top:0;bottom:0;left:var(--p);width:2px;margin-left:-1px;background:#FFFFFF;box-shadow:0 0 0 1px rgba(22,33,62,.25);pointer-events:none}
+#cs .lds .knob{position:absolute;top:50%;left:var(--p);width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:#FFFFFF!important;color:#3557C8!important;box-shadow:0 6px 18px rgba(22,33,62,.25);display:grid;place-items:center;pointer-events:none;font:600 16px/1 var(--sans)}
+#cs .lds input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
+#cs .lds .tag{position:absolute;top:12px;padding:6px 10px;border-radius:99px;font:600 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;pointer-events:none}
+#cs .lds .t-l{left:12px;background:#FFFFFF!important;color:#16213E!important;border:1px solid #DCE3F0}
+#cs .lds .t-d{right:12px;background:#16213E!important;color:#FFFFFF!important}
 </style>
 <style id="qTeaseCss">
 .s-q .s-q-k{margin:0;font:600 17px/1.3 var(--sans);color:var(--ink);white-space:nowrap}
