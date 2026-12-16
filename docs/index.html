@@ -5477,4 +5477,35 @@ new MutationObserver(function(){if(!csEl.hidden||csIn.firstChild)setTimeout(buil
 </style>
 
 <style id="protoLean">#cs .dm-side h4,#cs .dm-ctl,#cs .pzp-re,#cs .dm-rs2,#cs .dm-end{display:none!important}#cs .dm-side{padding-top:2px}#cs .dm-k{margin:0}</style>
+<style id="roleCss">
+#cs .cv2-g>div:last-child:nth-child(odd){grid-column:1/-1}
+#cs .cv2-role{margin:56px 0 0;padding:36px 0 0;border-top:1px solid #DFE6F2;min-height:0}
+#cs .cv2-role .rl-k{font:600 11px/1 'JetBrains Mono',monospace;letter-spacing:.16em;text-transform:uppercase;color:#2F4FB5!important;margin:0 0 14px}
+#cs .cv2-role .rl-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px 56px;align-items:start}
+#cs .cv2-role h3{margin:0;font:400 clamp(34px,3.4vw,48px)/1.05 'Instrument Serif',serif;color:#16213E!important;letter-spacing:-.01em}
+#cs .cv2-role .rl-sub{margin:10px 0 22px;font:500 16px/1.4 Inter,sans-serif;color:#3D4966!important}
+#cs .cv2-role dl{margin:0;display:grid;gap:0}
+#cs .cv2-role dl>div{display:grid;grid-template-columns:96px 1fr;gap:12px;padding:12px 0;border-top:1px solid #E3E8F2}
+#cs .cv2-role dt{font:600 11px/1.6 'JetBrains Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:#5B6783!important}
+#cs .cv2-role dd{margin:0;font:500 15.5px/1.45 Inter,sans-serif;color:#16213E!important}
+#cs .cv2-role .rl-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;padding-top:16px;border-top:1px solid #E3E8F2}
+#cs .cv2-role .rl-chips span{background:#fff!important;color:#16213E!important;border:1px solid #D5DCEA;border-radius:999px;padding:6px 12px;font:500 13px/1.2 Inter,sans-serif}
+#cs .cv2-role .rl-h{font:600 11px/1 'JetBrains Mono',monospace;letter-spacing:.16em;text-transform:uppercase;color:#5B6783!important;margin:6px 0 14px}
+#cs .cv2-role ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr;gap:8px}
+#cs .cv2-role ol li{display:grid;grid-template-columns:30px 1fr;gap:10px;background:#fff!important;border:1px solid #E3E8F2;border-radius:14px;padding:11px 16px;font:400 15px/1.45 Inter,sans-serif;color:#16213E!important}
+#cs .cv2-role ol li b{font:600 12px/1.9 'JetBrains Mono',monospace;color:#2F4FB5!important}
+@media (max-width:900px){#cs .cv2-role .rl-grid{grid-template-columns:1fr}#cs .cv2-role ol{grid-template-columns:1fr}}
+</style>
+<script id="roleJs">(function(){var KEYS=['supply'];function esc(x){return String(x).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function build(){var cs=document.getElementById('csIn');if(!cs||cs.querySelector('.cv2-role'))return;if(KEYS.indexOf(window.__ckK)<0)return;
+var f=cs.querySelector('.cs-facts'),dt=[].filter.call(cs.querySelectorAll('details.cs-more-d'),function(x){return /^My full role/.test(x.textContent.trim())})[0];if(!f||!dt||!cs.querySelector('.cv2-min'))return;
+var m={};[].forEach.call(f.querySelectorAll('dl.cs-meta>div'),function(r){m[r.querySelector('dt').textContent]=r.querySelector('dd').textContent});
+var chips=[].map.call(f.querySelectorAll('.cs-chips span'),function(x){return x.textContent});
+var items=[].map.call(dt.querySelectorAll('li'),function(x){return x.textContent});
+var rows=['Team','Duration','Research'].filter(function(k){return m[k]}).map(function(k){return '<div><dt>'+esc(k)+'</dt><dd>'+esc(m[k])+'</dd></div>'}).join('');
+var sec=document.createElement('section');sec.className='cv2-role';sec.id='cs-role';
+sec.innerHTML='<p class="rl-k">My role</p><div class="rl-grid"><div><h3>'+esc(m['My role']||'')+'</h3><p class="rl-sub">'+esc([m.Company,m.Product].filter(Boolean).join(' · '))+'</p><dl>'+rows+'</dl>'+(chips.length?'<div class="rl-chips">'+chips.map(function(c){return '<span>'+esc(c)+'</span>'}).join('')+'</div>':'')+'</div><div><p class="rl-h">What I owned</p><ol>'+items.map(function(t,i){return '<li><b>'+String(i+1).padStart(2,'0')+'</b><span>'+esc(t)+'</span></li>'}).join('')+'</ol></div></div>';
+f.parentNode.replaceChild(sec,f);dt.remove();
+[].forEach.call(cs.querySelectorAll('.cv2-g>div'),function(g){var sp=g.querySelector('span');if(sp&&sp.textContent==='My ownership')g.remove()})}
+var cs=document.getElementById('csIn');if(cs)new MutationObserver(function(){build()}).observe(cs,{childList:true,subtree:true});})()</script>
 </body></html>
