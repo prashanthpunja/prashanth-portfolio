@@ -5390,10 +5390,10 @@ function build(){
  var bf=csIn.querySelector('.cs-bar-c a[data-t="tldr"]');if(bf)bf.textContent='In a minute';
  /* story sections for Astrid AI: group the rail, add kickers */
  if(k==='prezent'){
-  var GM={1:'Problem',2:'Process',3:'Process',4:'Process',5:'Process',6:'Iterations',7:'Solutions',8:'Solutions',9:'Solutions',10:'Solutions',11:'Solutions',12:'Solutions',13:'Solutions'},KL={3:'Requirements',4:'Benchmarking',5:'Design system'},groups=[],seen={};
+  var GM={1:'Problem',2:'Process',3:'Process',4:'Process',5:'Process',6:'Iterations',7:'Solutions',8:'Solutions',9:'Solutions',10:'Solutions',11:'Solutions',12:'Solutions',13:'Solutions'},KL={3:'Requirements',4:'Benchmarking',5:'Design system',7:'',8:'',9:'',10:'',11:'',12:'',13:''},groups=[],seen={};
   var add=function(id,label,target){if(!seen[id]){seen[id]=1;groups.push([id,label,target])}};
   if(csIn.querySelector('#cs-minute'))add('tldr','In a minute','#cs-minute');
-  [].forEach.call(csIn.querySelectorAll('section.cs-step'),function(sec){var n=+(sec.id||'').replace('cs-step','');var lb=GM[n];if(!lb)return;var gid='g-'+lb.toLowerCase();sec.setAttribute('data-toc',gid);var bd=sec.querySelector('.cs-body');if(bd&&!bd.querySelector('.cv2-kick')){var kk2=document.createElement('span');kk2.className='cv2-kick';kk2.textContent=KL[n]||lb;bd.insertBefore(kk2,bd.firstChild)}add(gid,lb,'#'+sec.id)});
+  [].forEach.call(csIn.querySelectorAll('section.cs-step'),function(sec){var n=+(sec.id||'').replace('cs-step','');var lb=GM[n];if(!lb)return;var gid='g-'+lb.toLowerCase();sec.setAttribute('data-toc',gid);var bd=sec.querySelector('.cs-body');var kl=(n in KL)?KL[n]:lb;if(bd&&kl&&!bd.querySelector('.cv2-kick')){var kk2=document.createElement('span');kk2.className='cv2-kick';kk2.textContent=kl;bd.insertBefore(kk2,bd.firstChild)}add(gid,lb,'#'+sec.id)});
   var rs=csIn.querySelector('#cs-results');if(rs){add('results','Outcome','#cs-results');var rh=rs.querySelector('.cs-bigh');if(rh)rh.textContent='Outcome'}
   var rf=csIn.querySelector('[data-toc="learn"]');if(rf)add('learn','Reflection','#cs-learn');
   var tc=csIn.querySelector('.cs-toc'),upb=tc&&tc.querySelector('.cv2-up');
