@@ -2895,18 +2895,25 @@ document.addEventListener('click',function(e){var t=e.target.closest&&e.target.c
  var clients=[['OncoHost','395 hrs','saved every year'],['Workday','$675K+','saved rebranding 23K slides'],['Cold Chain Technologies','70%','less presentation time']];
  var clientHTML='<p class="pz-lead">More results clients have shared, alongside Cisco and a Fortune 100 biotech above:</p><div class="pz-cl">'+clients.map(function(c){return '<div><small>'+c[0]+'</small><strong>'+c[1]+'</strong><span>'+c[2]+'</span></div>'}).join('')+'</div><p class="pz-src">Client results as published on prezent.ai/customers.</p>';
  var tools='<div class="pz-tools">'+fig('tool-audience.webp','Audience: tailor the deck to a person’s Fingerprint','Fig 5d.1')+fig('tool-layouts.webp','Layouts: recommended, data light or data heavy','Fig 5d.2')+fig('tool-advanced.webp','Advanced layouts (beta): two, three or four diagrams','Fig 5d.3')+fig('tool-template.webp','Template: switch to any approved brand template','Fig 5d.4')+'</div>';
- var overnightHTML='<div class="pz-flow pz-night"><p class="pz-fh">How the overnight model worked</p><ol>'+[['Evening · US','Client sends the brief','Files, notes and a deadline by email'],['Night · India','Brief is picked up','Account team assigns designers'],['Overnight','80+ designers build by hand','Slides styled to the client’s template'],['Early morning','Review and brand check','Fixes before hand-off'],['Morning · US','Deck delivered','Any change waits for the next night']].map(function(x){return '<li><small>'+x[0]+'</small><b>'+x[1]+'</b><span>'+x[2]+'</span></li>'}).join('')+'</ol></div>';
- var issuesHTML='<div class="pz-issues"><p>Current issues</p><div>'+[['A night per deck','Every deck, and every change, waited for the next overnight cycle.'],['High operating cost','Every deck needed designer hours, so costs grew with every client.'],['Hard to scale','More clients meant more designers, not more output per person.'],['One style for everyone','Decks matched the brand, not the CEO or scientist reading them.'],['Domain detail lost','Dense medical data was simplified in hand-offs between teams.']].map(function(x){return '<div><b>'+x[0]+'</b><span>'+x[1]+'</span></div>'}).join('')+'</div></div>';
- var reqHTML='<div class="pz-req"><table><thead><tr><th>User need</th><th>Requirement</th><th>Priority</th></tr></thead><tbody>'+[['Turn long files into a deck','Read PDFs, Word, Excel and slides together, keeping sources','Must'],['Stay on brand','Apply approved templates and brand rules automatically','Must'],['Fit the audience','Tailor each deck to the reader with Fingerprint','Must'],['Stay in control','Edit by chatting with Astrid or directly on the canvas','Must'],['Trust the output','Show sources, credits used and a clear review step','Must'],['Bring in work from anywhere','Add files, links, screenshots, workspace content and connected apps','Must'],['Change the look quickly','Swap layouts and templates from side panels','Should'],['Make more than decks','Posters, brochures, literature reviews, diagrams and flowcharts','Should'],['Reuse past work','Pull slides from the library and earlier decks','Should'],['Get expert polish','Send a deck to Prezent experts to elevate it','Could']].map(function(r){return '<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td><span class="pr-'+r[2].toLowerCase()+'">'+r[2]+'</span></td></tr>'}).join('')+'</tbody></table></div>';
- var useHTML='<div class="pz-uc">'+[['Medical science liaison','Build a KOL advisory deck from a new publication and approved claims'],['Commercial lead','Build a quarterly business review from data files and last quarter’s deck'],['Brand manager','Convert old decks to the new brand template in one go'],['Medical writer','Turn a paper into a poster or a literature review']].map(function(u){return '<div><small>'+u[0]+'</small><b>'+u[1]+'</b></div>'}).join('')+'</div>';
- var WF=['PM requirements to use cases and user flows','Benchmarking AI deck tools','Crafted the design system with AI','Iterated the loader in Claude and Figma Make','Fine-tuned designs in Figma, with Figma MCP','Handed over the Claude prototype to developers','Tested with QA before release'];
- var flowHTML='<ol class="pz-wf">'+WF.map(function(t,i){return '<li><a href="#cs-step'+(i+3)+'"><b>'+String(i+1).padStart(2,'0')+'</b><span>'+t+'</span></a></li>'}).join('')+'</ol>';
+ var I={mail:'<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>',users:'<svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6"/><circle cx="17" cy="9" r="2.4"/><path d="M16 14.2c3 .2 5 2.2 5 5.3"/></svg>',moon:'<svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg>',eye:'<svg viewBox="0 0 24 24"><path d="M2 12s3.7-7 10-7 10 7 10 7-3.7 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>',send:'<svg viewBox="0 0 24 24"><path d="M4 12l16-8-6 16-3-7z"/></svg>',list:'<svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6h.01M4 12h.01M4 18h.01"/></svg>',scale:'<svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>',grid:'<svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>',spark:'<svg viewBox="0 0 24 24"><path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/></svg>',pen:'<svg viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16z"/></svg>',code:'<svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg>',check:'<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'};
+ var pvN=[['Evening · US','Client sends the brief','Files, notes and a deadline by email',I.mail],['Night · India','Brief is picked up','Account team assigns designers',I.users],['Overnight','80+ designers build by hand','Slides styled to the client’s template',I.moon],['Early morning','Review and brand check','Fixes before hand-off',I.eye],['Morning · US','Deck delivered','Any change waits for the next night',I.send]];
+ var overnightHTML='<div class="pv pv-flow"><div class="pv-night" aria-hidden="true"><span>Built overnight</span></div><ol class="pv-nodes">'+pvN.map(function(x){return '<li><i>'+x[3]+'</i><small>'+x[0]+'</small><b>'+x[1]+'</b><span>'+x[2]+'</span></li>'}).join('')+'</ol><div class="pv-loop" aria-hidden="true"><span>Need a change? Back to the start, and another night</span></div></div>';
+ var issuesHTML='<div class="pv pv-issues"><p>Why it had to change</p><div>'+[['A night per deck','Every deck, and every change, waited for the next cycle.',I.moon],['High cost','Every deck needed designer hours, so costs grew with every client.',I.scale],['Hard to scale','More clients meant more designers, not more output per person.',I.users],['One style for all','Decks matched the brand, not the CEO or scientist reading them.',I.grid],['Domain detail lost','Dense medical data was simplified in hand-offs between teams.',I.list]].map(function(x){return '<div><i>'+x[2]+'</i><b>'+x[0]+'</b><span>'+x[1]+'</span></div>'}).join('')+'</div></div>';
+ var pvA=[['Requirements','Needs, priorities and real use cases',I.list,'#cs-step3'],['Benchmarking','What other AI deck tools do',I.scale,'#cs-step4'],['Design system','Generated with AI, tokens in Figma',I.grid,'#cs-step5'],['Loader and prototypes','Explored in Claude and Figma Make',I.spark,'#cs-step6']];
+ var pvB=[['Figma polish','Only what was agreed, with Figma MCP',I.pen,'#cs-step7'],['Developer handover','The Claude prototype, with the Figma files',I.code,'#cs-step13'],['QA and release','Checked against the prototype',I.check,'#cs-step13']];
+ var pvLane=function(a){return a.map(function(x){return '<li><a href="'+x[3]+'"><i>'+x[2]+'</i><b>'+x[0]+'</b><span>'+x[1]+'</span></a></li>'}).join('')};
+ var flowHTML='<div class="pv pv-proc"><div class="pv-lane"><p>Explore fast, in AI tools</p><ol>'+pvLane(pvA)+'</ol></div><div class="pv-turn" aria-hidden="true"><span>Agreed with stakeholders</span></div><div class="pv-lane b"><p>Polish and ship</p><ol>'+pvLane(pvB)+'</ol></div></div>';
+ var needs=[['Must have',[['Turn long files into a deck','Read PDFs, Word, Excel and slides together, keeping sources'],['Stay on brand','Apply approved templates and brand rules automatically'],['Fit the audience','Tailor each deck to the reader with Fingerprint'],['Stay in control','Edit by chatting with Astrid or directly on the canvas'],['Trust the output','Show sources, credits used and a clear review step'],['Bring in work from anywhere','Files, links, screenshots, workspace content and apps']]],['Should have',[['Change the look quickly','Swap layouts and templates from side panels'],['Make more than decks','Posters, brochures, literature reviews, diagrams'],['Reuse past work','Pull slides from the library and earlier decks']]],['Could have',[['Get expert polish','Send a deck to Prezent experts to elevate it']]]];
+ var nl=function(g){return '<div class="pv-nc"><p>'+g[0]+' <em>'+g[1].length+'</em></p><ul>'+g[1].map(function(r){return '<li><b>'+r[0]+'</b><span>'+r[1]+'</span></li>'}).join('')+'</ul></div>'};
+ var reqHTML='<div class="pv pv-req">'+nl(needs[0])+'<div class="pv-nr">'+nl(needs[1])+nl(needs[2])+'</div></div>'+'<div class="pv pv-uc"><p>Four people we designed for</p><div>'+[['Medical science liaison','Builds a KOL advisory deck from a new publication and approved claims'],['Commercial lead','Builds a quarterly review from data files and last quarter’s deck'],['Brand manager','Converts old decks to the new brand template in one go'],['Medical writer','Turns a paper into a poster or a literature review']].map(function(u){return '<div><small>'+u[0]+'</small><span>'+u[1]+'</span></div>'}).join('')+'</div></div>';
  var iterHTML=function(){
-  var its=[['01','Current step expanded','The active stage stays open while every other stage stays collapsed'],['02','Current step only','Shows detail only for the current stage; everything else is hidden'],['03','Forward focus','Completed stages step away, so attention stays on the current and upcoming work'],['04','Compact disclosure','Finished work rolls into one summary while the live activity stays visible'],['Final','Applied in the product','Compact disclosure inside the real Building your presentation screen']];
-  return '<div class="pz-iv"><div class="pz-ivt pz-ivt5" role="tablist">'+its.map(function(x,k){return '<button type="button" role="tab" data-iv="'+k+'" aria-selected="'+(k===4)+'"'+(k===4?' class="on"':'')+'><b>'+(k<4?'Option '+x[0]:x[0])+'</b><span>'+x[1]+'</span>'+(k===4?'<i>Selected</i>':'')+'</button>'}).join('')+'</div>'+
-  '<div class="pz-ivp">'+its.map(function(x,k){return '<div class="pz-ivs pz-ld'+(k===4?' pz-ld-f':'')+'"'+(k===4?'':' hidden')+'><img src="/cs/prezent/ld-'+k+'.webp" alt="'+esc((k<4?'Loader option '+x[0]+': ':'Final loader: ')+x[1])+'" loading="lazy"><p>'+esc(x[2])+'</p></div>'}).join('')+'</div>'+
-  '<div class="pz-why"><p>Why we chose option 04</p><ul><li>Generation takes a few minutes, so people need to see live progress without reading a wall of steps</li><li>Finished stages collapse into one line, which keeps the panel short as the deck grows</li><li>The current stage stays open with the exact slide being worked on, so the wait feels active</li><li>Upcoming stages stay visible, so people know what is left and roughly how long</li><li>It fit the existing card and accordion components, so it shipped without new patterns</li></ul></div></div>'};
- document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-iv]');if(!b)return;var r=b.closest('.pz-iv'),k=+b.dataset.iv;r.querySelectorAll('[data-iv]').forEach(function(x,n){x.classList.toggle('on',n===k);x.setAttribute('aria-selected',n===k)});r.querySelectorAll('.pz-ivs').forEach(function(s,n){s.hidden=n!==k})});
+  var its=[['Option 01','Current step expanded'],['Option 02','Current step only'],['Option 03','Forward focus'],['Option 04','Compact disclosure']];
+  var th=function(k){var x=its[k];return '<figure class="fg fg-panel pv-opt'+(k===3?' pick':'')+'" data-fv data-t="board" tabindex="0"><div class="fg-m"><img src="/cs/prezent/ld-'+k+'.webp" alt="Loader '+x[0].toLowerCase()+': '+x[1]+'" loading="lazy">'+(k===3?'<span class="pv-chosen">Chosen</span>':'')+'</div><figcaption><b>'+x[0]+'</b>'+x[1]+'</figcaption></figure>'};
+  return '<div class="pv pv-it"><p class="pv-k">Four options explored with stakeholders</p><div class="pv-tried">'+its.map(function(_,k){return th(k)}).join('')+'</div><div class="pv-arrow" aria-hidden="true"><span>Option 04 went into the real screen</span></div>'+
+  '<div class="pv-final"><figure class="fg fg-panel pv-fin" data-fv data-t="board" tabindex="0"><div class="fg-m"><img src="/cs/prezent/ld-4.webp" alt="Final loader: compact disclosure inside the Building your presentation screen" loading="lazy"><span class="pv-badge">Final</span></div></figure>'+
+  '<div class="pv-why"><p>Why option 04</p><ul><li>Generation takes a few minutes, so people see live progress without a wall of steps</li><li>Finished stages collapse into one line, so the panel stays short as the deck grows</li><li>The current stage stays open, and upcoming ones stay visible, so the wait feels active</li><li>It used existing card and accordion components, so it shipped without new patterns</li></ul></div></div></div>'};
+ var shipHTML='<div class="pv pv-ship">'+[['Handed over','Developers received the working Claude prototype next to the Figma files, so interactions, states and edge cases were clear from day one and fewer questions came back.',I.code],['Tested before release','Every release went through QA, who checked the build against the prototype, and key flows were reviewed with stakeholders before launch.',I.check]].map(function(x){return '<div><i>'+x[2]+'</i><b>'+x[0]+'</b><p>'+x[1]+'</p></div>'}).join('')+'</div>';
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-iv]');if(!b)return;var r=b.closest('.pz-iv'),k=+b.dataset.iv;r.querySelectorAll('[data-iv]').forEach(function(x,n){x.classList.toggle('on',n===k);x.setAttribute('aria-selected',n===k)});r.querySelectorAll('.pz-ivs').forEach(function(s,n){s.hidden=n!==k})});
  var d={quote:{text:'Exceptional design expertise. Strong product thinking. Fabulous team player. Prashanth was instrumental in revamping the user experience of Prezent Vivo, transforming complex workflows into intuitive and seamless experiences. His ability to understand product requirements, challenge existing design paradigms, and translate them into impactful design solutions was truly impressive. His strong ownership, collaborative mindset, and attention to detail made him an invaluable member of the team.',who:'Sachin Kamath',title:'Director of Product Management, Prezent · managed Prashanth directly'},lede:'Prezent built decks overnight with 80+ designers. I led the design of Astrid AI, which turns long, domain-heavy files into on-brand, audience-aware decks in minutes.',
   glance:[['Company','Prezent.ai'],['My role','Principal UX Designer'],['Team','6 designers and editors, 2 PMs'],['Duration','8 months'],['Tools','Figma, FigJam, Claude Code'],['Audience','Life sciences enterprises']],
   skills:['Prompt-to-deck UX','AI workflow design','Human-in-the-loop editing','Audience personalisation'],
@@ -2919,21 +2926,19 @@ document.addEventListener('click',function(e){var t=e.target.closest&&e.target.c
   audience:'B2B enterprise teams in life sciences and medical affairs.',
   role:['Led a 6-person design team of product designers, graphic designers and video editors, working with 2 PMs over 8 months','Ran benchmarking of AI deck tools and defined where Prezent had to be different','Built the design system with AI, created tokens and used them in Figma','Validated ideas with stakeholders through Claude and Figma Make prototypes before polishing in Figma','Designed the AI Builder, the editor, Fingerprint personalisation and the smart tools','Tested releases with the QA team'],
   sections:[
-   {h:'Problem statement',p:'Prezent delivered decks as a design service, with a team in India building every deck by hand overnight for clients in the US. It worked, but it could not keep up with clients who now expected AI tools to give them a deck in minutes, shaped for the people they were presenting to.',html:function(){return overnightHTML+issuesHTML}},
-   {h:'Our process: an AI-first design workflow',p:'This is the process we followed. To move fast with stakeholders, we iterated in AI tools first and saved Figma polish for what was agreed. Each step below opens up in detail.',html:flowHTML},
-   {h:'Requirement gathering and finalisation with the product manager',p:'I worked with the product manager to gather the requirements for the first release, then finalised them by user need and priority before any design started.',html:reqHTML},
-   {h:'Use cases and user flows',p:'We then created the use cases and user flows in FigJam, covering each user type from the first prompt to an approved deck, such as a medical science liaison building an advisory deck from a new paper, or a commercial lead building a quarterly review from data files.'},
-   {h:'Benchmarking AI deck tools',p:'We benchmarked three AI deck tools, Beautiful.ai, Gamma and Decktopus, to see what people now expect from prompt-to-deck and where enterprise life-sciences teams were left out.',html:benchHTML},
-   {h:'Crafted the design system with AI',p:'We generated the design system with AI, turned it into tokens and brought those tokens into Figma, so every later screen used the same colours, type and components.',html:dsHTML},
-   {h:'Iterated the generation loader in Claude and Figma Make',p:'Generating a deck takes a few minutes, so the loader had to show real progress without overwhelming people. I explored four options in Claude and Figma Make, reviewed them with stakeholders, and applied the chosen one to the final screen.',html:iterHTML},
-   {h:'Fingerprint prototype',p:'Fingerprint captures how each stakeholder likes to receive information: visual preference, story choice and data style. Astrid uses it to shape the deck for the person it is meant for, from a CEO to an engineering lead.',html:function(){return pzpHTML(4)}},
-   {h:'Pre-gen prototype and loader',p:'One prompt box for presentations and posters. People add files, links, screenshots, workspace content or connected apps, and tag people, templates and audiences right inside the prompt. A loader then shows Astrid’s progress while the deck is built.',html:function(){return demoHTML('pzPre')}},
-   {h:'Post-gen: Astrid AI',p:'The deck opens with pages on the left, the canvas in the middle and Astrid AI on the right, so people can refine any slide by describing the change, then download or ask an expert to elevate it.',html:function(){return demoHTML('pzAstrid')}},
-   {h:'Post-gen: smart tools',p:'A toolbar above the canvas opens side panels for quick control without leaving the slide: visuals, layouts, templates, nodes, speaker notes, audience, sources and charts.',html:function(){return demoHTML('pzSmart')}},
-   {h:'Post-gen: editing on the slide',p:'Select any text and the formatting tools appear right on the slide. The AI button opens Refine this section, to make it more engaging, condense, expand or rephrase it without leaving the canvas.',html:function(){return demoHTML('pzEdit')}},
-   {h:'Other formats',p:'The same builder creates more than decks: posters, literature reviews, brochures, diagrams and flowcharts, with quick starts like Synthesize deck, Redesign slides and Convert template.',html:function(){return pzpHTML(3)}},
-   {h:'Handed over the Claude prototype to front-end developers',p:'Developers received a working Claude prototype alongside the Figma files, so interactions, states and edge cases were clear from day one and fewer questions came back.'},
-   {h:'Tested the design with QA before release',p:'Every release went through the QA team, who checked the build against the prototype, and key flows were reviewed with stakeholders before launch.'}],
+   {h:'It started with a night-long wait',p:'Prezent delivered every deck as a service: a team in India built it by hand overnight for clients in the US. It worked, until clients began to expect an AI tool that hands them a deck in minutes, shaped for the person presenting it.',html:function(){return overnightHTML+issuesHTML}},
+   {h:'So we flipped the process',p:'To keep up with AI, we designed in AI first. We explored in Claude and Figma Make, agreed on working prototypes with stakeholders, and spent Figma time only on what was agreed.',html:flowHTML},
+   {h:'First, agree what the product must do',p:'With the product manager, I turned the first release into prioritised needs, then into use cases and flows in FigJam for each kind of user, long before any screen existed.',html:reqHTML},
+   {h:'Then, see what people already expect',p:'We compared Beautiful.ai, Gamma and Decktopus to learn what prompt-to-deck now means, and where enterprise life-sciences teams were left out.',html:benchHTML},
+   {h:'Next, a design system made with AI',p:'To keep every later screen consistent, we generated the design system with AI and brought its tokens into Figma, so colour, type and components were shared from the start.',html:dsHTML},
+   {h:'Then we tried four ways to show progress',p:'A deck takes a few minutes to generate, so the loader had to feel alive without overwhelming people. I explored four options in Claude and Figma Make, reviewed them with stakeholders, and shipped the fourth.',html:iterHTML},
+   {h:'Making every deck fit its reader',p:'Fingerprint captures how each stakeholder likes to receive information: visual preference, story choice and data style. Astrid uses it to shape the deck for the person it is meant for, from a CEO to an engineering lead.',html:function(){return pzpHTML(4)}},
+   {h:'From one prompt to a first draft',p:'One prompt box for presentations and posters. People add files, links, screenshots or connected apps, tag people, templates and audiences right in the prompt, and watch Astrid’s progress while the deck is built.',html:function(){return demoHTML('pzPre')}},
+   {h:'Refining it by talking to Astrid',p:'The deck opens with pages on the left, the canvas in the middle and Astrid on the right, so people can change any slide by describing the change, then download it or ask an expert to elevate it.',html:function(){return demoHTML('pzAstrid')}},
+   {h:'And fine control when you want it',p:'A toolbar above the canvas opens side panels for quick control without leaving the slide: visuals, layouts, templates, nodes, speaker notes, audience, sources and charts.',html:function(){return demoHTML('pzSmart')}},
+   {h:'Editing right on the slide',p:'Select any text and the formatting tools appear on the slide. The AI button opens Refine this section, to make it more engaging, condense, expand or rephrase it without leaving the canvas.',html:function(){return demoHTML('pzEdit')}},
+   {h:'Beyond decks',p:'The same builder creates posters, literature reviews, brochures, diagrams and flowcharts, with quick starts like Synthesize deck, Redesign slides and Convert template.',html:function(){return pzpHTML(3)}},
+   {h:'Handing over and shipping it',p:'Then it was time to build. The prototype went to developers, and QA tested each release before it reached customers.',html:shipHTML}],
     proto:1,noLede:1,noCtx:1,noDec:1,
   clientHtmlOff:'<p>Prezent.ai is an AI presentation platform for enterprise teams, mostly in life sciences. Its users in medical affairs, commercial and R&amp;D present complex, regulated data to very different audiences every week, and need every deck on brand and accurate.</p>',
   keys:[['AI Builder home',B+'home.webp'],['The editor with Astrid AI',B+'editor.webp']],
@@ -2942,7 +2947,7 @@ document.addEventListener('click',function(e){var t=e.target.closest&&e.target.c
   learnings:['Prototyping in AI tools gets stakeholder alignment faster than static screens','Designing for trust: clear sources, credits and human review matter as much as speed','Personalising for the reader changes how people judge a deck'],
   next:['More formats beyond slides and posters, such as videos and interactive apps','Fingerprints for whole groups, such as a leadership team or review committee','Source links on every generated claim, ready for medical and legal review','Reusable agents for recurring decks like QBRs and monthly updates','Insight into how each deck lands with its audience']};
  CASES.unshift({title:'AI presentation platform',client:'Prezent.ai',year:'2025–26',tags:['AI','B2B SaaS','Life sciences'],metric:'Used by 45 of the top 50 biopharma companies',kind:'dashboard',pal:['#EEF3FB','#1E6FD9','#F4B860','#0B1F3A'],imgs:[B+'editor.webp',B+'home.webp',B+'prompt.webp'],url:null,k:'prezent',d:d,summary:d.lede});
- PHASES.prezent={flat:1,phases:[['Steps',[{i:[0],lab:'',s:'Problem'},{i:[1],lab:'',s:'Process'},{i:[2,3],t:'From PM requirements to use cases and user flows',lab:'01',s:'Requirements'},{i:[4],lab:'02',s:'Benchmarking'},{i:[5],lab:'03',s:'Design system'},{i:[6],lab:'04',s:'Iterations'},{i:[7,8,9,10,11],t:'Fine-tuned designs in Figma, with Figma MCP',lab:'05',s:'Final designs'},{i:[12],lab:'06',s:'Handover'},{i:[13],lab:'07',s:'QA testing'}]]]};
+ PHASES.prezent={flat:1,phases:[['Steps',[{i:[0],lab:'',s:'Problem'},{i:[1],lab:'',s:'Process'},{i:[2],lab:'',s:'Requirements'},{i:[3],lab:'',s:'Benchmarking'},{i:[4],lab:'',s:'Design system'},{i:[5],lab:'',s:'Iterations'},{i:[6],lab:'',s:'Fingerprint'},{i:[7],lab:'',s:'Pre-gen'},{i:[8],lab:'',s:'Astrid AI'},{i:[9],lab:'',s:'Smart tools'},{i:[10],lab:'',s:'Editing'},{i:[11],lab:'',s:'Formats'},{i:[12],lab:'',s:'Shipping'}]]]};
 })();
 /* ---------- Coaching Avatars clickable prototype ---------- */
 var CAP={coaches:{img:'coaches',tip:'Pick a coach. Try Rajat’s AI avatar',hs:[[58.6,67.7,'Try AI Avatar','mode']]},
@@ -5254,18 +5259,18 @@ el.addEventListener('click',end);addEventListener('keydown',end,{once:true});add
 /* old duplicates replaced by the one-minute card */
 #cs .cs-over>.impact.hl,#cs .cs-30 .cs-tldr{display:none!important}
 /* rail: dots instead of lines, Back + top */
-#cs .cs-toc a{border-left:0!important;position:relative;padding:7px 4px 7px 22px!important;color:#5E6B87;line-height:1.3}
-#cs .cs-toc a::before{content:"";position:absolute;left:4px;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:#C3CDE2}
-#cs .cs-toc a.on{color:#16213E!important;font-weight:600}#cs .cs-toc a.on::before{background:#3557C8;transform:scale(1.35)}
+#cs .cs-toc a{border-left:0!important;position:relative;padding:9px 0!important;color:#66718A!important;font:400 15px/1.35 var(--sans)!important;letter-spacing:0}
+#cs .cs-toc a::before{content:none!important}
+#cs .cs-toc a.on{color:#0F172A!important;font-weight:600!important}#cs .cs-toc a.on::before{content:""!important;position:absolute;left:-20px;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:#3557C8}
 #cs .cs.hm-full .cs-split2>.cs-toc{gap:0}
-#cs .cs.hm-full .cs-split2>.cs-toc a{position:relative;border-left:0!important;padding:7px 4px 7px 22px;font-weight:500;color:#5E6B87;line-height:1.3}
-#cs .cs.hm-full .cs-split2>.cs-toc a::before{content:"";position:absolute;left:4px;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:#C3CDE2;transition:transform .2s,background .2s}
-#cs .cs.hm-full .cs-split2>.cs-toc a:hover{color:#16213E}
-#cs .cs.hm-full .cs-split2>.cs-toc a.on{color:#16213E;font-weight:600}
-#cs .cs.hm-full .cs-split2>.cs-toc a.on::before{background:#3557C8;transform:scale(1.35)}
-#cs .cs-toc .cv2-up{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;margin:0;padding:8px 14px;border-radius:999px;border:1px solid #DCE3F0;background:#FFFFFF;color:#16213E;font:600 13px var(--sans);cursor:pointer;transition:border-color .2s,color .2s}
-#cs .cs-toc .cv2-up{margin-top:18px}
-#cs .cs-toc .cv2-up:hover{border-color:#3557C8;color:#3557C8}
+#cs .cs.hm-full .cs-split2>.cs-toc a{position:relative;border-left:0!important;padding:9px 0!important;font:400 15px/1.35 var(--sans)!important;color:#66718A!important}
+#cs .cs.hm-full .cs-split2>.cs-toc a::before{content:none!important}
+#cs .cs.hm-full .cs-split2>.cs-toc a:hover{color:#16213E!important}
+#cs .cs.hm-full .cs-split2>.cs-toc a.on{color:#0F172A!important;font-weight:600!important}
+#cs .cs.hm-full .cs-split2>.cs-toc a.on::before{content:""!important;position:absolute;left:-20px;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:#3557C8}
+#cs .cs-toc .cv2-up{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;margin:0;padding:9px 0;border:0;background:none;color:#16213E;font:500 15px var(--sans);cursor:pointer;transition:color .2s}
+#cs .cs-toc .cv2-up{margin-top:34px}
+#cs .cs-toc .cv2-up:hover{color:#3557C8}
 .cs-toc-h{display:none!important}
 /* Back on narrow screens (rail hidden) */
 #cs .cv2-backTop{display:inline-flex;position:fixed;top:calc(env(safe-area-inset-top,0px) + 12px);left:max(14px,env(safe-area-inset-left,0px));z-index:6;align-items:center;gap:6px;padding:9px 15px;border-radius:999px;border:1px solid #DCE3F0;background:rgba(255,255,255,.96);color:#16213E;font:600 13.5px var(--sans);box-shadow:0 4px 14px rgba(22,33,62,.12);cursor:pointer}
@@ -5318,7 +5323,7 @@ function build(){
  var role=g(/role/i),team=g(/team/i),dur=g(/duration|timeline/i);
  var own=[role,dur].filter(Boolean).join(' · ');
  var hl=(d.highlights||cs.impact||[]).slice(0,4);
- var card=document.createElement('section');card.className='cv2-min';card.setAttribute('data-toc','tldr');card.id='cs-tldr';
+ var card=document.createElement('section');card.className='cv2-min';card.setAttribute('data-toc','tldr');card.id='cs-minute';
  if(tl.challenge||tl.did){
   card.innerHTML='<div class="cv2-min-h"><h3>The one-minute version</h3><span>Skim this, or keep scrolling for the full story</span></div><div class="cv2-g"><div><span>The problem</span><p>'+esc(tl.challenge)+'</p></div><div><span>What I designed</span><p>'+esc(tl.did)+'</p></div><div><span>My ownership</span><p>'+esc(own||role)+'</p></div><div><span>The outcome</span><p>'+esc(tl.outcome)+'</p></div></div>'+(hl.length?'<div class="cv2-stats">'+hl.map(function(m){return '<div><strong>'+esc(m[0])+'</strong><em>'+esc(m[1])+'</em></div>'}).join('')+'</div>':'');
   var m2=csIn.querySelector('.cs-main2'),old=csIn.querySelector('.cs-30'),pg=csIn.querySelector('.pz-glance');
@@ -5327,10 +5332,25 @@ function build(){
  /* rename the old "At a glance" rail item (the card takes over) */
  var toc=csIn.querySelector('.cs-toc');
  if(toc){var first=toc.querySelector('a[data-t="tldr"]');if(first)first.textContent='In a minute';
-    var up=document.createElement('button');up.type='button';up.className='cv2-up';up.innerHTML='<span aria-hidden="true">↑</span> Top';up.addEventListener('click',function(){csEl.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});toc.appendChild(up)}
+    var up=document.createElement('button');up.type='button';up.className='cv2-up';up.innerHTML='Go to top';up.addEventListener('click',function(){csEl.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});toc.appendChild(up)}
  var bt=document.createElement('button');bt.type='button';bt.className='cv2-backTop';bt.innerHTML='<span aria-hidden="true">←</span> Back';bt.addEventListener('click',back);csIn.appendChild(bt);
  var kk=csIn.querySelector('.cs-keys>.kicker');if(kk&&/at a glance/i.test(kk.textContent))kk.textContent=csIn.querySelector('.pz-glance')?'Try the prototype':'Key screens';
  var bf=csIn.querySelector('.cs-bar-c a[data-t="tldr"]');if(bf)bf.textContent='In a minute';
+ /* story sections for Astrid AI: group the rail, add kickers */
+ if(k==='prezent'){
+  var GM={1:'Problem',2:'Process',3:'Process',4:'Process',5:'Process',6:'Iterations',7:'Solutions',8:'Solutions',9:'Solutions',10:'Solutions',11:'Solutions',12:'Solutions',13:'Solutions'},groups=[],seen={};
+  var add=function(id,label,target){if(!seen[id]){seen[id]=1;groups.push([id,label,target])}};
+  if(csIn.querySelector('#cs-minute'))add('tldr','In a minute','#cs-minute');
+  [].forEach.call(csIn.querySelectorAll('section.cs-step'),function(sec){var n=+(sec.id||'').replace('cs-step','');var lb=GM[n];if(!lb)return;var gid='g-'+lb.toLowerCase();sec.setAttribute('data-toc',gid);var bd=sec.querySelector('.cs-body');if(bd&&!bd.querySelector('.cv2-kick')){var kk2=document.createElement('span');kk2.className='cv2-kick';kk2.textContent=lb;bd.insertBefore(kk2,bd.firstChild)}add(gid,lb,'#'+sec.id)});
+  var rs=csIn.querySelector('#cs-results');if(rs){add('results','Outcome','#cs-results');var rh=rs.querySelector('.cs-bigh');if(rh)rh.textContent='Outcome'}
+  var rf=csIn.querySelector('[data-toc="learn"]');if(rf)add('learn','Reflection','#cs-learn');
+  var tc=csIn.querySelector('.cs-toc'),upb=tc&&tc.querySelector('.cv2-up');
+  if(tc){[].slice.call(tc.querySelectorAll('a')).forEach(function(x){x.remove()});groups.forEach(function(g){var a=document.createElement('a');a.href=g[2];a.setAttribute('data-t',g[0]);a.textContent=g[1];tc.insertBefore(a,upb)})}
+  var bc=csIn.querySelector('.cs-bar-c');if(bc)bc.innerHTML=groups.map(function(g){return '<a href="'+g[2]+'" data-t="'+g[0]+'">'+esc(g[1])+'</a>'}).join('');
+  [].forEach.call(csIn.querySelectorAll('.cs-toc a[data-t],.cs-bar-c a[data-t]'),function(a){a.addEventListener('click',function(e){e.preventDefault();var t=csIn.querySelector(a.getAttribute('href'));if(t)csEl.scrollTo({top:t.getBoundingClientRect().top+csEl.scrollTop-72,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})})});
+  [].forEach.call(csIn.querySelectorAll('.pv-lane a'),function(a){a.addEventListener('click',function(e){e.preventDefault();var t=csIn.querySelector(a.getAttribute('href'));if(t)csEl.scrollTo({top:t.getBoundingClientRect().top+csEl.scrollTop-72,behavior:'smooth'})})});
+  csEl.dispatchEvent(new Event('scroll'));
+ }
  /* next / previous screen cards */
  var od=order(),pos=od.indexOf(i),pv=C[od[(pos-1+od.length)%od.length]],nx=C[od[(pos+1)%od.length]];
  var pw=csIn.querySelector('.cs-pnw');
@@ -5346,5 +5366,113 @@ function build(){
 }
 new MutationObserver(function(){if(!csEl.hidden||csIn.firstChild)setTimeout(build,0)}).observe(csIn,{childList:true});
 })();</script>
+
+<style id="csV3Css">
+/* page geometry: rail well inside the page, centre column ~60% wide (Scaler-style) */
+@media (min-width:1101px){
+#cs .cs.hm-full .cs-over{padding-left:5.5vw!important;padding-right:10.5vw!important}
+#cs .cs.hm-full .cs-over>.cs-split2{width:auto!important;margin-left:0!important;margin-right:0!important;grid-template-columns:min(22.5vw,340px) minmax(0,1040px)!important;column-gap:0!important}
+#cs .cs.hm-full .cs-split2>.cs-toc{top:120px!important;padding-left:0}
+}
+#cs .cs .cs-step{margin-top:104px}
+#cs .cs .cs-step>.cs-body>h4{font-size:clamp(1.7rem,2.5vw,2.25rem);line-height:1.15;margin:0 0 14px;letter-spacing:-.01em}
+#cs .cs .cs-step>.cs-body>p{font-size:17px;line-height:1.6;color:#3A4866;max-width:62ch}
+#cs .cv2-kick{display:inline-block;margin:0 0 14px;padding:3px 9px;border-radius:4px;background:#E6EDFB;color:#2F4FB5;font:500 14px var(--sans)}
+/* shared visual bits */
+#cs .pv{margin-top:26px;color:#16213E}
+#cs .pv i{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#EAF0FC;color:#2F4FB5;flex:none;font-style:normal}
+#cs .pv i svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#cs .pv>p,#cs .pv-k,#cs .pv-lane>p,#cs .pv-nc>p{margin:0 0 12px;font:600 10.5px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:#2F4FB5}
+/* problem: overnight flow with loop */
+#cs .pv-flow{position:relative;padding-top:34px}
+#cs .pv-night{display:none}
+#cs .pv-nodes::before{content:"";position:absolute;left:20%;right:20%;top:-34px;bottom:-10px;border-radius:18px;background:rgba(22,33,62,.055);border:1px dashed #B2BFDA}
+#cs .pv-nodes::after{content:"Built overnight";position:absolute;left:50%;top:-25px;transform:translateX(-50%);font:600 10.5px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:#2B3652;white-space:nowrap}
+#cs .pv-nodes{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:relative}
+#cs .pv-nodes li{position:relative;padding:0 8px 4px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:0;margin:0}
+#cs .pv-nodes li>i{width:44px;height:44px;background:#16213E!important;color:#FFFFFF!important;margin-bottom:10px}#cs .pv-nodes li>i svg{stroke:#FFFFFF!important}
+#cs .pv-nodes li:not(:last-child)::after{content:"";position:absolute;top:21px;left:calc(50% + 30px);width:calc(100% - 60px);border-top:2px dashed #8DA0CC}
+#cs .pv-nodes li:not(:last-child)::before{content:"";position:absolute;top:15px;left:calc(150% - 34px);border:6px solid transparent;border-left:8px solid #8DA0CC;border-right:0}
+#cs .pv-nodes small{font:600 10.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#2F4FB5;margin-bottom:5px}
+#cs .pv-nodes b{font:600 15px/1.25 var(--sans);color:#16213E;margin-bottom:4px}
+#cs .pv-nodes span{font-size:13px;line-height:1.4;color:#4A5875}
+#cs .pv-loop{position:relative;height:30px;margin:12px 10% 0;border:1.5px dashed #7D93C9;border-top:0;border-radius:0 0 18px 18px}
+#cs .pv-loop::before{content:"";position:absolute;left:-7px;top:-9px;border:6px solid transparent;border-bottom:9px solid #7D93C9;border-top:0}
+#cs .pv-loop span{position:absolute;left:50%;bottom:-11px;transform:translateX(-50%);padding:0 12px;background:#F7F9FD;font:500 13px var(--sans);color:#2B3652;white-space:nowrap}
+#cs .pv-issues{margin-top:30px}
+#cs .pv-issues>div{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+#cs .pv-issues>div>div{background:#FFFFFF;border:1px solid #DCE3F0;border-radius:14px;padding:14px}
+#cs .pv-issues i{width:30px;height:30px;margin-bottom:10px;background:#FDEBD8;color:#8A4A0B}
+#cs .pv-issues i svg{width:16px;height:16px}
+#cs .pv-issues b{display:block;font:600 14px/1.3 var(--sans);color:#16213E;margin-bottom:4px}
+#cs .pv-issues span{display:block;font-size:12.5px;line-height:1.45;color:#4A5875}
+/* process: two lanes */
+#cs .pv-lane{padding:16px 18px 20px;border-radius:20px;background:#EEF3FC;border:1px solid #D5E0F5}
+#cs .pv-lane.b{background:#FFF6E8;border-color:#F0DDB8}#cs .pv-lane.b>p{color:#7A4B0B}
+#cs .pv-lane ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
+#cs .pv-lane li{position:relative;margin:0}
+#cs .pv-lane li a{display:flex;flex-direction:column;gap:5px;height:100%;padding:15px;border-radius:14px;background:#FFFFFF;border:1px solid #DCE3F0;text-decoration:none;color:#16213E;transition:transform .2s,box-shadow .2s,border-color .2s}
+#cs .pv-lane li a:hover{transform:translateY(-3px);border-color:#3557C8;box-shadow:0 10px 24px rgba(22,33,62,.12)}
+#cs .pv-lane li i{margin-bottom:6px}
+#cs .pv-lane b{font:600 15px/1.25 var(--sans);color:#16213E}
+#cs .pv-lane li span{font-size:13px;line-height:1.4;color:#4A5875}
+#cs .pv-lane li:not(:last-child)::after{content:"→";position:absolute;right:-22px;top:50%;transform:translateY(-50%);font:600 18px var(--sans);color:#2F4FB5}
+#cs .pv-lane.b li{grid-row:1}#cs .pv-lane.b li:nth-child(1){grid-column:4}#cs .pv-lane.b li:nth-child(2){grid-column:3}#cs .pv-lane.b li:nth-child(3){grid-column:2}
+#cs .pv-lane.b li:not(:last-child)::after{content:"←";right:auto;left:auto;right:calc(100% + 4px)}
+#cs .pv-lane.b li:last-child::after{content:none}
+#cs .pv-turn{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;padding:0 19px}
+#cs .pv-turn span{grid-column:4;text-align:center;padding:8px 0;font:500 13px var(--sans);color:#2B3652}
+#cs .pv-turn span::before{content:"↓";display:block;font:600 22px/1 var(--sans);color:#2F4FB5;margin-bottom:2px}
+/* requirements */
+#cs .pv-req{display:grid;grid-template-columns:1.15fr 1fr;gap:14px}
+#cs .pv-nc{background:#FFFFFF;border:1px solid #DCE3F0;border-radius:16px;padding:16px 18px}
+#cs .pv-nc>p em{font-style:normal;color:#4A5875;margin-left:6px}
+#cs .pv-nc ul{list-style:none;margin:0;padding:0}
+#cs .pv-nc li{padding:8px 0;border-top:1px solid #EEF1F7;margin:0}#cs .pv-nc li:first-child{border-top:0;padding-top:2px}
+#cs .pv-nc b{display:block;font:600 14.5px/1.3 var(--sans);color:#16213E}
+#cs .pv-nc li span{display:block;font-size:13px;line-height:1.4;color:#4A5875}
+#cs .pv-nr{display:flex;flex-direction:column;gap:14px}
+#cs .pv-uc{margin-top:22px}
+#cs .pv-uc>div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+#cs .pv-uc>div>div{background:#EEF3FC;border:1px solid #D5E0F5;border-radius:14px;padding:13px 14px}
+#cs .pv-uc small{display:block;font:600 10px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#2F4FB5;margin-bottom:5px}
+#cs .pv-uc span{font-size:13px;line-height:1.4;color:#2B3652}
+/* iterations: all options visible, then the final */
+#cs .pv-tried{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+#cs .pv-opt{margin:0!important}
+#cs .pv-opt .fg-m{position:relative;aspect-ratio:4/3;overflow:hidden;border-radius:12px;padding:0!important}
+#cs .pv-opt img{width:100%!important;height:100%!important;object-fit:cover!important;object-position:top!important;filter:grayscale(.45);opacity:.85;display:block}
+#cs .pv-opt.pick img{filter:none;opacity:1}
+#cs .pv-opt.pick .fg-m{box-shadow:0 0 0 2px #3557C8!important}
+#cs .pv-opt figcaption{margin-top:8px;font-size:13px;line-height:1.35;color:#4A5875}
+#cs .pv-opt figcaption b{display:block;font:600 10.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#16213E;margin-bottom:2px}
+#cs .pv-chosen,#cs .pv-badge{position:absolute;top:8px;right:8px;background:#3557C8;color:#FFFFFF;font:600 10.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:4px 9px;border-radius:999px}
+#cs .pv-arrow{display:flex;align-items:center;gap:10px;margin:16px 0 14px;font:600 10.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#2F4FB5}
+#cs .pv-arrow::before{content:"↓";font:600 20px/1 var(--sans);letter-spacing:0}
+#cs .pv-final{display:grid;grid-template-columns:1.3fr 1fr;gap:22px;align-items:center}
+#cs .pv-fin{margin:0!important}
+#cs .pv-fin .fg-m{position:relative;border-radius:14px;padding:0!important;overflow:hidden;box-shadow:0 0 0 2px #3557C8,0 12px 30px rgba(22,33,62,.12)!important}
+#cs .pv-fin img{width:100%!important;height:auto!important;display:block}
+#cs .pv-why ul{margin:0;padding-left:18px}#cs .pv-why li{font-size:14px;line-height:1.5;color:#2B3652;margin:0 0 8px}
+#cs .pv-why>p{margin:0 0 10px;font:600 10.5px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:#2F4FB5}
+/* shipping */
+#cs .pv-ship{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+#cs .pv-ship>div{background:#FFFFFF;border:1px solid #DCE3F0;border-radius:16px;padding:20px 22px}
+#cs .pv-ship b{display:block;margin:12px 0 6px;font:600 17px var(--sans);color:#16213E}
+#cs .pv-ship p{margin:0;font-size:14.5px;line-height:1.55;color:#3A4866}
+/* one fold: compact the design system, prototype frames and demos */
+#cs .ds{grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
+#cs .ds-c{padding:16px 18px}
+#cs .ds-c:nth-child(1){grid-row:1;grid-column:1}#cs .ds-c:nth-child(2){grid-row:1 / span 2;grid-column:2}#cs .ds-c:nth-child(3){grid-row:2;grid-column:1}
+#cs .ds-h{margin-bottom:12px}
+#cs .ds-sw{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}#cs .ds-sw i{height:34px;margin-bottom:6px}#cs .ds-sw b{font-size:13px}#cs .ds-sw small{display:block;font-size:11px;line-height:1.3}
+#cs .ds-row{margin-bottom:10px}
+#cs .pzp-scr{aspect-ratio:16/9}
+#cs .dm{padding:16px 18px;gap:12px}
+#cs .dm .dm-scr,#cs .dmw-web .dm-scr,#cs .dm-brw .dm-scr{aspect-ratio:1280/560!important}
+#cs .dm-side h4{margin-bottom:4px}#cs .dm-help{margin-bottom:8px}#cs .dm-steps{margin-bottom:6px}
+@media (max-width:900px){#cs .ds{grid-template-columns:1fr}#cs .ds-c:nth-child(n){grid-row:auto;grid-column:auto}}
+@media (max-width:900px){#cs .pv-flow{padding-top:0}#cs .pv-nodes{grid-template-columns:1fr;gap:16px}#cs .pv-nodes::before,#cs .pv-nodes::after{display:none!important}#cs .pv-nodes li{display:grid;grid-template-columns:44px 1fr;column-gap:14px;text-align:left;align-items:start;padding:0}#cs .pv-nodes li>i{grid-row:1 / span 3;margin:0}#cs .pv-nodes li::after,#cs .pv-nodes li::before,#cs .pv-night,#cs .pv-loop{display:none!important}#cs .pv-issues>div,#cs .pv-uc>div{grid-template-columns:1fr 1fr}#cs .pv-lane ol{grid-template-columns:1fr;gap:12px}#cs .pv-lane.b li:nth-child(n){grid-column:auto}#cs .pv-lane li::after{display:none!important}#cs .pv-turn{display:none}#cs .pv-req,#cs .pv-final,#cs .pv-ship{grid-template-columns:1fr}#cs .pv-tried{grid-template-columns:1fr 1fr}}
+</style>
 
 </body></html>
