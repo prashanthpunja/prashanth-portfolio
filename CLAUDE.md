@@ -37,3 +37,13 @@ Standing rules from Prashanth. Follow them on every change.
 - Desktop header: at the top of the page show only the logo tile (its own rounded edge, no pill behind it). After the hero banner scrolls past, the pill appears with the name, and the logo drops its own edge inside it. One boundary at a time, never a tile inside a pill.
 - Nav pill holds Work, About and Contact only (in that order); Résumé is not in the nav. The action pill holds only the single gold "Interactive portfolio" chip.
 - Never leave the name showing on the landing view, and never put Résumé in the action pill or the nav.
+
+## Overlays and album panels
+- Every overlay (album, lightbox, travel viewer) is a floating panel over a dimmed backdrop. The page stays visible behind it. Never a full-page takeover.
+- Static site overlays use the site palette: backdrop rgba(16,24,48,.55) with blur, panel #FBF9F4, radius 22px, shadow 0 30px 70px rgba(42,64,120,.18). Text: kicker #3557C8, title #16213E, body #4A5875. Dark overlay colours belong to the flight view only.
+- The close button sits at the panel's top-right edge, on the same line as the kicker. It is never pinned to the viewport corner.
+- Overlay text, including photo captions, meets 4.5:1 contrast. Captions sit on a solid scrim.
+- Before pushing an overlay change, measure it in a rendered check at 1440 and 390 widths: backdrop visible, panel box and shadow, close button aligned to the panel edge, descriptions and captions visible. Fix the rule, not the symptom. Remove conflicting overrides instead of stacking new ones.
+
+## Design-system conflicts
+- If a request would break something outside the change asked for, or go against the design system (palette, shadow tokens, type, spacing, contrast), flag it and ask Prashanth before making the change. Do not decide it alone.
