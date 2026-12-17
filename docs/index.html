@@ -2453,13 +2453,13 @@ html.static body{background:#070A12}
      <p class="idc-name">Prashanth Punja</p>
      <p class="idc-role">Principal UX Designer</p>
      <dl class="idc-dl"><div><dt>BASE</dt><dd>Bengaluru</dd></div><div><dt>EXPERIENCE</dt><dd>9.5 yrs</dd></div><div><dt>BLOOD</dt><dd>O+</dd></div></dl>
-     <div class="idc-ft"><span class="idc-chip" aria-hidden="true"></span><span class="idc-bar" aria-hidden="true"></span></div>
+     <div class="idc-ft"><span class="idc-bar" aria-hidden="true"></span></div>
     </div>
    </div>
   </div>
   <div class="cap hero-cap" id="heroCap">
    <p class="kicker">Welcome aboard</p>
-   <h1><span class="s-hi"><span class="s-gr" aria-hidden="true" style="--c:#FFD166">Hello</span><span class="sr-only">Hi,</span></span><span class="s-im">I’m </span>Prashanth <em>Punja</em></h1>
+   <h1><span class="s-hi"><span class="s-gr" aria-hidden="true" style="--c:#FFD166">Hello</span><span class="sr-only">Hello, I’m Prashanth Punja.</span></span></h1>
    <p id="heroTx" data-fly="I’ll be your captain for this journey through my work." data-static="I’ll be your captain for this journey through my work.">I’ll be your captain for this journey through my work.</p>
    <dl class="hero-facts"><div><dt>~10 yrs</dt><dd>designing products</dd></div><div><dt>6</dt><dd>industries · health, fintech, IoT and more</dd></div><div><dt>B2B · B2C</dt><dd>enterprise and consumer products</dd></div><div><dt>Bengaluru</dt><dd>home base since 2011</dd></div></dl>
    <span class="cue"><i></i>Scroll to take off with me</span>
@@ -4233,7 +4233,7 @@ function buildSite(){
   '<nav class="s-nav" id="sNav" aria-label="Sections"><a href="#s-work" data-s="work">Work</a><a href="#s-contact" data-s="contact">Contact</a><button class="s-mob s-flyb" type="button">'+PLANE+'Interactive portfolio</button></nav>'+
   '<div class="s-act"><button class="btn sm solid s-fly s-flyb" type="button" title="Switch to the scroll-driven flight version">'+PLANE+'<span>Interactive portfolio</span></button><button class="s-menu" id="sMenu" type="button" aria-expanded="false" aria-controls="sNav" aria-label="Menu"><span></span><span></span></button></div></div></header>';
  h+='<main class="s-main" id="sMain">';
- h+='<section class="s-hero" id="s-hero" data-nav=""><div class="s-hero-bg" aria-hidden="true"><i class="o1"></i><i class="o2"></i><i class="o3"></i><span class="s-hgrid"></span></div><div class="s-wrap"><div class="s-hero-g"><div class="s-hero-t"><h1><span class="s-hi"><span class="s-gr" aria-hidden="true" style="--c:#FFD166">Hello</span><span class="sr-only">Hi,</span></span><span class="s-im">I’m </span>Prashanth <em>Punja</em></h1><p class="s-lead">Nearly 10 years turning complex problems into simple, human-centred products.</p><p class="s-now">Currently Principal UX Designer at Prezent · Bengaluru</p></div>'+
+ h+='<section class="s-hero" id="s-hero" data-nav=""><div class="s-hero-bg" aria-hidden="true"><i class="o1"></i><i class="o2"></i><i class="o3"></i><span class="s-hgrid"></span></div><div class="s-wrap"><div class="s-hero-g"><div class="s-hero-t"><h1><span class="s-hi"><span class="s-gr" aria-hidden="true" style="--c:#FFD166">Hello</span><span class="sr-only">Hello, I’m Prashanth Punja.</span></span></h1><p class="s-lead">Nearly 10 years turning complex problems into simple, human-centred products.</p><p class="s-now">Currently Principal UX Designer at Prezent · Bengaluru</p></div>'+
   '<figure class="s-isl" aria-label="A cartoon of Prashanth sitting on the deck of a floating studio island, with a camera, a suitcase and a small plane"><div class="s-isl-m"><img src="/cs/hero-island.webp?v=2" alt="" width="1000" height="933" fetchpriority="high"></div><span class="s-isl-sh" aria-hidden="true"></span></figure></div>'+
   '</div></section>';
  var bl=CLIENTS.map(function(c){var lg=LOGOS[c[0]];return '<span class="mq-i">'+(lg?'<img src="'+lg+'" alt="'+esc(c[0])+'"'+(c[0]==='National Fitness Campaign'||c[0]==='Pepper Square'?' class="sq"':'')+'>':'<b>'+esc(c[0])+'</b>')+'</span>'}).join('');
@@ -5348,6 +5348,8 @@ html.static #alb .alb-t .lab small{color:#E9EEF7!important;opacity:1!important}
 @media (prefers-reduced-motion:reduce){.idc.on{animation:none}}
 </style>
 <style id="heroFix">
+.hero-cap h1 .s-hi{font-size:clamp(64px,9vw,128px);font-style:normal;font-weight:600;line-height:1;letter-spacing:-.01em;margin:0 0 .12em}
+.hero-cap h1 .s-gr{white-space:nowrap}
 #s-hero .s-im,.s-im{font-style:normal!important;color:#F6F1E8!important}
 #heroTx{color:#F6F1E8!important;text-shadow:0 1px 14px rgba(12,18,40,.7),0 0 2px rgba(12,18,40,.35)!important}
 </style>
