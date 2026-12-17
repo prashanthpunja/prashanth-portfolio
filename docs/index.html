@@ -5907,7 +5907,7 @@ var k=0;setInterval(function(){k=(k+1)%W.length;els.forEach(function(el){el.clas
 <script id="chanFitJs">(function(){var wr=document.getElementById('trackWrap'),tr=document.getElementById('track');if(!wr||!tr)return;function fit(){var cs=tr.querySelectorAll('.chan');if(!cs.length||!wr.clientHeight)return;tr.style.setProperty('--chz','1');var mx=0;cs.forEach(function(c){mx=Math.max(mx,c.offsetHeight)});var k=Math.min(1,(wr.clientHeight-12)/(mx*1.06));tr.style.setProperty('--chz',k.toFixed(3))}
 fit();addEventListener('resize',fit);addEventListener('load',fit);setTimeout(fit,600);setTimeout(fit,2000);if(window.ResizeObserver)new ResizeObserver(fit).observe(wr)})();</script>
 <script id="idcTrig">(function(){var el=document.getElementById('idc'),sc=document.getElementById('sc-takeoff');if(!el)return;
-var P=window.IDC_PHOTO||'';if(P){document.getElementById('idcPh').innerHTML='<img src="'+P+'" alt="Prashanth Punja">'}
+var P=window.IDC_PHOTO||'img/id-photo.jpg';if(P){document.getElementById('idcPh').innerHTML='<img src="'+P+'" alt="Prashanth Punja">'}
 if(!sc||!('IntersectionObserver' in window)){el.classList.add('on');return}
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){el.classList.add('on');io.disconnect()}})},{threshold:.2});io.observe(sc)})();</script>
 </body></html>
