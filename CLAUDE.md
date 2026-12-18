@@ -50,5 +50,6 @@ Standing rules from Prashanth. Follow them on every change.
 
 ## Static website content
 - Nothing travel-related appears on the static website template (the `/` view): no travel album, trip map, country or city counters, travel captions or travel photos.
+- Exception: the existing Travel card in the static Off the clock section, and its album, stay as they are. Do not change them.
 - A travel section is fine in the interactive flight view (`/?flight`), where Prashanth can explore travel.
 - If a change would add travel content there, or an existing travel item is found on the static view, flag it to Prashanth and ask before changing it.
