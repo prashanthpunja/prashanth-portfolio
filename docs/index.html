@@ -2459,8 +2459,8 @@ html.static body{background:#070A12}
    </div>
   </div>
   <div class="cap hero-cap" id="heroCap">
-   <p class="kicker">Welcome aboard</p>
    <h1><span class="s-hi"><span class="s-gr" aria-hidden="true" style="--c:#FFD166">Hello</span><span class="sr-only">Hello, I’m Prashanth Punja.</span></span></h1>
+   <p class="kicker hero-kick">Welcome aboard</p>
    <p id="heroTx" data-fly="I’ll be your captain for this journey through my work." data-static="I’ll be your captain for this journey through my work.">I’ll be your captain for this journey through my work.</p>
    <dl class="hero-facts"><div><dt>~10 yrs</dt><dd>designing products</dd></div><div><dt>6</dt><dd>industries · health, fintech, IoT and more</dd></div><div><dt>B2B · B2C</dt><dd>enterprise and consumer products</dd></div><div><dt>Bengaluru</dt><dd>home base since 2011</dd></div></dl>
    <span class="cue"><i></i>Scroll to take off with me</span>
@@ -3530,8 +3530,8 @@ var CLT=null;function cloudTex(w,h){if(CLT&&CLT.w===w&&CLT.h===h)return CLT;var 
 /* ---------- descent / landing canvas ---------- */
 function drawLand(sD,sE){var cv=$('#landCv'),x=cv.getContext('2d'),w=cv._w||W,h=cv._h||H;x.clearRect(0,0,w,h);var o=sm((sD-.05)/.3);if(o<=0)return;
  var hgt=lerp(26,.35,sm(sD*.6+sE*.55)),y0=h*lerp(.52,.36,sm(sD)),f=h*.9,travel=sm(sE)*34,cx=w/2;
- var gr=x.createLinearGradient(0,y0-h*.06,0,h);gr.addColorStop(0,'rgba(40,56,96,0)');gr.addColorStop(.06,'rgba(38,54,92,'+(.55*o).toFixed(3)+')');gr.addColorStop(.2,'rgba(22,32,58,'+(.9*o).toFixed(3)+')');gr.addColorStop(.6,'rgba(13,19,36,'+(.97*o).toFixed(3)+')');gr.addColorStop(1,'rgba(8,11,22,'+o.toFixed(3)+')');x.fillStyle=gr;x.fillRect(0,y0-h*.06,w,h-y0+h*.06+1);
- var gt=y0-h*.05,glow=x.createRadialGradient(w/2,y0+h*.04,0,w/2,y0+h*.04,w*.55);glow.addColorStop(0,'rgba(150,180,240,'+(.18*o).toFixed(3)+')');glow.addColorStop(1,'rgba(150,180,240,0)');x.fillStyle=glow;x.fillRect(0,gt,w,h-gt);
+ var gr=x.createLinearGradient(0,y0-h*.06,0,h);gr.addColorStop(0,'rgba(40,56,96,0)');gr.addColorStop(.06,'rgba(22,32,58,'+(.2*o).toFixed(3)+')');gr.addColorStop(.2,'rgba(22,32,58,'+(.9*o).toFixed(3)+')');gr.addColorStop(.6,'rgba(13,19,36,'+(.97*o).toFixed(3)+')');gr.addColorStop(1,'rgba(8,11,22,'+o.toFixed(3)+')');x.fillStyle=gr;x.fillRect(0,y0-h*.06,w,h-y0+h*.06+1);
+ var gt=y0-h*.05,glow=x.createRadialGradient(w/2,y0+h*.04,0,w/2,y0+h*.04,w*.55);glow.addColorStop(0,'rgba(150,180,240,'+(.05*o).toFixed(3)+')');glow.addColorStop(1,'rgba(150,180,240,0)');x.fillStyle=glow;x.fillRect(0,gt,w,h-gt);
  CITY.forEach(function(p){var Z=p[1]-travel*.6;if(Z<.6)return;var a=cx+p[0]/Z*f*.35,b=y0+hgt/Z*f*.25;if(a<-10||a>w+10||b>h+10)return;var r=Math.max(.6,2.6/Z*(28/Math.max(hgt,2))*.6);
   x.fillStyle=p[2]===1?'rgba(190,220,255,'+(.8*o)+')':p[2]===2?'rgba(255,120,90,'+(.8*o)+')':'rgba(255,'+(190+Math.round(p[3]*50))+',120,'+(.85*o)+')';x.fillRect(a,b,r,r)});
  var ro=sm((sE-.02)/.45);if(ro>0){x.globalAlpha=ro;var P=function(X,Z){Z=Z-travel;if(Z<.05)return null;return[cx+X/Z*f*.35,y0+hgt/Z*f*.25]};
@@ -5352,6 +5352,7 @@ html.static #alb .alb-t .lab small{color:#E9EEF7!important;opacity:1!important}
 <style id="heroFix">
 .hero-cap h1 .s-hi{font-size:clamp(64px,9vw,128px);font-style:normal;font-weight:600;line-height:1;letter-spacing:-.01em;margin:0 0 .12em}
 .hero-cap h1 .s-gr{white-space:nowrap}
+.hero-cap p.hero-kick{margin:14px 0 18px}
 #s-hero .s-im,.s-im{font-style:normal!important;color:#F6F1E8!important}
 #heroTx{color:#F6F1E8!important;text-shadow:0 1px 14px rgba(12,18,40,.7),0 0 2px rgba(12,18,40,.35)!important}
 </style>
