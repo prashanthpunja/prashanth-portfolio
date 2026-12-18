@@ -5859,7 +5859,7 @@ var cs=document.getElementById('csIn');if(cs)new MutationObserver(run).observe(c
 .s-gr.out{opacity:0;transform:translateY(-35%)}
 .sr-only{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 </style>
-<script id="greetJs">(function(){var W=[["Hello","#FFD166"],["नमस्ते","#B6F28A"],["ನಮಸ್ಕಾರ","#FFC9A3"],["こんにちは","#F7A8FF"],["你好","#A8E6FF"],["Bonjour","#FFB86B"],["Hola","#C9B3FF"],["Ciao","#7FE3C5"],["Hallo","#9EC5FF"],["안녕하세요","#FFE28A"],["مرحبا","#8BE9B0"]];
+<script id="greetJs">(function(){var W=[["Hello","#FFD166"],["नमस्ते","#B6F28A"],["ನಮಸ್ಕಾರ","#FFC9A3"],["こんにちは","#F7A8FF"],["Bonjour","#FFB86B"],["Hola","#C9B3FF"],["Ciao","#7FE3C5"],["Hallo","#9EC5FF"],["안녕하세요","#FFE28A"],];
 var els=[].slice.call(document.querySelectorAll('.s-gr'));if(!els.length)return;
 try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return}catch(e){}
 var k=0;setInterval(function(){k=(k+1)%W.length;els.forEach(function(el){el.classList.add('out');setTimeout(function(){el.textContent=W[k][0];el.style.setProperty('--c',W[k][1]);el.classList.remove('out')},350)})},2000)})();
