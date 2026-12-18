@@ -3627,10 +3627,10 @@ S['sc-window']=function(p){var L=$('#bkL');if(!L._t){L._t=1;L.style.backgroundIm
  $('#aerCap').style.opacity=(sm((p-.27)/.04)*(1-sm((p-.85)/.03))).toFixed(3);$('#wnDim').style.opacity=(sm((p-.9)/.1)*.97).toFixed(3);
  if(o>.3){$('#aerK').textContent='Break '+(k+1)+' of 3 · '+BKMOOD[k];$('#aerH').innerHTML=esc(OFF[k].k)+' <em>below</em>'}else{$('#aerK').textContent='Looking down · 34,000 ft';$('#aerH').innerHTML=k<2||p<sg[0]?'Waiting for a <em>break in the clouds</em>':'Back above <em>the clouds</em>'}
  auroraOn=false};
-S['sc-descent']=function(p0){var p=.4+.6*p0;
- var dc=(.32+.68*sm((p-.02)/.1))*(1-sm((p-.26)/.1));$('#dsCl').style.opacity=(dc*.7).toFixed(3);$('#dsCl').style.transform='translateY('+((1-sm(p/.12))*22).toFixed(2)+'%) scale('+(1+p*1.2).toFixed(3)+')';$('#dsFog').style.opacity=(1-sm(p/.1)).toFixed(3);$('#dsEnd').style.opacity='0';
+S['sc-descent']=function(p){
+ var dc=(.9+.1*sm(p/.08))*(1-sm((p-.2)/.14));$('#dsCl').style.opacity=(dc*.7).toFixed(3);$('#dsCl').style.transform='translateY('+((1-sm(p/.12))*22).toFixed(2)+'%) scale('+(1+p*1.2).toFixed(3)+')';$('#dsFog').style.opacity=(.5*(1-sm(p/.2))).toFixed(3);$('#dsEnd').style.opacity='0';
  var aa=clamp(p/.30,0,1),bb=p<.30?0:p<.50?.6*(p-.30)/.20:.6+.25*clamp((p-.50)/.18,0,1);drawLand(aa,bb);
- var cf=Math.min(1,Math.abs(p-.48)/.03,Math.abs(p-.66)/.03,p<.48?sm((p-.3)/.05):1);$('.dc-cap').style.opacity=cf.toFixed(3);
+ var cf=Math.min(1,Math.abs(p-.48)/.03,Math.abs(p-.66)/.03,p<.48?sm((p-.34)/.08):1);$('.dc-cap').style.opacity=cf.toFixed(3);
  var ck=$('#ldCk'),ckIn=sm((p-.21)/.05),ckOut=sm((p-.46)/.06);ck.style.opacity='0';ck.style.transform='scale('+((1.08-ckIn*.08)+ckOut*.45).toFixed(3)+')';
  var alt=Math.round(lerp(32000,0,sm(p/.58))/10)*10;if(ckIn>0&&ckOut<1){$('#ldRA').textContent=alt.toLocaleString('en-US');var pa=$('#ldPfdAlt');if(pa)pa.textContent=String(alt);$('#ldHor').setAttribute('transform','translate(0 '+(Math.sin(p*40)*3).toFixed(1)+')')}
  var gd=p>.32;if(ck._g!==gd){ck._g=gd;$('#ldGearT').textContent=gd?'GEAR DOWN':'GEAR UP';$('#ldGearT').setAttribute('fill',gd?'#5BE08E':'#9AA3B5');$$('#ldGear rect').forEach(function(r){r.setAttribute('fill',gd?'#5BE08E':'#3A3D46')});var gl=$('#ldGearLever');if(gl)gl.setAttribute('transform',gd?'':'translate(0 -70)')}
@@ -3661,7 +3661,7 @@ var ALT={'sc-board':function(){return[0,'Gate 17 · Leh']},'sc-pass':function(){
  'sc-takeoff':function(p){return p<.16?[0,'Pushback and taxi']:p<.66?[0,'Take-off roll · runway 25']:[lerp(400,12000,(p-.66)/.34),'Climbing out']},
  'sc-cockpit':function(p){return[lerp(12000,37000,sm(p)),'Climb · flight deck']},'sc-ife':function(){return[37000,'Cruise · seat 17A']},'sc-map':function(){return[37000,'Cruise · moving map']},
  'sc-mag':function(){return[37000,'Cruise · seat pocket']},'sc-pa':function(){return[37000,'Cruise · cabin']},'sc-window':function(p){return[lerp(37000,34000,p),p<.3||p>.85?(p>.95?'Lights dimmed for landing':'Window seat'):['Night · over the city','Dawn · over a green town','Day · over the mountains'][Math.max(0,spotCur)]]},
- 'sc-descent':function(p){p=.4+.6*p;return[lerp(32000,0,sm(p/.58)),p<.48?'Descent':p<.66?'Touchdown':'Taxi · Gate 17']},'sc-arrive':function(){return[0,'Arrivals · Bengaluru']},'sc-bag':function(){return[0,'Baggage claim · belt 3']},'sc-exit':function(){return[0,'Exit · Bengaluru']}};
+ 'sc-descent':function(p){return[lerp(32000,0,sm(p/.58)),p<.48?'Descent':p<.66?'Touchdown':'Taxi · Gate 17']},'sc-arrive':function(){return[0,'Arrivals · Bengaluru']},'sc-bag':function(){return[0,'Baggage claim · belt 3']},'sc-exit':function(){return[0,'Exit · Bengaluru']}};
 var rail=$('#rail');scenes.forEach(function(sc){var b=document.createElement('button');b.type='button';b.dataset.label=sc.dataset.name;b.setAttribute('aria-label','Go to '+sc.dataset.name);b.addEventListener('click',function(){goScene(sc)});rail.appendChild(b);sc._b=b});
 function goScene(sc){var top=sc.getBoundingClientRect().top+scrollY,p=root.classList.contains('static')?0:(sc.id==='sc-ife'?.3:sc.id==='sc-immig'?.92:sc.id==='sc-arrive'?.78:sc.id==='sc-bag'?.8:.02);scrollTo({top:top+p*Math.max(0,sc.offsetHeight-VH),behavior:reduce?'auto':'smooth'})}
 $$('[data-go]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();var t=a.dataset.go;if(t==='0'){scrollTo({top:0,behavior:reduce?'auto':'smooth'});return}goScene($('#'+t))})});
