@@ -47,3 +47,8 @@ Standing rules from Prashanth. Follow them on every change.
 
 ## Design-system conflicts
 - If a request would break something outside the change asked for, or go against the design system (palette, shadow tokens, type, spacing, contrast), flag it and ask Prashanth before making the change. Do not decide it alone.
+
+## Static website content
+- Nothing travel-related appears on the static website template (the `/` view): no travel album, trip map, country or city counters, travel captions or travel photos.
+- A travel section is fine in the interactive flight view (`/?flight`), where Prashanth can explore travel.
+- If a change would add travel content there, or an existing travel item is found on the static view, flag it to Prashanth and ask before changing it.
