@@ -4283,7 +4283,7 @@ var SOC=[['LinkedIn','/in/prashanthpunja','https://www.linkedin.com/in/prashanth
  $$('.s-case canvas',siteEl).forEach(function(cv){drawMock(cv.getContext('2d'),960,600,CASES[+cv.closest('.s-case').dataset.case])});
  $$('.s-case',siteEl).forEach(function(b){b.addEventListener('click',function(){openCase(+b.dataset.case)})});
  $$('.off-card',siteEl).forEach(function(b){b.addEventListener('click',function(){openAlbum(+b.dataset.off)})});
- $('#sXp').innerHTML=xpList();
+ $('#sXp').innerHTML=xpPasses();
  var pr=$('.press');if(pr){var ph=[].slice.call(pr.querySelectorAll('img')).map(function(i){return '<span class="mq-i"><img src="'+i.src+'" alt="'+esc(i.alt||'')+'"></span>'}).join('');var ps=$('#sPress');ps.innerHTML=ph+ph+ph+ph}
  
  $$('[data-scopy]',siteEl).forEach(function(b){b.addEventListener('click',function(){var el=$('#'+b.dataset.scopy);copyEl(el,b,el.textContent.replace(/\s(?=\d)/g,''))})});
@@ -5307,6 +5307,11 @@ html.static #alb .alb-t .lab small{color:#E9EEF7!important;opacity:1!important}
 #sXp .xp-role ul{margin:10px 0 0;padding-left:1.1em;color:#3B4256;font-size:.95rem;line-height:1.55;display:grid;gap:6px}
 #sXp .xp-role li::marker{color:#2846AE}
 @media (max-width:600px){#sXp.xp-list{gap:32px}#sXp .xp-rh{flex-direction:column}}</style>
+<style id="xpScroll">#sXp,#sXp.xp-list,#sXp.s-xp{display:flex!important;grid-template-columns:none!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:22px;max-width:none;margin:28px 0 0;padding:8px 4px 26px;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+#sXp .bp{flex:0 0 min(580px,88vw);scroll-snap-align:start;grid-template-columns:minmax(0,1fr) 96px}
+#sXp .bp-band{flex-wrap:wrap;row-gap:6px}#sXp .bp-band b{white-space:nowrap;margin-right:auto}#sXp .bp-band span{white-space:nowrap}#sXp .bp-cls span{white-space:normal}
+#sXp .bp-stub{display:flex}
+@media (max-width:700px){#sXp .bp{grid-template-columns:minmax(0,1fr)}#sXp .bp-stub{display:none}}</style>
 <style id="nfcContrast">.site .mq-i img[alt="National Fitness Campaign"]{filter:grayscale(1) contrast(1.5)!important;opacity:1!important}</style>
 <style id="xpBtn">#s-exp .s-head .btn{white-space:nowrap;width:auto;max-width:none;display:inline-flex;align-items:center;gap:6px;padding-left:22px;padding-right:22px}</style>
 <style id="aboutSec">.s-about{max-width:680px;padding-top:4px}.s-about p{font:400 clamp(1rem,1.3vw,1.12rem)/1.7 var(--sans);color:#3B4256;margin:0 0 1.15em}.s-about b{color:#14203F;font-weight:700}.s-about a{color:#2846AE;text-decoration:underline;text-underline-offset:3px}</style>
