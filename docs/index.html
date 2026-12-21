@@ -5732,7 +5732,7 @@ new MutationObserver(function(){if(!csEl.hidden||csIn.firstChild)setTimeout(buil
 </style>
 <script id="roleJs">(function(){function esc(x){return String(x).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function build(){var cs=document.getElementById('csIn');if(!cs||cs.querySelector('.cv2-role'))return;
-var f=cs.querySelector('.cs-facts');if(!f||!cs.querySelector('.cv2-min'))return;
+var f=cs.querySelector('.cs-facts');if(!f)return;
 var dt=[].filter.call(cs.querySelectorAll('details.cs-more-d'),function(x){return /full role/.test(x.querySelector('summary').textContent)})[0];
 var m={};[].forEach.call(f.querySelectorAll('dl.cs-meta>div'),function(r){m[r.querySelector('dt').textContent]=r.querySelector('dd').textContent});
 var chips=[].map.call(f.querySelectorAll('.cs-chips span'),function(x){return x.textContent});
