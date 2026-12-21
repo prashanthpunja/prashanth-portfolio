@@ -5489,6 +5489,8 @@ function cur(){var k=window.__ckK;var C=window.__CASES||[];for(var i=0;i<C.lengt
 function order(){var C=window.__CASES||[],HC=window.HIDE_CASES||[],CF=window.CASE_FIRST||[];return C.map(function(c,i){return i}).filter(function(i){return HC.indexOf(C[i].k)<0}).sort(function(a,b){var ra=CF.indexOf(C[a].k),rb=CF.indexOf(C[b].k);ra=ra<0?100+a:ra;rb=rb<0?100+b:rb;return ra-rb})}
 function openIdx(i){var el=document.querySelector('.s-case[data-case="'+i+'"]')||document.querySelector('[data-case="'+i+'"]');if(!el)return;el.click();csEl.scrollTop=0}
 function back(){var b=document.getElementById('csClose');if(b)b.click()}
+/* Back button lives on the overlay itself, so it is always there when a case opens (not rebuilt with the case content) */
+(function(){var ov=document.getElementById('cs');if(!ov||ov.querySelector('.cv2-backTop'))return;var bt=document.createElement('button');bt.type='button';bt.className='cv2-backTop';bt.id='csBackTop';bt.innerHTML='<span aria-hidden="true">←</span> Back';bt.addEventListener('click',back);ov.appendChild(bt)})();
 function build(){
  var i=cur();if(i<0)return;var C=window.__CASES,cs=C[i],d=cs.d||{},k=cs.k;
  if(csIn.querySelector('.cv2-done'))return;
@@ -5517,7 +5519,7 @@ function build(){
  var toc=csIn.querySelector('.cs-toc');
  if(toc){var first=toc.querySelector('a[data-t="tldr"]');if(first)first.textContent='In a minute';
     var up=document.createElement('button');up.type='button';up.className='cv2-up';up.innerHTML='Go to top';up.addEventListener('click',function(){csEl.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});toc.appendChild(up)}
- var bt=document.createElement('button');bt.type='button';bt.className='cv2-backTop';bt.innerHTML='<span aria-hidden="true">←</span> Back';bt.addEventListener('click',back);csIn.appendChild(bt);
+ 
  var kk=csIn.querySelector('.cs-keys>.kicker');if(kk&&/at a glance/i.test(kk.textContent))kk.textContent=csIn.querySelector('.pz-glance')?'Try the prototype':'Key screens';
  var bf=csIn.querySelector('.cs-bar-c a[data-t="tldr"]');if(bf)bf.textContent='In a minute';
  /* story sections for Astrid AI: group the rail, add kickers */
