@@ -504,6 +504,13 @@ html body #sFoot .sf-glow,html body #sFoot .sf-stars,html body #sFoot .sf-cl{dis
 .cs-step.cs-in>*{opacity:1;transform:none;filter:none}
 @media (prefers-reduced-motion:reduce){.cs-step.cs-ready>*{opacity:1;transform:none;filter:none;transition:none}}
 </style>
+<style id="avVideo">
+.avv{margin-top:14px;pointer-events:none;user-select:none}
+.avv-stage{display:grid;max-width:880px;border-radius:14px;overflow:hidden;background:#EEF2FA;box-shadow:0 1px 0 rgba(22,33,62,.06),0 12px 30px -18px rgba(22,33,62,.35)}
+.avv-f{grid-area:1/1;width:100%;height:auto;display:block;opacity:0;animation:avvFade 12s ease-in-out infinite both}
+@keyframes avvFade{0%{opacity:0;transform:translateX(28px)}3%{opacity:1;transform:none}17%{opacity:1;transform:none}21%{opacity:0;transform:translateX(-28px)}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.avv-f{animation:none}.avv-f:first-child{opacity:1}}
+</style>
 </head><body>
 <meta charset="utf-8">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=3"><link rel="icon" type="image/png" sizes="64x64" href="/favicon-64.png?v=3"><link rel="icon" href="/favicon.ico?v=3" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3"><meta name="theme-color" content="#141A2E">
@@ -3309,7 +3316,8 @@ DEMO.pzPoster={ui:'web',ar:'1460/914',t:'Refining a poster with the AI editor',s
 ['prezent/az-followup-15','A scientific poster, with suggested edits',[71.4,74.0,10.5,4.7],'Simplify the content'],
 ['prezent/az-followup-16','The poster updated, ready to refine further']]};
 var DSEC={'Fingerprint prototype':'fpReal','Create your own avatar':'coachAv','Coaches and discovery':'coachDisc','Interact: talk it through with the coach':'coachInt','Practice: present your deck while the coach listens':'coachPr','Insights: what to fix, and when':'coachIns','Courses from the same coaches':'coachCo','Exploring the next version with AI prototypes':'coachX'};
-(CASES||[]).forEach(function(c){(((c.d||{}).sections)||[]).forEach(function(x){var dk=DSEC[x.h];if(dk&&DEMO[dk]){var old=dk==='fpReal'?'':x.html;x.figs=null;x.html=function(){return (typeof old==='function'?old():old||'')+demoHTML(dk)}}})});
+function avVideoHTML(){var B='/cs/coach/',ids=['av-library','av-photo','av-voice','av-context','av-library'];return '<div class="avv" aria-hidden="true"><div class="avv-stage">'+ids.map(function(f,i){return '<img class="avv-f" loading="lazy" alt="" src="'+B+f+'.webp?v=6" style="animation-delay:'+(i*2.4)+'s">'}).join('')+'</div></div>'}
+(CASES||[]).forEach(function(c){(((c.d||{}).sections)||[]).forEach(function(x){var dk=DSEC[x.h];if(dk&&DEMO[dk]){var old=dk==='fpReal'?'':x.html;x.figs=null;x.html=function(){return (typeof old==='function'?old():old||'')+(dk==='coachAv'?avVideoHTML():demoHTML(dk))}}})});
 /* light / dark slider on the Measureware (iot) visual design section */
 (function(){var c=CASES.filter(function(x){return x.k==='iot'})[0];if(!c||!c.d||!c.d.sections)return;
  c.d.sections.forEach(function(x){if(x.h!=='Visual design')return;var old=x.html;
