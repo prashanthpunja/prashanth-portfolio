@@ -5537,6 +5537,28 @@ function build(){
   [].forEach.call(csIn.querySelectorAll('.pv-lane a'),function(a){a.addEventListener('click',function(e){e.preventDefault();var t=csIn.querySelector(a.getAttribute('href'));if(t)csEl.scrollTo({top:t.getBoundingClientRect().top+csEl.scrollTop-72,behavior:'smooth'})})});
   csEl.dispatchEvent(new Event('scroll'));
  }
+ /* generic rail for every case study: plain section names only, project names are folded into these */
+ (function(){
+  var tc=csIn.querySelector('.cs-toc'),bc=csIn.querySelector('.cs-bar-c');if(!tc&&!bc)return;
+  var RX=[[/reflect|learn|takeaway/i,'Reflection'],[/result|outcome|impact|launch|ship|release|rollout|measure/i,'Outcome'],[/problem|challenge|context|brief|goal|why/i,'Problem'],[/iterat|feedback|test|review|revis|pilot|beta/i,'Iterations'],[/research|discover|interview|benchmark|competit|insight|persona|workshop|requirement|audit|explor|understand|field|survey|analys|stakeholder/i,'Research'],[/design|wireframe|visual|prototype|screen|flow|system|style|layout|interaction|editing|format|tool|build|avatar|dashboard|ui|ux/i,'Design']];
+  var els=[].slice.call(csIn.querySelectorAll('#cs-minute,section.cs-step,#cs-results,#cs-learn'));
+  var groups=[],cur='Process';
+  els.forEach(function(el){
+   var h=el.querySelector('h4,h3'),tx=h?h.textContent:'',lab=null;
+   if(el.id==='cs-minute')lab='At a glance';
+   else if(el.id==='cs-learn')lab='Reflection';
+   else if(el.id==='cs-results')lab='Outcome';
+   else{for(var i=0;i<RX.length;i++){if(RX[i][0].test(tx)){lab=RX[i][1];break}}lab=lab||cur}
+   if(lab!=='At a glance')cur=lab;
+   var g=groups.filter(function(x){return x.l===lab})[0];
+   if(!g){g={l:lab,id:'g-'+lab.toLowerCase().replace(/\W+/g,'-'),href:'#'+el.id};groups.push(g)}
+   el.setAttribute('data-toc',g.id);
+  });
+  if(tc){var upb=tc.querySelector('.cv2-up');[].slice.call(tc.querySelectorAll('a')).forEach(function(x){x.remove()});groups.forEach(function(g){var a=document.createElement('a');a.href=g.href;a.setAttribute('data-t',g.id);a.textContent=g.l;tc.insertBefore(a,upb)})}
+  if(bc)bc.innerHTML=groups.map(function(g){return '<a href="'+g.href+'" data-t="'+g.id+'">'+esc(g.l)+'</a>'}).join('');
+  [].forEach.call(csIn.querySelectorAll('.cs-toc a[data-t],.cs-bar-c a[data-t]'),function(a){a.addEventListener('click',function(e){e.preventDefault();var t=csIn.querySelector(a.getAttribute('href'));if(t)csEl.scrollTo({top:t.getBoundingClientRect().top+csEl.scrollTop-72,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})})});
+  csEl.dispatchEvent(new Event('scroll'));
+ })();
  /* scroll word reveal: process intro paragraph (grey to navy as you scroll, pinned) */
  if(k==='prezent'){
   var scP=null;[].forEach.call(csIn.querySelectorAll('p'),function(x){if(!scP&&/^To keep up with AI/.test(x.textContent))scP=x});
