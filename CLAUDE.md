@@ -53,3 +53,7 @@ Standing rules from Prashanth. Follow them on every change.
 - Exception: the existing Travel card in the static Off the clock section, and its album, stay as they are. Do not change them.
 - A travel section is fine in the interactive flight view (`/?flight`), where Prashanth can explore travel.
 - If a change would add travel content there, or an existing travel item is found on the static view, flag it to Prashanth and ask before changing it.
+
+## Case study overlay
+- Every case study opens with a visible Back button at the top-left (the `#csBackTop` control on the `#cs` overlay itself). It must be present on every open, on desktop and narrow widths, and it must never be added inside the case content, because content re-renders can drop it.
+- Before pushing a change to the case study overlay, check in a rendered view at 1440 and 390 widths that the Back button is visible at the top of the overlay, including after scrolling down and after opening a second case.
