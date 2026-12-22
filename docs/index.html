@@ -6144,6 +6144,15 @@ var ci=document.getElementById('csIn');if(ci)new MutationObserver(fix).observe(c
 .pz-rail [data-label]{width:auto;flex:1;min-width:0;transition:opacity .3s ease-out,transform .3s ease-out,color .1s}
 .pz-rail[data-scrolling]:not(:hover,:focus-within) [data-label],.pz-rail[data-room=bars]:not(:hover,:focus-within) [data-label]{opacity:0;transform:translateX(-4px);transition-duration:.15s}
 .pz-rail a:focus-visible{outline:none}.pz-rail a:focus-visible [data-label]{color:#3557C8}
+
+.pz-rail .pz-top{flex:0 0 auto;display:flex;align-items:center;gap:12px;margin-top:22px;padding:0;border:0;background:none;cursor:pointer;color:#6B7790;font:500 11.5px/1.6 var(--mono);letter-spacing:.12em;text-transform:uppercase;text-align:left}
+.pz-rail .pz-top>span:first-child{width:3px;display:inline-flex;justify-content:center;font:600 13px/1 var(--sans);letter-spacing:0}
+.pz-rail .pz-top:hover{color:#16213E}
+.pz-rail .pz-top:focus-visible{outline:2px solid #3557C8;outline-offset:4px;border-radius:4px}
+#cs .pz-end{display:flex;justify-content:space-between;gap:16px;max-width:1100px;margin:28px auto 64px;padding:22px 24px 0;border-top:1px solid #E3E8F2}
+#cs .pz-end button{border:0;background:none;padding:6px 0;cursor:pointer;color:#55627E;font:500 12.5px var(--mono);letter-spacing:.12em;text-transform:uppercase}
+#cs .pz-end button:hover{color:#16213E}
+#cs:not(.pz-on) .pz-end{display:none}
 @media (max-width:760px){#cs.pz-on .pz-rail{display:none}#cs.pz-on #csIn .cs-toc{visibility:visible}}
 @media (prefers-reduced-motion:reduce){.pz-rail [data-label]{transition:none}.pz-rail[data-scrolling]:not(:hover,:focus-within) [data-label]{opacity:1;transform:none}}
 </style>
@@ -6159,6 +6168,8 @@ var ci=document.getElementById('csIn');if(ci)new MutationObserver(fix).observe(c
   var map={},order=[];[].forEach.call(inn.querySelectorAll('[data-toc^="g-"]'),function(el){var k=el.dataset.toc;if(!map[k]){map[k]={k:k,els:[]};order.push(map[k])}map[k].els.push(el)});
   G=order.filter(function(g){return names[g.k]});
   rail.innerHTML=G.map(function(g,i){return '<a href="#'+g.k+'" data-i="'+i+'"><span data-bar></span><span data-label>'+names[g.k]+'</span></a>'}).join('');
+  rail.insertAdjacentHTML('beforeend','<button type="button" class="pz-top"><span aria-hidden="true">↑</span><span data-label>Back to top</span></button>');
+  if(!inn.querySelector('.pz-end')){var en=document.createElement('div');en.className='pz-end';en.innerHTML='<button type="button" data-e="work">← Back to work</button><button type="button" data-e="top">Back to top ↑</button>';inn.appendChild(en)}
   var h=inn.querySelector('.cs-head h1');bar.firstChild.textContent=h?h.textContent:'';measure()}
  function measure(){if(!on||!G.length)return;var st=cs.scrollTop,ct=cs.getBoundingClientRect().top;
   G.forEach(function(g){var a=g.els[0].getBoundingClientRect(),z=g.els[g.els.length-1].getBoundingClientRect();g.top=a.top-ct+st;g.bot=z.bottom-ct+st});
@@ -6174,6 +6185,9 @@ var ci=document.getElementById('csIn');if(ci)new MutationObserver(fix).observe(c
   cs.classList.toggle('pz-rail-in',first<=rr.top+8&&last>rr.bottom-40)}
  cs.addEventListener('scroll',function(){if(!on)return;spy();rail.setAttribute('data-scrolling','');if(cs.scrollTop>80)cs.classList.add('pz-scrolling');clearTimeout(idle);
   idle=setTimeout(function(){rail.removeAttribute('data-scrolling');cs.classList.remove('pz-scrolling')},420)},{passive:true});
+ function toTop(){cs.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}
+ rail.addEventListener('click',function(e){if(e.target.closest('.pz-top')){toTop();return}});
+ inn.addEventListener('click',function(e){var b=e.target.closest('.pz-end button');if(!b)return;if(b.dataset.e==='top')toTop();else{var bk=document.getElementById('csBackTop');if(bk)bk.click()}});
  rail.addEventListener('click',function(e){var a=e.target.closest('a');if(!a)return;e.preventDefault();var g=G[+a.dataset.i];if(g)cs.scrollTo({top:g.top-90,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});
  var t=0;new MutationObserver(function(){clearTimeout(t);t=setTimeout(build,120)}).observe(inn,{childList:true,subtree:true});
  new MutationObserver(function(){build()}).observe(cs,{attributes:true,attributeFilter:['hidden']});
