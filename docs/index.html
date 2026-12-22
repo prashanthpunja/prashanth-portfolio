@@ -6122,7 +6122,11 @@ var ci=document.getElementById('csIn');if(ci)new MutationObserver(fix).observe(c
 </style>
 <style id="pzNav">
 /* Prezent case only: header that steps aside while scrolling, and a proportional section rail */
-#cs .pz-bar{position:fixed;left:0;right:0;top:0;height:calc(env(safe-area-inset-top,0px) + 62px);z-index:5;background:rgba(250,251,254,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(22,33,62,.08);display:none;align-items:flex-end;justify-content:center;padding-bottom:20px;box-sizing:border-box;pointer-events:none}
+#cs .pz-bar{position:fixed;left:0;right:0;top:0;height:calc(env(safe-area-inset-top,0px) + 60px);z-index:5;background:rgba(250,251,254,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(22,33,62,.08);display:none;align-items:flex-end;justify-content:center;padding-bottom:20px;box-sizing:border-box;pointer-events:none}
+#cs .pz-bar .pz-links{position:absolute;right:calc(max(14px,env(safe-area-inset-right,0px)) + 196px);bottom:0;top:0;display:flex;align-items:center;gap:26px;pointer-events:auto;padding-top:env(safe-area-inset-top,0px)}
+#cs .pz-bar .pz-links a{font:500 14px var(--sans);color:#3C4A68;text-decoration:none}
+#cs .pz-bar .pz-links a:hover{color:#3557C8}
+@media (max-width:900px){#cs .pz-bar .pz-links{display:none}}
 #cs .pz-bar span{font:500 14px var(--sans);color:#16213E;max-width:50vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:0;transition:opacity .3s}
 #cs.pz-on .pz-bar{display:flex}
 #cs.pz-on.pz-past .pz-bar span{opacity:1}
@@ -6131,12 +6135,13 @@ var ci=document.getElementById('csIn');if(ci)new MutationObserver(fix).observe(c
 #cs.pz-on.pz-scrolling .pz-bar,#cs.pz-on.pz-scrolling #csBackTop,#cs.pz-on.pz-scrolling .cs-keys-nav{transform:translateY(calc(-100% - 20px));opacity:0;pointer-events:none;transition-duration:.22s}
 #cs.pz-on #csIn .cs-toc{visibility:hidden}
 .pz-rail{position:fixed;top:50%;z-index:4;display:none;flex-direction:column;gap:4px;height:min(56vh,480px);transform:translateY(-50%)}
-#cs.pz-on .pz-rail{display:flex}
+#cs.pz-on .pz-rail{display:flex;opacity:0;visibility:hidden;transition:opacity .35s ease,visibility 0s .35s}
+#cs.pz-on.pz-rail-in .pz-rail{opacity:1;visibility:visible;transition:opacity .35s ease}
 .pz-rail a{display:flex;flex-basis:0;gap:12px;min-height:12px;color:#7A8499;font:500 13px/1.3 var(--sans);text-decoration:none}
 .pz-rail a[aria-current],.pz-rail a:hover{color:#16213E}
 .pz-rail [data-bar]{position:relative;flex:0 0 3px;overflow:hidden;border-radius:2px;background:#D9DEE8}
 .pz-rail [data-bar]::after{content:"";position:absolute;inset:0;background:#16213E;transform-origin:center top;transform:scaleY(var(--fill,0))}
-.pz-rail [data-label]{width:150px;transition:opacity .3s ease-out,transform .3s ease-out,color .1s}
+.pz-rail [data-label]{width:auto;flex:1;min-width:0;transition:opacity .3s ease-out,transform .3s ease-out,color .1s}
 .pz-rail[data-scrolling]:not(:hover,:focus-within) [data-label],.pz-rail[data-room=bars]:not(:hover,:focus-within) [data-label]{opacity:0;transform:translateX(-4px);transition-duration:.15s}
 .pz-rail a:focus-visible{outline:none}.pz-rail a:focus-visible [data-label]{color:#3557C8}
 @media (max-width:760px){#cs.pz-on .pz-rail{display:none}#cs.pz-on #csIn .cs-toc{visibility:visible}}
@@ -6144,7 +6149,8 @@ var ci=document.getElementById('csIn');if(ci)new MutationObserver(fix).observe(c
 </style>
 <script id="pzNavJs">(function(){
  var cs=document.getElementById('cs');if(!cs)return;var inn=document.getElementById('csIn');
- var bar=document.createElement('div');bar.className='pz-bar';bar.setAttribute('aria-hidden','true');bar.innerHTML='<span></span>';cs.appendChild(bar);
+ var bar=document.createElement('div');bar.className='pz-bar';bar.innerHTML='<span></span><nav class="pz-links" aria-label="Site"><a href="#s-work" data-go="s-work">Work</a><a href="#s-about" data-go="about">About</a><a href="#s-contact" data-go="s-contact">Contact</a></nav>';
+ bar.addEventListener('click',function(e){var a=e.target.closest('a[data-go]');if(!a)return;e.preventDefault();var bk=document.getElementById('csBackTop');if(bk)bk.click();var g=a.dataset.go;setTimeout(function(){var t=g==='about'?document.querySelector('[data-nav="about"]'):document.getElementById(g);if(t)t.scrollIntoView({behavior:'smooth',block:'start'})},350)});cs.appendChild(bar);
  var rail=document.createElement('nav');rail.className='pz-rail';rail.setAttribute('aria-label','Sections');cs.appendChild(rail);
  var G=[],on=false,idle=0;
  function isPz(){return /^\/work\/prezent\/?$/.test(location.pathname)||/overnight design service/i.test(((inn.querySelector('.cs-head h1')||{}).textContent)||'')}
@@ -6158,11 +6164,14 @@ var ci=document.getElementById('csIn');if(ci)new MutationObserver(fix).observe(c
   G.forEach(function(g){var a=g.els[0].getBoundingClientRect(),z=g.els[g.els.length-1].getBoundingClientRect();g.top=a.top-ct+st;g.bot=z.bottom-ct+st});
   var links=rail.children;G.forEach(function(g,i){links[i].style.flexGrow=String(Math.max(1,g.bot-g.top))});
   var toc=inn.querySelector('.cs-toc');var x=toc?toc.getBoundingClientRect().left:24;rail.style.left=Math.max(16,x)+'px';
-  var sec=inn.querySelector('.cs-step'),cl=sec?sec.getBoundingClientRect().left:9999;rail.setAttribute('data-room',cl-Math.max(16,x)>190?'labels':'bars');spy()}
- function spy(){if(!on)return;var y=cs.scrollTop+cs.clientHeight*.35,links=rail.children,cur=-1;
+  var tw=toc?toc.getBoundingClientRect().width:0;rail.setAttribute('data-room',tw>=130?'labels':'bars');rail.style.maxWidth=Math.max(40,tw)+'px';spy()}
+ function spy(){if(!on||!G.length||G[0].top==null)return;var y=cs.scrollTop+cs.clientHeight*.35,links=rail.children,cur=-1;
   G.forEach(function(g,i){var f=Math.max(0,Math.min(1,(y-g.top)/Math.max(1,g.bot-g.top)));links[i].style.setProperty('--fill',f.toFixed(4));if(y>=g.top)cur=i});
   [].forEach.call(links,function(a,i){if(i===cur)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});
-  var hd=inn.querySelector('.cs-head');cs.classList.toggle('pz-past',!!hd&&hd.getBoundingClientRect().bottom<70)}
+  var hd=inn.querySelector('.cs-head');cs.classList.toggle('pz-past',!!hd&&hd.getBoundingClientRect().bottom<70);
+  /* like the old contents list: only once the banner has gone, and gone again after the last section */
+  var rr=rail.getBoundingClientRect(),ct=cs.getBoundingClientRect().top,first=G[0].top-cs.scrollTop+ct,last=G[G.length-1].bot-cs.scrollTop+ct;
+  cs.classList.toggle('pz-rail-in',first<=rr.top+8&&last>rr.bottom-40)}
  cs.addEventListener('scroll',function(){if(!on)return;spy();rail.setAttribute('data-scrolling','');if(cs.scrollTop>80)cs.classList.add('pz-scrolling');clearTimeout(idle);
   idle=setTimeout(function(){rail.removeAttribute('data-scrolling');cs.classList.remove('pz-scrolling')},420)},{passive:true});
  rail.addEventListener('click',function(e){var a=e.target.closest('a');if(!a)return;e.preventDefault();var g=G[+a.dataset.i];if(g)cs.scrollTo({top:g.top-90,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});
