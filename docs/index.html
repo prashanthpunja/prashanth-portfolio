@@ -3118,7 +3118,7 @@ document.addEventListener('click',function(e){var t=e.target.closest&&e.target.c
   learnings:['Feedback tied to a timestamp is trusted far more than a score','People need to see and control what is stored before they will rehearse openly','Working AI prototypes settle flow debates faster than static screens'],
   next:['Non-verbal cues such as fidgeting and eyebrow movement, in both modes','A branded PDF transcript, matching the insights report','Create-your-own avatars with a team avatar library','Video insights after the audio-only beta']};
  CASES.splice(1,0,{title:'AI presentation coach',client:'Prezent.ai',year:'2025–26',tags:['AI','Coaching','B2B SaaS'],metric:'Rehearse with AI coaches, get feedback by the minute',kind:'dashboard',pal:['#EEF3FB','#1E6FD9','#F4B860','#0B1F3A'],imgs:[B+'interact.webp?v=5',B+'practice-live.webp?v=5',B+'insights-detail.webp?v=5'],url:null,k:'coach',d:d,summary:d.tldr.did});
- PHASES.coach={flat:1,phases:[['Steps',[{i:[0],lab:'',s:'Problem'},{i:[1],lab:'',s:'The idea'},{i:[2],lab:'01',s:'Requirements'},{i:[3],lab:'02',s:'Decisions'},{i:[4,5,6,7,8,9],t:'Final designs in Figma',lab:'03',s:'Final designs'},{i:[10],lab:'04',s:'AI prototypes'},{i:[11],lab:'05',s:'Own avatar'}]]]};
+ PHASES.coach={flat:1,phases:[['Steps',[{i:[0],lab:'',s:'Problem'},{i:[1],lab:'',s:'The idea'},{i:[2],lab:'01',s:'Requirements'},{i:[3],lab:'02',s:'Decisions'},{i:[4,5,6,7],t:'Final designs in Figma',lab:'03',s:'Final designs'},{i:[8],lab:'04',s:'AI prototypes'},{i:[9],lab:'05',s:'Own avatar'}]]]};
 })();
 /* ---------- PharmEasy Warehouse case study ---------- */
 (function(){var B='/cs/supply/',F=function(c,f){return [c,B+f+'.webp?v=1']};
@@ -6153,6 +6153,15 @@ var ci=document.getElementById('csIn');if(ci)new MutationObserver(fix).observe(c
 #cs .pz-end button{border:0;background:none;padding:6px 0;cursor:pointer;color:#55627E;font:500 12.5px var(--mono);letter-spacing:.12em;text-transform:uppercase}
 #cs .pz-end button:hover{color:#16213E}
 #cs:not(.pz-on) .pz-end{display:none}
+
+/* Prezent: body column centred like the banner; the old contents column leaves the layout (the rail replaces it) */
+#cs.pz-on .cs.hm-full .cs-split2{display:block!important;width:auto!important;margin-left:0!important;margin-right:0!important}
+#cs.pz-on .cs.hm-full .cs-split2>.cs-toc{position:absolute!important;width:1px!important;height:1px;overflow:hidden;visibility:hidden}
+#cs.pz-on .cs.hm-full .cs-split2>.cs-main2{max-width:min(880px,100%);margin-left:auto!important;margin-right:auto!important}
+/* header: site links centred, buttons sit flat inside the bar */
+#cs .pz-bar .pz-links{left:50%;right:auto;transform:translateX(-50%)}
+#cs .pz-bar span{display:none}
+#cs.pz-on #csBackTop,#cs.pz-on .cs-keys-nav{box-shadow:none!important}
 @media (max-width:760px){#cs.pz-on .pz-rail{display:none}#cs.pz-on #csIn .cs-toc{visibility:visible}}
 @media (prefers-reduced-motion:reduce){.pz-rail [data-label]{transition:none}.pz-rail[data-scrolling]:not(:hover,:focus-within) [data-label]{opacity:1;transform:none}}
 </style>
@@ -6163,7 +6172,7 @@ var ci=document.getElementById('csIn');if(ci)new MutationObserver(fix).observe(c
  var rail=document.createElement('nav');rail.className='pz-rail';rail.setAttribute('aria-label','Sections');cs.appendChild(rail);
  var G=[],on=false,idle=0;
  function isPz(){return /^\/work\/prezent\/?$/.test(location.pathname)||/overnight design service/i.test(((inn.querySelector('.cs-head h1')||{}).textContent)||'')}
- function build(){on=isPz()&&!cs.hidden;cs.classList.toggle('pz-on',on);if(!on){rail.innerHTML='';G=[];return}
+ function build(){on=isPz()&&!cs.hidden;cs.classList.toggle('pz-on',on);if(!on){rail.innerHTML='';G=[];var sp0=inn.querySelector('.cs-split2');if(sp0){sp0.style.removeProperty('margin-left');sp0.style.removeProperty('margin-right')}return}
   var toc=inn.querySelector('.cs-toc'),names={};if(toc)[].forEach.call(toc.querySelectorAll('a[data-t]'),function(a){names[a.dataset.t]=a.textContent.trim()});
   var map={},order=[];[].forEach.call(inn.querySelectorAll('[data-toc^="g-"]'),function(el){var k=el.dataset.toc;if(!map[k]){map[k]={k:k,els:[]};order.push(map[k])}map[k].els.push(el)});
   G=order.filter(function(g){return names[g.k]});
@@ -6174,8 +6183,9 @@ var ci=document.getElementById('csIn');if(ci)new MutationObserver(fix).observe(c
  function measure(){if(!on||!G.length)return;var st=cs.scrollTop,ct=cs.getBoundingClientRect().top;
   G.forEach(function(g){var a=g.els[0].getBoundingClientRect(),z=g.els[g.els.length-1].getBoundingClientRect();g.top=a.top-ct+st;g.bot=z.bottom-ct+st});
   var links=rail.children;G.forEach(function(g,i){links[i].style.flexGrow=String(Math.max(1,g.bot-g.top))});
-  var toc=inn.querySelector('.cs-toc');var x=toc?toc.getBoundingClientRect().left:24;rail.style.left=Math.max(16,x)+'px';
-  var tw=toc?toc.getBoundingClientRect().width:0;rail.setAttribute('data-room',tw>=130?'labels':'bars');rail.style.maxWidth=Math.max(40,tw)+'px';spy()}
+  var sp=inn.querySelector('.cs-split2'),hd0=inn.querySelector('.cs-hero')||inn.querySelector('.cs-head');if(sp&&hd0&&innerWidth>760){sp.style.removeProperty('margin-left');sp.style.removeProperty('margin-right');var a1=hd0.getBoundingClientRect(),b1=sp.getBoundingClientRect(),d=Math.round((a1.left+a1.right)/2-(b1.left+b1.right)/2);sp.style.setProperty('margin-left',d+'px','important');sp.style.setProperty('margin-right',(-d)+'px','important')}
+  var x=24;rail.style.left=x+'px';var mn=inn.querySelector('.cs-main2'),ml=mn?mn.getBoundingClientRect().left:0;
+  var room=ml-x-28;rail.setAttribute('data-room',room>=130?'labels':'bars');rail.style.maxWidth=Math.max(40,Math.min(200,room))+'px';spy()}
  function spy(){if(!on||!G.length||G[0].top==null)return;var y=cs.scrollTop+cs.clientHeight*.35,links=rail.children,cur=-1;
   G.forEach(function(g,i){var f=Math.max(0,Math.min(1,(y-g.top)/Math.max(1,g.bot-g.top)));links[i].style.setProperty('--fill',f.toFixed(4));if(y>=g.top)cur=i});
   [].forEach.call(links,function(a,i){if(i===cur)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});
@@ -6192,5 +6202,9 @@ var ci=document.getElementById('csIn');if(ci)new MutationObserver(fix).observe(c
  var t=0;new MutationObserver(function(){clearTimeout(t);t=setTimeout(build,120)}).observe(inn,{childList:true,subtree:true});
  new MutationObserver(function(){build()}).observe(cs,{attributes:true,attributeFilter:['hidden']});
  addEventListener('resize',function(){measure()});setInterval(function(){if(on)measure()},2500);
+ build();
 })();</script>
+<script id="csDirectFix">/* a case opened straight from /work/<slug> renders before the page's rebuild observers exist; nudge them once so it gets the same layout as a click */
+(function(){function nudge(){var cs=document.getElementById('cs'),inn=document.getElementById('csIn');if(!cs||cs.hidden||!inn)return;var c=document.createComment('nudge');inn.appendChild(c);setTimeout(function(){c.remove()},0)}
+if(document.readyState==='complete')setTimeout(nudge,50);else addEventListener('load',function(){setTimeout(nudge,50)})})();</script>
 </body></html>
