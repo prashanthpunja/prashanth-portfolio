@@ -6111,4 +6111,63 @@ var ci=document.getElementById('csIn');if(ci)new MutationObserver(fix).observe(c
  function scan(){document.querySelectorAll('#cs .dm:not([data-auto])').forEach(function(dm){dm.dataset.auto=1;io.observe(dm)})}
  var cs=document.getElementById('csIn')||document.body;new MutationObserver(scan).observe(cs,{childList:true,subtree:true});scan();
 })();</script>
+<style id="csKeysPill">
+/* Prev | Next as one pill, plain arrows, same family as Back */
+#cs .cs-keys-nav{gap:0;border:1px solid #DCE3F0;border-radius:999px;background:rgba(255,255,255,.96);box-shadow:0 4px 14px rgba(22,33,62,.12);overflow:hidden}
+#cs .cs-keys-nav .kk{border:0;border-radius:0;background:transparent;box-shadow:none;padding:9px 16px;gap:8px}
+#cs .cs-keys-nav .kk+.kk{border-left:1px solid #E3E8F2}
+#cs .cs-keys-nav .kk-key{min-width:0;height:auto;padding:0;border:0;background:none;font:600 15px/1 var(--sans);color:inherit}
+#cs .cs-keys-nav .kk:hover{background:#F3F6FC}
+@media (max-width:700px){#cs .cs-keys-nav .kk{padding:9px 13px}}
+</style>
+<style id="pzNav">
+/* Prezent case only: header that steps aside while scrolling, and a proportional section rail */
+#cs .pz-bar{position:fixed;left:0;right:0;top:0;height:calc(env(safe-area-inset-top,0px) + 62px);z-index:5;background:rgba(250,251,254,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(22,33,62,.08);display:none;align-items:flex-end;justify-content:center;padding-bottom:20px;box-sizing:border-box;pointer-events:none}
+#cs .pz-bar span{font:500 14px var(--sans);color:#16213E;max-width:50vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:0;transition:opacity .3s}
+#cs.pz-on .pz-bar{display:flex}
+#cs.pz-on.pz-past .pz-bar span{opacity:1}
+#cs.pz-on .pz-bar,#cs.pz-on #csBackTop,#cs.pz-on .cs-keys-nav{transition:transform .35s cubic-bezier(.2,.7,.2,1),opacity .3s ease}
+#cs.pz-on .cs-keys-nav.cs-keys-off{opacity:1;pointer-events:auto;transform:none}
+#cs.pz-on.pz-scrolling .pz-bar,#cs.pz-on.pz-scrolling #csBackTop,#cs.pz-on.pz-scrolling .cs-keys-nav{transform:translateY(calc(-100% - 20px));opacity:0;pointer-events:none;transition-duration:.22s}
+#cs.pz-on #csIn .cs-toc{visibility:hidden}
+.pz-rail{position:fixed;top:50%;z-index:4;display:none;flex-direction:column;gap:4px;height:min(56vh,480px);transform:translateY(-50%)}
+#cs.pz-on .pz-rail{display:flex}
+.pz-rail a{display:flex;flex-basis:0;gap:12px;min-height:12px;color:#7A8499;font:500 13px/1.3 var(--sans);text-decoration:none}
+.pz-rail a[aria-current],.pz-rail a:hover{color:#16213E}
+.pz-rail [data-bar]{position:relative;flex:0 0 3px;overflow:hidden;border-radius:2px;background:#D9DEE8}
+.pz-rail [data-bar]::after{content:"";position:absolute;inset:0;background:#16213E;transform-origin:center top;transform:scaleY(var(--fill,0))}
+.pz-rail [data-label]{width:150px;transition:opacity .3s ease-out,transform .3s ease-out,color .1s}
+.pz-rail[data-scrolling]:not(:hover,:focus-within) [data-label],.pz-rail[data-room=bars]:not(:hover,:focus-within) [data-label]{opacity:0;transform:translateX(-4px);transition-duration:.15s}
+.pz-rail a:focus-visible{outline:none}.pz-rail a:focus-visible [data-label]{color:#3557C8}
+@media (max-width:760px){#cs.pz-on .pz-rail{display:none}#cs.pz-on #csIn .cs-toc{visibility:visible}}
+@media (prefers-reduced-motion:reduce){.pz-rail [data-label]{transition:none}.pz-rail[data-scrolling]:not(:hover,:focus-within) [data-label]{opacity:1;transform:none}}
+</style>
+<script id="pzNavJs">(function(){
+ var cs=document.getElementById('cs');if(!cs)return;var inn=document.getElementById('csIn');
+ var bar=document.createElement('div');bar.className='pz-bar';bar.setAttribute('aria-hidden','true');bar.innerHTML='<span></span>';cs.appendChild(bar);
+ var rail=document.createElement('nav');rail.className='pz-rail';rail.setAttribute('aria-label','Sections');cs.appendChild(rail);
+ var G=[],on=false,idle=0;
+ function isPz(){return /^\/work\/prezent\/?$/.test(location.pathname)||/overnight design service/i.test(((inn.querySelector('.cs-head h1')||{}).textContent)||'')}
+ function build(){on=isPz()&&!cs.hidden;cs.classList.toggle('pz-on',on);if(!on){rail.innerHTML='';G=[];return}
+  var toc=inn.querySelector('.cs-toc'),names={};if(toc)[].forEach.call(toc.querySelectorAll('a[data-t]'),function(a){names[a.dataset.t]=a.textContent.trim()});
+  var map={},order=[];[].forEach.call(inn.querySelectorAll('[data-toc^="g-"]'),function(el){var k=el.dataset.toc;if(!map[k]){map[k]={k:k,els:[]};order.push(map[k])}map[k].els.push(el)});
+  G=order.filter(function(g){return names[g.k]});
+  rail.innerHTML=G.map(function(g,i){return '<a href="#'+g.k+'" data-i="'+i+'"><span data-bar></span><span data-label>'+names[g.k]+'</span></a>'}).join('');
+  var h=inn.querySelector('.cs-head h1');bar.firstChild.textContent=h?h.textContent:'';measure()}
+ function measure(){if(!on||!G.length)return;var st=cs.scrollTop,ct=cs.getBoundingClientRect().top;
+  G.forEach(function(g){var a=g.els[0].getBoundingClientRect(),z=g.els[g.els.length-1].getBoundingClientRect();g.top=a.top-ct+st;g.bot=z.bottom-ct+st});
+  var links=rail.children;G.forEach(function(g,i){links[i].style.flexGrow=String(Math.max(1,g.bot-g.top))});
+  var toc=inn.querySelector('.cs-toc');var x=toc?toc.getBoundingClientRect().left:24;rail.style.left=Math.max(16,x)+'px';
+  var sec=inn.querySelector('.cs-step'),cl=sec?sec.getBoundingClientRect().left:9999;rail.setAttribute('data-room',cl-Math.max(16,x)>190?'labels':'bars');spy()}
+ function spy(){if(!on)return;var y=cs.scrollTop+cs.clientHeight*.35,links=rail.children,cur=-1;
+  G.forEach(function(g,i){var f=Math.max(0,Math.min(1,(y-g.top)/Math.max(1,g.bot-g.top)));links[i].style.setProperty('--fill',f.toFixed(4));if(y>=g.top)cur=i});
+  [].forEach.call(links,function(a,i){if(i===cur)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});
+  var hd=inn.querySelector('.cs-head');cs.classList.toggle('pz-past',!!hd&&hd.getBoundingClientRect().bottom<70)}
+ cs.addEventListener('scroll',function(){if(!on)return;spy();rail.setAttribute('data-scrolling','');if(cs.scrollTop>80)cs.classList.add('pz-scrolling');clearTimeout(idle);
+  idle=setTimeout(function(){rail.removeAttribute('data-scrolling');cs.classList.remove('pz-scrolling')},420)},{passive:true});
+ rail.addEventListener('click',function(e){var a=e.target.closest('a');if(!a)return;e.preventDefault();var g=G[+a.dataset.i];if(g)cs.scrollTo({top:g.top-90,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});
+ var t=0;new MutationObserver(function(){clearTimeout(t);t=setTimeout(build,120)}).observe(inn,{childList:true,subtree:true});
+ new MutationObserver(function(){build()}).observe(cs,{attributes:true,attributeFilter:['hidden']});
+ addEventListener('resize',function(){measure()});setInterval(function(){if(on)measure()},2500);
+})();</script>
 </body></html>
