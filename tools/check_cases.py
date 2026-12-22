@@ -1,5 +1,5 @@
 """Open every case study by clicking its card and by its direct /work/<slug> link, and fail if any
-shows an error, the old 'Context and my full role' box, or misses the new role layout.
+shows an error, the old 'Context and my full role' box, or misses the new role layout or the section rail.
 Run from the repo root:  python3 tools/check_cases.py   (needs: pip install playwright; playwright install chromium)"""
 import http.server, os, sys, threading
 from playwright.sync_api import sync_playwright
@@ -14,7 +14,7 @@ class H(http.server.SimpleHTTPRequestHandler):
 srv = http.server.ThreadingHTTPServer(('127.0.0.1', 0), H); port = srv.server_port
 threading.Thread(target=srv.serve_forever, daemon=True).start()
 CHECK = """()=>({old:[...document.querySelectorAll('#csIn summary')].some(e=>/full role/i.test(e.textContent)),
- role:!!document.querySelector('#csIn .cv2-role'), dash:!!document.querySelector('#csIn .cs-head') })"""
+ role:!!document.querySelector('#csIn .cv2-role'), rail:document.querySelectorAll('.pz-rail a').length>1, inter:/interactive demo/i.test(document.getElementById('csIn').textContent), dash:!!document.querySelector('#csIn .cs-head') })"""
 bad = []
 with sync_playwright() as p:
     b = p.chromium.launch(); pg = b.new_page(viewport={'width': 1440, 'height': 900})
@@ -22,7 +22,7 @@ with sync_playwright() as p:
     pg.route('**/*', lambda r: r.abort() if not r.request.url.startswith(f'http://127.0.0.1:{port}') else r.continue_())
     def look(label):
         r = pg.evaluate(CHECK); e = list(errs); errs.clear()
-        ok = r['dash'] and not r['old'] and (r['role'] or 'dashboards' in label) and not e
+        ok = r['dash'] and r['rail'] and not r['inter'] and not r['old'] and (r['role'] or 'dashboards' in label) and not e
         print(('ok   ' if ok else 'FAIL ') + label, '' if ok else (r, e[:2]))
         if not ok: bad.append(label)
     for s in SLUGS:
