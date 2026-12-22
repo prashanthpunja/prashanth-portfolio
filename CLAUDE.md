@@ -57,3 +57,8 @@ Standing rules from Prashanth. Follow them on every change.
 ## Case study overlay
 - Every case study opens with a visible Back button at the top-left (the `#csBackTop` control on the `#cs` overlay itself). It must be present on every open, on desktop and narrow widths, and it must never be added inside the case content, because content re-renders can drop it.
 - Before pushing a change to the case study overlay, check in a rendered view at 1440 and 390 widths that the Back button is visible at the top of the overlay, including after scrolling down and after opening a second case.
+
+## Never let an old case study layout come back
+- A case study opens two ways: clicking its card, and its direct link (`/work/<slug>`). A direct link renders before the page's rebuild code is listening, so old blocks can survive there. Anything that changes a case study must work both ways.
+- Case steps are placed by position in the `PHASES` plan. When a section is added to or removed from a case's `sections`, renumber that case's `PHASES` entry in the same change.
+- Before pushing any case study change, run `python3 tools/check_cases.py`. It opens all 11 cases both ways and must print `ok` for every line.
