@@ -3029,7 +3029,6 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
    {h:'Then, see what people already expect',p:'We compared Beautiful.ai, Gamma and Decktopus to learn what prompt-to-deck now means, and where enterprise life-sciences teams were left out.',html:benchHTML},
    {h:'Next, a design system made with AI',p:'To keep every later screen consistent, we generated the design system with AI and brought its tokens into Figma, so colour, type and components were shared from the start.',html:dsHTML},
    {h:'Then we tried four ways to show progress',p:'A deck takes a few minutes to generate, so the loader had to feel alive without overwhelming people. I explored four options in Claude and Figma Make, reviewed them with stakeholders, and shipped the fourth.',html:iterHTML},
-   {h:'Making every deck fit its reader',p:'Fingerprint captures how each stakeholder likes to receive information: visual preference, story choice and data style. Astrid uses it to shape the deck for the person it is meant for, from a CEO to an engineering lead.',html:function(){return pzpHTML(4)}},
    {h:'From one prompt to a first draft',p:'One prompt box for presentations and posters. People add files, links, screenshots or connected apps, tag people, templates and audiences right in the prompt, and watch Astrid’s progress while the deck is built.',html:function(){return demoHTML('pzPre')}},
    {h:'Refining it by talking to Astrid',p:'The deck opens with pages on the left, the canvas in the middle and Astrid on the right, so people can change any slide by describing the change, then download it or ask an expert to elevate it.',html:function(){return demoHTML('pzAstrid')}},
    {h:'And fine control when you want it',p:'A toolbar above the canvas opens side panels for quick control without leaving the slide: visuals, layouts, templates, nodes, speaker notes, audience, sources and charts.',html:function(){return demoHTML('pzSmart')}},
@@ -3044,7 +3043,7 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
   learnings:['Prototyping in AI tools gets stakeholder alignment faster than static screens','Designing for trust: clear sources, credits and human review matter as much as speed','Personalising for the reader changes how people judge a deck'],
   next:['More formats beyond slides and posters, such as videos and interactive apps','Fingerprints for whole groups, such as a leadership team or review committee','Source links on every generated claim, ready for medical and legal review','Reusable agents for recurring decks like QBRs and monthly updates','Insight into how each deck lands with its audience']};
  CASES.unshift({title:'AI presentation platform',client:'Prezent.ai',year:'2025–26',tags:['AI','B2B SaaS','Life sciences'],metric:'Used by 45 of the top 50 biopharma companies',kind:'dashboard',pal:['#EEF3FB','#1E6FD9','#F4B860','#0B1F3A'],imgs:[B+'editor.webp',B+'home.webp',B+'prompt.webp'],url:'https://www.prezent.ai/create/generate',k:'prezent',d:d,summary:d.lede});
- PHASES.prezent={flat:1,phases:[['Steps',[{i:[0],lab:'',s:'Problem'},{i:[1],lab:'',s:'Process'},{i:[2],lab:'',s:'Requirements'},{i:[3],lab:'',s:'Benchmarking'},{i:[4],lab:'',s:'Design system'},{i:[5],lab:'',s:'Iterations'},{i:[6],lab:'',s:'Fingerprint'},{i:[7],lab:'',s:'Pre-gen'},{i:[8],lab:'',s:'Astrid AI'},{i:[9],lab:'',s:'Smart tools'},{i:[10],lab:'',s:'Editing'},{i:[11],lab:'',s:'Formats'},{i:[12],lab:'',s:'Shipping'}]]]};
+ PHASES.prezent={flat:1,phases:[['Steps',[{i:[0],lab:'',s:'Problem'},{i:[1],lab:'',s:'Process'},{i:[2],lab:'',s:'Requirements'},{i:[3],lab:'',s:'Benchmarking'},{i:[4],lab:'',s:'Design system'},{i:[5],lab:'',s:'Iterations'},{i:[6],lab:'',s:'Pre-gen'},{i:[7],lab:'',s:'Astrid AI'},{i:[8],lab:'',s:'Smart tools'},{i:[9],lab:'',s:'Editing'},{i:[10],lab:'',s:'Formats'},{i:[11],lab:'',s:'Shipping'}]]]};
 })();
 /* ---------- Coaching Avatars clickable prototype ---------- */
 var CAP={coaches:{img:'coaches',tip:'Pick a coach. Try Rajat’s AI avatar',hs:[[58.6,67.7,'Try AI Avatar','mode']]},
@@ -3246,7 +3245,7 @@ function demoHTML(k){var D=DEMO[k],n=D.s.length;
  var end='<div class="dm-end" hidden><p>End of the flow</p><button type="button" class="dm-rs">Restart the demo ↺</button></div>';
  var dev=D.ui==='phone'?'<div class="dm-dev dm-phone"><i class="dm-notch"></i><div class="dm-scr">'+scr+end+'</div></div>':'<div class="dm-dev dm-brw"><div class="dm-bar"><i></i><i></i><i></i></div><div class="dm-scr"'+(D.ar?' style="aspect-ratio:'+D.ar+'"':'')+'>'+scr+end+'</div></div>';
  var steps='<ol class="dm-steps">'+D.s.map(function(x,i){return '<li><button type="button" data-go="'+i+'"'+(i?'':' aria-current="step"')+'><b>'+String(i+1).padStart(2,'0')+'</b><span>'+esc(x[1])+'</span></button></li>'}).join('')+'</ol>';
- return '<div class="dm dmw-'+D.ui+'" data-k="'+k+'" data-i="0"><div class="dm-stage">'+dev+'</div><div class="dm-side"><p class="dm-k"><i></i>Interactive demo</p><h4>'+esc(D.t)+'</h4>'+'<div class="dm-ctl"><button type="button" class="dm-pv" aria-label="Previous screen">←</button><span class="dm-ct">1 / '+n+'</span><button type="button" class="dm-nx" aria-label="Next screen">→</button><button type="button" class="dm-rs dm-rs2">Restart ↺</button></div></div></div>'}
+ return '<div class="dm dmw-'+D.ui+'" data-k="'+k+'" data-i="0"><div class="dm-stage">'+dev+'</div><div class="dm-side"><p class="dm-k"><i></i>Walkthrough</p><h4>'+esc(D.t)+'</h4>'+'<div class="dm-ctl"><button type="button" class="dm-pv" aria-label="Previous screen">←</button><span class="dm-ct">1 / '+n+'</span><button type="button" class="dm-nx" aria-label="Next screen">→</button><button type="button" class="dm-rs dm-rs2">Restart ↺</button></div></div></div>'}
 (function(){function show(dm,i){var pgs=dm.querySelectorAll('.dm-pg'),n=pgs.length,end=dm.querySelector('.dm-end');
   if(i>=n)i=0;end.hidden=true;dm.classList.remove('dm-done');i=Math.max(0,Math.min(n-1,i));dm.dataset.i=i;
   pgs.forEach(function(p,k){p.classList.toggle('on',k===i);var im=p.querySelector('img');if(im.dataset.src&&Math.abs(k-i)<=1){im.src=im.dataset.src;im.removeAttribute('data-src')}});
@@ -5586,8 +5585,8 @@ function build(){
   [].forEach.call(csIn.querySelectorAll('.cs-toc a[data-t],.cs-bar-c a[data-t]'),function(a){a.addEventListener('click',function(e){e.preventDefault();var t=csIn.querySelector(a.getAttribute('href'));if(t)csEl.scrollTo({top:t.getBoundingClientRect().top+csEl.scrollTop-72,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})})});
   csEl.dispatchEvent(new Event('scroll'));
  })();
- /* scroll word reveal: process intro paragraph (grey to navy as you scroll, pinned) */
- if(k==='prezent'){
+ /* scroll word reveal: switched off, the paragraph reads as normal text */
+ if(false&&k==='prezent'){
   var scP=null;[].forEach.call(csIn.querySelectorAll('p'),function(x){if(!scP&&/^To keep up with AI/.test(x.textContent))scP=x});
   if(scP&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&!scP.closest('.scrub-stage')){
    var scW=[];(function sp(nd){[].slice.call(nd.childNodes).forEach(function(n){if(n.nodeType===3){var f=document.createDocumentFragment();n.textContent.split(/(\s+)/).forEach(function(t){if(!t)return;if(/^\s+$/.test(t)){f.appendChild(document.createTextNode(t))}else{var sx=document.createElement('span');sx.className='sw';sx.textContent=t;scW.push(sx);f.appendChild(sx)}});n.parentNode.replaceChild(f,n)}else if(n.nodeType===1)sp(n)})})(scP);
@@ -6082,4 +6081,34 @@ var ci=document.getElementById('csIn');if(ci)new MutationObserver(fix).observe(c
 })();
 }if(document.getElementById('s-hero'))go();else{var mo=new MutationObserver(function(){if(document.getElementById('s-hero')){mo.disconnect();go()}});mo.observe(document.documentElement,{childList:true,subtree:true})}})();</script>
 <style id="sNowCss">html body #s-hero .s-now{font:500 17px/1.4 var(--sans,Inter,system-ui,sans-serif);letter-spacing:0;text-transform:none;color:#2846AE!important;margin-top:16px}</style>
+<style id="dmAuto">
+#cs .dm .dm-ctl,#cs .dm .dm-steps,#cs .dm .dm-end,#cs .dm .dm-rs{display:none!important}
+#cs .dm .dm-hot{pointer-events:none;border:0;background:none;animation:none!important}
+#cs .dm .dm-hot span{display:none}
+#cs .dm .dm-scr{pointer-events:none}
+#cs .dm .dm-pg{transition:opacity .5s ease}
+.dm-tap{position:absolute;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:#F2B45C;box-shadow:0 0 0 3px #fff,0 4px 12px rgba(22,33,62,.35);z-index:4;pointer-events:none;opacity:0;transform:scale(.4);transition:opacity .25s,transform .25s}
+.dm-tap.on{opacity:1;transform:scale(1)}
+.dm-tap::before,.dm-tap::after{content:"";position:absolute;inset:-3px;border-radius:50%;border:2px solid #F2B45C;opacity:0}
+.dm-tap.on::before{animation:dmTapRing 1.2s ease-out infinite}
+.dm-tap.on::after{animation:dmTapRing 1.2s ease-out .6s infinite}
+.dm-tap.press{transform:scale(.78)}
+@keyframes dmTapRing{0%{transform:scale(1);opacity:.8}100%{transform:scale(2.8);opacity:0}}
+@media (prefers-reduced-motion:reduce){.dm-tap.on::before,.dm-tap.on::after{animation:none}}
+</style>
+<script id="dmAutoJs">(function(){
+ var HOLD=1700,LAST=2600;
+ function go(dm,i){var b=dm.querySelector('[data-go="'+i+'"]')||(i===0&&dm.querySelector('.dm-rs'));if(b)b.click()}
+ function step(dm){if(!dm._run)return;clearTimeout(dm._a);var i=+dm.dataset.i||0,pg=dm.querySelectorAll('.dm-pg')[i],n=dm.querySelectorAll('.dm-pg').length;
+  if(!pg)return;var hot=pg.querySelector('.dm-hot'),tap=dm._tap;
+  if(!hot||i>=n-1){if(tap)tap.classList.remove('on');dm._a=setTimeout(function(){go(dm,0);dm._a=setTimeout(function(){step(dm)},900)},LAST);return}
+  var inn=hot.parentNode;if(!tap||tap.parentNode!==inn){if(tap)tap.remove();tap=document.createElement('i');tap.className='dm-tap';inn.appendChild(tap);dm._tap=tap}
+  tap.style.left=(parseFloat(hot.style.left)+parseFloat(hot.style.width)/2)+'%';tap.style.top=(parseFloat(hot.style.top)+parseFloat(hot.style.height)/2)+'%';
+  dm._a=setTimeout(function(){tap.classList.add('on');
+   dm._a=setTimeout(function(){tap.classList.add('press');
+    dm._a=setTimeout(function(){tap.classList.remove('press','on');go(dm,i+1);dm._a=setTimeout(function(){step(dm)},700)},260)},HOLD)},900)}
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){var dm=e.target;if(e.isIntersecting){if(!dm._run){dm._run=1;step(dm)}}else{dm._run=0;clearTimeout(dm._a)}})},{threshold:.35});
+ function scan(){document.querySelectorAll('#cs .dm:not([data-auto])').forEach(function(dm){dm.dataset.auto=1;io.observe(dm)})}
+ var cs=document.getElementById('csIn')||document.body;new MutationObserver(scan).observe(cs,{childList:true,subtree:true});scan();
+})();</script>
 </body></html>
