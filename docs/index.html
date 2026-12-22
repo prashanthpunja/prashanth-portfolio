@@ -6014,4 +6014,71 @@ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isInter
 </script>
 <script id="csLogo">(function(){function fix(){var ci=document.getElementById('csIn');if(!ci)return;[].forEach.call(ci.querySelectorAll('.cs-eyebrow'),function(e){if(/rio credit/i.test(e.textContent)&&!e.querySelector('img')){e.innerHTML='<img class="cs-logo" src="/img/retailio-logo.svg" alt="RIO Credit by Retailio" width="190" height="46">';e.setAttribute('aria-label','RIO Credit by Retailio')}})}
 var ci=document.getElementById('csIn');if(ci)new MutationObserver(fix).observe(ci,{childList:true,subtree:true});fix()})();</script>
+<style id="pixelBlastCss">#s-hero{position:relative;overflow:hidden}#s-hero>canvas.pb-cv{z-index:0}#s-hero>.s-wrap{position:relative;z-index:1}</style>
+<script id="pixelBlast">(function(){function go(){/* Pixel field banner background: dithered pixels drifting on noise, ripples from clicks, fades where the banner turns white */
+(function(){
+  var host=document.getElementById('s-hero');if(!host||host.querySelector('canvas.pb-cv'))return;
+  var still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var cv=document.createElement('canvas');cv.className='pb-cv';cv.setAttribute('aria-hidden','true');
+  cv.style.cssText='position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none';
+  host.insertBefore(cv,host.firstChild);
+  var gl=cv.getContext('webgl',{alpha:true,antialias:false,premultipliedAlpha:true});if(!gl){cv.remove();return}
+  var VS='attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
+  var FS=[
+  'precision highp float;',
+  'uniform vec2 R;uniform float T,PX;uniform vec4 C[8];uniform int NC;uniform vec2 M;uniform float MS;',
+  'float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}',
+  'float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}',
+  'float fbm(vec2 p){float s=0.,a=.5;for(int i=0;i<5;i++){s+=a*n(p);p=mat2(1.6,1.2,-1.2,1.6)*p;a*=.5;}return s;}',
+  'float bayer(vec2 a){a=floor(mod(a,4.));float x=a.x,y=a.y;',
+  ' return (mod(x,2.)*2.+mod(y,2.)*(1.-2.*mod(x,2.))+ (mod(x,2.)==mod(y,2.)?0.:1.)*0. )*0.;}',
+  'float b4(vec2 a){int x=int(mod(a.x,4.)),y=int(mod(a.y,4.));int i=x+y*4;',
+  ' float m[16];m[0]=0.;m[1]=8.;m[2]=2.;m[3]=10.;m[4]=12.;m[5]=4.;m[6]=14.;m[7]=6.;m[8]=3.;m[9]=11.;m[10]=1.;m[11]=9.;m[12]=15.;m[13]=7.;m[14]=13.;m[15]=5.;',
+  ' float r=0.;for(int k=0;k<16;k++){if(k==i)r=m[k];}return (r+.5)/16.;}',
+  'void main(){',
+  ' vec2 fc=gl_FragCoord.xy;vec2 cell=floor(fc/PX);vec2 cc=(cell+.5)*PX;',
+  ' vec2 uv=cc/R.y;float t=T*.045;',
+  ' float f=fbm(uv*2.1+vec2(t,-t*.6)+fbm(uv*1.3-t*.4)*.9);',
+  ' float v=smoothstep(.36,.82,f);',
+  ' for(int i=0;i<8;i++){if(i>=NC)break;vec4 c=C[i];float age=T-c.z;if(age<0.||age>c.w)continue;',
+  '  float d=distance(cc,c.xy)/R.y;float r=age*.55;float ring=exp(-pow((d-r)*11.,2.))*(1.-age/c.w);v+=ring*1.4;}',
+  ' if(MS>0.){float d=distance(cc,M)/R.y;v+=.55*MS*exp(-d*d*28.);}',
+  ' float y=cc.y/R.y*R.y/R.y; float top=cc.y/R.y; top=clamp(cc.y/R.y,0.,1.);',
+  ' float yy=fc.y/R.y;',            /* 0 bottom, 1 top */
+  ' float xx=fc.x/R.x;float fade=smoothstep(.0,.35,yy)*(1.-smoothstep(.82,1.,yy))*mix(.45,1.,smoothstep(.25,.7,xx));',
+  ' float lit=step(b4(cell),v*fade);',
+  ' vec2 q=fract(fc/PX)-.5;float sq=step(max(abs(q.x),abs(q.y)),.36);',
+  ' float tw=.6+.4*sin(T*1.7+h(cell)*6.28);',
+  ' vec3 cool=vec3(.208,.341,.784);vec3 gold=vec3(.85,.55,.18);',
+  ' ',
+  ' float g=step(.93,h(cell+floor(T*.25)));float a=lit*sq*(.10+.16*tw+.18*g);',
+  ' vec3 col=mix(cool,gold,g);gl_FragColor=vec4(col*a,a);}'
+  ].join('\n');
+  function sh(t,s){var o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS)){console.error(gl.getShaderInfoLog(o));}return o}
+  var pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,VS));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(pr);gl.useProgram(pr);
+  var b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+  var lp=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(lp);gl.vertexAttribPointer(lp,2,gl.FLOAT,false,0,0);
+  var U={};['R','T','PX','C','NC','M','MS'].forEach(function(k){U[k]=gl.getUniformLocation(pr,k)});
+  gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
+  var dpr=1,W=0,H=0,ripples=[],mouse=[-1e4,-1e4],ms=0,msT=0,t0=performance.now(),vis=true,raf=0;
+  function size(){dpr=Math.min(devicePixelRatio||1,2);W=Math.max(1,Math.round(host.clientWidth*dpr));H=Math.max(1,Math.round(host.clientHeight*dpr));cv.width=W;cv.height=H;gl.viewport(0,0,W,H)}
+  function now(){return (performance.now()-t0)/1000}
+  function pt(e){var r=host.getBoundingClientRect();return [(e.clientX-r.left)*dpr,(r.bottom-e.clientY)*dpr]}
+  host.addEventListener('pointerdown',function(e){if(e.target.closest('a,button,input'))return;var p=pt(e);ripples.push([p[0],p[1],now(),2.6]);if(ripples.length>8)ripples.shift();if(still)draw()});
+  host.addEventListener('pointermove',function(e){mouse=pt(e);msT=1});
+  host.addEventListener('pointerleave',function(){msT=0});
+  function draw(){var t=still?8:now();ms+=(msT-ms)*.06;
+    gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);
+    gl.uniform2f(U.R,W,H);gl.uniform1f(U.T,t);gl.uniform1f(U.PX,Math.round(7*dpr));
+    var a=new Float32Array(32);ripples.forEach(function(r,i){a.set(r,i*4)});gl.uniform4fv(U.C,a);gl.uniform1i(U.NC,ripples.length);
+    gl.uniform2f(U.M,mouse[0],mouse[1]);gl.uniform1f(U.MS,ms);
+    gl.drawArrays(gl.TRIANGLES,0,3)}
+  function loop(){raf=0;if(!vis||document.hidden)return;draw();raf=requestAnimationFrame(loop)}
+  function go(){if(!raf&&!still)raf=requestAnimationFrame(loop)}
+  size();draw();
+  if(window.ResizeObserver)new ResizeObserver(function(){size();draw()}).observe(host);else addEventListener('resize',function(){size();draw()});
+  if(window.IntersectionObserver)new IntersectionObserver(function(es){vis=es[0].isIntersecting;if(vis)go()}).observe(host);
+  document.addEventListener('visibilitychange',go);go();
+})();
+}if(document.getElementById('s-hero'))go();else{var mo=new MutationObserver(function(){if(document.getElementById('s-hero')){mo.disconnect();go()}});mo.observe(document.documentElement,{childList:true,subtree:true})}})();</script>
 </body></html>
