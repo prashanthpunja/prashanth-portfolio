@@ -1,10 +1,10 @@
 /* Everything you can open: seats become case studies, objects open a card, and the route map jumps anywhere. */
 import {CASES,TOUCH,STOPS} from './data.js';
-import {FULL,fullHTML,runDemos,moveFull} from './full.js';
+import {makePage,N,mod,esc,light} from './page.js';
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],el=(h)=>{const d=document.createElement('div');d.innerHTML=h.trim();return d.firstElementChild;};
-const B=new URL('./',import.meta.url).href,DM=[0,1,3,7,5],N=CASES.length,mod=i=>((i%N)+N)%N,esc=s=>s.replace(/&/g,'&amp;');
+const B=new URL('./',import.meta.url).href,DM=[0,1,3,7,5];
 export function makeTouch(X){
-const {THREE,E,A,C,clamp,R,mix,still,bg}=X;const light=c=>c==='cream'||c==='amber';
+const {THREE,E,A,C,clamp,R,mix,still,bg}=X;
 /* ================= detail card ================= */
 const sheet=$('#sheet');let sh=null,back=null;
 const SP={plane:[-1,.6],dial:[6.2,7.7],auto:[8.6,9.6],seat:[11.15,13.1],tower:[14.3,15.65],mag:[16.35,17.95],dish:[21.65,22.72],pinw:[23.95,24.75],pass:[30.25,31.35],bag:[33.3,99]};
@@ -20,30 +20,13 @@ function close(){if(!sh)return;const k=sh.kind;sh=null;sheet.hidden=true;documen
 sheet.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!sh)return;if('x' in b.dataset)close();else if(b.dataset.n)open(sh.kind,sh.i+ +b.dataset.n);else if('alt' in b.dataset)open('auto',1-sh.i);else if(b.dataset.case){const p=[e.clientX||innerWidth/2,e.clientY||innerHeight/2],i=CASES.findIndex(c=>c.k===b.dataset.case);close();openCase(i,p,b.dataset.case);}});
 
 /* ================= the row of seats and the reader ================= */
-const rd=$('#rd'),rsc=$('#rdsc'),rh=$('#rdh');let S=null,q=0,qT=0,pan=0,panT=0,from=[0,0],wait=0,built=-1,live=false,lastF=null,imgs={},secs=[],asp0=0;
+const rd=$('#rd'),rsc=$('#rdsc'),rh=$('#rdh');let S=null,q=0,qT=0,pan=0,panT=0,from=[0,0],wait=0,live=false,lastF=null,imgs={},asp0=0;
 const cov=i=>{const c=CASES[mod(i)];if(!imgs[c.k]){const m=new Image();m.onload=()=>{if(S)S.items.forEach(x=>{if(x.i===mod(i))drawScreen(x);});};m.src=`${B}c/${c.k}-cover.webp`;imgs[c.k]=m;}return imgs[c.k];};
 function drawScreen(x){const c=CASES[x.i],cv=x.cv,g=cv.getContext('2d'),w=cv.width,h=cv.height,k=w/innerWidth,mob=X.mob(),ink=light(c.col[0]);g.fillStyle=C[c.col[0]];g.fillRect(0,0,w,h);
  const m=cov(x.i);if(m.complete&&m.naturalWidth){const bw=(mob?.86:.45)*w,bh=(mob?.40:.70)*h,s=Math.min(bw/m.naturalWidth,bh/m.naturalHeight),iw=m.naturalWidth*s,ih=m.naturalHeight*s;g.drawImage(m,(mob?.5:.725)*w-iw/2,(mob?.34:.52)*h-ih/2,iw,ih);}
  const fs=(mob?Math.max(30,innerWidth*.088):clamp(innerWidth*.046,36,78))*k;g.font=`300 ${fs}px "Cormorant Garamond",Georgia,serif`;g.fillStyle=ink?'#16213E':'#FBF7EC';const mw=(mob?1-40/innerWidth:.42)*w,ls=[];let l='';for(const o of c.t.split(' ')){if(l&&g.measureText(l+' '+o).width>mw){ls.push(l);l=o;}else l=l?l+' '+o:o;}ls.push(l);
  let y=mob?h*.62+fs*.8:h*.49-(ls.length-1)*fs*.5+fs*.25;const left=mob?20*k:clamp(innerWidth*.056,20,92)*k;ls.forEach(o=>{g.fillText(o,left,y);y+=fs*1.0;});x.t.needsUpdate=true;}
-const dev=(c,m)=>`<figure class="fg"><div class="dv" data-dv><i></i><div><img src="${B}c/${c.k}-${m[0]}.webp" alt="${m[1]}" draggable="false"></div></div><figcaption>${m[1]}</figcaption></figure>`;
-function build(i){shut();const c=CASES[i],nx=CASES[mod(i+1)],[a,b]=c.col,b1=a==='cream'||b==='cream'?'amber':'cream',cl=n=>light(n)?'ink':'';built=i;
- rsc.innerHTML=`<section class="rc ${cl(a)}" data-c="${a}"><img src="${B}c/${c.k}-cover.webp" alt="Screens from ${esc(c.n)}"><div class="tx"><p class="k">${c.c} · ${c.tag}</p><h2>${esc(c.t)}</h2><dl><div><dt>Role</dt><dd>${c.role}</dd></div><div><dt>${/\d/.test(c.time)?'Time':'At'}</dt><dd>${c.time}</dd></div><div><dt>${c.how?'Team':'Note'}</dt><dd>${c.team}</dd></div></dl></div></section>
- <section class="rb ${cl(b1)}" data-c="${b1}"><div><h3>The problem</h3><p>${esc(c.p)}</p></div><div><h3>What I designed</h3><p>${esc(c.d)}</p></div></section>
- <section class="rs ${cl(b)}" data-c="${b}"><div class="pin"><div class="trk"><h3>How it <span class="sc">looks</span></h3>${c.im.map(m=>dev(c,m)).join('')}</div></div></section>
- ${c.how?`<section class="rw" data-c="night"><h3>How I got <span class="sc">there</span></h3><ol>${c.how.map(o=>`<li><b>${o[0]}</b><span>${esc(o[1])}</span></li>`).join('')}</ol></section>`:''}
- <section class="rl ${cl(a)}" data-c="${a}"><h3>How it <span class="sc">landed</span></h3><p class="big">${esc(c.o)}</p><div class="nm">${c.num.map(o=>`<div><b>${esc(o[0])}</b><span>${esc(o[1])}</span></div>`).join('')}</div><div class="ac">${FULL[c.k]?'<button type="button" class="btn" data-r="full">Read the full case study ↓</button>':`<a class="btn" href="/work/${c.s}" target="_blank" rel="noopener">Read the full case study ↗</a>`}<button type="button" class="btn g" data-r="back">${$('#rdb').textContent.replace('← ','')}</button></div></section>
- <section class="rn ${cl(nx.col[0]===a?(light(a)?'deep':'cream'):nx.col[0])}" data-c="${nx.col[0]===a?(light(a)?'deep':'cream'):nx.col[0]}"><button type="button" data-r="next"><span class="k">Next seat</span><b>${esc(nx.n)}</b><span class="g">${nx.c} →</span></button><img src="${B}c/${nx.k}-cover.webp" alt="" loading="lazy"></section>`;
- $('#rdt').textContent=`Row ${i+1} of ${N} · ${c.n}`;rsc.scrollTop=0;rd.setAttribute('aria-label',c.n);$$('.fg img',rsc).forEach(m=>{const f=()=>{m.closest('.fg').classList.toggle('ph',m.naturalHeight>m.naturalWidth);meas();};m.complete&&m.naturalWidth?f():m.onload=f;});meas();}
-/* the full case study unfolds on the same page, between the short version and the next seat */
-const rail=$('#rdr');let stopDemos=null,mvs=[],RV=[],leg='';function shut(){if(stopDemos)stopDemos();stopDemos=null;mvs=[];leg='';rail.innerHTML='';rail.classList.remove('on');}
-const glide=el=>{const a=rsc.scrollTop,y=el.offsetTop,d=still?0:Math.min(1500,500+Math.abs(y-a)*.12),t0=performance.now();if(!d){rsc.scrollTop=y;return;}const end=()=>el.offsetTop;let go=true;const off=()=>go=false;rsc.addEventListener('wheel',off,{once:true,passive:true});rsc.addEventListener('touchstart',off,{once:true,passive:true});const f=n=>{if(!go)return;const k=clamp((n-t0)/d);rsc.scrollTop=mix(a,end(),k*k*(3-2*k));if(k<1)requestAnimationFrame(f);};requestAnimationFrame(f);};
-const legs=()=>$$('.fl',rsc),toLeg=i=>{const l=legs()[i];if(l)glide(l);};
-function full(){const c=CASES[built];if(!FULL[c.k])return;if(!legs().length){$('.rn',rsc).insertAdjacentHTML('beforebegin',fullHTML(c.k,B));meas();mvs=$$('[data-rte],[data-stamp]',rsc);stopDemos=runDemos(rsc,B,still);rail.innerHTML=legs().map((l,i)=>`<button type="button" data-leg="${i}"><span>${l.dataset.n}</span></button>`).join('');rail.querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-label',legs()[i].dataset.n));$$('img',rsc).forEach(m=>{if(!m.complete)m.addEventListener('load',()=>{secs=$$('section',rsc);},{once:true});});if(E.snd)E.snd('page');if(self.gaEv)gaEv('case_full',{case_study:c.k});}toLeg(0);}
-/* the case study's bar follows the same rule as the main header: down the page it steps aside, up the page or at rest it is back */
-let hAway=0,hY=0,hRun=0;rsc.addEventListener('scroll',()=>{const y=rsc.scrollTop,d=y-hY;hY=y;if(!d)return;hRun=Math.sign(d)===Math.sign(hRun)?hRun+d:d;clearTimeout(hAway);const back=()=>{rh.classList.remove('away');hRun=0;};if(y<innerHeight*.35||hRun<-14)back();else if(hRun>26)rh.classList.add('away');hAway=setTimeout(back,1000);},{passive:true});rh.addEventListener('focusin',()=>rh.classList.remove('away'));
-rail.addEventListener('click',e=>{const b=e.target.closest('[data-leg]');if(b)toLeg(+b.dataset.leg);});
-function meas(){const s=$('.rs',rsc);if(!s)return;const tr=$('.trk',s),over=Math.max(0,tr.scrollWidth-innerWidth);s.style.height=(innerHeight*1.45+over)+'px';s._o=over; /* the row stops, the last screen is clear, and it stays a moment before the page moves on */secs=$$('section',rsc);RV=$$('.rb>div,.rw li,.rl .nm>div,.rl .big,.fl [data-rv]',rsc);}
+const rail=$('#rdr'),page=makePage({rd,rsc,rh,rail,title:$('#rdt'),still,snd:n=>E.snd&&E.snd(n),w:{back:()=>$('#rdb').textContent.replace('← ',''),next:'Next seat',row:(i,n)=>`Row ${i+1} of ${n}`}}),{build,meas,full,toLeg}=page;
 function openCase(i,pt,src){if(qT)return;if(!S)return;const w=X.viewW();from=[((pt?pt[0]:innerWidth/2)/innerWidth-.5)*w,(.5-(pt?pt[1]:innerHeight/2)/innerHeight)*w/X.asp()];if(window.gaEv)gaEv('case_open',{case_study:CASES[i].k});pan=panT=i;back=document.activeElement;$('#rdb').textContent=src?'← Back to the flight':'← Back to cabin';E.rowC=i;for(let j=-2;j<3;j++)cov(i+j);build(i);qT=2;if(E.snd)E.snd('seat');document.documentElement.classList.add('lock');}
 function closeCase(){if(!qT)return;qT=0;$$('.yt iframe').forEach(f=>f.replaceWith(f._b));if(E.snd)E.snd('back');E.rowC=null;}
 function step(d){if(qT!==2)return;if(E.snd)E.snd('slide');panT=pan+d;qT=1;for(let j=-2;j<3;j++)cov(panT+j);}
@@ -53,19 +36,12 @@ let frz=false;function tick(dt){if(frz);else if(still){q=qT===1?2:qT;if(qT===1){
  const on=q>1.001;rd.style.visibility=on?'visible':'hidden';if(q===0&&!qT&&document.documentElement.classList.contains('lock')){document.documentElement.classList.remove('lock');if(back&&back.isConnected)back.focus({preventScroll:true});}
  const lv=q>=1.999;if(lv!==live){live=lv;rd.classList.toggle('live',lv);if(lv)$('#rdb').focus({preventScroll:true});}
  document.body.classList.toggle('rd',q>.05);if(on){if(live)rd.style.transform='';else{const k=scaleAt()/s2();rd.style.transform=`scale(${k.toFixed(4)})`;}rd.style.opacity=R(1,1.12,q);rd.style.backgroundColor=live?'transparent':C[secCol()];}
- rh.style.opacity=R(1.8,2,q);rh.style.visibility=q>1.8?'visible':'hidden';rail.style.visibility=live?'visible':'hidden';if(on)inside();}
+ rh.style.opacity=R(1.8,2,q);rh.style.visibility=q>1.8?'visible':'hidden';rail.style.visibility=live?'visible':'hidden';if(on)lastF=page.inside();}
 const s1=()=>X.viewW()*(X.mob()?.54:.36)/S.sw,s2=()=>X.viewW()/S.sw,scaleAt=()=>s1()*Math.pow(s2()/s1(),R(1,2,q));
-function secCol(){let c=CASES[mod(Math.round(pan))].col[0];const H=innerHeight;for(const s of secs)if(s.getBoundingClientRect().top<H*.5)c=s.dataset.c;return c;}
-/* inside the page: colours follow the section edge, screens travel sideways and dissolve in as dots */
-function inside(){const st=rsc.scrollTop,H=rsc.clientHeight,W=innerWidth;let a=secs[0]?.dataset.c,b=a,k=1;
- for(let i=1;i<secs.length;i++){const e=1-(secs[i].offsetTop-st)/H;if(e>=1){a=b=secs[i].dataset.c;k=1;}else if(e>0){b=secs[i].dataset.c;k=e;break;}}
- lastF={a,b,k:a===b?1:k};
- const s=$('.rs',rsc);if(s){const p=clamp(st-s.offsetTop,0,s._o||0),tr=$('.trk',s);tr.style.transform=`translateX(${-p}px)`;const en=clamp(1-(s.offsetTop-st)/H);$$('.fg',s).forEach(f=>{const x=f.offsetLeft-p,done=Math.max(W*.68,f.offsetLeft-(s._o||0)+W*.06),d=still?80:clamp((W*1.02-x)/Math.max(W*.12,W*1.02-done))*Math.min(1,en*1.4)*80;const v=f.firstElementChild;if(d>=79)v.style.webkitMaskImage=v.style.maskImage='none';else{v.style.webkitMaskImage=v.style.maskImage='';v.style.setProperty('--d',d.toFixed(1)+'%');}});}
- RV.forEach(o=>{const t=o.getBoundingClientRect().top;const v=still?1:R(H*.98,H*.76,t);if(o._v===v)return;o._v=v;o.style.opacity=v;o.style.transform=v<1?`translateY(${((1-v)*34).toFixed(1)}px)`:'';});
- if(mvs.length){moveFull(mvs,H,still);let c=null,i=-1;legs().forEach((l,j)=>{if(l.offsetTop<st+H*.5&&l.offsetTop+l.offsetHeight>st+H*.5){c=l;i=j;}});const n=c?c.dataset.n:'';if(n!==leg){leg=n;const cs=CASES[built];$('#rdt').textContent=n?`${cs.n} · ${n}`:`Row ${built+1} of ${N} · ${cs.n}`;rail.classList.toggle('on',!!n);rail.querySelectorAll('button').forEach((b,j)=>j===i?b.setAttribute('aria-current','location'):b.removeAttribute('aria-current'));}}}
+function secCol(){let c=CASES[mod(Math.round(pan))].col[0];const H=innerHeight;const f=page.first();return f||c;}
 rd.addEventListener('click',e=>{const lg=e.target.closest('[data-leg]');if(lg)return toLeg(+lg.dataset.leg);const b=e.target.closest('[data-r]');if(!b)return;b.dataset.r==='full'?full():b.dataset.r==='next'?step(1):closeCase();});
 rh.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;b.id==='rdb'?closeCase():step(+b.dataset.s);});
-function seats(){if(S&&Math.abs(asp0-X.asp())<.02)return;if(S){X.scene.remove(S.g);S.g.traverse(o=>{if(o.isMesh)o.geometry.dispose();});S.items.forEach(i=>i.t.dispose());}asp0=X.asp();S=X.O().makeSeats(asp0);S.g.traverse(m=>{if(m.isMesh){m.material=m.material.clone();m.material.userData={};}});X.u.seat=X.dots(S.g);S.g.visible=false;X.scene.add(S.g);if(built>=0&&q>0)meas();}
+function seats(){if(S&&Math.abs(asp0-X.asp())<.02)return;if(S){X.scene.remove(S.g);S.g.traverse(o=>{if(o.isMesh)o.geometry.dispose();});S.items.forEach(i=>i.t.dispose());}asp0=X.asp();S=X.O().makeSeats(asp0);S.g.traverse(m=>{if(m.isMesh){m.material=m.material.clone();m.material.userData={};}});X.u.seat=X.dots(S.g);S.g.visible=false;X.scene.add(S.g);if(page.built()>=0&&q>0)meas();}
 /* called after the journey has placed its own objects */
 function show(){if(!S)return;const v=q>.001&&!live;S.g.visible=v;if(q<=.001)return;const k=1-R(0,.55,q),O=X.O();for(const n in X.u)if(n!=='seat')X.u[n].r.value*=k;if(q>.3){O.window.g.visible=O.city.g.visible=E.line.visible=E.line2.visible=false;X.clouds.forEach(c=>c.visible=false);}if(q>.56)for(const o of [O.plane,O.dials,O.auto,O.towers,O.mag,O.table,O.meal,O.pass,O.bag])o.g.visible=false;if(!v)return;
  const a=R(.05,1,q),s=scaleAt()*mix(.07,1,a);X.u.seat.r.value=R(.05,.5,q);S.g.position.set(mix(from[0],0,a),mix(from[1],0,a),0);S.g.scale.setScalar(s);S.g.rotation.set(mix(-1.3,0,a),mix(.5,0,a),mix(-.2,0,a));
@@ -103,5 +79,5 @@ const hint=$('#hint');let ht='';
 function frame(dt,t){if(sh){const r=SP[sh.kind];if(t<r[0]-.15||t>r[1]+.15||Math.abs(t-sh.t)>.75)close();}hover();tick(dt);const k=at(t),h=q>0||sh||mo||!k?'':HINT[k]||'';if(h!==ht){ht=h;if(h)hint.textContent=h;hint.style.opacity=h?1:0;}
  const ap=(k,v)=>{E[k+'A']+=((v?1:0)-E[k+'A'])*(1-Math.exp(-dt*9));};ap('man',E.man);ap('shade',E.shade&&t>23.8&&t<24.8);if(t<23.7||t>24.85)E.shade=0;if(t>9&&t<11)for(let i=0;i<3;i++)cov(i);if(!pv&&t>18)peeks();}
 return {show,frame,seats,open,close,openCase,full,closeCase,step,map,paint:()=>live||(q>1.9)?lastF:null,busy:()=>live,resize:()=>{seats();if(q>0)meas();if(S)S.items.forEach(x=>{if(x.i>=0)drawScreen(x);});},
- test:(o)=>{frz=!o.free;if(o.i!=null){E.rowC=o.i;for(let j=-2;j<3;j++)cov(o.i+j);if(built!==o.i)build(o.i);from=o.from||[0,0];pan=panT=o.i;}if(o.pan!=null)pan=panT=o.pan;q=qT=o.q;tick(0);if(o.y!=null){rsc.scrollTop=o.y;tick(0);}return rsc.scrollHeight;},state:()=>({q,qT,pan,sh,mo,live})};
+ test:(o)=>{frz=!o.free;if(o.i!=null){E.rowC=o.i;for(let j=-2;j<3;j++)cov(o.i+j);if(page.built()!==o.i)build(o.i);from=o.from||[0,0];pan=panT=o.i;}if(o.pan!=null)pan=panT=o.pan;q=qT=o.q;tick(0);if(o.y!=null){rsc.scrollTop=o.y;tick(0);}return rsc.scrollHeight;},state:()=>({q,qT,pan,sh,mo,live})};
 }

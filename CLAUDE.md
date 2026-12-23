@@ -6,7 +6,9 @@
 - `/work/<slug>` and `/life/<album>` open the minimal site through `docs/_redirects`. Never break these; they have been shared.
 - The old flight is kept at `/minimal/?flight`.
 - Backup of the homepage before the switch: branch `backup/minimal-homepage-2026-12-23`. To go back, restore `docs/index.html` from it and delete `docs/_redirects`.
-- Full case studies in the flight design cover all ten cases: Prezent and coaching in `docs/journey/full.js`, the other eight in `docs/journey/cases.js`. `/work/<slug>` still opens the minimal site. When a case study's text changes on the minimal site, update it there too.
+- Case studies are the same on both sites since 24 Dec 2026, drawn from one place: `docs/journey/page.js` (the page), `data.js` (the short story), `full.js` and `cases.js` (the full story). The flight opens them from its seats; the minimal site opens them through `docs/journey/reader.js` inside a shadow root, with `case.css` cut from the flight's own styles by `build_flight.py`. Change them there, never in `docs/minimal/index.html`: the case study text still inside that file is only used for the project cards.
+- Backup of the minimal site with its own case studies: branch `backup/minimal-before-new-case-studies-2026-12-24`.
+- His phone number appears only in the résumé PDF. Never put it on a page.
 - Sound (`docs/journey/sound.js`) is live and always starts off; it plays only after the visitor presses the button (for someone who left it on last time, after their first tap).
 - Painted colours in the flight must keep small text at 4.5:1 in their lightest patches, not just on the colour code.
 - Hidden cases must be hidden in both places: `HIDE_CASES` in the minimal site and `HIDE` in `docs/journey/data.js`.
@@ -65,15 +67,10 @@ Standing rules from Prashanth. Follow them on every change.
 - A travel section is fine in the interactive flight view (`/?flight`), where Prashanth can explore travel.
 - If a change would add travel content there, or an existing travel item is found on the static view, flag it to Prashanth and ask before changing it.
 
-## Case study overlay
-- Every case study opens with a visible Back button at the top-left (the `#csBackTop` control on the `#cs` overlay itself). It must be present on every open, on desktop and narrow widths, and it must never be added inside the case content, because content re-renders can drop it.
-- Before pushing a change to the case study overlay, check in a rendered view at 1440 and 390 widths that the Back button is visible at the top of the overlay, including after scrolling down and after opening a second case.
-- Every case study has the same frame: header bar (Back, Work/About/Contact, Prev/Next) that steps aside while scrolling and returns when it stops, the section rail on the left below the banner, and Back to top at the bottom left. Never limit any of these to one case.
-
-## Never let an old case study layout come back
-- A case study opens two ways: clicking its card, and its direct link (`/work/<slug>`). A direct link renders before the page's rebuild code is listening, so old blocks can survive there. Anything that changes a case study must work both ways.
-- Case steps are placed by position in the `PHASES` plan. When a section is added to or removed from a case's `sections`, renumber that case's `PHASES` entry in the same change.
-- Before pushing any case study change, run `python3 tools/check_cases.py`. It opens all 11 cases both ways and must print `ok` for every line.
+## Case study pages
+- Every case study has the same frame on both sites: Back, title, Prev/Next at the top (steps aside while scrolling down, returns on the way up or at rest), chapters down the right edge in the full story.
+- A case study opens two ways: from its card, and from its shared link (`/work/<slug>`). Both must work, and Back, Esc and the browser's back button must return to the page behind.
+- The old case study layouts must never come back. Before pushing any case study change, run `python3 tools/check_cases.py`; it must print `ok` for every line (20 links, 10 cards).
 
 ## Sharpness (both sites): nothing may look pixelated
 - Before every push that touches pictures, the 3D scenes or a layout, run `python3 tools/check_sharpness.py`. It measures both sites at 2x, desktop and phone, and must end with no `SOFT` line. (`--desktop` or `--phone` runs one half.)

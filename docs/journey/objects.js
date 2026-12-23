@@ -103,7 +103,18 @@ const O={};
   // the captain, in the left seat and seen from behind: cap, white shirt, four gold bars on each shoulder, both hands on the yoke
   const cap=G(),head=G();cap.position.set(-36,0,55);seats.add(cap);g.userData.side.push([cap,-1]);
   {const sk=std({color:0xb57d55,roughness:.75}),hr=std({color:0x17141a,roughness:.85}),sh=std({color:0xf7f3e8,roughness:.85}),nv=std({color:0x16224a,roughness:.7});
-   mesh(rbox(25,32,11,5,2.2),sh,cap,0,-16,0);const bar=mesh(new THREE.CapsuleGeometry(5.6,18.5,12,28).rotateZ(Math.PI/2),sh,cap,0,-3.6,0);bar.scale.set(1,1,.95);
+   /* a body with a chest, a waist and a belt, then trousers, knees and shoes on the floor: the camera comes past his side, so all of it is seen */
+   const loft=(rows,m,p,nx=2.5)=>{const h0=rows[0][0],h1=rows[rows.length-1][0],ge=new THREE.CylinderGeometry(1,1,1,56,40),Q=ge.attributes.position;
+    for(let i=0;i<Q.count;i++){const k=.5-Q.getY(i),y=h0+(h1-h0)*k;let j=0;while(j<rows.length-2&&y<rows[j+1][0])j++;const A=rows[j],Z=rows[j+1],f=Math.min(1,Math.max(0,(y-A[0])/(Z[0]-A[0]))),e=f*f*(3-2*f),v=n=>A[n]+(Z[n]-A[n])*e,x=Q.getX(i),z=Q.getZ(i),r=Math.hypot(x,z);
+     if(r<1e-4){Q.setXYZ(i,0,y,v(3));continue;}const cx=x/r,cz=z/r,g=1/Math.pow(Math.pow(Math.abs(cx),nx)+Math.pow(Math.abs(cz),nx),1/nx);Q.setXYZ(i,cx*g*r*v(1),y,cz*g*r*v(2)+v(3));}ge.computeVertexNormals();return mesh(ge,m,p);};
+   const tr=std({color:0x34477f,roughness:.8}),bl=std({color:0x0c1020,roughness:.5});
+   loft([[1.5,7,4,0],[-1.5,11.6,5.2,0],[-7,12.4,6,0],[-15,11,5.7,.2],[-22,9.5,5.3,.5],[-26.4,10,5.6,.6]],sh,cap);
+   loft([[-25.8,10.15,5.75,.6],[-27.6,10.3,5.85,.6]],bl,cap);loft([[-27.3,10.2,5.8,.6],[-29.4,10.9,6.5,.2],[-31,10.2,6.6,-.6]],tr,cap);
+   for(const x of [-1,1]){const limb=(pts,r0,r1,m,cap2)=>{const cu=new THREE.CatmullRomCurve3(pts.map(q=>new THREE.Vector3(...q)),false,'catmullrom',.5),T=new THREE.TubeGeometry(cu,48,1,28),Q=T.attributes.position,V=new THREE.Vector3(),K=new THREE.Vector3();for(let i=0;i<=48;i++){const u=i/48;cu.getPointAt(u,K);const r=r0+(r1-r0)*u;for(let b=0;b<=28;b++){const n=i*29+b;V.fromBufferAttribute(Q,n).sub(K).multiplyScalar(r).add(K);Q.setXYZ(n,V.x,V.y,V.z);}}T.computeVertexNormals();return mesh(T,m,cap2);};
+    limb([[x*5.4,-27.6,1],[x*6.2,-27,-9],[x*6.9,-27.2,-18.6]],5,4.1,tr,cap);mesh(new THREE.SphereGeometry(4.15,30,22),tr,cap,x*6.9,-27.4,-18.9);
+    limb([[x*6.9,-27.6,-19.2],[x*7.1,-35,-21.4],[x*7.2,-43.6,-22.6]],3.95,2.7,tr,cap);
+    const sho=mesh(new THREE.SphereGeometry(1,34,22),bl,cap,x*7.3,-44.6,-25.4);sho.scale.set(2.55,1.9,5.2);mesh(rbox(4.8,.7,9.8,.33,.15),bl,cap,x*7.3,-46,-25.4);}
+   const bar=mesh(new THREE.CapsuleGeometry(5.6,18.5,12,28).rotateZ(Math.PI/2),sh,cap,0,-3.6,0);bar.scale.set(1,1,.95);
    for(const x of [-1,1]){const e=G();e.position.set(x*10.6,1.7,0);e.rotation.z=-x*.16;cap.add(e);mesh(rbox(8.6,.9,5.2,.4,.2),nv,e);for(let k=0;k<4;k++)mesh(rbox(.75,.4,5.3,.12,.08),M.gold,e,x*(3.2-k*1.45),.55,0);
     // long sleeves that narrow to the cuff, then a hand closed round the horn of the yoke
     const arm=new THREE.CatmullRomCurve3([[x*13.6,-4.4,.3],[x*16,-12,-2.6],[x*16.2,-18.6,-13],[x*12.6,-19.8,-26],[x*10,-19.2,-36.5]].map(p=>new THREE.Vector3(...p))),tg=new THREE.TubeGeometry(arm,60,1,24),P=tg.attributes.position,v=new THREE.Vector3(),c=new THREE.Vector3();
