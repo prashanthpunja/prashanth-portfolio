@@ -177,6 +177,10 @@ function draw(t,time){paint(t,time);if(!T||!T.busy()||!E.blank){show3d(t,time);i
 const fl={on:false};addEventListener('wheel',()=>fl.on=false,{passive:true});addEventListener('touchstart',()=>fl.on=false,{passive:true});
 /* fast-forward to a stop; the scenes in between fly past */
 function fly(to){const m=Math.max(1,document.documentElement.scrollHeight-innerHeight),a=scrollY,b=to/TOTAL*m,d=still?1:Math.min(3400,900+Math.abs(b-a)/m*TOTAL*95),t0=performance.now();fl.on=true;const f=n=>{if(!fl.on)return;const k=clamp((n-t0)/d);scrollTo(0,mix(a,b,sm(k)));if(k<1)requestAnimationFrame(f);else fl.on=false;};requestAnimationFrame(f);}
+/* header: down hides it, back up shows it at once, stopping shows it after a second. Always there at the start, at the end and for the keyboard */
+{let y0=0,run=0,tm=0;const B=document.body.classList,show=()=>{B.remove('away');run=0;},edge=()=>scrollY<innerHeight*.5||scrollY>document.documentElement.scrollHeight-innerHeight*1.35;
+ addEventListener('scroll',()=>{const d=scrollY-y0;y0=scrollY;if(!d)return;run=Math.sign(d)===Math.sign(run)?run+d:d;clearTimeout(tm);if(edge()||run<-14)show();else if(run>26)B.add('away');tm=setTimeout(show,1000);},{passive:true});
+ document.addEventListener('focusin',e=>{if(e.target.closest('#hud')||e.target.matches(':focus-visible'))show();});addEventListener('keydown',e=>{if(e.key==='Tab')show();});}
 const target=()=>clamp(scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight))*TOTAL;
 function layout(){A.dial=an(18,-1,1,0,24,1.02);A.auto=an(19,1,1.18,0,24,1.28);A.tow=an(17,-2.5,.78,0,11,.83);A.mag=an(20.6,0,1.3,0,20,1.3);A.med=an(15,2,1,0,28,.98);A.meal=an(17.5,-5.5,1.02,0,16,.95);A.win=an(17,0,1,0,18,1.18);A.pas=an(17,0,1.42,0,20,1.42);A.bag=an(16,-4,.8,0,20,1.05);flight();}
 let running=false,slow=0,seen=0,lastT=0;
