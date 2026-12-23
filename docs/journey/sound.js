@@ -105,5 +105,6 @@ export function makeMusic(){
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!p.hidden){e.stopPropagation();open(false);b.focus();}},true);
  document.addEventListener('click',e=>{if(!m.contains(e.target))open(false);});
  new MutationObserver(()=>{const rd=document.body.classList.contains('rd');if(rd===m._rd)return;m._rd=rd;if(!rd){open(false);if(!au.paused)stop();}else if(cur>=0)play();}).observe(document.body,{attributes:true,attributeFilter:['class']});
+ document.addEventListener('ppvideo',()=>{if(cur>=0){cur=-1;paint();stop();}}); /* a video with its own sound takes over */
  document.addEventListener('visibilitychange',()=>{if(cur>=0&&m._rd)document.hidden?au.pause():au.play().catch(()=>{});});
 }
