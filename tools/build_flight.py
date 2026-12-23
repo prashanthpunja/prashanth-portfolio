@@ -20,6 +20,8 @@ for f in ('objects.js', 'hands.js', 'plane.js', 'touch.js', 'data.js', 'full.js'
 h = open(os.path.join(SRC, 'index.html'), encoding='utf8').read().replace('https://prashanthpunja.com/', '/')
 h = sub(h, 'src="app.js"', 'src="/journey/app.js"')
 h = sub(h, '<a href="/" target="_blank" rel="noopener">Minimal portfolio</a>', '<a href="/minimal/">Minimal portfolio</a>')
+h = sub(h, '<a class="mp" href="/" target="_blank" rel="noopener">Minimal portfolio</a>', '<a class="mp" href="/minimal/">Minimal portfolio</a>')
+assert h.count('>Minimal portfolio</a>') == h.count('href="/minimal/">Minimal portfolio</a>') == 2, 'a Minimal portfolio link would open the flight again'
 h = re.sub(r'<title>.*?</title>\s*<meta name="claude:search"[^>]*>', lambda m: open(os.path.join(os.path.dirname(__file__), 'flight_head.html'), encoding='utf8').read().strip(), h, flags=re.S)
 h, n = re.subn(r'<script type="module">const h=self\.claude\?\.hot.*?</script>', '', h, flags=re.S); assert n == 1
 if '--no-sound' in sys.argv:
