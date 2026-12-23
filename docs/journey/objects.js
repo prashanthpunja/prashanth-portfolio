@@ -218,6 +218,8 @@ const O={};
     const h=G();mesh(ge,std({color:0xffffff,vertexColors:true,roughness:.58}),h);const c=G();c.position.set(sl[0],sl[1],-.1);c.rotation.z=sl[2]-Math.PI/2;h.add(c);const L=(a,m)=>mesh(lathe(a,48),m,c);
     L([[1.6,0],[2.02,0],[2.08,.1],[2.1,1.6]],std({color:0xfbf7ec,roughness:.8}));L([[1.9,.95],[2.3,.95],[2.42,1.08],[2.75,8],[3.5,60]],std({color:0x1d2c55,roughness:.75}));for(const z of [2.1,3.1])L([[2.4,z],[2.53,z+.05],[2.55,z+.5],[2.42,z+.55]],M.gold);return h;};
   const hl=hand(LID,[12.7,4.15,.245]);hl.position.set(0,8.1,0);cl.add(hl);const ht=hand(TRAY,[12.5,1.7,.31]);ht.scale.z=-1;g.add(ht);
+  /* the reader's hand: the same grip, turned to hold the magazine by its right edge. Tray axes to page axes: up is towards us, the rim is the right edge */
+  {const w=G(),h=hand(TRAY,[12.5,1.7,.31]);h.scale.z=-1;h.rotation.y=-1.02;h.position.set(.5,0,9.3);w.add(h);w.matrixAutoUpdate=false;const mv=(out,al,up)=>{w.matrix.set(0,0,1,3+out, -1,0,0,-3.2+al, 0,1,0,.35+up, 0,0,0,1);w.matrixWorldNeedsUpdate=true;};mv(0,0,0);w.visible=false;O.mag.g.add(w);O.mag.hand={g:w,mv};}
   /* the seat in front, and the table that folds out of it. The tray is put down on this */
   const T=G();{const tb=gloss({color:0xe9e0cd,roughness:.55,clearcoat:.25}),c1=gloss({color:0x2a4a94,roughness:.62,clearcoat:.18}),c2=gloss({color:0xe2a245,roughness:.5,clearcoat:.4}),st=std({color:0x4d6db8});
     const fold=G();fold.position.set(0,-3.2,-18.4);T.add(fold);T.userData.fold=fold;mesh(y(rbox(43,29,1.3,3.4,.45)),tb,fold,0,1.25,17.2);const bk=(w,h,d,r,b,m,x,yy,z,p=T)=>mesh(rbox(w,h,d,r,b),m,p,x,yy,z);
