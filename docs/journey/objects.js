@@ -86,7 +86,7 @@ const O={};
   O.mag={g,W,turn(q){const th=q*Math.PI,b=Math.sin(th)*1.05;let x=0,z=.06;for(let i=0;i<=N;i++){const a=th-b*(i/N-.35)*1.3;if(i){x+=Math.cos(a)*W/N;z+=Math.sin(a)*W/N;}for(const r of [0,1])PA.setXYZ(r*(N+1)+i,x,r?-H/2:H/2,Math.max(.05,z));}PA.needsUpdate=true;geo.computeVertexNormals();}};}
 
 /* ---- medals ---- */
-{ const g=G(),items=[];[['2nd','of 24 teams','Hackathon'],['Star','client award','Client Star'],['×5','categories','Guinness World Records']].forEach((m,i)=>{const a=G();a.position.set((i-1)*15.5,30,0);g.add(a);
+{ const g=G(),items=[];[['2nd','of 24 teams','Hackathon'],['Star','client award','Client Star'],['26','categories','Guinness World Records']].forEach((m,i)=>{const a=G();a.position.set((i-1)*15.5,30,0);g.add(a);
    const len=30+(i===1?5:0);const rib=mesh(new THREE.BoxGeometry(3.6,len,.16),i===1?M.gold.clone():M.red,a,0,-len/2,0);if(i===1){rib.material=M.navy;}mesh(new THREE.BoxGeometry(.9,len,.2),M.cream,a,0,-len/2,0);
    mesh(new THREE.TorusGeometry(1,.24,14,32),M.gold,a,0,-len-.6,0);
    const d=G();d.position.y=-len-7;a.add(d);mesh(lathe(curve([[0,-.55],[5.2,-.55],[5.8,-.1],[5.6,.6],[5.0,.62],[4.8,.35],[0,.35]],60),96).rotateX(Math.PI/2),M.gold,d);
@@ -124,7 +124,7 @@ const O={};
     g=mix(g,vec3(.055,.085,.20),uD);if(uR<.999&&length(d)>uR*.8)discard;gl_FragColor=vec4(g,1.);}`});
   const vm=new THREE.Mesh(new THREE.ShapeGeometry(rr(19.4,29.6,9.2),32),view);vm.position.z=-1.9;g.add(vm);
   const sh=G();sh.position.set(0,14.6,-1.2);g.add(sh);const pan=mesh(new THREE.ShapeGeometry(rr(19.2,29.4,9.1),24).translate(0,-14.6,0),std({color:0xe9e2d2,roughness:.8,side:THREE.DoubleSide}),sh);mesh(rbox(6,1,.8,.45,.2),M.gold,sh,0,-27,.5);
-  O.window={g,view,shade:sh,pts:[V(-4,6,-1),V(4.6,-1.4,-1),V(-2.6,-8.4,-1)]};}
+  O.window={g,view,shade:sh,pts:[V(-6.5,6,-1),V(6.5,-.5,-1),V(-6.5,-9.5,-1)]};}
 
 /* ---- the city at night ---- */
 { const g=G(),n=8200,p=[],c=[],z=[];let sd=11;const rn=()=>(sd=(sd*16807)%2147483647)/2147483647;

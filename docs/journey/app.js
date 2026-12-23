@@ -3,6 +3,7 @@ import * as THREE from './three.module.min.js';
 import {makeObjects} from './objects.js';
 import {makeTouch} from './touch.js';
 import {CASES as CS} from './data.js';
+import {makeSound} from './sound.js';
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),sm=v=>{v=clamp(v);return v*v*(3-2*v);},R=(a,b,t)=>sm((t-a)/(b-a)),L=(a,b,t)=>clamp((t-a)/(b-a)),mix=(a,b,t)=>a+(b-a)*t,D2=Math.PI/180;
 const back=v=>{v=clamp(v);const c=1.4;return 1+(c+1)*Math.pow(v-1,3)+c*Math.pow(v-1,2);};
@@ -80,7 +81,7 @@ function flyPlane(t){const P=O.plane;if(GAPS.some(g=>t>g[0]&&t<g[1])){P.g.visibl
  P.g.position.set(v(1),v(2),v(3));P.g.scale.setScalar(Math.max(.05,v(8)));P.g.quaternion.slerpQuaternions(a.q,b.q,mix(f,sm(f),.5));}
 
 /* ================= the show ================= */
-let T0=performance.now(),intro=0,caseI=-1,T=null;const E={spin:[],kick:[],man:0,manA:0,shade:0,shadeA:0,hov:null,row:null,rowC:null};const hv=(k,i)=>E.hov&&E.hov.k===k&&E.hov.i===i?1:0,ez=(o,k,v)=>{o[k]=(o[k]||0)+(v-(o[k]||0))*.18;return o[k];};
+let T0=performance.now(),intro=0,caseI=-1,T=null,SND=null;const E={spin:[],kick:[],man:0,manA:0,shade:0,shadeA:0,hov:null,row:null,rowC:null};const hv=(k,i)=>E.hov&&E.hov.k===k&&E.hov.i===i?1:0,ez=(o,k,v)=>{o[k]=(o[k]||0)+(v-(o[k]||0))*.18;return o[k];};
 function show3d(t,time){const bob=still?0:1,P=O.plane;
  flyPlane(t);if(P.g.visible){const amp=bob*(t<5?.5:.15);P.g.position.y+=Math.sin(time*.9)*amp;P.inner.rotation.z=Math.sin(time*.7)*.012*bob;P.fans.forEach(f=>f.rotation.z=time*7+t*30);
   const gear=t<1.6?0:t<27?1:t<33?0:1,gu=R(1.5,2.1,t)*(1-R(27.6,28.1,t))+R(33,33.2,t);P.gears.forEach(g=>{const[x,v]=g.userData;g.rotation[x]=v*gu;g.visible=gu<.98;});
@@ -135,6 +136,8 @@ const cards=$$('[data-in]').map(e=>({e,a:+e.dataset.in,b:+e.dataset.out,w:$$('.w
 function splitWords(){$$('[data-split]').forEach(h=>{const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(s=>{if(!s)return;if(/^\s+$/.test(s))f.append(' ');else{const w=document.createElement('span');w.className='w';w.textContent=s;f.append(w);}});c.replaceWith(f);}else if(c.classList&&c.classList.contains('sc')){c.classList.add('w','write');}else walk(c);});};walk(h);});}
 function words(t){for(const c of cards){const on=t>c.a-.02&&t<c.b+.32;c.e.style.visibility=on?'visible':'hidden';if(!on)continue;const n=c.w.length||1,out=R(c.b,c.b+.3,t);if(!c.w.length){const k=R(c.a,c.a+.3,t)*(1-out);c.e.style.opacity=k;c.e.style.setProperty('--y',((1-k)*22-out*22)+'px');}
   else{c.e.style.opacity=1-out;c.e.style.setProperty('--y',(-out*46)+'px');c.w.forEach((w,i)=>{const s=c.a+.42*i/n,k=c.a<0?1:R(s,s+.2,t);if(w.classList.contains('write')){w.style.clipPath=`inset(-40% ${(100-k*130).toFixed(1)}% -40% -20%)`;w.style.opacity=k>0?1:0;}else{w.style.opacity=k;w.style.filter=k<.99?`blur(${((1-k)*7).toFixed(1)}px)`:'';w.style.transform=`translateY(${((1-k)*.35).toFixed(3)}em)`;}});}}}
+const mem=$$('#mem i').map(e=>({e,a:+e.dataset.a,b:+e.dataset.b,o:+e.dataset.o,p:new URL('./c/'+e.dataset.p+'.webp',import.meta.url).href,l:0}));
+function photos(t){for(const m of mem){if(!m.l&&t>m.a-2.5&&t<m.b+1){m.l=1;m.e.style.backgroundImage=`url(${m.p})`;}const k=T&&T.busy()?0:R(m.a,m.a+.45,t)*(1-R(m.b,m.b+.3,t))*m.o;m.e.style.display=k>.004?'block':'none';if(k>.004){m.e.style.opacity=k.toFixed(3);m.e.style.transform=`translateY(${((t-m.a)*-1.1).toFixed(2)}%)`;}}}
 const steps=$$('.steps li'),stops=$$('.stop'),dish=$$('.dish'),pins=$$('.pinw'),aw=$$('.awn'),cc=$('#case');
 function dom(t){steps.forEach((s,i)=>{const k=R(5.95+i*.19,6.15+i*.19,t);s.style.opacity=k;s.style.transform=`translateX(${(1-k)*-16}px)`;s.style.pointerEvents=k>.5&&t<7.7?'auto':'none';});
  {cc.style.pointerEvents=t>10.95&&t<13.1?'auto':'none';const i=E.rowC??E.row??clamp(Math.round(L(11.35,13.0,t)*(CS.length-1)),0,CS.length-1);if(i!==caseI){caseI=i;const c=CASES[i];cc.href='/work/'+c[3];cc.innerHTML=`<span class="k">Row ${i+1} of ${CS.length} · ${c[1]}</span><b>${c[0]}</b><span class="go">${c[2][0]} ${c[2][1]}</span><span class="op">Open case study →</span>`;if(!still&&cc.animate)cc.animate([{transform:'translateY(14px)',opacity:.2},{transform:'none',opacity:1}],{duration:260,easing:'ease-out'});}}
@@ -152,7 +155,7 @@ function paint(t,time){const ov=T&&T.paint();if(ov){tide(ov.a,ov.b,ov.k,0,.5,.5)
  tide(p[0],b[0],k,b[3],bgc.width/bgc.height/2+xy[0]/vh,.5+xy[1]/vh);
  const th=dark((k>.5?b:p)[0])&&!(t>29.4&&t<30);if(th!==theme){theme=th;document.body.classList.toggle('ink',th);}}
 function tide(a,b,k,m,ox,oy){gb.uniform2f(BU.R,bgc.width,bgc.height);gb.uniform2f(BU.O,ox,oy);gb.uniform3fv(BU.A,rgb(C[a]));gb.uniform3fv(BU.B,rgb(C[b]));gb.uniform1f(BU.t,k);gb.uniform1f(BU.m,m);gb.uniform1f(BU.d,U.cell.value/gl.getPixelRatio()*A.bgk*1.5);gb.drawArrays(gb.TRIANGLES,0,3);}
-function draw(t,time){paint(t,time);if(!T||!T.busy()||!E.blank){show3d(t,time);if(T)T.show();scene.updateMatrixWorld();gl.render(scene,cam);E.blank=!!T&&T.busy();}if(T&&!T.busy())E.blank=false;words(t);dom(t);
+function draw(t,time){paint(t,time);if(!T||!T.busy()||!E.blank){show3d(t,time);if(T)T.show();scene.updateMatrixWorld();gl.render(scene,cam);E.blank=!!T&&T.busy();}if(T&&!T.busy())E.blank=false;words(t);dom(t);photos(t);
  let a=0;for(let i=0;i<AL.length-1;i++)if(t>=AL[i][0])a=mix(AL[i][1],AL[i+1][1],L(AL[i][0],AL[i+1][0],t));$('#altv').textContent=(Math.round(a/100)*100).toLocaleString('en-US')+' ft';let ph='';for(const x of PH)if(t>=x[0])ph=x[1];if($('#phase').textContent!==ph)$('#phase').textContent=ph;
  $('#prog').style.transform=`scaleX(${t/TOTAL})`;$('#cue').style.opacity=(1-R(.1,.4,t))*(intro>.9?1:0);
  const n=$('#name');n.style.opacity=1-R(.75,1.25,t);n.style.transform=`translateY(${-R(.3,1.3,t)*34}vh)`;n.style.visibility=t>1.3?'hidden':'visible';}
@@ -163,7 +166,7 @@ const target=()=>clamp(scrollY/Math.max(1,document.documentElement.scrollHeight-
 function layout(){A.dial=an(18,-1,1,0,24,1.02);A.auto=an(19,1,1.18,0,24,1.28);A.tow=an(17,-2.5,.78,0,16,.95);A.mag=an(9.5,0,1.3,-7.5*1.3,20,1.3);A.med=an(15,2,1,0,28,.98);A.meal=an(19,1,1.1,0,22,1.18);A.win=an(17,0,1,0,18,1.18);A.pas=an(17,0,1.42,0,20,1.42);A.bag=an(16,-4,.8,0,20,1.05);flight();}
 let running=false,slow=0,seen=0,lastT=0;
 function loop(now){if(!running)return;requestAnimationFrame(loop);if(document.hidden||window.__hold)return;const dt=Math.min(.1,(now-lastT)/1000);lastT=now;const tg=target();cur=cur<0||still?tg:cur+(tg-cur)*(1-Math.exp(-dt*7));if(done&&intro<1)intro=still?1:Math.min(1,intro+dt/2.1);
- T.frame(dt,cur);draw(cur,still?1:(now-T0)/1000);if(done&&++seen>30){slow=slow*.95+dt*.05;if(seen>100&&slow>.028&&quality>.8){quality=Math.max(.8,quality*.8);size();seen=30;slow=0;}}}
+ T.frame(dt,cur);SND.tick(cur,dt,{reading:T.busy(),row:caseI});draw(cur,still?1:(now-T0)/1000);if(done&&++seen>30){slow=slow*.95+dt*.05;if(seen>100&&slow>.028&&quality>.8){quality=Math.max(.8,quality*.8);size();seen=30;slow=0;}}}
 addEventListener('resize',()=>{if(O){size();layout();if(T){T.resize();E.blank=false;}}});
 
 /* ---------- arrival card: no server behind it, so it opens mail or copies the note ---------- */
@@ -212,7 +215,7 @@ async function boot(){try{await Promise.race([Promise.all(['300 40px "Cormorant 
  E.awv=new THREE.Vector3(0,-13.2,0);const pth=new THREE.CatmullRomCurve3([[5.2,5.4,3],[10,12,5],[17,9,6],[15,2,7],[9,5,7],[14,15,4],[34,18,0],[60,14,-6]].map(p=>new THREE.Vector3(...p)));
  E.line=new THREE.Mesh(new THREE.TubeGeometry(pth,220,.17,8),new THREE.MeshBasicMaterial({color:0xd98a1c}));E.line2=new THREE.Mesh(new THREE.BoxGeometry(150,.22,.22).translate(75,0,0),new THREE.MeshBasicMaterial({color:0xf7c877,transparent:true}));
  for(const o of [O.plane.g,O.dials.g,O.auto.g,O.towers.g,O.mag.g,O.medals.g,O.meal.g,O.window.g,O.city.g,O.pass.g,O.bag.g,E.line,E.line2])scene.add(o);
- makeClouds();size();layout();T=makeTouch({THREE,E,A,C,clamp,R,mix,still,bg:bgc,scene,cam,u,dots,clouds,O:()=>O,t:()=>cur,mob:()=>mob,asp:()=>cam.aspect,viewW:()=>dist*.4987*cam.aspect,fly,caseI:()=>caseI});T.seats();loaded=8;await new Promise(r=>setTimeout(r,30));
+ makeClouds();size();layout();T=makeTouch({THREE,E,A,C,clamp,R,mix,still,bg:bgc,scene,cam,u,dots,clouds,O:()=>O,t:()=>cur,mob:()=>mob,asp:()=>cam.aspect,viewW:()=>dist*.4987*cam.aspect,fly,caseI:()=>caseI});T.seats();SND=makeSound({E,flip:new URL('./snd/page-flip.mp3',import.meta.url).href});loaded=8;await new Promise(r=>setTimeout(r,30));
  scene.traverse(o=>{o.userData.v=o.visible;});gl.compile(scene,cam);draw(0,0);loaded=10;running=true;lastT=performance.now();requestAnimationFrame(loop);}
 splitWords();cards.forEach(c=>c.w=$$('.w',c.e));
 boot().catch(e=>{console.error(e);location.replace('/minimal/');});

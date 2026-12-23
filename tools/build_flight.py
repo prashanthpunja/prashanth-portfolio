@@ -1,4 +1,5 @@
-"""Copy the flight preview into the live site.  python3 tools/build_flight.py <preview folder>
+"""Copy the flight preview into the live site.  python3 tools/build_flight.py <preview folder> [--sound]
+Sound is left out of the live page until --sound is given.
 Writes docs/index.html (the homepage) and docs/journey/ (its code and images)."""
 import os, re, shutil, sys
 SRC = sys.argv[1]; D = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'docs'); J = os.path.join(D, 'journey')
@@ -20,5 +21,7 @@ h = sub(h, 'src="app.js"', 'src="/journey/app.js"')
 h = sub(h, '<a href="/" target="_blank" rel="noopener">Minimal portfolio</a>', '<a href="/minimal/">Minimal portfolio</a>')
 h = re.sub(r'<title>.*?</title>\s*<meta name="claude:search"[^>]*>', lambda m: open(os.path.join(os.path.dirname(__file__), 'flight_head.html'), encoding='utf8').read().strip(), h, flags=re.S)
 h, n = re.subn(r'<script type="module">const h=self\.claude\?\.hot.*?</script>', '', h, flags=re.S); assert n == 1
+if '--sound' not in sys.argv:
+    h, n = re.subn(r'<style>#sndb\{.*?</style>\s*<button type="button" id="sndb".*?</button>', '', h, flags=re.S); assert n == 1
 assert 'claude' not in h
 open(os.path.join(D, 'index.html'), 'w', encoding='utf8').write(h); print('built', len(h))

@@ -80,7 +80,7 @@ mag:[
 medal:[
  {k:'Dec 2023 · PharmEasy',h:'HackEasy, 1st runner-up',p:'2nd of 24 teams in a 24-hour hackathon, with people from across departments working to simplify healthcare.',img:'aw-hackeasy'},
  {k:'Jan 2020 · Pepper Square',h:'Client Star',p:'For client relationships, extra projects won, timelines met and outstanding feedback on quality.'},
- {k:'Jun 2024',h:'Guinness World Records',p:'Part of a team that broke the record in 5 of 7 yogasana categories, after 20 days of practice.',img:'aw-guinness'}],
+ {k:'26 categories',h:'Guinness World Records',p:'It began in June 2024, when our team broke the record in 5 of 7 yogasana categories after 20 days of practice. It’s 26 categories now.',img:'aw-guinness'}],
 dish:[
  {k:'Main course',h:'Product strategy',p:'The right problem first, then the plan to solve it, with Product and Engineering leads.',li:['Breaking down complex business problems','Roadmap and priorities','Working with stakeholders'],go:[K('AI platform','prezent')]},
  {k:'Fresh side',h:'User research',p:'The part that keeps everything else honest.',li:['Ethnographic research','Interviews','Heuristic evaluation'],go:[K('See it on a warehouse floor','supply')]},
@@ -91,9 +91,9 @@ dish:[
  {k:'Seasoning',h:'Testing and data',p:'Numbers show me where to look. People tell me why.',li:['Usability testing','A/B testing','Mixpanel, Microsoft Clarity and Google Analytics'],go:[K('Warehouse','supply'),K('Akshayakalpa','dairy')]},
  {k:'Service',h:'Leadership',p:'From discovery to delivery.',li:['Leading and mentoring a 6-person UX team at Prezent','Setting design standards','Managing stakeholders']}],
 pinw:[
- {k:'Window seat',h:'Design & art events',p:'Festivals, meetups, summits and folk-art workshops, where I keep learning from the community.',ph:[['ev-tholu','Tholu Bommalu'],['ev-padayani-prep','Padayani headgear'],['ev-miniature','Rajasthani miniature'],['ev-kannada-font','Kannada font workshop']]},
- {k:'Window seat',h:'Giving back',p:'Painting walls, auditing footpaths and drains, and running alongside a buddy at the Mitra Run.',ph:[['gb-wall','Wall painting'],['gb-walk','Footpath audit'],['gb-drains','Stormwater drain audit'],['gb-mitra-medal','Mitra Run medal']]},
- {k:'Window seat',h:'Travel',p:'It helps me see things from a fresh perspective.',ph:[['tr-shanghai','The Bund, Shanghai'],['tr-reynisfjara','Reynisfjara, Iceland'],['tr-fuji','Mount Fuji'],['tr-aurora','Northern lights']]}],
+ {k:'Window seat',h:'Design & art events',p:'Festivals, meetups, summits and folk-art workshops, where I keep learning from the community.',ph:[['ev-padayani-prep','Padayani headgear'],['ev-tholu','Tholu Bommalu'],['ev-miniature','Rajasthani miniature'],['ev-padayani-mask','Mask making for Padayani']]},
+ {k:'Window seat',h:'Giving back',p:'Painting walls, auditing footpaths and drains, and running alongside a buddy at the Mitra Run.',ph:[['gb-wall','Wall painting'],['gb-walk','Footpath audit'],['gb-popup','Japanese pop-up food stall'],['gb-mitra-medal','Mitra Run medal']]},
+ {k:'Window seat',h:'Travel',p:'It helps me see things from a fresh perspective.',ph:[['tr-fuji','Mount Fuji'],['tr-aurora','Northern lights'],['tr-shanghai','The Bund, Shanghai'],['tr-reynisfjara','Reynisfjara, Iceland']]}],
 pass:[
  {k:'Place of birth',h:'KGF, the Gold City',p:'I grew up among mine headframes and pale mine-dump hills. Value is rarely on the surface; good research means you keep digging.',li:['Mangaluru: my hometown, for family, food and summers by the sea','Bengaluru: home since 2011']},
  {k:'Languages',h:'From the South Indian languages to Hindi',p:'I picked them up growing up in KGF and living in Bengaluru. It means I can talk with people in the language they are most comfortable in.',go:[K('Where it helped','energy')]},
