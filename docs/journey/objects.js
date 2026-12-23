@@ -109,7 +109,7 @@ const O={};
 /* ---- the cabin from inside ---- looking forward down the aisle. z=0 is the cockpit door; the rows come towards the viewer */
 { const g=G(),lid=G(),box=G();g.add(lid,box); // box: the walls. They give way to the aircraft's own skin as the view rises
   const cream=gloss({color:0xf2eada,roughness:.62,clearcoat:.2}),amb=gloss({color:0xe2a245,roughness:.5,clearcoat:.35}),wall=std({color:0xf3ecdc,roughness:.85}),bin=gloss({color:0xfbf7ec,roughness:.5,clearcoat:.3}),nav=std({color:0x1b2a55,roughness:.9}),L=440,N=10,GAP=34,X=[28.5,52.5];
-  mesh(new THREE.BoxGeometry(150,2,L),nav,g,0,-47,L/2-10);mesh(new THREE.BoxGeometry(25,.5,L),amb,g,0,-45.8,L/2-10);for(const x of [-1,1])mesh(new THREE.BoxGeometry(.7,.6,L),M.cream,g,x*12.9,-45.7,L/2-10);
+  for(const [p,z0,z1] of [[box,-10,12],[g,12,372]]){const l=z1-z0,z=(z0+z1)/2;mesh(new THREE.BoxGeometry(150,2,l),nav,p,0,-47,z);mesh(new THREE.BoxGeometry(25,.5,l),amb,p,0,-45.8,z);for(const x of [-1,1])mesh(new THREE.BoxGeometry(.7,.6,l),M.cream,p,x*12.9,-45.7,z);} // the strip by the door goes with the walls; the rest is as long and as wide as the aircraft's own floor
   // bulkhead with the cockpit door open
   const o=new THREE.Shape();o.moveTo(-76,-46);o.lineTo(76,-46);o.lineTo(76,44);o.lineTo(-76,44);o.closePath();const d=new THREE.Path();d.moveTo(-15.5,-45.5);d.lineTo(-15.5,24);d.quadraticCurveTo(-15.5,31,-8.5,31);d.lineTo(8.5,31);d.quadraticCurveTo(15.5,31,15.5,24);d.lineTo(15.5,-45.5);d.closePath();o.holes.push(d);
   mesh(new THREE.ExtrudeGeometry(o,{depth:3,bevelEnabled:true,bevelThickness:.6,bevelSize:.6,bevelSegments:3,curveSegments:12}),wall,box,0,0,-3);
