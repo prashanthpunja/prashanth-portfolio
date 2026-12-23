@@ -1,6 +1,9 @@
 /* Every cut-out object in the journey, built in code. Each is centred on its own origin and faces +Z. */
 import {buildPlane} from './plane.js';
+import {LID,TRAY} from './hands.js';
 export const NAVY='#16213E',GOLD='#F2B45C',CREAM='#F6F0E3',BLUE='#3557C8',RED='#B0413E';
+/* the aircraft seen from behind, as it is on the runway: the stamp on the passport cover (traced from the 3D plane) */
+const WING=[[[36.0,20.2],[31.4,19.9],[28.4,18.1],[27.9,19.7],[26.3,19.9],[25.6,19.5],[25.3,17.1],[26.7,16.0],[25.3,12.5],[25.3,10.4],[26.0,8.4],[20.1,8.4],[18.5,9.7],[14.7,10.0],[13.7,10.6],[12.8,12.4],[10.6,14.0],[6.1,15.9],[2.3,16.7],[-2.0,16.7],[-8.5,15.1],[-12.5,12.7],[-13.9,10.2],[-18.5,9.7],[-19.8,8.4],[-25.7,8.4],[-25.3,12.8],[-27.0,16.3],[-26.0,16.2],[-25.1,17.1],[-25.3,19.5],[-26.0,19.9],[-27.9,19.7],[-28.2,17.8],[-29.8,19.1],[-32.5,20.2],[-36.0,20.2],[-38.9,18.9],[-41.2,16.6],[-42.0,15.0],[-42.6,13.3],[-42.6,10.6],[-41.0,7.1],[-41.6,6.5],[-51.1,5.4],[-52.7,5.4],[-54.3,6.5],[-55.1,6.5],[-56.7,4.9],[-58.1,4.6],[-74.8,2.7],[-75.9,2.7],[-77.5,4.0],[-79.1,4.0],[-80.7,2.2],[-81.8,1.9],[-104.7,-0.5],[-108.7,-1.9],[-112.9,-5.5],[-115.1,-10.6],[-116.7,-17.1],[-115.8,-18.1],[-114.3,-17.7],[-111.8,-10.6],[-109.7,-6.6],[-107.1,-4.3],[-103.9,-3.5],[-38.4,1.6],[-36.9,1.5],[-37.2,-0.4],[-36.5,-1.3],[-33.8,-1.6],[-32.9,-0.7],[-32.5,1.6],[-14.4,1.9],[-13.6,-4.3],[-47.8,-8.4],[-50.8,-9.4],[-51.2,-10.1],[-50.5,-11.0],[-48.4,-11.6],[-10.6,-8.6],[-7.7,-11.3],[-3.0,-13.3],[-1.9,-58.1],[-0.8,-61.0],[-0.1,-61.4],[0.8,-61.0],[1.3,-60.0],[1.9,-56.5],[3.0,-13.3],[8.2,-11.0],[10.6,-8.6],[48.4,-11.6],[50.5,-11.0],[51.2,-10.1],[50.3,-9.2],[47.6,-8.4],[13.6,-4.3],[14.4,1.9],[32.5,1.6],[32.9,-0.7],[33.8,-1.6],[36.5,-1.3],[36.9,1.5],[38.4,1.6],[103.9,-3.5],[107.1,-4.3],[109.7,-6.6],[111.8,-10.6],[114.3,-17.7],[115.8,-18.1],[116.7,-17.1],[115.3,-11.5],[112.9,-5.5],[108.7,-1.9],[104.4,-0.5],[81.8,1.9],[80.7,2.2],[80.3,3.1],[78.8,4.0],[77.5,4.0],[75.9,2.7],[74.8,2.7],[58.1,4.6],[56.7,4.9],[56.3,5.8],[55.1,6.5],[54.3,6.5],[52.7,5.4],[41.6,6.5],[40.7,6.9],[42.6,10.6],[42.3,14.4],[41.2,16.6],[38.9,18.9]]];
 export function makeObjects(THREE,U){
 const G=()=>new THREE.Group(), V=(x,y,z)=>new THREE.Vector3(x,y,z);
 const std=o=>new THREE.MeshStandardMaterial({roughness:.5,metalness:0,...o});
@@ -95,7 +98,7 @@ const O={};
   O.medals={g,items};}
 
 /* ---- the meal tray ---- */
-{ const g=G(),y=o=>o.rotateX(-Math.PI/2);mesh(y(rbox(36,24,1.2,3,.45)),gloss({color:0x23376f}),g,0,-.6,0);mesh(y(rbox(33.6,21.6,.3,2.4,.1)),std({color:0x2f4688}),g,0,.05,0);
+{ const root=G(),g=G();root.add(g);const y=o=>o.rotateX(-Math.PI/2);mesh(y(rbox(36,24,1.2,3,.45)),gloss({color:0x23376f}),g,0,-.6,0);mesh(y(rbox(33.6,21.6,.3,2.4,.1)),std({color:0x2f4688}),g,0,.05,0);
   const dish=(r,h,x,z,p=g)=>mesh(lathe(curve([[0,.1],[r*.55,.12],[r*.72,h*.35],[r,h],[r*.97,h+.12],[r*.66,h*.5],[r*.5,.35],[0,.33]],60)),M.white,p,x,.2,z);
   const at={};
   dish(8,1.3,-6.5,2.2);const fish=mesh(new THREE.SphereGeometry(1,48,28).scale(4.3,1.05,2.1),std({color:0xe58a5b,roughness:.45}),g,-6.3,1.25,1.7);fish.rotation.y=.35;for(let i=0;i<5;i++){const s=mesh(new THREE.TorusGeometry(1.5,.1,8,24,Math.PI),std({color:0xf5c09c}),g,-9+i*1.35,1.05,2.6-i*.5);s.rotation.y=1.3;s.scale.set(1,.72,1);}
@@ -107,9 +110,20 @@ const O={};
   mesh(lathe([[0,0],[1.75,0],[2.1,5.6],[2.0,5.6],[1.68,.25],[0,.25]]),new THREE.MeshPhysicalMaterial({color:0xffffff,transparent:true,opacity:.32,roughness:.04,clearcoat:1}),g,1.6,.2,-6.6);mesh(new THREE.CylinderGeometry(1.92,1.68,3.9,48),gloss({color:0xf39a1d}),g,1.6,2.4,-6.6);
   const cake=G();cake.position.set(9.4,.3,-6);g.add(cake);dish(3.4,.7,9.4,-6);[[0x5a2f1b,.9],[0xf6e6cb,.45],[0x5a2f1b,.9],[0xf6e6cb,.4]].reduce((h,[c,t])=>{mesh(y(rbox(3.6,2.7,t,.2,.05)),std({color:c,roughness:.8}),cake,0,h+t/2,0);return h+t;},.4);mesh(new THREE.SphereGeometry(.55,24,18),M.red,cake,0,3.4,0);
   mesh(y(rbox(1.0,11,.18,.4,.06)),M.steel,g,-15.6,.45,2.5);mesh(y(rbox(.8,10,.18,.35,.06)),M.steel,g,2.4,.45,4.2).visible=false;
-  /* the fold-out table the meal tray stands on; it is fixed to the cabin wall under the window */
-  {const tb=gloss({color:0xe6dcc8,roughness:.55,clearcoat:.25}),br=std({color:0xb9ac93,roughness:.6});mesh(y(rbox(43,29,1.3,3.4,.45)),tb,g,0,-1.95,-1.2);for(const x of [-15,15]){mesh(rbox(3.4,1.5,6,.6,.25),br,g,x,-2.3,-17.2);mesh(new THREE.CylinderGeometry(.62,.62,4.4,20).rotateZ(Math.PI/2),M.gold,g,x,-2,-15.4);}}
-  O.meal={g,cl,pts:{strategy:V(-6.5,3,2.2),research:V(7.2,3.2,5.4),proto:V(14.4,3,-.6),systems:V(.6,8.4,-6.6),ai:V(10.6,7.4,-6)}};}
+  /* cabin crew hands: one on the lid's knob, one on the tray's rim. The sleeve carries on out of the picture */
+  const hand=(d,sl)=>{const b=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)).buffer,ge=new THREE.BufferGeometry(),p=new Int16Array(b(d.p)),q=new Float32Array(p.length);for(let i=0;i<p.length;i++)q[i]=p[i]/1000;
+    ge.setAttribute('position',new THREE.BufferAttribute(q,3));ge.setAttribute('normal',new THREE.BufferAttribute(new Int8Array(b(d.n)),3,true));ge.setIndex(new THREE.BufferAttribute(new Uint16Array(b(d.i)),1));
+    const h=G();mesh(ge,std({color:0xb9794f,roughness:.62}),h);const c=G();c.position.set(sl[0],sl[1],-.1);c.rotation.z=sl[2]-Math.PI/2;h.add(c);const L=(a,m)=>mesh(lathe(a,48),m,c);
+    L([[1.6,0],[2.02,0],[2.08,.1],[2.1,1.6]],std({color:0xfbf7ec,roughness:.8}));L([[1.9,.95],[2.3,.95],[2.42,1.08],[2.75,8],[3.5,60]],std({color:0x1d2c55,roughness:.75}));for(const z of [2.1,3.1])L([[2.4,z],[2.53,z+.05],[2.55,z+.5],[2.42,z+.55]],M.gold);return h;};
+  const hl=hand(LID,[12.7,4.15,.245]);hl.position.set(0,8.1,0);cl.add(hl);const ht=hand(TRAY,[12.5,1.7,.31]);ht.scale.z=-1;g.add(ht);
+  /* the seat in front, and the table that folds out of it. The tray is put down on this */
+  const T=G();{const tb=gloss({color:0xe9e0cd,roughness:.55,clearcoat:.25}),c1=gloss({color:0x2a4a94,roughness:.62,clearcoat:.18}),c2=gloss({color:0xe2a245,roughness:.5,clearcoat:.4}),st=std({color:0x4d6db8});
+    mesh(y(rbox(43,29,1.3,3.4,.45)),tb,T,0,-1.95,-1.2);const bk=(w,h,d,r,b,m,x,yy,z)=>mesh(rbox(w,h,d,r,b),m,T,x,yy,z);
+    bk(52,78,7,9,2,c1,0,6,-22.6);bk(48,12,8.6,4.5,1.6,c2,0,41,-22.2);for(const x of [-1,1]){bk(.22,56,.2,.1,.05,st,x*21.4,4,-19.05);bk(2.4,2.2,17,.9,.4,M.steel,x*17.5,-3.2,-11.5);mesh(new THREE.CylinderGeometry(1.5,1.5,2.8,24).rotateZ(Math.PI/2),M.gold,T,x*17.5,-3.2,-18.4);}
+    bk(44,13,1.6,2,.5,c2,0,-17,-18.7);bk(5,1.7,1.1,.7,.25,M.gold,0,5.2,-18.6);
+    bk(31,20,1.2,1.7,.4,M.dark,0,19.6,-18.7);face(28.6,17.6,tex(1144,704,(c,w,h)=>{c.fillStyle='#0F1836';c.fillRect(0,0,w,h);c.strokeStyle='#F2B45C';c.lineWidth=5;c.setLineDash([4,16]);c.lineCap='round';c.beginPath();c.moveTo(150,470);c.quadraticCurveTo(w/2,170,w-150,470);c.stroke();c.setLineDash([]);c.fillStyle='#F2B45C';for(const x of [150,w-150]){c.beginPath();c.arc(x,470,13,0,7);c.fill();}c.fillStyle='#F6F0E3';c.font='300 104px '+SERIF;c.textAlign='center';c.fillText('Meal service',w/2,610);}),T,0,19.6,-18.05).castShadow=false;}
+  O.table={g:T};O.meal={g:root,tray:g,hl,ht,cl,pts:{strategy:V(-6.5,3,2.2),research:V(7.2,3.2,5.4),proto:V(14.4,3,-.6),systems:V(.6,8.4,-6.6),ai:V(10.6,7.4,-6)}};}
+
 
 /* ---- the window ---- */
 { const g=G(),s=rr(27,38,12.5),h=rr(18.4,28.6,8.8);s.holes.push(h);
@@ -135,20 +149,28 @@ const O={};
   for(let i=0;i<n;i++){let x=(rn()-.5)*300,y=-rn()*260;if(rn()<.62){if(rn()<.5)x=Math.round(x/11)*11+(rn()-.5)*.8;else y=Math.round(y/13)*13+(rn()-.5)*.8;}if(Math.abs(x)<9&&y>-200)continue;const k=.45+.55*Math.exp(-Math.pow((x-40)/70,2)-Math.pow((y+150)/90,2));p.push(x,0,y);const w=rn();c.push(k*1.7,k*1.7*(w<.8?.66:.86),k*1.7*(w<.8?.30:.72));z.push(.9+rn()*rn()*2.6);}
   for(let i=0;i<34;i++)for(const x of [-7,7]){p.push(x,.2,10-i*7);c.push(1.3,1.1,.78);z.push(2.0);}for(let i=0;i<60;i++){p.push(0,.2,10-i*4);c.push(1.2,1.2,1.2);z.push(.9);}
   const ge=new THREE.BufferGeometry();ge.setAttribute('position',new THREE.Float32BufferAttribute(p,3));ge.setAttribute('col',new THREE.Float32BufferAttribute(c,3));ge.setAttribute('sz',new THREE.Float32BufferAttribute(z,1));
-  const m=new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,uniforms:{H:U.H,k:{value:0}},vertexShader:'attribute vec3 col;attribute float sz;uniform float H;varying vec3 c;void main(){c=col;vec4 v=modelViewMatrix*vec4(position,1.);gl_Position=projectionMatrix*v;gl_PointSize=clamp(sz*H*projectionMatrix[1][1]*.42/-v.z,1.5,26.);}',
+  const m=new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,uniforms:{H:U.H,k:{value:0},q:{value:0},uP:{value:new THREE.Matrix4()},uS:{value:1}},
+   /* q gathers the lights: each one lifts off the ground, turns round the middle of the picture and settles on its place in the gold stamp (tg) */
+   vertexShader:`attribute vec3 col,tg;attribute float sz;uniform float H,q,uS;uniform mat4 uP;varying vec3 c;void main(){float rn=fract(sin(dot(position.xz,vec2(12.98,78.23)))*43758.5453);float e=clamp((q*1.45-rn*.45),0.,1.);e=e*e*e*(e*(e*6.-15.)+10.);
+     vec4 a=modelMatrix*vec4(position,1.),b=uP*vec4(tg,1.);vec3 w=mix(a.xyz,b.xyz,e);w.y+=sin(e*3.1416)*(7.+9.*rn);float an=sin(e*3.1416)*.55*(1.-e*.4);vec2 d=w.xy-(uP*vec4(8.,-.2,0.,1.)).xy;w.xy+=mat2(cos(an),sin(an),-sin(an),cos(an))*d-d;
+     c=mix(col,vec3(.46,.29,.11),e*e);vec4 v=viewMatrix*vec4(w,1.);gl_Position=projectionMatrix*v;gl_PointSize=clamp(mix(sz,uS*(.6+.35*rn),e)*H*projectionMatrix[1][1]*.42/-v.z,1.5,26.);}`,
    fragmentShader:'varying vec3 c;uniform float k;void main(){float r=length(gl_PointCoord-.5)*2.;if(r>1.)discard;float a=(exp(-r*r*7.)+.25*(1.-r))*k;gl_FragColor=vec4(c*a,a*.9);}'});
-  const pt=new THREE.Points(ge,m);pt.frustumCulled=false;g.add(pt);O.city={g,m};}
+  const pt=new THREE.Points(ge,m);pt.frustumCulled=false;g.add(pt);O.city={g,m,ge};}
 
 /* ---- passport and stamp ---- */
 { const g=G(),W=16,H=22,page=d=>tex(800,1100,(c,w,h)=>{c.fillStyle='#FDF5E1';c.fillRect(0,0,w,h);c.strokeStyle='rgba(53,87,200,.13)';c.lineWidth=2;for(let i=0;i<26;i++){c.beginPath();for(let x=0;x<=w;x+=20)c.lineTo(x,i*46+Math.sin(x*.012+i*.5)*26);c.stroke();}d(c,w,h);});
   const kv=(c,k,v,x,y)=>{c.font='500 23px '+MONO;c.fillStyle='#A86F1F';c.fillText(k,x,y);c.font='500 54px '+SERIF;c.fillStyle='#101a35';c.fillText(v,x,y+52);};
-  const cov=tex(800,1100,(c,w,h)=>{c.fillStyle='#1b2a55';c.fillRect(0,0,w,h);c.textAlign='center';c.fillStyle=GOLD;c.strokeStyle=GOLD;c.font='400 66px '+SERIF;c.letterSpacing='8px';c.fillText('REPUBLIC OF',w/2,200);c.fillText('DESIGN',w/2,278);c.lineWidth=6;c.beginPath();c.arc(w/2,560,150,0,7);c.stroke();c.beginPath();c.moveTo(w/2-110,600);c.lineTo(w/2+120,500);c.lineTo(w/2+30,640);c.lineTo(w/2+6,570);c.closePath();c.fill();c.font='400 66px '+SERIF;c.fillText('PASSPORT',w/2,900);});
+  const cov=tex(800,1100,(c,w,h)=>{c.fillStyle='#1b2a55';c.fillRect(0,0,w,h);c.textAlign='center';c.fillStyle=GOLD;c.strokeStyle=GOLD;c.font='400 66px '+SERIF;c.letterSpacing='8px';c.fillText('REPUBLIC OF',w/2,200);c.fillText('DESIGN',w/2,278);c.lineWidth=6;c.beginPath();c.arc(w/2,560,150,0,7);c.stroke();WING.forEach(p=>{c.beginPath();p.forEach(([x,y])=>c.lineTo(w/2+x,560+y));c.closePath();c.fill();});c.font='400 66px '+SERIF;c.fillText('PASSPORT',w/2,900);});
   const id=page((c,w,h)=>{c.font='500 23px '+MONO;c.fillStyle='#A86F1F';c.fillText('PASSPORT · REPUBLIC OF DESIGN',56,86);c.fillStyle='#1b2a55';c.fillRect(56,130,250,320);c.fillStyle=GOLD;c.font='400 170px '+SCRIPT;c.textAlign='center';c.fillText('PP',181,350);c.textAlign='left';kv(c,'SURNAME','Punja',346,156);kv(c,'GIVEN NAME','Prashanth',346,268);kv(c,'BORN','Kolar Gold Fields',346,380);kv(c,'PROFESSION','Principal UX Designer',56,530);kv(c,'RESIDENCE','Bengaluru, since 2011',56,650);c.font='400 27px '+MONO;c.fillStyle='#3C4A68';c.fillText('P<DSNPUNJA<<PRASHANTH<<<<<<<<<<<<<',56,970);c.fillText('PPAIR<KGF<BLR<<<<<<<<<<<<<<<<<<<<2',56,1014);});
   const rm=page(c=>{c.font='500 23px '+MONO;c.fillStyle='#A86F1F';c.fillText('REMARKS',56,86);kv(c,'2011–15','BE, Information Science',56,160);c.font='500 31px '+SANS;c.fillStyle='#3C4A68';c.fillText('RNSIT, Bengaluru',56,254);kv(c,'2015–17','PG, Interaction Design',56,330);c.font='500 31px '+SANS;c.fillStyle='#3C4A68';c.fillText('NICC, Bengaluru',56,424);kv(c,'SPEAKS','South Indian languages, Hindi',56,500);});
   mesh(rbox(W,H,.7,.9,.15),M.navy,g,W/2,0,-.5);mesh(rbox(W-.6,H-.6,.5,.6,.05),M.cream,g,W/2,0,-.1);paper(W-.6,H-.6,rm,g,W/2,0,.17);
   const lid=G();lid.position.z=.3;g.add(lid);mesh(rbox(W,H,.36,.9,.12),M.navy,lid,W/2,0,.1);const cvm=face(W-.3,H-.3,cov,lid,W/2,0,.3);const idm=paper(W-.6,H-.6,id,lid,W/2,0,-.1);idm.rotation.y=Math.PI;
   const ink=face(8.4,8.4,tex(512,512,(c,w)=>{c.clearRect(0,0,w,w);c.translate(w/2,w/2);c.rotate(-.24);c.strokeStyle=c.fillStyle='#B0413E';c.lineWidth=12;c.beginPath();c.arc(0,0,226,0,7);c.stroke();c.lineWidth=4;c.beginPath();c.arc(0,0,204,0,7);c.stroke();c.textAlign='center';c.font='600 62px '+MONO;c.fillText('ADMITTED',0,14,360);c.font='500 36px '+MONO;c.fillText('BENGALURU',0,-58);c.fillText('PP AIR · 2026',0,76);}),g,W/2+2.6,-5.6,.22,{transparent:true});ink.castShadow=false;
   const st=G();g.add(st);mesh(new THREE.CylinderGeometry(4.3,4.4,1.5,48).rotateX(Math.PI/2),M.dark,st,0,0,.9);mesh(lathe(curve([[3.6,0],[2.6,.8],[1.2,2.6],[1.1,4.6],[2.1,6.6],[2.1,8.2],[.01,9.4]],60)).rotateX(Math.PI/2),gloss({color:0x8a4a22}),st,0,0,1.6);
+  /* where the gold is on the cover: most lights go to the ring and the aircraft, the rest to the lettering */
+  {const cx=cov.image.getContext('2d'),D=cx.getImageData(0,0,800,1100).data,A=[],B=[];for(let yy=2;yy<1100;yy+=2)for(let x=2;x<800;x+=2){const i=(yy*800+x)*4;if(D[i]>190)(Math.abs(yy-560)<175?A:B).push([(x/800-.5)*(W-.3)+W/2,(.5-yy/1100)*(H-.3)]);}
+    let sd=7;const rn=()=>(sd=(sd*16807)%2147483647)/2147483647,P=O.city.ge.attributes.position,n=P.count,tg=[],ix=[...Array(n).keys()].sort((a,b)=>P.getX(a)/(60-P.getZ(a))-P.getX(b)/(60-P.getZ(b)));for(let i=0;i<n;i++){const S=rn()<.66||!B.length?A:B;tg.push(S[Math.floor(rn()*S.length)]);}tg.sort((a,b)=>a[0]-b[0]);
+    const q=new Float32Array(n*3);ix.forEach((k,i)=>{q[k*3]=tg[i][0];q[k*3+1]=tg[i][1];q[k*3+2]=.32;});O.city.ge.setAttribute('tg',new THREE.BufferAttribute(q,3));}
   O.pass={g,lid,ink,st,W,cvm};}
 
 /* ---- a row of seat backs, each with its own screen. The screen has the shape of the viewer's window, so it can grow into the page ---- */
