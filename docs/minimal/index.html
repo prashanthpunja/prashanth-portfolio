@@ -6434,6 +6434,9 @@ html.static #cwheel .cw-ti,html.static .cw-cd .cw-ti{line-height:26px!important;
 @media (max-width:760px){html.static .s-top .s-menu{border-color:var(--mi)!important;color:var(--mi)!important;background:transparent!important}html.static .s-top .s-menu span{background:var(--mi)!important}html.static #site .s-pc{padding-top:66px!important}}
 html.static #site .s-bt{justify-content:flex-start!important}
 html.static #site .s-dc a#sPhone{font:400 18px/1.4 var(--fb)!important;letter-spacing:0!important}
+
+/* wide screens: the brands row and the case study heading start on the same line as everything else */
+@media (min-width:1360px){html.static #site #s-work .s-head,html.static #site #s-work .cw-hd{padding-left:calc((100vw - 1360px)/2)!important;padding-right:calc((100vw - 1360px)/2)!important;box-sizing:border-box}html.static #site .mq-row{padding-left:max(var(--gx),calc((100vw - 1360px)/2 + var(--gx)))!important}}
 </style>
 <script id="mxjs">
 /* one word of each title in script, as in the flight */
