@@ -90,8 +90,19 @@ const O={};
 
 /* ---- medals ---- */
 { const g=G(),items=[];[['2nd','of 24 teams','Hackathon'],['Star','client award','Client Star'],['26','categories','Guinness World Records']].forEach((m,i)=>{const a=G();a.position.set((i-1)*15.5,30,0);g.add(a);
-   const len=30+(i===1?5:0);const rib=mesh(new THREE.BoxGeometry(3.6,len,.16),i===1?M.gold.clone():M.red,a,0,-len/2,0);if(i===1){rib.material=M.navy;}mesh(new THREE.BoxGeometry(.9,len,.2),M.cream,a,0,-len/2,0);
-   mesh(new THREE.TorusGeometry(1,.24,14,32),M.gold,a,0,-len-.6,0);
+   /* the ribbon is one strip: down the front, through the buckle's slot, round its bar and back up behind, sewn just above the fold.
+      The buckle's foot is set into the medal's rim */
+   const len=30+(i===1?5:0),by=-len+1.35,R=.42,pts=[],n=64;for(let k=0;k<=n;k++){const q=1-k/n,y=q*(len+4);pts.push([y,1,y]);}for(let k=1;k<12;k++){const f=k/12*Math.PI;pts.push([-Math.sin(f)*R,Math.cos(f),0]);}for(let k=0;k<=n;k++){const y=k/n*(len+4);pts.push([y,-1,y]);}
+   const P=[],UV=[],CO=[],IX=[];let L=0;pts.forEach(([y,s,q],k)=>{if(k){const o=pts[k-1];L+=Math.hypot(y-o[0],(s-o[1])*R);}const sp=Math.max(0,q-2.6),x=s*-sp*.045,z=s*(R+Math.min(.5,sp*.05))+Math.sin(q*.42+i*2)*Math.min(1,sp*.12)*.28,sh=(s>0?1:s<0&&q>0?.62:.8)*(1-.45*Math.exp(-q*1.6)*(s>.3?1:.6));
+     for(const e of [-1,1]){P.push(x+e*1.95,by+y,z);UV.push(e*.5+.5,L/8);CO.push(sh,sh,sh);}if(k){const v=k*2;IX.push(v-2,v,v-1,v-1,v,v+1);}});
+   const rg=new THREE.BufferGeometry();rg.setAttribute('position',new THREE.Float32BufferAttribute(P,3));rg.setAttribute('uv',new THREE.Float32BufferAttribute(UV,2));rg.setAttribute('color',new THREE.Float32BufferAttribute(CO,3));rg.setIndex(IX);rg.computeVertexNormals();
+   const wv=tex(256,512,(c,w,h)=>{c.fillStyle=i===1?'#24356B':'#BE3F3B';c.fillRect(0,0,w,h);c.fillStyle='#F6EFDF';c.fillRect(w*.38,0,w*.24,h);c.fillStyle='#E9AB4E';c.fillRect(w*.335,0,w*.022,h);c.fillRect(w*.643,0,w*.022,h);for(let y=0;y<h;y+=8){c.fillStyle='rgba(8,10,30,.17)';c.fillRect(0,y,w,3);c.fillStyle='rgba(255,255,255,.10)';c.fillRect(0,y+4,w,2);}c.fillStyle='rgba(8,10,30,.22)';c.fillRect(0,0,5,h);c.fillRect(w-5,0,5,h);});wv.wrapT=THREE.RepeatWrapping;
+   mesh(rg,std({map:wv,vertexColors:true,roughness:.86,side:THREE.DoubleSide}),a);
+   for(const yy of [1.75,2.05])for(let k=-5;k<=5;k++)mesh(new THREE.CapsuleGeometry(.035,.17,3,6).rotateZ(Math.PI/2),std({color:i===1?0xe9ab4e:0xfff3dc,roughness:.8}),a,k*.335,by+yy,R+.035).castShadow=false;
+   {const o=rr(5.7,2.5,.85),hl=rr(4.35,.92,.3);hl.getPoints(12).length;const hp=new THREE.Path(hl.getPoints(10).filter((q,k,z)=>!k||q.distanceTo(z[k-1])>.01).slice(0,-1).map(q=>new THREE.Vector2(q.x,q.y+.0)));const op=new THREE.Shape(o.getPoints(16).filter((q,k,z)=>!k||q.distanceTo(z[k-1])>.01).slice(0,-1));op.holes.push(hp);
+    mesh(new THREE.ExtrudeGeometry(op,{depth:.18,bevelEnabled:true,bevelThickness:.16,bevelSize:.14,bevelSegments:5,curveSegments:16}).translate(0,0,-.09),M.gold,a,0,by-.78,0);
+    const ft=new THREE.Shape();ft.moveTo(-2.1,.25);ft.bezierCurveTo(-1.5,-.2,-1.55,-.7,-2.0,-1.5);ft.lineTo(2.0,-1.5);ft.bezierCurveTo(1.55,-.7,1.5,-.2,2.1,.25);ft.closePath();
+    mesh(new THREE.ExtrudeGeometry(ft,{depth:.42,bevelEnabled:true,bevelThickness:.14,bevelSize:.1,bevelSegments:4,curveSegments:14}).translate(0,0,-.21),M.gold,a,0,by-2.05,0);}
    const d=G();d.position.y=-len-7;a.add(d);mesh(lathe(curve([[0,-.55],[5.2,-.55],[5.8,-.1],[5.6,.6],[5.0,.62],[4.8,.35],[0,.35]],60),96).rotateX(Math.PI/2),M.gold,d);
    const t=tex(768,768,(c,w)=>{c.clearRect(0,0,w,w);c.textAlign='center';c.fillStyle='#4A2E08';c.font='400 250px '+SERIF;c.fillText(m[0],w/2,410);c.font='500 44px '+MONO;c.fillText(m[1].toUpperCase(),w/2,496,520);});
    face(9.6,9.6,t,d,0,0,.38,{transparent:true}).castShadow=false;items.push({a,d,name:m[2]});});
@@ -112,8 +123,8 @@ const O={};
   mesh(y(rbox(1.0,11,.18,.4,.06)),M.steel,g,-15.6,.45,2.5);mesh(y(rbox(.8,10,.18,.35,.06)),M.steel,g,2.4,.45,4.2).visible=false;
   /* cabin crew hands: one on the lid's knob, one on the tray's rim. The sleeve carries on out of the picture */
   const hand=(d,sl)=>{const b=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)).buffer,ge=new THREE.BufferGeometry(),p=new Int16Array(b(d.p)),q=new Float32Array(p.length);for(let i=0;i<p.length;i++)q[i]=p[i]/1000;
-    ge.setAttribute('position',new THREE.BufferAttribute(q,3));ge.setAttribute('normal',new THREE.BufferAttribute(new Int8Array(b(d.n)),3,true));ge.setIndex(new THREE.BufferAttribute(new Uint16Array(b(d.i)),1));
-    const h=G();mesh(ge,std({color:0xb9794f,roughness:.62}),h);const c=G();c.position.set(sl[0],sl[1],-.1);c.rotation.z=sl[2]-Math.PI/2;h.add(c);const L=(a,m)=>mesh(lathe(a,48),m,c);
+    ge.setAttribute('position',new THREE.BufferAttribute(q,3));ge.setAttribute('normal',new THREE.BufferAttribute(new Int8Array(b(d.n)),3,true));{const u=new Uint8Array(b(d.c)),cl=new Float32Array(u.length);for(let i=0;i<u.length;i++)cl[i]=Math.pow(u[i]/255,2.2);ge.setAttribute('color',new THREE.BufferAttribute(cl,3));}ge.setIndex(new THREE.BufferAttribute(new Uint16Array(b(d.i)),1));
+    const h=G();mesh(ge,std({color:0xffffff,vertexColors:true,roughness:.58}),h);const c=G();c.position.set(sl[0],sl[1],-.1);c.rotation.z=sl[2]-Math.PI/2;h.add(c);const L=(a,m)=>mesh(lathe(a,48),m,c);
     L([[1.6,0],[2.02,0],[2.08,.1],[2.1,1.6]],std({color:0xfbf7ec,roughness:.8}));L([[1.9,.95],[2.3,.95],[2.42,1.08],[2.75,8],[3.5,60]],std({color:0x1d2c55,roughness:.75}));for(const z of [2.1,3.1])L([[2.4,z],[2.53,z+.05],[2.55,z+.5],[2.42,z+.55]],M.gold);return h;};
   const hl=hand(LID,[12.7,4.15,.245]);hl.position.set(0,8.1,0);cl.add(hl);const ht=hand(TRAY,[12.5,1.7,.31]);ht.scale.z=-1;g.add(ht);
   /* the seat in front, and the table that folds out of it. The tray is put down on this */
