@@ -1,5 +1,14 @@
 # Portfolio rules (prashanthpunja.com)
 
+## How the site is laid out (since 23 Dec 2026)
+- `/` is the flight journey: `docs/index.html` + `docs/journey/`. Build it from the preview folder with `python3 tools/build_flight.py <folder>`; do not hand-edit only one of them.
+- `/minimal/` is the static (minimal) site: `docs/minimal/index.html`. Everything below that says "static version", "static template" or "the `/` view" means this page.
+- `/work/<slug>` and `/life/<album>` open the minimal site through `docs/_redirects`. Never break these; they have been shared.
+- The old flight is kept at `/minimal/?flight`.
+- Backup of the homepage before the switch: branch `backup/minimal-homepage-2026-12-23`. To go back, restore `docs/index.html` from it and delete `docs/_redirects`.
+- Hidden cases must be hidden in both places: `HIDE_CASES` in the minimal site and `HIDE` in `docs/journey/data.js`.
+- Before pushing a layout change, run the site with `npx wrangler dev` and check `/`, `/minimal/` and `/work/prezent`.
+
 Standing rules from Prashanth. Follow them on every change.
 
 ## Contrast (never skip)
@@ -29,8 +38,7 @@ Standing rules from Prashanth. Follow them on every change.
 ## Process
 - Commit and push to main automatically after each finished change (no need to ask). The only exception: when he asks for a mockup or preview, show it and do not commit or push until he approves.
 - Ask before deleting or rearranging anything substantial.
-- Static version first; the flight version (`/?flight`) is updated later only
-  when asked.
+- Check both versions when content changes, and say if one was left as it is.
 - Lastlap finance stays hidden (`HIDE_CASES`) until he says "last lap finance app".
 
 ## Header (static version)

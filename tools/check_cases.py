@@ -9,7 +9,8 @@ class H(http.server.SimpleHTTPRequestHandler):
     def __init__(s, *a, **k): super().__init__(*a, directory=ROOT, **k)
     def log_message(s, *a): pass
     def send_head(s):
-        if not os.path.exists(s.translate_path(s.path.split('?')[0])): s.path = '/index.html'
+        if s.path.startswith(('/work/', '/life/')): s.path = '/minimal/index.html'
+        elif not os.path.exists(s.translate_path(s.path.split('?')[0])): s.path = '/index.html'
         return super().send_head()
 srv = http.server.ThreadingHTTPServer(('127.0.0.1', 0), H); port = srv.server_port
 threading.Thread(target=srv.serve_forever, daemon=True).start()
@@ -27,10 +28,10 @@ with sync_playwright() as p:
         if not ok: bad.append(label)
     for s in SLUGS:
         pg.goto(f'http://127.0.0.1:{port}/work/{s}'); pg.wait_for_timeout(2500); look('link  ' + s)
-    pg.goto(f'http://127.0.0.1:{port}/'); pg.wait_for_timeout(1500)
+    pg.goto(f'http://127.0.0.1:{port}/minimal/'); pg.wait_for_timeout(1500)
     n = pg.evaluate("new Set([...document.querySelectorAll('[data-case]')].map(c=>c.dataset.case)).size")
     for i in range(n):
-        pg.goto(f'http://127.0.0.1:{port}/'); pg.wait_for_timeout(1200)
+        pg.goto(f'http://127.0.0.1:{port}/minimal/'); pg.wait_for_timeout(1200)
         pg.evaluate(f"document.querySelector('[data-case=\"{i}\"]').click()"); pg.wait_for_timeout(2200); look(f'click case {i}')
     b.close()
 sys.exit(1 if bad else 0)
