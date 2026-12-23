@@ -25,7 +25,7 @@ class H(http.server.SimpleHTTPRequestHandler):
         return super().do_GET()
 srv = http.server.ThreadingHTTPServer(('127.0.0.1', 0), H); threading.Thread(target=srv.serve_forever, daemon=True).start(); U = f'http://127.0.0.1:{srv.server_port}'
 
-PICS = """()=>[...document.querySelectorAll('img')].filter(i=>i.complete&&i.naturalWidth&&!/\\.svg/.test(i.src)&&!i.src.startsWith('data:')).map(i=>{const w=i.offsetWidth,h=i.offsetHeight;if(w<24||h<24)return 0;
+PICS = """()=>[...document.querySelectorAll('img'),...(document.querySelector('#reader')?.shadowRoot.querySelectorAll('img')||[])].filter(i=>i.complete&&i.naturalWidth&&!/\\.svg/.test(i.src)&&!i.src.startsWith('data:')).map(i=>{const w=i.offsetWidth,h=i.offsetHeight;if(w<24||h<24)return 0;
  const f=getComputedStyle(i).objectFit,a=w/i.naturalWidth,b=h/i.naturalHeight,s=f==='contain'||f==='scale-down'?Math.min(a,b):Math.max(a,b);return [new URL(i.currentSrc||i.src).pathname,+(1/(s*2)).toFixed(2),w,h,i.naturalWidth,i.naturalHeight]}).filter(Boolean)"""
 PRINT = """()=>{const {scene,cam,THREE}=window.__s,o=[],W=innerWidth,H=innerHeight;scene.updateMatrixWorld(true);scene.traverseVisible(m=>{const t=m.isMesh&&m.material&&m.material.map;if(!t||!t.image||!t.image.width||t.image.width<64)return;const g=m.geometry;g.computeBoundingBox();const b=g.boundingBox,p=[[b.min.x,b.min.y],[b.max.x,b.min.y],[b.min.x,b.max.y]].map(q=>new THREE.Vector3(q[0],q[1],(b.min.z+b.max.z)/2).applyMatrix4(m.matrixWorld).project(cam)),
  px=(a,c)=>Math.hypot((a.x-c.x)*W/2,(a.y-c.y)*H/2),c=new THREE.Vector3((b.min.x+b.max.x)/2,(b.min.y+b.max.y)/2,0).applyMatrix4(m.matrixWorld).project(cam);if(Math.abs(c.x)>1||Math.abs(c.y)>1||c.z>1)return;const w=px(p[0],p[1]),h=px(p[0],p[2]);if(w<30||h<12)return;o.push([t.image.width+'x'+t.image.height,+Math.min(t.image.width/w/2,t.image.height/h/2).toFixed(2),Math.round(w),Math.round(h)]);});return o}"""
@@ -79,11 +79,11 @@ with sync_playwright() as p:
         pg.context.close()
         # 3. the minimal site (each page in its own browser: a 2x desktop page is heavy without a graphics card)
         import re
-        slugs = sorted(set(re.findall(r'/work/[a-z0-9-]+', open(ROOT + '/sitemap.xml').read()))) if os.path.exists(ROOT + '/sitemap.xml') else []
+        slugs = ['/work/' + x for x in ('prezent', 'coaching-avatars', 'pharmeasy-warehouse', 'rio-credit', 'sun-mobility', 'fitness-court', 'my-dream-garden', 'akshayakalpa', 'iot-control-tower', 'b2b-dashboards')]
         for path in ['/minimal/', '/life/giving-back', '/life/travel', '/life/events', *slugs]:
             b2 = p.chromium.launch(); pg = b2.new_context(viewport={'width': vp[0], 'height': vp[1]}, device_scale_factor=2).new_page(); pg.set_default_timeout(90000)
             pg.route('**/*', lambda r: r.continue_() if '127.0.0.1' in r.request.url else r.abort())
-            pg.goto(U + path, wait_until='domcontentloaded'); pg.wait_for_timeout(3000); pg.evaluate("document.querySelectorAll('img').forEach(i=>i.loading='eager')"); pg.wait_for_timeout(2000)
+            pg.goto(U + path, wait_until='domcontentloaded'); pg.wait_for_timeout(3000); pg.evaluate("()=>{const r=document.querySelector('#reader')?.shadowRoot;r?.querySelector('[data-r=full]')?.click();[...document.querySelectorAll('img'),...(r?.querySelectorAll('img')||[])].forEach(i=>i.loading='eager')}"); pg.wait_for_timeout(2500)
             note(f'minimal {tag} {path}', pg.evaluate(PICS)); b2.close()
     b.close()
 print(seen, 'pictures and surfaces measured')

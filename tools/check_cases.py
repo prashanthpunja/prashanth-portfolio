@@ -1,37 +1,37 @@
-"""Open every case study by clicking its card and by its direct /work/<slug> link, and fail if any
-shows an error, the old 'Context and my full role' box, or misses the new role layout the section rail or the header bar.
+"""Open every case study on the minimal site, by its card and by its shared /work/<slug> link, on desktop and phone.
+Fails if one shows an error, an empty page, a missing Back button, a broken picture, a page wider than the screen, or any of the old layouts.
 Run from the repo root:  python3 tools/check_cases.py   (needs: pip install playwright; playwright install chromium)"""
 import http.server, os, sys, threading
 from playwright.sync_api import sync_playwright
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'docs')
-SLUGS = ['prezent','coaching-avatars','pharmeasy-warehouse','rio-credit','sun-mobility','fitness-court','my-dream-garden','akshayakalpa','iot-control-tower','monkey-finance','b2b-dashboards']
+SLUGS = ['prezent','coaching-avatars','pharmeasy-warehouse','rio-credit','sun-mobility','fitness-court','my-dream-garden','akshayakalpa','iot-control-tower','b2b-dashboards']
 class H(http.server.SimpleHTTPRequestHandler):
     def __init__(s, *a, **k): super().__init__(*a, directory=ROOT, **k)
     def log_message(s, *a): pass
     def send_head(s):
         if s.path.startswith(('/work/', '/life/')): s.path = '/minimal/index.html'
-        elif not os.path.exists(s.translate_path(s.path.split('?')[0])): s.path = '/index.html'
         return super().send_head()
-srv = http.server.ThreadingHTTPServer(('127.0.0.1', 0), H); port = srv.server_port
+srv = http.server.ThreadingHTTPServer(('127.0.0.1', 0), H); U = f'http://127.0.0.1:{srv.server_port}'
 threading.Thread(target=srv.serve_forever, daemon=True).start()
-CHECK = """()=>({old:[...document.querySelectorAll('#csIn summary')].some(e=>/full role/i.test(e.textContent)),
- role:!!document.querySelector('#csIn .cv2-role'), rail:document.querySelectorAll('.pz-rail a').length>1, head:document.getElementById('cs').classList.contains('pz-hdr')&&getComputedStyle(document.querySelector('.pz-bar')).display!=='none', inter:/interactive demo/i.test(document.getElementById('csIn').textContent), dash:!!document.querySelector('#csIn .cs-head') })"""
+SEE = """async full=>{const h=document.querySelector('#reader');if(!h)return {none:1};const r=h.shadowRoot,sc=r.querySelector('#rdsc'),b=r.querySelector('#rdb').getBoundingClientRect(),w=t=>new Promise(o=>setTimeout(o,t));
+ const o={visible:getComputedStyle(h).visibility==='visible',back:b.width>30&&b.top>=0&&b.left>=0,title:(r.querySelector('.rc h2')||{}).textContent||'',old:!document.querySelector('#cs').hidden,veil:!!document.getElementById('rdVeil')};
+ if(full){r.querySelector('[data-r=full]').click();await w(700);for(let y=0;y<sc.scrollHeight;y+=innerHeight*.8){sc.scrollTop=y;await w(50);}}
+ o.chapters=r.querySelectorAll('.fl').length;o.wide=sc.scrollWidth-sc.clientWidth;o.broken=[...r.querySelectorAll('img')].filter(i=>i.complete&&i.src&&!i.naturalWidth&&!/ytimg/.test(i.src)).map(i=>i.src.slice(-40));return o}"""
 bad = []
 with sync_playwright() as p:
-    b = p.chromium.launch(); pg = b.new_page(viewport={'width': 1440, 'height': 900})
-    errs = []; pg.on('pageerror', lambda e: errs.append(str(e)))
-    pg.route('**/*', lambda r: r.abort() if not r.request.url.startswith(f'http://127.0.0.1:{port}') else r.continue_())
-    def look(label):
-        r = pg.evaluate(CHECK); e = list(errs); errs.clear()
-        ok = r['dash'] and r['rail'] and r['head'] and not r['inter'] and not r['old'] and (r['role'] or 'dashboards' in label) and not e
-        print(('ok   ' if ok else 'FAIL ') + label, '' if ok else (r, e[:2]))
+    b = p.chromium.launch(args=['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'])
+    def page(w, h):
+        pg = b.new_context(viewport={'width': w, 'height': h}).new_page(); errs = []; pg.on('pageerror', lambda e: errs.append(str(e)))
+        pg.route('**/*', lambda r: r.continue_() if r.request.url.startswith((U, 'data:', 'blob:')) else r.abort()); return pg, errs
+    def look(pg, errs, label, full):
+        r = pg.evaluate(SEE, full); ok = not r.get('none') and r['visible'] and r['back'] and r['title'] and not r['old'] and not r['veil'] and r['wide'] < 2 and not r['broken'] and (r['chapters'] > 2 or not full) and not errs
+        print(('ok   ' if ok else 'FAIL ') + label, '' if ok else (r, errs[:2])); errs.clear()
         if not ok: bad.append(label)
-    for s in SLUGS:
-        pg.goto(f'http://127.0.0.1:{port}/work/{s}'); pg.wait_for_timeout(2500); look('link  ' + s)
-    pg.goto(f'http://127.0.0.1:{port}/minimal/'); pg.wait_for_timeout(1500)
-    n = pg.evaluate("new Set([...document.querySelectorAll('[data-case]')].map(c=>c.dataset.case)).size")
-    for i in range(n):
-        pg.goto(f'http://127.0.0.1:{port}/minimal/'); pg.wait_for_timeout(1200)
-        pg.evaluate(f"document.querySelector('[data-case=\"{i}\"]').click()"); pg.wait_for_timeout(2200); look(f'click case {i}')
+    for w, h, tag in ((1440, 900, 'desktop'), (390, 780, 'phone')):
+        for s in SLUGS:
+            pg, e = page(w, h); pg.goto(f'{U}/work/{s}'); pg.wait_for_timeout(2000); look(pg, e, f'link {tag} {s}', True); pg.context.close()
+    pg, e = page(1440, 900); pg.goto(U + '/minimal/'); pg.wait_for_timeout(2500)
+    for i in pg.evaluate("[...document.querySelectorAll('.cw-cd')].map(c=>c.dataset.case)"):
+        pg.evaluate("i=>document.querySelector(`.s-case[data-case='${i}']`).click()", i); pg.wait_for_timeout(1500); look(pg, e, f'card {pg.url.split("/")[-1]}', False); pg.keyboard.press('Escape'); pg.wait_for_timeout(900)
     b.close()
 sys.exit(1 if bad else 0)
