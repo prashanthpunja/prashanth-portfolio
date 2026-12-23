@@ -86,4 +86,24 @@ export function makeSound({E,flip}){
  const wake=e=>{if(!want||on){off();return;}if(e.target.closest&&e.target.closest('#sndb'))return;off();set(true,false);},off=()=>['pointerup','keydown'].forEach(x=>removeEventListener(x,wake,true));if(want)['pointerup','keydown'].forEach(x=>addEventListener(x,wake,true));
  document.addEventListener('visibilitychange',()=>{if(ac&&on)document.hidden?ac.suspend():ac.resume();});
  E.snd=(n,i)=>{if(on&&A)A.play(n,i);};
+ if(self.__music!==0)makeMusic();
  return {tick(t,dt,o){label(t);if(on&&A&&ac.state==='running')A.tick(t,dt,o);}};}
+
+/* In-flight music: only inside a case study, only when asked for. Two original instrumentals; the choice lasts until "Off" or the page closes */
+const CH=[['window-seat','Window seat','Slow felt piano'],['night-flight','Night flight','Lo-fi keys and soft drums']];
+export function makeMusic(){
+ const m=document.querySelector('#mus');if(!m)return;const b=m.querySelector('#musb'),p=m.querySelector('#musp'),au=new Audio();au.loop=true;au.preload='none';let cur=-1,raf=0,ac=null,g=null;
+ p.innerHTML='<h2>In-flight <span class="sc">music</span></h2><div role="radiogroup" aria-label="In-flight music">'+[['','Off','Read in silence'],...CH].map((c,i)=>`<button type="button" role="radio" aria-checked="${i===0}" data-i="${i-1}"><i aria-hidden="true"></i><b>${c[1]}</b><span>${c[2]}</span></button>`).join('')+'</div>';
+ const fade=(v,then)=>{cancelAnimationFrame(raf);const a=g?g.gain.value:au.volume,t0=performance.now();const f=n=>{const k=Math.min(1,(n-t0)/700),x=a+(v-a)*k;if(g)g.gain.value=x;else au.volume=x;k<1?raf=requestAnimationFrame(f):then&&then();};raf=requestAnimationFrame(f);};
+ const paint=()=>{p.querySelectorAll('button').forEach(x=>x.setAttribute('aria-checked',String(+x.dataset.i===cur)));m.classList.toggle('on',cur>=0);b.querySelector('span').textContent=cur<0?'Music':CH[cur][1];};
+ const play=()=>{if(!ac&&(self.AudioContext||self.webkitAudioContext)){try{ac=new (self.AudioContext||self.webkitAudioContext)();g=ac.createGain();g.gain.value=0;ac.createMediaElementSource(au).connect(g);g.connect(ac.destination);}catch(e){g=null;}}if(ac)ac.resume();const u=new URL('./snd/'+CH[cur][0]+'.mp3',import.meta.url).href;const go=()=>{if(au.src!==u)au.src=u;au.play().then(()=>fade(.8)).catch(()=>{cur=-1;paint();});};au.paused?go():au.src===u?fade(.8):fade(0,go);};
+ const stop=()=>fade(0,()=>au.pause());
+ const open=v=>{m.classList.toggle('open',v);p.hidden=!v;b.setAttribute('aria-expanded',String(v));};
+ b.addEventListener('click',e=>{e.stopPropagation();open(p.hidden);});
+ p.addEventListener('click',e=>{e.stopPropagation();const x=e.target.closest('button');if(!x)return;cur=+x.dataset.i;paint();cur<0?stop():play();});
+ p.addEventListener('keydown',e=>{const d={ArrowDown:1,ArrowUp:-1}[e.key];if(!d)return;e.preventDefault();e.stopPropagation();const l=[...p.querySelectorAll('button')];l[(l.indexOf(document.activeElement)+d+l.length)%l.length].focus();});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!p.hidden){e.stopPropagation();open(false);b.focus();}},true);
+ document.addEventListener('click',e=>{if(!m.contains(e.target))open(false);});
+ new MutationObserver(()=>{const rd=document.body.classList.contains('rd');if(rd===m._rd)return;m._rd=rd;if(!rd){open(false);if(!au.paused)stop();}else if(cur>=0)play();}).observe(document.body,{attributes:true,attributeFilter:['class']});
+ document.addEventListener('visibilitychange',()=>{if(cur>=0&&m._rd)document.hidden?au.pause():au.play().catch(()=>{});});
+}

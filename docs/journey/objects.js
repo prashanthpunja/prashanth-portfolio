@@ -28,15 +28,15 @@ const O={};
   const gt=geo.clone();gt.setIndex(top);geo.setIndex(bot);
   const roof=mesh(gt,h.material,g);
   const inside=G();g.add(inside);
-  const floor=mesh(new THREE.BoxGeometry(3.6,.12,22),std({color:0x24345f,roughness:.9}),inside,0,-.62,.6);
-  mesh(new THREE.BoxGeometry(.62,.13,22),std({color:0xe2a752,roughness:.9}),inside,0,-.61,.6);
+  const floor=mesh(new THREE.BoxGeometry(3.6,.12,22),std({color:0x24345f,roughness:.9}),inside,0,-.47,.6);
+  mesh(new THREE.BoxGeometry(.62,.13,22),std({color:0xe2a752,roughness:.9}),inside,0,-.46,.6);
   const rows=11,seat=[rbox(.72,.95,.2,.16,.07),rbox(.72,.66,.24,.14,.08),rbox(.5,.26,.23,.1,.06)];
   seat[1].rotateX(Math.PI/2);
   const mats=[gloss({color:0xf1e9d8}),gloss({color:0xf1e9d8}),gloss({color:0xe2a752})],xs=[-1.42,-.68,.68,1.42];
   const R=[];for(let r=0;r<rows;r++){const rg=G();rg.position.set(0,-.12,-8.9+r*1.92);inside.add(rg);const own=mats.map(m=>m.clone());
     for(const x of xs){mesh(seat[0],own[0],rg,x,.32,.42).rotation.x=.16;mesh(seat[1],own[1],rg,x,-.12,.05);mesh(seat[2],own[2],rg,x,.72,.5).rotation.x=.16;}
     rg.userData.m=own;R.push(rg);}
-  const hero=G();hero.add(g);O.plane={g:hero,inner:g,roof,inside,rows:R,fans:B.fans,gears:B.gears};}
+  const hero=G();hero.add(g);O.plane={g:hero,inner:g,roof,inside,fairing:B.fairing,rows:R,fans:B.fans,gears:B.gears};}
 
 /* ---- five instruments: the process ---- */
 { const g=G(),L=['Deep dive','Collect data','Research','Empathise','Prioritise','Worst cases','Improve','User testing'],items=[];
@@ -65,7 +65,6 @@ const O={};
 
 /* ---- the cockpit ---- everything is placed around the middle of the eight gauges */
 { const g=G(),pan=gloss({color:0x2348a6,roughness:.66,clearcoat:.12}),pan2=gloss({color:0x1b3a8c,roughness:.7,clearcoat:.1}),pad=std({color:0x131c38,roughness:.92}),frm=gloss({color:0x1a2f70,roughness:.72,clearcoat:.1}),scr=std({color:0x9db0dd,metalness:.8,roughness:.35});
-  mesh(rbox(190,46,3,3,.6),pan2,g,-10,-6,-4.4);mesh(rbox(190,90,2,2,.4),pan2,g,-10,-73,-7); // and the plain wall below it, seen on tall screens
   // the gauge panel, and the plain one beside it where the words sit
   mesh(rbox(50,27.5,1.6,2.6,.5),pan,g,0,0,-2.2);mesh(rbox(46,27.5,1.2,2.6,.4),pan,g,-51,0,-2.6);mesh(rbox(40,27.5,1.2,2.6,.4),pan,g,48,0,-2.6);
   for(const [cx,w] of [[0,50],[-51,46],[48,40]])for(const x of [-1,1])for(const y of [-1,1]){const c=mesh(new THREE.CylinderGeometry(.42,.42,.4,20).rotateX(Math.PI/2),scr,g,cx+x*(w/2-1.7),y*12.05,-1.3);mesh(rbox(.6,.12,.1,.05,.02),M.dark,g,cx+x*(w/2-1.7),y*12.05,-1.06);}
@@ -84,24 +83,43 @@ const O={};
   for(const x of [-80,-9,57])for(let k=0;k<5;k++)mesh(new THREE.SphereGeometry(.42,14,10),scr,g,x,24+k*9.4,-25.4).castShadow=false;const top=G();g.add(top);for(let x=-130;x<130;x+=9)mesh(new THREE.SphereGeometry(.42,14,10),scr,top,x,71.5,-25.4).castShadow=false;
   // overhead: a row of switches at the top edge of the glass
   mesh(rbox(200,15,6,2,.6),pan2,g,-10,82,-22);for(let k=0;k<20;k++){const a=G();a.position.set(-68+k*6.4,78.5,-18.6);top.add(a);mesh(new THREE.CylinderGeometry(.9,1,.6,20).rotateX(Math.PI/2),scr,a);const lv=mesh(new THREE.CapsuleGeometry(.32,1.7,4,10),M.steel,a,0,k%3?.9:-.9,.9);lv.rotation.x=k%3?.5:-.5;}
-  // the yoke
-  const yk=G();yk.position.set(0,-27.5,13);g.add(yk);const cv=new THREE.CatmullRomCurve3([[-11,11,0],[-11.6,5,.4],[-9,.6,.8],[-4,-.6,1],[0,-.8,1],[4,-.6,1],[9,.6,.8],[11.6,5,.4],[11,11,0]].map(p=>new THREE.Vector3(...p)));
-  mesh(new THREE.TubeGeometry(cv,90,1.25,18),pad,yk);for(const x of [-1,1]){mesh(new THREE.SphereGeometry(1.3,24,18),pad,yk,x*11,11,0);mesh(new THREE.CylinderGeometry(.5,.5,.5,20).rotateX(Math.PI/2),M.red,yk,x*11.05,9.7,1.2);}mesh(rbox(9,5.6,2.6,1.4,.5),pad,yk,0,-.8,1.2);
-  O.ck={g,lamps,yk,top};}
+  // the pilots' places: a seat on each side of the pedestal, a yoke in front of each, within reach of the hands
+  mesh(rbox(330,46,2,2,.4),pan2,g,-10,-6,-6.4);mesh(rbox(330,90,2,2,.4),pan2,g,-10,-73,-8);
+  const flr=mesh(new THREE.BoxGeometry(330,2,150),std({color:0x16224a,roughness:.92}),g,0,-47.4,66);flr.castShadow=false;
+  const shell=gloss({color:0xf2eada,roughness:.6,clearcoat:.2}),cush=std({color:0x1b2a55,roughness:.9}),amb=gloss({color:0xe2a245,roughness:.5,clearcoat:.35}),yks=[],seats=G();g.add(seats);
+  const cv=new THREE.CatmullRomCurve3([[-11,11,0],[-11.6,5,.4],[-9,.6,.8],[-4,-.6,1],[0,-.8,1],[4,-.6,1],[9,.6,.8],[11.6,5,.4],[11,11,0]].map(p=>new THREE.Vector3(...p)));
+  for(const sx of [-1,1]){
+    const col=mesh(new THREE.CylinderGeometry(1.7,2.3,30,24),pad,g,sx*36,-35,5);col.rotation.x=.42;
+    const yk=G();yk.position.set(sx*36,-22.6,12.4);yk.scale.setScalar(.82);g.add(yk);yks.push(yk);
+    mesh(new THREE.TubeGeometry(cv,90,1.25,18),pad,yk);for(const x of [-1,1]){mesh(new THREE.SphereGeometry(1.3,24,18),pad,yk,x*11,11,0);mesh(new THREE.CylinderGeometry(.5,.5,.5,20).rotateX(Math.PI/2),M.red,yk,x*11.05,9.7,1.2);}mesh(rbox(9,5.6,2.6,1.4,.5),pad,yk,0,-.8,1.2);
+    // the seat, seen from behind: shell, headrest on two posts, cushion, armrests, base on its rail
+    const st=G();st.position.set(sx*36,0,66);seats.add(st);
+    mesh(rbox(25,40,5.4,6,1.3),shell,st,0,-14,0);mesh(rbox(20,33,1.2,4.6,.5),cush,st,0,-14,3);for(const x of [-3.4,3.4])mesh(new THREE.CylinderGeometry(.55,.55,7,16),M.steel,st,x,7.4,0);mesh(rbox(15,9.4,5,3.4,1.2),amb,st,0,12.4,0);
+    mesh(rbox(24,6,23,2.4,1),shell,st,0,-34,-11);for(const x of [-1,1])mesh(rbox(3.2,3,18,1.3,.5),cush,st,x*13.4,-21,-8);
+    mesh(new THREE.CylinderGeometry(4.4,5.6,8,32),pad,st,0,-41,-10);mesh(rbox(20,1.4,30,.6,.3),scr,st,0,-46,-10);}
+  // pedestal: thrust levers and a few switches, between the two seats
+  {const p=G();p.position.set(0,-46,0);g.add(p);const top=mesh(rbox(17,2.6,44,1.6,.6),pan,p,0,20.5,24);top.rotation.x=.2;mesh(rbox(15.6,22,43,1.6,.5),pan2,p,0,8.6,24);
+   for(const x of [-3.2,0,3.2]){mesh(rbox(1.1,.5,13,.3,.1),M.dark,p,x,24.3,13).rotation.x=.2;const l=G();l.position.set(x,22.6,11+(x?0:2));l.rotation.x=-.34;p.add(l);mesh(new THREE.CylinderGeometry(.42,.5,8,16),M.steel,l,0,4,0);mesh(new THREE.CapsuleGeometry(1.15,1.5,8,20).rotateZ(Math.PI/2),M.gold,l,0,8.4,0);}
+   for(let k=0;k<3;k++)for(const x of [-5,0,5]){const c=mesh(new THREE.CylinderGeometry(1.25,1.4,1.2,28),k===1?M.gold:M.steel,p,x,20.4-k*1.05+.2,27+k*5.6);c.rotation.x=.2;}}
+  // side walls, each with its own window, so the room is closed when seen from the back
+  for(const sx of [-1,1]){const sh=new THREE.Shape();sh.moveTo(-8,-48);sh.lineTo(150,-48);sh.lineTo(150,96);sh.lineTo(-8,96);sh.closePath();const w=new THREE.Path();w.moveTo(6,22);w.lineTo(44,22);w.quadraticCurveTo(50,22,49,28);w.lineTo(42,58);w.quadraticCurveTo(40,64,34,64);w.lineTo(6,64);w.quadraticCurveTo(0,64,0,58);w.lineTo(0,28);w.quadraticCurveTo(0,22,6,22);sh.holes.push(w);
+   const wl=mesh(new THREE.ExtrudeGeometry(sh,{depth:2,bevelEnabled:false,curveSegments:10}),frm,g,sx*104,0,0);wl.rotation.y=-Math.PI/2;wl.castShadow=false;}
+  O.ck={g,lamps,yks,seats,top};}
 
 /* ---- the cabin from inside ---- looking forward down the aisle. z=0 is the cockpit door; the rows come towards the viewer */
-{ const g=G(),lid=G();g.add(lid);const cream=gloss({color:0xf2eada,roughness:.62,clearcoat:.2}),amb=gloss({color:0xe2a245,roughness:.5,clearcoat:.35}),wall=std({color:0xf3ecdc,roughness:.85}),bin=gloss({color:0xfbf7ec,roughness:.5,clearcoat:.3}),nav=std({color:0x1b2a55,roughness:.9}),L=440,N=10,GAP=34,X=[28.5,52.5];
+{ const g=G(),lid=G(),box=G();g.add(lid,box); // box: the walls. They give way to the aircraft's own skin as the view rises
+  const cream=gloss({color:0xf2eada,roughness:.62,clearcoat:.2}),amb=gloss({color:0xe2a245,roughness:.5,clearcoat:.35}),wall=std({color:0xf3ecdc,roughness:.85}),bin=gloss({color:0xfbf7ec,roughness:.5,clearcoat:.3}),nav=std({color:0x1b2a55,roughness:.9}),L=440,N=10,GAP=34,X=[28.5,52.5];
   mesh(new THREE.BoxGeometry(150,2,L),nav,g,0,-47,L/2-10);mesh(new THREE.BoxGeometry(25,.5,L),amb,g,0,-45.8,L/2-10);for(const x of [-1,1])mesh(new THREE.BoxGeometry(.7,.6,L),M.cream,g,x*12.9,-45.7,L/2-10);
   // bulkhead with the cockpit door open
   const o=new THREE.Shape();o.moveTo(-76,-46);o.lineTo(76,-46);o.lineTo(76,44);o.lineTo(-76,44);o.closePath();const d=new THREE.Path();d.moveTo(-15.5,-45.5);d.lineTo(-15.5,24);d.quadraticCurveTo(-15.5,31,-8.5,31);d.lineTo(8.5,31);d.quadraticCurveTo(15.5,31,15.5,24);d.lineTo(15.5,-45.5);d.closePath();o.holes.push(d);
-  mesh(new THREE.ExtrudeGeometry(o,{depth:3,bevelEnabled:true,bevelThickness:.6,bevelSize:.6,bevelSegments:3,curveSegments:12}),wall,g,0,0,-3);
-  {const f=new THREE.CatmullRomCurve3([[-15.8,-45,1.4],[-15.8,0,1.4],[-15.8,23,1.4],[-14,29,1.4],[-8,31.4,1.4],[0,31.6,1.4],[8,31.4,1.4],[14,29,1.4],[15.8,23,1.4],[15.8,0,1.4],[15.8,-45,1.4]].map(p=>new THREE.Vector3(...p)));mesh(new THREE.TubeGeometry(f,120,.8,10),M.gold,g);}
-  const dr=mesh(rbox(30,76,2,3,.6),cream,g,-16.5,-7.5,15);dr.rotation.y=Math.PI/2;mesh(new THREE.SphereGeometry(1.2,20,16),M.gold,g,-14.6,-8,26);
-  const sg=face(38,9.5,tex(1024,256,(c,w,h)=>{c.clearRect(0,0,w,h);c.fillStyle='#16213E';c.textAlign='center';c.font='300 150px '+SERIF;c.fillText('PP',390,180);c.font='400 150px '+SCRIPT;c.fillText('Air',620,180);}),g,0,38,1.4,{transparent:true});sg.castShadow=false;
+  mesh(new THREE.ExtrudeGeometry(o,{depth:3,bevelEnabled:true,bevelThickness:.6,bevelSize:.6,bevelSegments:3,curveSegments:12}),wall,box,0,0,-3);
+  {const f=new THREE.CatmullRomCurve3([[-15.8,-45,1.4],[-15.8,0,1.4],[-15.8,23,1.4],[-14,29,1.4],[-8,31.4,1.4],[0,31.6,1.4],[8,31.4,1.4],[14,29,1.4],[15.8,23,1.4],[15.8,0,1.4],[15.8,-45,1.4]].map(p=>new THREE.Vector3(...p)));mesh(new THREE.TubeGeometry(f,120,.8,10),M.gold,box);}
+  const dr=mesh(rbox(30,76,2,3,.6),cream,box,-16.5,-7.5,15);dr.rotation.y=Math.PI/2;mesh(new THREE.SphereGeometry(1.2,20,16),M.gold,box,-14.6,-8,26);
+  const sg=face(38,9.5,tex(1024,256,(c,w,h)=>{c.clearRect(0,0,w,h);c.fillStyle='#16213E';c.textAlign='center';c.font='300 150px '+SERIF;c.fillText('PP',390,180);c.font='400 150px '+SCRIPT;c.fillText('Air',620,180);}),box,0,38,1.4,{transparent:true});sg.castShadow=false;
   // side walls with windows
   const sky=new THREE.MeshBasicMaterial({color:0x4d97dc,toneMapped:false});
-  for(const x of [-1,1]){const w=mesh(new THREE.BoxGeometry(2,92,L),wall,g,x*76,-1,L/2-10);w.receiveShadow=true;for(let k=0;k<N+2;k++){const z=26+k*GAP,wf=mesh(rbox(13,19,1.6,5.6,.5),bin,g,x*74.6,-4,z);wf.rotation.y=-x*Math.PI/2;const gl=new THREE.Mesh(new THREE.ShapeGeometry(rr(9,14.4,4.2),14),sky);gl.position.set(x*73.6,-4,z);gl.rotation.y=-x*Math.PI/2;g.add(gl);}
-    mesh(new THREE.BoxGeometry(.8,1,L),M.gold,g,x*74.8,-19,L/2-10);}
+  for(const x of [-1,1]){const w=mesh(new THREE.BoxGeometry(2,92,L),wall,box,x*76,-1,L/2-10);w.receiveShadow=true;for(let k=0;k<N+2;k++){const z=26+k*GAP,wf=mesh(rbox(13,19,1.6,5.6,.5),bin,box,x*74.6,-4,z);wf.rotation.y=-x*Math.PI/2;const gl=new THREE.Mesh(new THREE.ShapeGeometry(rr(9,14.4,4.2),14),sky);gl.position.set(x*73.6,-4,z);gl.rotation.y=-x*Math.PI/2;box.add(gl);}
+    mesh(new THREE.BoxGeometry(.8,1,L),M.gold,box,x*74.8,-19,L/2-10);}
   // roof: bins, ceiling, light strips. It lifts away before the camera rises
   mesh(new THREE.BoxGeometry(152,2,L),wall,lid,0,45,L/2-10);
   for(const x of [-1,1]){for(let k=0;k<N+3;k++)mesh(rbox(34,17,GAP-.8,5,1),bin,lid,x*58,34,14+k*GAP);mesh(new THREE.BoxGeometry(2.4,.8,L),new THREE.MeshBasicMaterial({color:0xfff1d0,toneMapped:false}),lid,x*38,43.4,L/2-10);mesh(new THREE.BoxGeometry(1.2,.8,L),M.gold,lid,x*41,26,L/2-10);}
@@ -110,7 +128,7 @@ const O={};
   inst(rbox(22.5,42,5,5,1.2),cream,(m,x,z)=>m.makeTranslation(x,-21,z));inst(rbox(19.5,7.6,6.4,2.6,.9),amb,(m,x,z)=>m.makeTranslation(x,-3.4,z));inst(rbox(22.5,7,17,2.4,.9),cream,(m,x,z)=>m.makeTranslation(x,-35,z-10));
   inst(rbox(15.5,10.6,1,1.2,.35),M.dark,(m,x,z)=>m.makeTranslation(x,-15.5,z+2.5));inst(new THREE.PlaneGeometry(13.6,8.7),new THREE.MeshBasicMaterial({map:tex(512,328,(c,w,h)=>{c.fillStyle='#1848B8';c.fillRect(0,0,w,h);c.strokeStyle='#F2B45C';c.lineWidth=5;c.setLineDash([3,13]);c.lineCap='round';c.beginPath();c.moveTo(70,220);c.quadraticCurveTo(w/2,40,w-70,220);c.stroke();}),toneMapped:false}),(m,x,z)=>m.makeTranslation(x,-15.5,z+3.12)).castShadow=false;
   inst(rbox(18,8,1.2,1.4,.4),amb,(m,x,z)=>m.makeTranslation(x,-33,z+2.7));inst(rbox(2.6,3,15,1.1,.4),nav,(m,x,z)=>m.makeTranslation(x+(x>0?-1:1)*(Math.abs(x)<40?11.6:-0),-26,z-9));
-  O.cab={g,lid};}
+  O.cab={g,lid,box};}
 
 /* ---- three control towers: the career ---- */
 { const g=G(),items=[];[[-17,15],[0,22],[17,30]].forEach(([x,h],i)=>{const a=G();a.position.set(x,-17,0);g.add(a);
