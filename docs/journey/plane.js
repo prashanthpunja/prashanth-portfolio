@@ -45,7 +45,7 @@ plane.add(cast(new THREE.Mesh(grid(72,170,(u,v)=>{const z=LEN*(v<.35?.35*Math.po
 { const f=plane.children[0],uv=f.geometry.attributes.uv,p=f.geometry.attributes.position;
   for(let i=0;i<uv.count;i++)uv.setXY(i,(p.getZ(i)-Z0)/LEN,1-uv.getX(i)); f.material.map=skin; }
 // wing-body fairing
-plane.add(cast(new THREE.Mesh(new THREE.SphereGeometry(1,40,24).scale(2.12,1.0,6.1).translate(0,-1.42,-.2),paint({color:0xb9bec6}))));
+const fairing=cast(new THREE.Mesh(new THREE.SphereGeometry(1,40,24).scale(2.12,1.0,6.1).translate(0,-1.42,-.2),paint({color:0xb9bec6})));plane.add(fairing);
 
 /* aerofoil loft. sections: [x,y,zLeadingEdge,chord,thickness,lean] */
 function foil(sec,nv=10){
@@ -113,5 +113,5 @@ lamps([[[17.0,.9,2.8],[.15,1,.4],1.5],[[-17.0,.9,2.8],[1,.12,.08],1.5]],plane);
 const strobe=lamps([[[17.5,2.7,4.8],[1,1,1],5],[[-17.5,2.7,4.8],[1,1,1],5]],plane), beacon=lamps([[[0,2.1,-1],[1,.1,.06],2.6],[[0,-2.5,0],[1,.1,.06],2.6]],plane);
 
 
-return {plane,fans,gears,hull:plane.children[0],LEN,Z0,grid,canvasTex};
+return {plane,fairing,fans,gears,hull:plane.children[0],LEN,Z0,grid,canvasTex};
 }
