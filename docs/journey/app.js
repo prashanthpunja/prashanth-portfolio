@@ -10,7 +10,7 @@ const back=v=>{v=clamp(v);const c=1.4;return 1+(c+1)*Math.pow(v-1,3)+c*Math.pow(
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const TOTAL=35;
 /* scroll distance to story time: going into the cockpit and leaving through the cabin get more room, so nothing jumps. [scroll, time] */
-const PACE=[[0,0],[2.6,2.6],[4.7,4.35],[6.9,5.7],[10.5,9.3],[13.2,10.95],[37.25,35]],LEN=PACE[PACE.length-1][0];
+const PACE=[[0,0],[2.6,2.6],[4.7,4.35],[6.9,5.7],[10.5,9.3],[13.2,10.95],[28.05,25.8],[31.55,27.6],[38.95,35]],LEN=PACE[PACE.length-1][0];
 const pw=(v,a,b)=>{for(let i=1;i<PACE.length;i++){const p=PACE[i-1],q=PACE[i];if(v<=q[a]||i===PACE.length-1)return p[b]+(q[b]-p[b])*(v-p[a])/(q[a]-p[a]);}};
 $('#track').style.height=(LEN*100+100)+'vh';
 
@@ -174,9 +174,9 @@ function show3d(t,time){const bob=still?0:1,P=O.plane;
 /* ================= words ================= */
 const CASES=CS.map(c=>[c.n,c.c+' · '+c.tag,c.num[0],c.s]);
 setTimeout(()=>CS.forEach(c=>{new Image().src=`${new URL('.',import.meta.url).href}c/th-${c.k}.webp`;}),6000);
-const cards=$$('[data-in]').map(e=>({e,a:+e.dataset.in,b:+e.dataset.out,w:$$('.w',e)}));
+const cards=$$('[data-in]').map(e=>({e,a:+e.dataset.in,b:+e.dataset.out,w:$$('.w',e),f:+e.dataset.f||.3}));
 function splitWords(){$$('[data-split]').forEach(h=>{const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(s=>{if(!s)return;if(/^\s+$/.test(s))f.append(' ');else{const w=document.createElement('span');w.className='w';w.textContent=s;f.append(w);}});c.replaceWith(f);}else if(c.classList&&c.classList.contains('sc')){c.classList.add('w','write');}else walk(c);});};walk(h);});}
-function words(t){for(const c of cards){const on=t>c.a-.02&&t<c.b+.32;c.e.style.visibility=on?'visible':'hidden';if(!on)continue;const n=c.w.length||1,out=R(c.b,c.b+.3,t);if(!c.w.length){const k=R(c.a,c.a+.3,t)*(1-out);c.e.style.opacity=k;c.e.style.setProperty('--y',((1-k)*22-out*22)+'px');}
+function words(t){for(const c of cards){const on=t>c.a-.02&&t<c.b+c.f+.02;c.e.style.visibility=on?'visible':'hidden';if(!on)continue;const n=c.w.length||1,out=R(c.b,c.b+c.f,t);if(!c.w.length){const k=R(c.a,c.a+c.f,t)*(1-out);c.e.style.opacity=k;c.e.style.setProperty('--y',((1-k)*22-out*22)+'px');}
   else{c.e.style.opacity=1-out;c.e.style.setProperty('--y',(-out*46)+'px');c.w.forEach((w,i)=>{const s=c.a+.42*i/n,k=c.a<0?1:R(s,s+.2,t);if(w.classList.contains('write')){w.style.clipPath=`inset(-40% ${(100-k*130).toFixed(1)}% -40% -20%)`;w.style.opacity=k>0?1:0;}else{w.style.opacity=k;w.style.filter=k<.99?`blur(${((1-k)*7).toFixed(1)}px)`:'';w.style.transform=`translateY(${((1-k)*.35).toFixed(3)}em)`;}});}}}
 const mem=$$('#mem i').map(e=>({e,a:+e.dataset.a,b:+e.dataset.b,o:+e.dataset.o,p:new URL('./c/'+e.dataset.p+'.webp',import.meta.url).href,l:0}));
 function photos(t){for(const m of mem){if(!m.l&&t>m.a-2.5&&t<m.b+1){m.l=1;m.e.style.backgroundImage=`url(${m.p})`;}const k=T&&T.busy()?0:R(m.a,m.a+.45,t)*(1-R(m.b,m.b+.3,t))*m.o;m.e.style.display=k>.004?'block':'none';if(k>.004){m.e.style.opacity=k.toFixed(3);m.e.style.transform=`translateY(${((t-m.a)*-1.1).toFixed(2)}%)`;}}}

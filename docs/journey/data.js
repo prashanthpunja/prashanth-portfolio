@@ -59,14 +59,14 @@ export const CASES=[
 const L=(t,u)=>({t,u}),K=(t,c)=>({t,c});
 export const TOUCH={
 dial:[
- {k:'Step 1',h:'Deep dive',p:'I immerse myself in the product until I understand every part of it, and work as if I were one of its founders.'},
- {k:'Step 2',h:'Collect data',p:'I gather what already exists first. Checking what is available saves time before any new research.'},
+ {k:'Step 1',h:'Deep dive',p:'I immerse myself in the product until I understand every part of it, and work as if I were one of its founders.',img:'st-dive',round:1},
+ {k:'Step 2',h:'Collect data',p:'I gather what already exists first. Checking what is available saves time before any new research.',img:'st-data',round:1},
  {k:'Step 3',h:'Research',p:'I run the research that gives useful insights. There are many methods; I stick to the ones that matter.',img:'floor-me',round:1},
- {k:'Step 4',h:'Empathise',p:'I look for what users need and what the business needs. Ignoring the people who matter puts the work at risk.'},
- {k:'Step 5',h:'Prioritise',p:'Every feature feels important. Deciding what comes first is the hard part, and it is the part I focus on.'},
- {k:'Step 6',h:'Worst cases',p:'I design user flows for every possible worst case. Few people think to test the extremes, so I do.'},
- {k:'Step 7',h:'Improve',p:'After designing each step, I look at it the way an outsider would. There is always room to improve.'},
- {k:'Step 8',h:'User testing',p:'I test with real users at regular intervals. There are always surprises waiting.'}],
+ {k:'Step 4',h:'Empathise',p:'I look for what users need and what the business needs. Ignoring the people who matter puts the work at risk.',img:'st-empathise',round:1},
+ {k:'Step 5',h:'Prioritise',p:'Every feature feels important. Deciding what comes first is the hard part, and it is the part I focus on.',img:'st-priority',round:1},
+ {k:'Step 6',h:'Worst cases',p:'I design user flows for every possible worst case. Few people think to test the extremes, so I do.',img:'st-worst',round:1},
+ {k:'Step 7',h:'Improve',p:'After designing each step, I look at it the way an outsider would. There is always room to improve.',img:'st-improve',round:1},
+ {k:'Step 8',h:'User testing',p:'I test with real users at regular intervals. There are always surprises waiting.',img:'st-test',round:1}],
 auto:[
  {k:'Autopilot on',h:'What I hand to AI',p:'It gets me to a good first draft faster, so there is more time for the decisions that matter.',li:['Exploring many directions in Claude and Figma Make','Building the first design system, with tokens I use in Figma','Prototypes stakeholders can click before I polish anything'],alt:'Take the controls'},
  {k:'Manual',h:'What I keep in my own hands',p:'These are the parts I would not want a machine to fly.',li:['Sitting with the people I design for','Deciding which problem is worth solving','Taste, and the final polish','Checking each release before it goes out'],alt:'Switch autopilot on'}],
@@ -99,4 +99,4 @@ pass:[
  {k:'Languages',h:'From the South Indian languages to Hindi',p:'I picked them up growing up in KGF and living in Bengaluru. It means I can talk with people in the language they are most comfortable in.',go:[K('Where it helped','energy')]},
  {k:'Studies',h:'Engineer first, then designer',li:['PG, Interaction Design, NICC, 2015–17','BE, Information Science, RNSIT, 2011–15','MA, Mass Communication (distance), Bharathiar University']}],
 bag:[{k:'Packed',h:'What’s in the bag',li:['Prezent, Principal UX Designer, 2025–now','PharmEasy, Lead UX Designer, 2021–25','Pepper Square, Senior UX & UI Designer, 2017–20','PG in Interaction Design, NICC','Certificates: Interaction Design Foundation, Udemy'],ln:[L('Download résumé','/files/Prashanth-Punja-Resume.pdf'),L('LinkedIn','https://www.linkedin.com/in/prashanthpunja/')]}]};
-export const STOPS=[[0,'Runway','Hello'],[3.8,'The view so far','Me at a glance'],[7.5,'Flight deck','My process'],[9.25,'Autopilot','How I use AI'],[11.4,'Cabin','Ten case studies'],[15.25,'Career route','Three companies'],[17.7,'Seat pocket','Partners and press'],[19.75,'Announcements','Honours'],[22.3,'Meal service','What I bring'],[24.4,'Window seat','When I’m not designing'],[26.15,'Night descent','In their words'],[31.05,'Immigration','Where I’m from'],[32.2,'Arrival card','Write to me'],[34.6,'Baggage claim','Résumé and links']];
+export const STOPS=[[0,'Runway','Hello'],[3.8,'The view so far','Me at a glance'],[7.5,'Flight deck','My process'],[9.25,'Autopilot','How I use AI'],[11.4,'Cabin','Ten case studies'],[15.25,'Career route','Three companies'],[17.7,'Seat pocket','Partners and press'],[19.75,'Announcements','Honours'],[22.3,'Meal service','What I bring'],[24.4,'Window seat','When I’m not designing'],[25.98,'Night descent','In their words'],[31.05,'Immigration','Where I’m from'],[32.2,'Arrival card','Write to me'],[34.6,'Baggage claim','Résumé and links']];
