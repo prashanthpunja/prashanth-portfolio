@@ -36,14 +36,20 @@ const skin=canvasTex(4096,2048,(g,W,H)=>{ // x = along the body, y = around it, 
       g.fillStyle='#141b2a';g.beginPath();g.roundRect(cx-w/2,cy-h/2,w,h,11);g.fill();}
     g.strokeStyle='rgba(40,50,70,.6)';g.lineWidth=2.5;
     for(const m of [5.0,29.6]){g.beginPath();g.roundRect(X(m)-X(.42),y(.245)-Y(.078),X(.84),Y(.156),14);g.stroke();}
-    // flight deck glass
-    g.fillStyle='#0c1220';const pane=q=>{g.beginPath();q.forEach((a,i)=>g[i?'lineTo':'moveTo'](X(a[0]),y(a[1])));g.closePath();g.fill();};
-    pane([[1.72,.492],[2.42,.492],[2.62,.425],[1.93,.405]]);pane([[1.97,.398],[2.67,.418],[2.95,.352],[2.28,.338]]);pane([[2.36,.332],[3.02,.345],[3.42,.318],[2.80,.302]]);
   }});
 const paint=o=>new THREE.MeshPhysicalMaterial({roughness:.34,metalness:0,clearcoat:.7,clearcoatRoughness:.12,side:THREE.DoubleSide,...o});
 plane.add(cast(new THREE.Mesh(grid(72,170,(u,v)=>{const z=LEN*(v<.35?.35*Math.pow(v/.35,1.7):v),b=body(z),a=-Math.PI/2-u*Math.PI*2;return [Math.cos(a)*b[0],Math.sin(a)*b[1]+b[2],Z0+z];}),paint({map:null}))));
 { const f=plane.children[0],uv=f.geometry.attributes.uv,p=f.geometry.attributes.position;
   for(let i=0;i<uv.count;i++)uv.setXY(i,(p.getZ(i)-Z0)/LEN,1-uv.getX(i)); f.material.map=skin; }
+/* the flight deck glass as real shapes, so it stays sharp however close we come */
+{const gm=new THREE.MeshPhysicalMaterial({color:0x0d1838,roughness:.72,metalness:0,side:THREE.DoubleSide}),fm=paint({color:0x9aa3b2});
+ const at=(m,f,s,o)=>{const b=body(m),a=-Math.PI/2-(s?1-f:f)*Math.PI*2;return [Math.cos(a)*(b[0]+o),Math.sin(a)*(b[1]+o)+b[2],Z0+m];};
+ const QS=[[[1.72,.492],[2.42,.492],[2.62,.425],[1.93,.405]],[[1.97,.398],[2.67,.418],[2.95,.352],[2.28,.338]],[[2.36,.332],[3.02,.345],[3.42,.318],[2.80,.302]]];
+ for(const s of [0,1])QS.forEach(q=>{const quad=(g,o,m)=>{const c=[0,1].map(j=>q.reduce((a,p)=>a+p[j],0)/4),Q=q.map(p=>[c[0]+(p[0]-c[0])*g,c[1]+(p[1]-c[1])*g]);
+   const e=new THREE.Mesh(grid(18,18,(u,v)=>{ /* a square pressed into the pane, with soft corners */ let x=u*2-1,y=v*2-1;const n=6,l=Math.pow(Math.pow(Math.abs(x),n)+Math.pow(Math.abs(y),n),1/n)||1,k=Math.max(Math.abs(x),Math.abs(y))/l;x*=k;y*=k;const U=(x+1)/2,V=(y+1)/2;
+    const m1=mix(mix(Q[0][0],Q[1][0],U),mix(Q[3][0],Q[2][0],U),V),f1=mix(mix(Q[0][1],Q[1][1],U),mix(Q[3][1],Q[2][1],U),V);return at(m1,f1,s,o);}),m);plane.add(e);return e;};
+   quad(1.1,.012,fm);quad(1,.022,gm);});
+ plane.userData.glass=at(2.9,.324,1,.02);}
 // wing-body fairing
 const fairing=cast(new THREE.Mesh(new THREE.SphereGeometry(1,40,24).scale(2.12,1.0,6.1).translate(0,-1.42,-.2),paint({color:0xb9bec6})));plane.add(fairing);
 

@@ -10,7 +10,7 @@ const back=v=>{v=clamp(v);const c=1.4;return 1+(c+1)*Math.pow(v-1,3)+c*Math.pow(
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const TOTAL=35;
 /* scroll distance to story time: going into the cockpit and leaving through the cabin get more room, so nothing jumps. [scroll, time] */
-const PACE=[[0,0],[2.6,2.6],[4.7,4.35],[6.9,5.7],[10.5,9.3],[13.2,10.95],[20.75,18.5],[21,20.02],[26.78,25.8],[30.28,27.6],[37.68,35]],LEN=PACE[PACE.length-1][0];
+const PACE=[[0,0],[2.6,2.6],[4.7,4.35],[5.55,4.9],[7.6,5.7],[11.2,9.3],[13.9,10.95],[21.45,18.5],[21.7,20.02],[27.48,25.8],[30.98,27.6],[38.38,35]],LEN=PACE[PACE.length-1][0];
 const pw=(v,a,b)=>{for(let i=1;i<PACE.length;i++){const p=PACE[i-1],q=PACE[i];if(v<=q[a]||i===PACE.length-1)return p[b]+(q[b]-p[b])*(v-p[a])/(q[a]-p[a]);}};
 $('#track').style.height=(LEN*100+100)+'vh';
 
@@ -74,9 +74,8 @@ function flight(){const d=A.dial,sE=1.7,r=7.35*d.s,ze=dist-1.2*sE*dist/r,fx=d.x*
  const eng=[fx-5.75*sE,fy+2.02*sE,ze-6.49*sE],sf=mob?.7:1,mg=A.mag,cov=[mg.x+7.7*mg.s,mg.y-1.9*mg.s,7.6],tw=A.tow,rowX=(r,s)=>(-8.9+1.92*r)*s,cs=mob?2.9:3.5,cy=mob?18:9;
  const tp=(i,dx,dy)=>[tw.x+(i-1)*17*tw.s+dx,tw.y+([15,22,30][i]-17+13.6)*tw.s+dy];
  const t0=tp(0,-1,0),t1=tp(1,-1,0),t2=tp(2,-1,-1);
- /* take-off to cruise: one steady climb. It eases right to clear the words, holds that line through both screens, and only the angle we see it from changes */
- const hd=mob?-5:-11.5;/* seen from the side, this heading looks steady on the screen */
- KEYS=[[0,0,mob?-6:-9,0,0,0,9,0,1.32*sf],[.8,0,mob?-5:-7,1,0,0,13,0,1.36*sf],[1.35,mob?0:9.5,mob?2:-3,1,0,-4,18,hd*.6,1.29*sf],[1.9,mob?0:15.4,mob?11:0,1,0,-3,22.5,hd,1.21*sf],[2.6,mob?0:16.9,mob?16.4:1.5,1,0,-1.5,27,hd,1.17*sf],[3.4,mob?0:17,mob?17.6:1.8,.5,0,-.5,31.5,hd,1.17*sf],[4.1,mob?0:17,mob?17.6:1.8,0,0,0,35,hd,1.18*sf],[4.35,mob?0:17,mob?17.6:1.8,0,0,0,35,hd,1.18*sf],[4.8,mob?0:8,mob?9:.9,0,0,0,38,0,1.24*sf],[5.45,0,0,0,0,0,40,0,1.3*sf],
+ /* take-off to cruise: up from the runway, a banked turn to the right, then level flight seen from the side, tail and all */
+  KEYS=[[0,0,mob?-6:-9,0,0,0,9,0,1.32*sf],[.8,0,mob?-5:-7,1,0,0,13,0,1.36*sf],[1.35,mob?0:9.5,mob?3:-3.4,1,0,-13,15,-20,1.27*sf],[1.9,mob?0:17.5,mob?11:-.6,1,0,-12,15,-41,1.24*sf],[2.6,mob?0:20.2,mob?16:1.4,1,0,-1,13,-63,1.23*sf],[3.3,mob?-.6:20.6,mob?17.4:2,.5,0,7,10,-77,1.24*sf],[4.1,mob?1:22,mob?18:2.8,0,0,8,9,-80,1.25*sf],[4.35,mob?1:22,mob?18:2.8,0,0,8,9,-80,1.25*sf],[5.45,mob?1:22,mob?18:2.8,0,0,8,9,-80,1.25*sf],
   [10.6,rowX(0,cs),cy,0,-10,-90,82,0,cs],[10.95,rowX(0,cs),cy,0,-10,-90,82,0,cs],[11.35,rowX(0,cs),cy,0,-10,-90,82,0,cs],[13.0,rowX(CS.length-1,cs),cy,0,-10,-90,82,0,cs],[13.5,mob?0:8,mob?18:4,0,-6,-60,60,-20,1.1*sf],
   [14.0,t0[0]-14,t0[1]-4,0,0,14,22,-82,.46],[14.3,...t0,0,0,12,20,-88,.42],[14.7,...t1,0,0,12,20,-92,.42],[15.05,...t2,0,0,6,20,-96,.42],[15.42,t2[0]+(mob?3:6),t2[1]+3.5,8,0,12,22,-94,.38],[16.3,...cov,0,29,34,-88,.29*mg.s],[16.6,...cov,0,29,34,-88,.29*mg.s],
   [27.4,mob?6:22,46,46,0,-10,4,20,.95*sf],[28.1,mob?1:5,12,10,0,-4,9,8,.95*sf],[28.7,0,-7.6,0,0,0,7,0,.95*sf],[29.0,0,-8.2,-6,0,0,2,0,.95*sf],[29.5,0,-1.5,0,0,0,0,0,.95*big0()/7.4],[29.75,0,-1.5,0,0,0,0,0,.95*big0()/7.4],
@@ -97,9 +96,9 @@ function flyPlane(t){const P=O.plane;if(GAPS.some(g=>t>g[0]&&t<g[1])){P.g.visibl
  P.g.position.set(v(1),v(2),v(3));P.g.scale.setScalar(Math.max(.05,v(8)));if(b.k[0]<5.5)P.g.quaternion.copy(Q([0,0,0,0,v(4),v(5),v(6),v(7)]));else P.g.quaternion.slerpQuaternions(a.q,b.q,mix(f,sm(f),.5));
  /* the rise out of the cabin: the same aircraft around the same seats, so nothing is added at the end */
  if(t>10&&t<10.62){const q=(cabAt(10.62,NARROW,E.mEnd||(E.mEnd=new THREE.Matrix4())),E.cq),K=KEYS.find(k=>k.k[0]===10.6);cabAt(t,NARROW,q.m);q.e.copy(E.mEnd).invert();q.f.compose(q.v.set(K.k[1],K.k[2],K.k[3]),K.q,q.s.setScalar(K.k[8]));q.m.multiply(q.e).multiply(q.f).decompose(P.g.position,P.g.quaternion,P.g.scale);}
- /* then we come down on it: the roof over the cockpit grows until it is all there is, and gives way to the room below */
- if(t>4.35&&t<5.45){const z=L(4.35,4.9,t),s1=P.g.scale.x,s=s1*Math.pow(mob?60:46,z*z*(1.35-.35*z)),c=E.cp||(E.cp=new THREE.Vector3()),k=sm(L(4.35,4.8,t));c.set(0,COCK[0],COCK[1]).applyQuaternion(P.g.quaternion);const p=P.g.position,x0=p.x+c.x*s1,y0=p.y+c.y*s1,z0=p.z+c.z*s1;P.g.scale.setScalar(s);p.set(mix(x0,0,k)-c.x*s,mix(y0,0,k)-c.y*s,mix(z0,0,k)-c.z*s);}}
-const COCK=[1.1,-9.6];
+ /* then we close in on the cockpit window until the glass is all there is, and pass through it */
+ if(t>4.35&&t<5.45){const z=L(4.35,4.9,t),s1=P.g.scale.x,s=s1*Math.pow(mob?120:125,z*z*(1.35-.35*z)),c=E.cp||(E.cp=new THREE.Vector3()),k=sm(L(4.35,4.8,t));c.copy(COCK()).applyQuaternion(P.g.quaternion);const p=P.g.position,x0=p.x+c.x*s1,y0=p.y+c.y*s1,z0=p.z+c.z*s1;P.g.scale.setScalar(s);p.set(mix(x0,0,k)-c.x*s,mix(y0,0,k)-c.y*s,mix(z0,dist*(mob?.5:.25),k)-c.z*s);}}
+let cockP=null;const COCK=()=>{if(!cockP){const P=O.plane;P.g.updateWorldMatrix(true,true);const pl=P.glass;cockP=P.g.worldToLocal(pl.o.localToWorld(new THREE.Vector3(...pl.p)));}return cockP;};
 
 /* ================= the show ================= */
 let T0=performance.now(),intro=0,caseI=-1,T=null,SND=null;const E={kick:[],man:0,manA:0,shade:0,shadeA:0,hov:null,row:null,rowC:null};const hv=(k,i)=>E.hov&&E.hov.k===k&&E.hov.i===i?1:0,ez=(o,k,v)=>{o[k]=(o[k]||0)+(v-(o[k]||0))*.18;return o[k];};
@@ -110,18 +109,20 @@ function show3d(t,time){const bob=still?0:1,P=O.plane;
   const op=R(10.0,10.02,t)*(1-R(13.02,13.45,t));P.roof.visible=op<.99;P.roof.position.set(0,op*7,0);u.roof.p.value=intro<1?.1+intro*.55:1;u.roof.r.value=Math.min(u.plane.r.value,1-R(.35,1,op));P.inside.visible=op>0&&!(t<10.24);P.fairing.visible=!(op>0);
   const c=E.rowC??E.row??L(11.35,13.0,t)*(CS.length-1);P.rows.forEach((g,i)=>{const k=op*clamp(1-Math.abs(c-i)*1.15);g.position.y=-.12+k*.75;g.userData.m.forEach((m,j)=>{if(j<2)m.color.setRGB(mix(.88,1,k),mix(.80,.60,k),mix(.68,.22,k));});});}
  // the cockpit: one room. Gauges on the panel, the autopilot on the hood above them, the sky outside
- {const o=O.ck,a=A.dial,on=t>4.84&&t<10.21;for(const k of [o,O.dials,O.auto])k.g.visible=on;
+ {const o=O.ck,a=A.dial,on=t>4.87&&t<10.21;for(const k of [o,O.dials,O.auto])k.g.visible=on;
   if(on){const up=R(7.65,8.6,t),inn=1,rt=R(9.32,10.02,t),D=OUT(t),sc=a.s*mix(.5,1,inn),lift=mix(0,37.5,up),lean=still?0:Math.sin(time*.5)*.12;
    const cx=mix(mix(2,a.x,inn),0,rt),cy=mix(-2,a.y,inn)+lean*(1-rt)-lift*sc+rt*10-(mob?up*(37-rt*12):0);
-   if(t<5.72){ /* the way in, told as a camera in the room: from above and behind the seats, down between them, up to the gauges */
-     const k=sm(L(4.86,5.72,t)),q=E.kq||(E.kq={v:new THREE.Vector3(),X:new THREE.Vector3(1,0,0)});let ph=0;
-     q.v.set(mix(0,-cx/sc,k*k),mix(mob?118:104,-cy/sc,k),mix(mob?270:226,dist/sc,k));ph=Math.atan2(q.v.y-mix(mob?-6:-10,-cy/sc,k),q.v.z)-.05*k;o.g.scale.setScalar(sc);o.g.quaternion.setFromAxisAngle(q.X,ph);q.v.multiplyScalar(sc).applyQuaternion(o.g.quaternion);o.g.position.set(-q.v.x,-q.v.y,dist-q.v.z);}
+   if(t<5.74){ /* the way in, told as a camera in the room: from above and behind the seats, down between them, up to the gauges */
+     const k=sm(L(5.33,5.74,t)),h=sm(L(4.9,5.2,t)),dr=L(5.12,5.4,t),q=E.kq||(E.kq={v:new THREE.Vector3(),X:new THREE.Vector3(1,0,0),Y:new THREE.Vector3(0,1,0),y2:new THREE.Quaternion()});
+     /* in through the side window, round to the back of the captain's seat, a moment there to read the name, then past it to the gauges */
+     const A0=mob?[25,70,249,.1,-6]:[91,58,184,.46,-8],B0=mob?[-17,58,262-dr*8,-.02,-8]:[-20,50,228-dr*9,-.03,-13],g=n=>mix(A0[n],B0[n],h);
+     q.v.set(mix(g(0),-cx/sc,k),mix(g(1),-cy/sc,k),mix(g(2),dist/sc,k));const ph=Math.atan2(q.v.y-mix(g(4),-cy/sc,k),q.v.z)-.05*k,yw=g(3)*(1-k);o.g.scale.setScalar(sc);o.g.quaternion.setFromAxisAngle(q.X,ph).multiply(q.y2.setFromAxisAngle(q.Y,-yw));q.v.multiplyScalar(sc).applyQuaternion(o.g.quaternion);o.g.position.set(-q.v.x,-q.v.y,dist-q.v.z);}
    else{o.g.position.set(cx,cy,-D);o.g.scale.setScalar(sc);o.g.rotation.set(mix(-.05,.05,up),0,(still?0:Math.sin(time*.37)*.004)*R(5.72,6.2,t));}o.g.updateMatrixWorld();
    for(const k of [O.dials,O.auto]){k.g.position.copy(o.g.position);k.g.quaternion.copy(o.g.quaternion);k.g.scale.copy(o.g.scale);}
    O.auto.g.position.set(0,37.4,.6).applyMatrix4(o.g.matrixWorld);
    const vis=R(4.84,4.85,t)*(1-R(10.1,10.2,t));u.ck.r.value=u.dials.r.value=u.auto.r.value=vis;
    O.dials.items.forEach((it,i)=>{it.a.position.set((i%4-1.5)*11.6,i<4?5.9:-5.9,-.9);it.a.scale.setScalar(.74);it.a.rotation.set(0,0,0);it.a.visible=true;const lit=R(5.95+i*.19,6.2+i*.19,t);it.nd.rotation.z=mix(2.35,-1.3,back(lit))+(still?0:Math.sin(time*3+i*2)*.012);it.a.scale.multiplyScalar(1+.05*ez(it,'hz',hv('dial',i)));if(E.kick[i]){const k=(performance.now()-E.kick[i])/1000;if(k<2)it.nd.rotation.z+=Math.sin(k*7)*Math.exp(-k*2.4)*1.1;}o.lamps[i].material.emissiveIntensity=2.3*lit;});
-   o.top.visible=!mob;o.seats.position.z=95*R(5.28,5.62,t)*(1-R(9.34,9.6,t));for(const [m,x] of o.g.userData.side)m.position.x=x*(mob?22.5:36); /* on a phone the two seats sit closer, so the captain is in the picture */
+   o.top.visible=!mob;o.seats.position.z=95*R(5.36,5.66,t)*(1-R(9.34,9.6,t));for(const [m,x] of o.g.userData.side)m.position.x=x*(mob?22.5:36); /* on a phone the two seats sit closer, so the captain is in the picture */
   o.cap.rotation.set(still?0:Math.sin(time*.38)*.025,still?0:Math.sin(time*.31)*.16+.06,0);for(const y of o.yks)y.rotation.z=(still?0:Math.sin(time*.45)*.05)+Math.sin(L(7.6,8.7,t)*Math.PI)*.1;
    {const q=O.auto,f=back(L(8.75,9.05,t))*(1-E.manA);q.lever.rotation.x=mix(.62,-.62,f);q.lamp.emissiveIntensity=2.6*R(8.95,9.02,t)*(1-E.manA);q.knobs[0].rotation.z=-R(8.4,9.2,t)*.5;q.knobs[1].rotation.z=-R(8.9,9.5,t)*3.6;}}
   // the cabin: we back out through the cockpit door, down the aisle; the roof lifts off and the view rises until it looks straight down on the ten rows
@@ -168,8 +169,8 @@ function show3d(t,time){const bob=still?0:1,P=O.plane;
  // suitcase
  {const o=O.bag,a=A.bag;if(show(o.g,32.6,99,t)){const k=R(32.7,33.35,t),v=Math.sin(clamp((t-33.3)/.4)*Math.PI*2)*.05*(1-L(33.3,33.7,t));put(o.g,a);o.g.position.x+=(1-k)*70;o.g.rotation.set(.06,-.42+(1-k)*.5+(still?0:Math.sin(time*.4)*.03),-(1-k)*.13+v);o.tag.rotation.z=.1+(1-k)*.9+Math.sin(t*14)*.35*Math.exp(-Math.max(0,t-33.2)*3)*(t>32.8?1:0)+(still?0:Math.sin(time*1.1)*.035)+(E.hov&&E.hov.k==='bag'&&!still?Math.sin(time*7)*.09:0);}}
  // clouds
- const inck=t>5.05&&t<10.3,cl=t<5?.95*(1-R(4.3,4.55,t)):t<14?(1-R(13.2,13.7,t))*.95:R(33,33.6,t);const climb=t<6?R(.7,3.6,t)*64+t*3:t*9;
- clouds.forEach((o,i)=>{o.visible=cl>.02&&!(inck&&o.userData.b[2]>-34)&&!(t>9.3&&t<10.66)&&!(t>4.84&&t<7.5);if(!o.visible)return;const b=o.userData.b,sp=1+(b[2]+90)/90,half=(dist-b[2])*.2494+18;let y=b[1]+(t<1?0:0)-climb*sp*.8;const span=half*2+30;y=((y+half+15)%span+span)%span-half-15;let x=b[0]*(mob?.55:1)+(still?0:Math.sin(time*.05+i)*3)+(t>9&&t<14?-L(9.6,13.5,t)*30*sp:0);const xs=(dist-b[2])*.2494*cam.aspect+24;x=((x+xs)%(2*xs)+2*xs)%(2*xs)-xs;o.position.set(x,y,b[2]);{const vh=(dist-b[2])*.2494,nx=x/(vh*cam.aspect),ny=y/vh,hw=b[3]*.42/(vh*cam.aspect),hh=b[3]*.2/vh,rect=(x0,x1,y0,y1)=>{const dx=Math.max(x0-(nx+hw),(nx-hw)-x1),dy=Math.max(y0-(ny+hh),(ny-hh)-y1);return sm(Math.max(dx,dy)/.09+.35);};let f=1;if(t<1.25)f=Math.min(mob?rect(-1,1,.2,.78):rect(-.9,.9,.36,.86),rect(-1,mob?1:-.42,-.96,-.5));else if(t<9)f=mob?rect(-1,1,-1,-.12):rect(-1,-.12,-.62,.62);else if(t<14)f=rect(-1,1,-1,-.3);else f=mob?rect(-1,1,-1,-.12):rect(-1,-.05,-.7,.66);f=Math.min(f,rect(-1,1,mob?.86:.9,1.3));o.userData.mt.uniforms.k.value=cl*f;if(f<.02)o.visible=false;}if(b[2]>0&&t>9&&t<14)o.visible=false;});
+ const inck=t>5.05&&t<10.3,cl=t<5?.95*(1-R(4.3,4.55,t)):t<14?(1-R(13.2,13.7,t))*.95:R(33,33.6,t);const climb=t<6?R(.7,3.2,t)*50+t*3:t*9,side=t<6?(d=>d*d/(d+.7)*21)(Math.max(0,t-1.3)):0; /* once we turn, the clouds go by from right to left */
+ clouds.forEach((o,i)=>{o.visible=cl>.02&&!(inck&&o.userData.b[2]>-34)&&!(t>9.3&&t<10.66)&&!(t>4.84&&t<7.5);if(!o.visible)return;const b=o.userData.b,sp=1+(b[2]+90)/90,half=(dist-b[2])*.2494+18;let y=b[1]+(t<1?0:0)-climb*sp*.8;const span=half*2+30;y=((y+half+15)%span+span)%span-half-15;let x=b[0]*(mob?.55:1)+(still?0:Math.sin(time*.05+i)*3)+(t>9&&t<14?-L(9.6,13.5,t)*30*sp:-side*sp);const xs=(dist-b[2])*.2494*cam.aspect+24;x=((x+xs)%(2*xs)+2*xs)%(2*xs)-xs;o.position.set(x,y,b[2]);{const vh=(dist-b[2])*.2494,nx=x/(vh*cam.aspect),ny=y/vh,hw=b[3]*.42/(vh*cam.aspect),hh=b[3]*.2/vh,rect=(x0,x1,y0,y1)=>{const dx=Math.max(x0-(nx+hw),(nx-hw)-x1),dy=Math.max(y0-(ny+hh),(ny-hh)-y1);return sm(Math.max(dx,dy)/.09+.35);};let f=1;if(t<1.25)f=Math.min(mob?rect(-1,1,.2,.78):rect(-.9,.9,.36,.86),rect(-1,mob?1:-.42,-.96,-.5));else if(t<9)f=mob?rect(-1,1,-1,-.12):rect(-1,-.12,-.62,.62);else if(t<14)f=rect(-1,1,-1,-.3);else f=mob?rect(-1,1,-1,-.12):rect(-1,-.05,-.7,.66);f=Math.min(f,rect(-1,1,mob?.86:.9,1.3));o.userData.mt.uniforms.k.value=cl*f;if(f<.02)o.visible=false;}if(b[2]>0&&t>9&&t<14)o.visible=false;});
 }
 
 /* ================= words ================= */
