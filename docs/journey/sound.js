@@ -1,7 +1,7 @@
 /* The sound of the flight. Everything is synthesised here except the page turn; nothing plays until the visitor asks for it.
    makeAudio builds the instruments on any audio context (also an offline one, for tests); makeSound is the button and the wiring. */
 const KF=(p,t)=>{if(t<=p[0][0])return p[0][1];for(let i=1;i<p.length;i++)if(t<p[i][0]){const a=p[i-1],b=p[i];return a[1]+(b[1]-a[1])*(t-a[0])/(b[0]-a[0]);}return p[p.length-1][1];};
-const TALK=.16; /* how loud the people are: just under noticing */
+const TALK=.045; /* how loud the people are: you only notice them if you listen for them */
 const n2=m=>440*Math.pow(2,(m-69)/12);
 /* how loud each layer is along the journey: [scroll position, level] */
 const MIX={
