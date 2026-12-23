@@ -2,7 +2,7 @@
 /* Lastlap finance is hidden for now, not deleted: remove 'finance' here (and add its images back) to show it */
 const HIDE=['finance'];
 export const CASES=[
-{k:'prezent',s:'prezent',n:'AI presentation platform',c:'Prezent.ai',tag:'AI · B2B SaaS',col:['deep','sky'],t:'From an overnight design service to instant, audience-aware AI decks',role:'Principal UX Designer',time:'8 months',team:'Me, 3 designers and editors, 2 PMs',
+{k:'prezent',s:'prezent',n:'AI presentation platform',c:'Prezent.ai',tag:'AI · B2B SaaS',col:['deep','sky'],t:'From an overnight design service to instant, audience-aware AI decks',role:'Principal UX Designer',time:'8 months',team:'Me, 3 designers, 2 editors, 2 PMs',
  p:'Decks were built by hand overnight. It was slow for clients, costly to scale and hard to tailor to each stakeholder.',d:'A prompt-first builder, a chat editor, Fingerprint personalisation, smart tools, and the AI-made design system under them.',
  how:[['Ask','Turned the first release into prioritised needs with the PM, then flows for each kind of user'],['Compare','Benchmarked Beautiful.ai, Gamma and Decktopus to find where life-sciences teams were left out'],['Explore','Prototyped in Claude and Figma Make until stakeholders agreed'],['Polish','Spent Figma time only on what was agreed, then tested releases with QA']],
  im:[['editor','The editor: a deck you change by chatting'],['formats','Not only decks: posters, brochures and diagrams too'],['az-section2-1','Start from a prompt, a file or a template'],['az-smart-2','Smart tools swap layouts in place'],['az-followup-7','Next steps become one-tap suggestions']],

@@ -125,7 +125,7 @@ function show3d(t,time){const bob=still?0:1,P=O.plane;
  {const o=O.meal,on=show(o.g,20.2,25.2,t);O.table.g.visible=on;if(on){for(const g of [o.g,O.table.g]){g.position.copy(SET.p);g.scale.setScalar(SET.s);g.quaternion.copy(SET.q);}
    u.meal.r.value=R(20.28,20.6,t)*(1-R(24.35,24.6,t));u.tbl.r.value=R(20.5,20.95,t)*(1-R(24.35,24.6,t));o.tray.position.y=HOLD*(1-R(20.68,21.08,t));const l=R(21.15,21.8,t),i1=1-R(20.3,20.62,t),i2=R(21.06,21.4,t);
    o.cl.position.set(-6.5+l*70,.6+Math.sin(l*1.5708)*22,2.2+l*4);o.cl.rotation.z=-l*.22;o.cl.visible=l<.99;o.hl.position.x=i1*46;o.hl.position.y=8.1+i1*9;
-   const v=i1*44+i2*50;o.ht.rotation.y=-1.02;o.ht.position.set(3.6+v*.6,i2*5,9.3+v*.8);o.ht.visible=v<49;}}
+   const v=i1*44+i2*50;o.ht.rotation.y=-1.02;o.ht.position.set(.5+v*.6,i2*5,9.3+v*.8);o.ht.visible=v<49;}}
  {const o=O.window;if(show(o.g,22.6,25.75,t)){o.g.position.copy(SET.w);o.g.scale.setScalar(SET.s);o.g.quaternion.copy(SET.q).multiply(SET.r);const wr=R(22.62,23.0,t);u.win.r.value=wr;o.shade.scale.y=Math.max(.05,1-R(23.45,23.95,t)*.95,E.shadeA);const v=o.view.uniforms;v.uT.value=t*.5+(still?0:time*.012);v.uD.value=R(24.9,25.3,t);v.uR.value=Math.min(wr,1-R(25.35,25.6,t));}}
  // night
  {const o=O.city;if(show(o.g,25.2,30,t)){o.m.uniforms.k.value=R(25.3,25.9,t)*(1-R(29.74,30.0,t));o.m.uniforms.q.value=L(28.8,29.6,t);o.g.position.set(0,mix(-34,-15,R(25.2,28.5,t)),mix(-70,6,L(25.2,28.7,t))+L(28.7,29.8,t)*46);o.g.rotation.z=mix(-.10,0,R(26.8,28.2,t));o.g.rotation.x=mix(.16,.03,R(26,28.6,t));}}
@@ -154,7 +154,7 @@ const HB=$$('#hud>*');
 function hud(){const g=O.table&&O.table.g,on=g&&g.visible&&u.tbl.r.value>.5,P=E.qp||(E.qp=[[-26,-30],[26,-30],[26,45],[-26,45]].map(()=>new THREE.Vector3()));if(on)[[-26,-30],[26,-30],[26,45],[-26,45]].forEach((c,i)=>{P[i].set(c[0],c[1],-19);g.localToWorld(P[i]).project(cam);});
  HB.forEach(e=>{let k=0;if(on){const b=e.getBoundingClientRect(),x=(b.left+b.width/2)/innerWidth*2-1,y=1-(b.top+b.height/2)/innerHeight*2;let s=0;for(let i=0;i<4;i++){const a=P[i],c=P[(i+1)%4];s+=Math.sign((c.x-a.x)*(y-a.y)-(c.y-a.y)*(x-a.x));}k=Math.abs(s)===4;}if(e._k!==k){e._k=k;e.classList.toggle('onseat',!!k);}});}
 const steps=$$('.steps li'),stops=$$('.stop'),dish=$$('.dish'),pins=$$('.pinw'),aw=$$('.awn'),cc=$('#case');
-function dom(t){hud();steps.forEach((s,i)=>{const k=R(5.95+i*.19,6.15+i*.19,t);s.style.opacity=k;s.style.transform=`translateX(${(1-k)*-16}px)`;s.style.pointerEvents=k>.5&&t<7.7?'auto':'none';});
+function dom(t){hud();{const m=t>19&&t<20.35;if(E.rb!==m){E.rb=m;document.body.classList.toggle('ribs',m);}}steps.forEach((s,i)=>{const k=R(5.95+i*.19,6.15+i*.19,t);s.style.opacity=k;s.style.transform=`translateX(${(1-k)*-16}px)`;s.style.pointerEvents=k>.5&&t<7.7?'auto':'none';});
  {cc.style.pointerEvents=t>10.95&&t<13.1?'auto':'none';const i=E.rowC??E.row??clamp(Math.round(L(11.35,13.0,t)*(CS.length-1)),0,CS.length-1);if(i!==caseI){caseI=i;const c=CASES[i];cc.href='/work/'+c[3];cc.innerHTML=`<span class="k">Row ${i+1} of ${CS.length} · ${c[1]}</span><b>${c[0]}</b><span class="go">${c[2][0]} ${c[2][1]}</span><span class="op">Open case study →</span>`;if(!still&&cc.animate)cc.animate([{transform:'translateY(14px)',opacity:.2},{transform:'none',opacity:1}],{duration:260,easing:'ease-out'});}}
  const f=1-R(15.4,15.6,t);stops.forEach((s,i)=>pin(s,O.towers.items[i].a,O.towers.items[i].tip,O.towers.g.visible?R(14.42+i*.36,14.6+i*.36,t)*f:0));
  aw.forEach((s,i)=>{const d=O.medals.items[i].d;pin(s,d,E.awv,O.medals.g.visible?R(19.32+i*.06,19.5+i*.06,t)*(1-R(19.85,20,t)):0);});
