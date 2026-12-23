@@ -78,15 +78,15 @@ const O={};
 { const g=G(),W=15,H=20,pg=(d)=>tex(900,1200,(c,w,h)=>{c.fillStyle='#FFFAEC';c.fillRect(0,0,w,h);c.fillStyle='#16213E';c.textAlign='left';d(c,w,h);});
   const wrap=(c,s,x,y,mw,lh)=>{let l='';for(const w of s.split(' ')){if(c.measureText(l+w).width>mw){c.fillText(l,x,y);y+=lh;l='';}l+=w+' ';}c.fillText(l,x,y);return y+lh;};
   const k=(c,s,y)=>{c.font='500 26px '+MONO;c.fillStyle='#A86F1F';c.letterSpacing='5px';c.fillText(s,70,y);c.letterSpacing='0px';c.fillStyle='#16213E';};
-  const cover=pg((c,w,h)=>{c.fillStyle='#2D6FD0';c.fillRect(0,0,w,h);c.fillStyle='#F6F0E3';c.font='300 230px '+SERIF;c.fillText('PP Air',62,236);c.font='500 27px '+MONO;c.fillText('THE PARTNERS ISSUE · 2026',74,306);
-    c.fillStyle='#F2B45C';c.beginPath();c.arc(w*.62,h*.6,250,0,7);c.fill();c.fillStyle='#F6F0E3';c.save();c.translate(w*.5,h*.62);c.rotate(-.5);c.beginPath();c.ellipse(0,0,330,34,0,0,7);c.fill();c.beginPath();c.moveTo(-20,0);c.lineTo(-150,250);c.lineTo(-90,250);c.lineTo(90,0);c.lineTo(-90,-210);c.lineTo(-140,-210);c.closePath();c.fill();c.beginPath();c.moveTo(-250,0);c.lineTo(-330,-110);c.lineTo(-290,-110);c.lineTo(-190,0);c.fill();c.restore();
-    c.font='400 62px '+SERIF;c.fillText('Twelve brands, one designer',70,h-96);});
-  const p1=pg((c,w)=>{k(c,'PARTNERS · 12 BRANDS',110);c.font='500 104px '+SERIF;wrap(c,'Who trusted the design',66,226,w-120,98);c.font='500 50px '+SERIF;['Prezent','PharmEasy','Retailio','Sun Mobility','Soliton','Fitness Court','Akshayakalpa','My Dream Garden','Texas Instruments','Pepper Square','Workday','Cisco'].forEach((b,i)=>{const x=70+(i%2)*400,y=500+Math.floor(i/2)*104;c.fillText(b,x,y);c.fillStyle='rgba(22,33,62,.2)';c.fillRect(x,y+26,340,2);c.fillStyle='#16213E';});});
+  const drawCover=sun=>pg((c,w,h)=>{c.fillStyle='#2D6FD0';c.fillRect(0,0,w,h);c.fillStyle='#F6F0E3';c.font='300 230px '+SERIF;c.fillText('PP Air',62,236);c.font='500 27px '+MONO;c.fillText('THE PARTNERS ISSUE · 2026',74,306);
+    if(sun){c.fillStyle='#F2B45C';c.beginPath();c.arc(w*.62,h*.6,250,0,7);c.fill();}c.fillStyle='#F6F0E3';c.save();c.translate(w*.5,h*.62);c.rotate(-.5);c.beginPath();c.ellipse(0,0,330,34,0,0,7);c.fill();c.beginPath();c.moveTo(-20,0);c.lineTo(-150,250);c.lineTo(-90,250);c.lineTo(90,0);c.lineTo(-90,-210);c.lineTo(-140,-210);c.closePath();c.fill();c.beginPath();c.moveTo(-250,0);c.lineTo(-330,-110);c.lineTo(-290,-110);c.lineTo(-190,0);c.fill();c.restore();
+    c.font='400 62px '+SERIF;c.fillText('Ten brands, one designer',70,h-96);}),cover=drawCover(true),cover2=drawCover(false); /* cover2: after the sun has lifted off to become the medal */
+  const p1=pg((c,w)=>{k(c,'PARTNERS · 10 BRANDS',110);c.font='500 104px '+SERIF;wrap(c,'Who trusted the design',66,226,w-120,98);c.font='500 50px '+SERIF;['Prezent','PharmEasy','Retailio','Sun Mobility','Soliton','Fitness Court','Akshayakalpa','My Dream Garden','Texas Instruments','Pepper Square'].forEach((b,i)=>{const x=70+(i%2)*400,y=500+Math.floor(i/2)*104;c.fillText(b,x,y);c.fillStyle='rgba(22,33,62,.2)';c.fillRect(x,y+26,340,2);c.fillStyle='#16213E';});});
   const p2=pg((c,w)=>{k(c,'IN THE NEWS',110);c.font='500 104px '+SERIF;wrap(c,'Work that made the papers',66,226,w-120,98);c.font='500 36px '+SANS;c.fillStyle='#26324f';let y=wrap(c,'The EV battery-swapping product I designed for Sun Mobility was covered by national business, tech and auto media.',70,500,w-150,52);c.fillStyle='#16213E';c.font='italic 400 62px '+SERIF;y=wrap(c,'“Your designs are out there in all the news articles that came out.”',70,y+70,w-150,66);c.font='500 24px '+MONO;c.fillStyle='#A86F1F';c.fillText('YUVRAJ SARDA · SUN MOBILITY',70,y+20);});
   mesh(rbox(W,H,.5,.15,.08),M.cream,g,W/2,0,-.35);paper(W,H,p2,g,W/2,0,-.02);
   const N=26,geo=new THREE.PlaneGeometry(W,H,N,1).translate(W/2,0,0),fr=new THREE.Mesh(geo,std({map:cover,roughness:.4})),bk=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({map:p1,color:0xffffff,toneMapped:false,side:THREE.BackSide}));
   p1.wrapS=THREE.RepeatWrapping;p1.repeat.x=-1;p1.offset.x=1;fr.castShadow=bk.castShadow=fr.receiveShadow=bk.receiveShadow=true;g.add(fr,bk);const PA=geo.attributes.position;
-  O.mag={g,W,turn(q){const th=q*Math.PI,b=Math.sin(th)*1.05;let x=0,z=.06;for(let i=0;i<=N;i++){const a=th-b*(i/N-.35)*1.3;if(i){x+=Math.cos(a)*W/N;z+=Math.sin(a)*W/N;}for(const r of [0,1])PA.setXYZ(r*(N+1)+i,x,r?-H/2:H/2,Math.max(.05,z));}PA.needsUpdate=true;geo.computeVertexNormals();}};}
+  O.mag={g,W,sun(on){const m=on?cover:cover2;if(fr.material.map!==m)fr.material.map=m;},turn(q){const th=q*Math.PI,b=Math.sin(th)*1.05;let x=0,z=.06;for(let i=0;i<=N;i++){const a=th-b*(i/N-.35)*1.3;if(i){x+=Math.cos(a)*W/N;z+=Math.sin(a)*W/N;}for(const r of [0,1])PA.setXYZ(r*(N+1)+i,x,r?-H/2:H/2,Math.max(.05,z));}PA.needsUpdate=true;geo.computeVertexNormals();}};}
 
 /* ---- medals ---- */
 { const g=G(),items=[];[['2nd','of 24 teams','Hackathon'],['Star','client award','Client Star'],['26','categories','Guinness World Records']].forEach((m,i)=>{const a=G();a.position.set((i-1)*15.5,30,0);g.add(a);
@@ -126,9 +126,10 @@ const O={};
 
 
 /* ---- the window ---- */
-{ const g=G(),s=rr(27,38,12.5),h=rr(18.4,28.6,8.8);s.holes.push(h);
+{ const cr=(w,h,r)=>{const p=rr(w,h,r).getPoints(40),o=[];p.forEach(q=>{const l=o[o.length-1];if(!l||l.distanceTo(q)>.02)o.push(q);});if(o[0].distanceTo(o[o.length-1])<.02)o.pop();return o;};
+  const g=G(),s=new THREE.Shape(cr(27,38,12.5)),h=new THREE.Path(cr(18.4,28.6,8.8));s.holes.push(h);
   const fr=new THREE.ExtrudeGeometry(s,{depth:2.6,bevelEnabled:true,bevelThickness:1.1,bevelSize:1,bevelSegments:8,curveSegments:32});mesh(fr,gloss({color:0xf3eee2,roughness:.55,clearcoat:.3}),g,0,0,-1.6);
-  const h2=rr(18.9,29.1,9);const s2=rr(20.2,30.4,9.6);s2.holes.push(h2);mesh(new THREE.ExtrudeGeometry(s2,{depth:.5,bevelEnabled:false,curveSegments:32}),M.gold,g,0,0,1.9);
+  const h2=new THREE.Path(cr(18.9,29.1,9));const s2=new THREE.Shape(cr(20.2,30.4,9.6));s2.holes.push(h2);mesh(new THREE.ExtrudeGeometry(s2,{depth:.5,bevelEnabled:false,curveSegments:32}),M.gold,g,0,0,1.9);
   const view=new THREE.ShaderMaterial({uniforms:{uT:{value:0},uD:{value:0},uR:{value:1}},vertexShader:'varying vec2 p;void main(){p=position.xy;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
    fragmentShader:`varying vec2 p;uniform float uT,uD,uR;float h(vec2 q){return fract(sin(dot(q,vec2(127.1,311.7)))*43758.5453);}
    float n(vec2 q){vec2 i=floor(q),f=fract(q);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}

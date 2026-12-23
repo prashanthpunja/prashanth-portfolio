@@ -77,6 +77,7 @@ export function fullHTML(k,B){const F=FULL[k];if(!F)return '';const im=n=>`${B}f
   demo:d=>`<div class="big" data-rv>${demo(d)}</div>`,
   walk:(h,p,d)=>`<div class="wk${DEMO[d]&&DEMO[d].ui==='phone'?' wf':''}" data-rv><div><h4>${e(h)}</h4><p>${e(p)}</p></div>${d[0]==='='?`<figure class="dm">${dev(d.slice(1),h)}</figure>`:demo(d)}</div>`,
   p:t=>`<p class="tx2" data-rv>${e(t)}</p>`,
+  own:(t,c,m,a)=>`<div class="own" data-rv><div class="in"><div class="sb"><p><b>${e(t)}</b><span>${e(c)}</span></p><dl>${m.map(x=>`<div><dt>${e(x[0])}</dt><dd>${e(x[1])}</dd></div>`).join('')}</dl></div><dl class="ls">${a.map(x=>`<div><dt>${e(x[0])}</dt><dd>${e(x[1])}</dd></div>`).join('')}</dl></div></div>`,
   photos:a=>`<div class="pho">${a.map(x=>shot(...x)).join('')}</div>`,
   gallery:a=>`<div class="gal">${a.map(x=>`<figure data-rv>${dev(...x)}<figcaption>${e(x[1])}</figcaption></figure>`).join('')}</div>`,
   phones:(a,k)=>`<div class="phn n${a.length}${k?' '+k:''}">${a.map(x=>`<figure data-rv>${phone(...x)}<figcaption>${e(x[1])}</figcaption></figure>`).join('')}</div>`,
