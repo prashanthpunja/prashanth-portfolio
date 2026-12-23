@@ -135,7 +135,7 @@ const O={};
   mesh(new THREE.ExtrudeGeometry(o,{depth:3,bevelEnabled:true,bevelThickness:.6,bevelSize:.6,bevelSegments:3,curveSegments:12}),wall,box,0,0,-3);
   {const f=new THREE.CatmullRomCurve3([[-15.8,-45,1.4],[-15.8,0,1.4],[-15.8,23,1.4],[-14,29,1.4],[-8,31.4,1.4],[0,31.6,1.4],[8,31.4,1.4],[14,29,1.4],[15.8,23,1.4],[15.8,0,1.4],[15.8,-45,1.4]].map(p=>new THREE.Vector3(...p)));mesh(new THREE.TubeGeometry(f,120,.8,10),M.gold,box);}
   const dr=mesh(rbox(30,76,2,3,.6),cream,box,-16.5,-7.5,15);dr.rotation.y=Math.PI/2;mesh(new THREE.SphereGeometry(1.2,20,16),M.gold,box,-14.6,-8,26);
-  const sg=face(38,9.5,tex(1024,256,(c,w,h)=>{c.clearRect(0,0,w,h);c.fillStyle='#16213E';c.textAlign='center';c.font='300 150px '+SERIF;c.fillText('PP',390,180);c.font='400 150px '+SCRIPT;c.fillText('Air',620,180);}),box,0,38,1.4,{transparent:true});sg.castShadow=false;
+  const sg=face(38,9.5,tex(1024,256,(c,w,h)=>{c.clearRect(0,0,w,h);c.fillStyle='#16213E';c.textAlign='center';c.font='500 150px '+SERIF;c.fillText('PP Air',w/2,180);}),box,0,38,1.4,{transparent:true});sg.castShadow=false;
   // side walls with windows
   const sky=new THREE.MeshBasicMaterial({color:0x4d97dc,toneMapped:false});
   for(const x of [-1,1]){const w=mesh(new THREE.BoxGeometry(2,92,L),wall,box,x*76,-1,L/2-10);w.receiveShadow=true;for(let k=0;k<N+2;k++){const z=26+k*GAP,wf=mesh(rbox(13,19,1.6,5.6,.5),bin,box,x*74.6,-4,z);wf.rotation.y=-x*Math.PI/2;const gl=new THREE.Mesh(new THREE.ShapeGeometry(rr(9,14.4,4.2),14),sky);gl.position.set(x*73.6,-4,z);gl.rotation.y=-x*Math.PI/2;box.add(gl);}

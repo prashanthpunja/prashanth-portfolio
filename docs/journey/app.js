@@ -74,8 +74,9 @@ function flight(){const d=A.dial,sE=1.7,r=7.35*d.s,ze=dist-1.2*sE*dist/r,fx=d.x*
  const eng=[fx-5.75*sE,fy+2.02*sE,ze-6.49*sE],sf=mob?.7:1,mg=A.mag,cov=[mg.x+7.7*mg.s,mg.y-1.9*mg.s,7.6],tw=A.tow,rowX=(r,s)=>(-8.9+1.92*r)*s,cs=mob?2.9:3.5,cy=mob?18:9;
  const tp=(i,dx,dy)=>[tw.x+(i-1)*17*tw.s+dx,tw.y+([15,22,30][i]-17+13.6)*tw.s+dy];
  const t0=tp(0,-1,0),t1=tp(1,-1,0),t2=tp(2,-1,-1);
- /* take-off to cruise: one climb, one gentle turn out and back. The bank always leans into the turn */
- KEYS=[[0,0,mob?-6:-9,0,0,0,9,0,1.32*sf],[.9,0,mob?-5:-7,2,0,0,14,0,1.4*sf],[1.6,mob?0:7.5,mob?3.5:-1.5,3,0,-7,21,-7,1.34*sf],[2.4,mob?0:15.4,mob?13:2.4,2,0,-8,27,-19,1.22*sf],[3.2,mob?0:17.4,mob?18:3,1,0,-1,31,-24,1.16*sf],[3.8,mob?0:16.6,mob?17:1.6,0,0,6,34,-16,1.16*sf],[4.35,mob?0:12.6,mob?10:-.6,0,0,3,37,-4,1.24*sf],[5.45,0,0,0,0,0,40,0,1.3*sf],
+ /* take-off to cruise: one steady climb. It eases right to clear the words, holds that line through both screens, and only the angle we see it from changes */
+ const hd=mob?-5:-11.5;/* seen from the side, this heading looks steady on the screen */
+ KEYS=[[0,0,mob?-6:-9,0,0,0,9,0,1.32*sf],[.8,0,mob?-5:-7,1,0,0,13,0,1.36*sf],[1.35,mob?0:9.5,mob?2:-3,1,0,-4,18,hd*.6,1.29*sf],[1.9,mob?0:15.4,mob?11:0,1,0,-3,22.5,hd,1.21*sf],[2.6,mob?0:16.9,mob?16.4:1.5,1,0,-1.5,27,hd,1.17*sf],[3.4,mob?0:17,mob?17.6:1.8,.5,0,-.5,31.5,hd,1.17*sf],[4.1,mob?0:17,mob?17.6:1.8,0,0,0,35,hd,1.18*sf],[4.35,mob?0:17,mob?17.6:1.8,0,0,0,35,hd,1.18*sf],[4.8,mob?0:8,mob?9:.9,0,0,0,38,0,1.24*sf],[5.45,0,0,0,0,0,40,0,1.3*sf],
   [10.6,rowX(0,cs),cy,0,-10,-90,82,0,cs],[10.95,rowX(0,cs),cy,0,-10,-90,82,0,cs],[11.35,rowX(0,cs),cy,0,-10,-90,82,0,cs],[13.0,rowX(CS.length-1,cs),cy,0,-10,-90,82,0,cs],[13.5,mob?0:8,mob?18:4,0,-6,-60,60,-20,1.1*sf],
   [14.0,t0[0]-14,t0[1]-4,0,0,14,22,-82,.46],[14.3,...t0,0,0,12,20,-88,.42],[14.7,...t1,0,0,12,20,-92,.42],[15.05,...t2,0,0,6,20,-96,.42],[15.42,t2[0]+(mob?3:6),t2[1]+3.5,8,0,12,22,-94,.38],[16.3,...cov,0,29,34,-88,.29*mg.s],[16.6,...cov,0,29,34,-88,.29*mg.s],
   [27.4,mob?6:22,46,46,0,-10,4,20,.95*sf],[28.1,mob?1:5,12,10,0,-4,9,8,.95*sf],[28.7,0,-7.6,0,0,0,7,0,.95*sf],[29.0,0,-8.2,-6,0,0,2,0,.95*sf],[29.5,0,-1.5,0,0,0,0,0,.95*big0()/7.4],[29.75,0,-1.5,0,0,0,0,0,.95*big0()/7.4],
@@ -164,7 +165,7 @@ function show3d(t,time){const bob=still?0:1,P=O.plane;
  // suitcase
  {const o=O.bag,a=A.bag;if(show(o.g,32.6,99,t)){const k=R(32.7,33.35,t),v=Math.sin(clamp((t-33.3)/.4)*Math.PI*2)*.05*(1-L(33.3,33.7,t));put(o.g,a);o.g.position.x+=(1-k)*70;o.g.rotation.set(.06,-.42+(1-k)*.5+(still?0:Math.sin(time*.4)*.03),-(1-k)*.13+v);o.tag.rotation.z=.1+(1-k)*.9+Math.sin(t*14)*.35*Math.exp(-Math.max(0,t-33.2)*3)*(t>32.8?1:0)+(still?0:Math.sin(time*1.1)*.035)+(E.hov&&E.hov.k==='bag'&&!still?Math.sin(time*7)*.09:0);}}
  // clouds
- const inck=t>5.05&&t<10.3,cl=t<14?(1-R(13.2,13.7,t))*.95:R(33,33.6,t);const climb=t<6?R(.7,3.6,t)*64+t*3:t*9;
+ const inck=t>5.05&&t<10.3,cl=t<5?.95*(1-R(4.3,4.55,t)):t<14?(1-R(13.2,13.7,t))*.95:R(33,33.6,t);const climb=t<6?R(.7,3.6,t)*64+t*3:t*9;
  clouds.forEach((o,i)=>{o.visible=cl>.02&&!(inck&&o.userData.b[2]>-34)&&!(t>9.3&&t<10.66)&&!(t>4.84&&t<7.5);if(!o.visible)return;const b=o.userData.b,sp=1+(b[2]+90)/90,half=(dist-b[2])*.2494+18;let y=b[1]+(t<1?0:0)-climb*sp*.8;const span=half*2+30;y=((y+half+15)%span+span)%span-half-15;let x=b[0]*(mob?.55:1)+(still?0:Math.sin(time*.05+i)*3)+(t>9&&t<14?-L(9.6,13.5,t)*30*sp:0);const xs=(dist-b[2])*.2494*cam.aspect+24;x=((x+xs)%(2*xs)+2*xs)%(2*xs)-xs;o.position.set(x,y,b[2]);{const vh=(dist-b[2])*.2494,nx=x/(vh*cam.aspect),ny=y/vh,hw=b[3]*.42/(vh*cam.aspect),hh=b[3]*.2/vh,rect=(x0,x1,y0,y1)=>{const dx=Math.max(x0-(nx+hw),(nx-hw)-x1),dy=Math.max(y0-(ny+hh),(ny-hh)-y1);return sm(Math.max(dx,dy)/.09+.35);};let f=1;if(t<1.25)f=Math.min(mob?rect(-1,1,.2,.78):rect(-.9,.9,.36,.86),rect(-1,mob?1:-.42,-.96,-.5));else if(t<9)f=mob?rect(-1,1,-1,-.12):rect(-1,-.12,-.62,.62);else if(t<14)f=rect(-1,1,-1,-.3);else f=mob?rect(-1,1,-1,-.12):rect(-1,-.05,-.7,.66);f=Math.min(f,rect(-1,1,mob?.86:.9,1.3));o.userData.mt.uniforms.k.value=cl*f;if(f<.02)o.visible=false;}if(b[2]>0&&t>9&&t<14)o.visible=false;});
 }
 
