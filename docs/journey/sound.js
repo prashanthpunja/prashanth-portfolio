@@ -63,7 +63,7 @@ export function makeAudio(ac,opt={}){
   back:()=>puff(.9,.040,'bandpass',700,{to:260,q:.6,a:.25,b:pink,rev:.3}),
   map:()=>{puff(.4,.020,'bandpass',1300,{a:.18,q:.6,b:pink});tone(440,.9,.009,{rev:.9,a:.04});}};
  /* what happens where: played when you scroll past it */
- const CUE=[[1.72,'gear'],[2.85,'ding'],...[0,1,2,3,4,5,6,7].map(i=>[6.02+i*.19,'tick',i]),[8.95,'lever',1],[9.72,'ding'],[10.0,'roof'],[14.3,'pass',0],[14.7,'pass',1],[15.05,'pass',2],[16.35,'card'],[16.75,'page'],[18.2,'page'],[19.12,'medal',1],[19.3,'medal',0],[19.42,'medal',2],[21.15,'lid'],[23.42,'shade'],[25.35,'ding'],[28.58,'touch'],[30.42,'page'],[31.2,'stamp'],[33.0,'bag']];
+ const CUE=[[1.72,'gear'],[2.85,'ding'],...[0,1,2,3,4,5,6,7].map(i=>[6.02+i*.19,'tick',i]),[8.95,'lever',1],[9.72,'ding'],[10.0,'roof'],[14.3,'pass',0],[14.7,'pass',1],[15.05,'pass',2],[16.35,'card'],[16.75,'page'],[18.2,'page'],[21.15,'lid'],[23.42,'shade'],[25.35,'ding'],[28.58,'touch'],[30.42,'page'],[31.2,'stamp'],[33.0,'bag']];
  let last=null,row=-1,seq=0,nt=0,bird=0,quiet=1,rd=false; /* rd: a case study is open, so the flight goes silent */const T=(p,v,k=.25)=>p.setTargetAtTime(v,now(),k);
  return {F,out,play(n,i){if(F[n]&&!(rd&&(n==='slide'||n==='page')))F[n](i);},on(v,k=.6){const t=now();out.gain.cancelScheduledValues(t);out.gain.setTargetAtTime(v?.8:0,t,k/3);},
   tick(t,dt,o={}){rd=!!o.reading;const vel=last==null?0:Math.min(6,Math.abs(t-last)/Math.max(dt,.008));quiet+=((o.reading?0:1)-quiet)*Math.min(1,dt*3);const m=k=>KF(MIX[k],t);

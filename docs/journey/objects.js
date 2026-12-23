@@ -179,26 +179,6 @@ const O={};
   p1.wrapS=THREE.RepeatWrapping;p1.repeat.x=-1;p1.offset.x=1;fr.castShadow=bk.castShadow=fr.receiveShadow=bk.receiveShadow=true;g.add(fr,bk);const pt=new THREE.TextureLoader().load(new URL('c/cover-plane.webp',import.meta.url).href);pt.colorSpace=THREE.SRGBColorSpace;pt.anisotropy=8;const pr=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({map:pt,transparent:true,toneMapped:false,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-4}));pr.renderOrder=1;pr.visible=false;pr.castShadow=pr.receiveShadow=false;g.add(pr);const PA=geo.attributes.position;
   O.mag={g,W,print:pr,sun(on){const m=on?cover:cover2;if(fr.material.map!==m)fr.material.map=m;},turn(q){const th=q*Math.PI,b=Math.sin(th)*1.05;let x=0,z=.06;for(let i=0;i<=N;i++){const a=th-b*(i/N-.35)*1.3;if(i){x+=Math.cos(a)*W/N;z+=Math.sin(a)*W/N;}for(const r of [0,1])PA.setXYZ(r*(N+1)+i,x,r?-H/2:H/2,Math.max(.05,z));}PA.needsUpdate=true;geo.computeVertexNormals();}};}
 
-/* ---- medals ---- */
-{ const g=G(),items=[];[['2nd','of 24 teams','Hackathon'],['Star','client award','Client Star'],['26','categories','Guinness World Records']].forEach((m,i)=>{const a=G();a.position.set((i-1)*15.5,30,0);g.add(a);
-   /* the ribbon is one strip: down the front, through the buckle's slot, round its bar and back up behind, sewn just above the fold.
-      The buckle's foot is set into the medal's rim */
-   const len=30+(i===1?5:0),by=-len+1.35,R=.42,pts=[],n=64;for(let k=0;k<=n;k++){const q=1-k/n,y=q*(len+4);pts.push([y,1,y]);}for(let k=1;k<12;k++){const f=k/12*Math.PI;pts.push([-Math.sin(f)*R,Math.cos(f),0]);}for(let k=0;k<=n;k++){const y=k/n*(len+4);pts.push([y,-1,y]);}
-   const P=[],UV=[],CO=[],IX=[];let L=0;pts.forEach(([y,s,q],k)=>{if(k){const o=pts[k-1];L+=Math.hypot(y-o[0],(s-o[1])*R);}const sp=Math.max(0,q-2.6),x=s*-sp*.045,z=s*(R+Math.min(.5,sp*.05))+Math.sin(q*.42+i*2)*Math.min(1,sp*.12)*.28,sh=(s>0?1:s<0&&q>0?.62:.8)*(1-.45*Math.exp(-q*1.6)*(s>.3?1:.6));
-     for(const e of [-1,1]){P.push(x+e*1.95,by+y,z);UV.push(e*.5+.5,L/8);CO.push(sh,sh,sh);}if(k){const v=k*2;IX.push(v-2,v,v-1,v-1,v,v+1);}});
-   const rg=new THREE.BufferGeometry();rg.setAttribute('position',new THREE.Float32BufferAttribute(P,3));rg.setAttribute('uv',new THREE.Float32BufferAttribute(UV,2));rg.setAttribute('color',new THREE.Float32BufferAttribute(CO,3));rg.setIndex(IX);rg.computeVertexNormals();
-   const wv=tex(256,512,(c,w,h)=>{c.fillStyle=i===1?'#24356B':'#BE3F3B';c.fillRect(0,0,w,h);c.fillStyle='#F6EFDF';c.fillRect(w*.38,0,w*.24,h);c.fillStyle='#E9AB4E';c.fillRect(w*.335,0,w*.022,h);c.fillRect(w*.643,0,w*.022,h);for(let y=0;y<h;y+=8){c.fillStyle='rgba(8,10,30,.17)';c.fillRect(0,y,w,3);c.fillStyle='rgba(255,255,255,.10)';c.fillRect(0,y+4,w,2);}c.fillStyle='rgba(8,10,30,.22)';c.fillRect(0,0,5,h);c.fillRect(w-5,0,5,h);});wv.wrapT=THREE.RepeatWrapping;
-   mesh(rg,std({map:wv,vertexColors:true,roughness:.86,side:THREE.DoubleSide}),a);
-   for(const yy of [1.75,2.05])for(let k=-5;k<=5;k++)mesh(new THREE.CapsuleGeometry(.035,.17,3,6).rotateZ(Math.PI/2),std({color:i===1?0xe9ab4e:0xfff3dc,roughness:.8}),a,k*.335,by+yy,R+.035).castShadow=false;
-   {const o=rr(5.7,2.5,.85),hl=rr(4.35,.92,.3);hl.getPoints(12).length;const hp=new THREE.Path(hl.getPoints(10).filter((q,k,z)=>!k||q.distanceTo(z[k-1])>.01).slice(0,-1).map(q=>new THREE.Vector2(q.x,q.y+.0)));const op=new THREE.Shape(o.getPoints(16).filter((q,k,z)=>!k||q.distanceTo(z[k-1])>.01).slice(0,-1));op.holes.push(hp);
-    mesh(new THREE.ExtrudeGeometry(op,{depth:.18,bevelEnabled:true,bevelThickness:.16,bevelSize:.14,bevelSegments:5,curveSegments:16}).translate(0,0,-.09),M.gold,a,0,by-.78,0);
-    const ft=new THREE.Shape();ft.moveTo(-2.1,.25);ft.bezierCurveTo(-1.5,-.2,-1.55,-.7,-2.0,-1.5);ft.lineTo(2.0,-1.5);ft.bezierCurveTo(1.55,-.7,1.5,-.2,2.1,.25);ft.closePath();
-    mesh(new THREE.ExtrudeGeometry(ft,{depth:.42,bevelEnabled:true,bevelThickness:.14,bevelSize:.1,bevelSegments:4,curveSegments:14}).translate(0,0,-.21),M.gold,a,0,by-2.05,0);}
-   const d=G();d.position.y=-len-7;a.add(d);mesh(lathe(curve([[0,-.55],[5.2,-.55],[5.8,-.1],[5.6,.6],[5.0,.62],[4.8,.35],[0,.35]],60),96).rotateX(Math.PI/2),M.gold,d);
-   const t=tex(768,768,(c,w)=>{c.clearRect(0,0,w,w);c.textAlign='center';c.fillStyle='#4A2E08';c.font='400 250px '+SERIF;c.fillText(m[0],w/2,410);c.font='500 44px '+MONO;c.fillText(m[1].toUpperCase(),w/2,496,520);});
-   face(9.6,9.6,t,d,0,0,.38,{transparent:true}).castShadow=false;items.push({a,d,name:m[2]});});
-  O.medals={g,items};}
-
 /* ---- the meal tray ---- */
 { const root=G(),g=G();root.add(g);const y=o=>o.rotateX(-Math.PI/2);mesh(y(rbox(36,24,1.2,3,.45)),gloss({color:0x23376f}),g,0,-.6,0);mesh(y(rbox(33.6,21.6,.3,2.4,.1)),std({color:0x2f4688}),g,0,.05,0);
   const dish=(r,h,x,z,p=g)=>mesh(lathe(curve([[0,.1],[r*.55,.12],[r*.72,h*.35],[r,h],[r*.97,h+.12],[r*.66,h*.5],[r*.5,.35],[0,.33]],60)),M.white,p,x,.2,z);
@@ -220,10 +200,10 @@ const O={};
   const hl=hand(LID,[12.7,4.15,.245]);hl.position.set(0,8.1,0);cl.add(hl);const ht=hand(TRAY,[12.5,1.7,.31]);ht.scale.z=-1;g.add(ht);
   /* the seat in front, and the table that folds out of it. The tray is put down on this */
   const T=G();{const tb=gloss({color:0xe9e0cd,roughness:.55,clearcoat:.25}),c1=gloss({color:0x2a4a94,roughness:.62,clearcoat:.18}),c2=gloss({color:0xe2a245,roughness:.5,clearcoat:.4}),st=std({color:0x4d6db8});
-    mesh(y(rbox(43,29,1.3,3.4,.45)),tb,T,0,-1.95,-1.2);const bk=(w,h,d,r,b,m,x,yy,z)=>mesh(rbox(w,h,d,r,b),m,T,x,yy,z);
-    bk(52,78,7,9,2,c1,0,6,-22.6);bk(48,12,8.6,4.5,1.6,c2,0,41,-22.2);for(const x of [-1,1]){bk(.22,56,.2,.1,.05,st,x*21.4,4,-19.05);bk(2.4,2.2,17,.9,.4,M.steel,x*17.5,-3.2,-11.5);mesh(new THREE.CylinderGeometry(1.5,1.5,2.8,24).rotateZ(Math.PI/2),M.gold,T,x*17.5,-3.2,-18.4);}
-    bk(44,13,1.6,2,.5,c2,0,-17,-18.7);bk(5,1.7,1.1,.7,.25,M.gold,0,5.2,-18.6);
-    bk(31,20,1.2,1.7,.4,M.dark,0,19.6,-18.7);face(28.6,17.6,tex(1144,704,(c,w,h)=>{c.fillStyle='#0F1836';c.fillRect(0,0,w,h);c.strokeStyle='#F2B45C';c.lineWidth=5;c.setLineDash([4,16]);c.lineCap='round';c.beginPath();c.moveTo(150,470);c.quadraticCurveTo(w/2,170,w-150,470);c.stroke();c.setLineDash([]);c.fillStyle='#F2B45C';for(const x of [150,w-150]){c.beginPath();c.arc(x,470,13,0,7);c.fill();}c.fillStyle='#F6F0E3';c.font='300 104px '+SERIF;c.textAlign='center';c.fillText('Meal service',w/2,610);}),T,0,19.6,-18.05).castShadow=false;}
+    const fold=G();fold.position.set(0,-3.2,-18.4);T.add(fold);T.userData.fold=fold;mesh(y(rbox(43,29,1.3,3.4,.45)),tb,fold,0,1.25,17.2);const bk=(w,h,d,r,b,m,x,yy,z,p=T)=>mesh(rbox(w,h,d,r,b),m,p,x,yy,z);
+    bk(52,78,7,9,2,c1,0,6,-22.6);bk(48,12,8.6,4.5,1.6,c2,0,41,-22.2);for(const x of [-1,1]){bk(.22,56,.2,.1,.05,st,x*21.4,4,-19.05);bk(2.4,2.2,17,.9,.4,M.steel,x*17.5,0,6.9,fold);mesh(new THREE.CylinderGeometry(1.5,1.5,2.8,24).rotateZ(Math.PI/2),M.gold,T,x*17.5,-3.2,-18.4);}
+    bk(44,13,1.6,2,.5,c2,0,-17,-18.7);bk(38,10.5,1.1,2.2,.5,c2,0,-18.6,-14.9);for(const x of [-1,1])bk(1.6,10.5,4.4,.6,.4,c2,x*18.6,-18.6,-17);bk(36.6,1.7,4,.7,.5,c2,0,-23.4,-17);bk(38.4,.7,1.5,.3,.2,M.gold,0,-13.2,-14.9);bk(5,1.7,1.1,.7,.25,M.gold,0,5.2,-18.6);
+    bk(31,20,1.2,1.7,.4,M.dark,0,19.6,-18.7);const scrs=['In-flight reading','Meal service'].map(tl=>tex(1144,704,(c,w,h)=>{c.fillStyle='#0F1836';c.fillRect(0,0,w,h);c.strokeStyle='#F2B45C';c.lineWidth=5;c.setLineDash([4,16]);c.lineCap='round';c.beginPath();c.moveTo(150,470);c.quadraticCurveTo(w/2,170,w-150,470);c.stroke();c.setLineDash([]);c.fillStyle='#F2B45C';for(const x of [150,w-150]){c.beginPath();c.arc(x,470,13,0,7);c.fill();}c.fillStyle='#F6F0E3';c.font='300 104px '+SERIF;c.textAlign='center';c.fillText(tl,w/2,610);})),sf=face(28.6,17.6,scrs[1],T,0,19.6,-18.05);sf.castShadow=false;T.userData.line=n=>{if(sf.material.map!==scrs[n])sf.material.map=scrs[n];};}
   O.table={g:T};O.meal={g:root,tray:g,hl,ht,cl,pts:{strategy:V(-6.5,3,2.2),research:V(7.2,3.2,5.4),proto:V(14.4,3,-.6),systems:V(.6,8.4,-6.6),ai:V(10.6,7.4,-6)}};}
 
 
@@ -245,7 +225,7 @@ const O={};
   const sh=G();sh.position.set(0,14.6,-1.2);g.add(sh);const pan=mesh(new THREE.ShapeGeometry(rr(19.2,29.4,9.1),24).translate(0,-14.6,0),std({color:0xe9e2d2,roughness:.8,side:THREE.DoubleSide}),sh);mesh(rbox(6,1,.8,.45,.2),M.gold,sh,0,-27,.5);
   /* the wall around it: panel joints only, the painted backdrop is the wall itself */
   {const jm=new THREE.MeshBasicMaterial({color:0xcdbf9f,transparent:true,opacity:.55}),jn=(w,h,x,y)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),jm);m.position.set(x,y,-2.6);g.add(m);};jn(.28,150,-19.5,20);jn(.28,150,31,20);jn(50.5,.28,5.75,-25.6);}
-  O.window={g,view,shade:sh,pts:[V(-6.5,6,-1),V(6.5,-.5,-1),V(-6.5,-9.5,-1)]};}
+  O.window={g,view,shade:sh,pts:[V(-6.5,8.2,-1),V(6.5,2.6,-1),V(-6.5,-5,-1),V(6.5,-10.6,-1)]};}
 
 /* ---- the city at night ---- */
 { const g=G(),n=8200,p=[],c=[],z=[];let sd=11;const rn=()=>(sd=(sd*16807)%2147483647)/2147483647;

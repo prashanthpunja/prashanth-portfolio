@@ -10,13 +10,13 @@ const back=v=>{v=clamp(v);const c=1.4;return 1+(c+1)*Math.pow(v-1,3)+c*Math.pow(
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const TOTAL=35;
 /* scroll distance to story time: going into the cockpit and leaving through the cabin get more room, so nothing jumps. [scroll, time] */
-const PACE=[[0,0],[2.6,2.6],[4.7,4.35],[6.9,5.7],[10.5,9.3],[13.2,10.95],[28.05,25.8],[31.55,27.6],[38.95,35]],LEN=PACE[PACE.length-1][0];
+const PACE=[[0,0],[2.6,2.6],[4.7,4.35],[6.9,5.7],[10.5,9.3],[13.2,10.95],[20.75,18.5],[21,20.02],[26.78,25.8],[30.28,27.6],[37.68,35]],LEN=PACE[PACE.length-1][0];
 const pw=(v,a,b)=>{for(let i=1;i<PACE.length;i++){const p=PACE[i-1],q=PACE[i];if(v<=q[a]||i===PACE.length-1)return p[b]+(q[b]-p[b])*(v-p[a])/(q[a]-p[a]);}};
 $('#track').style.height=(LEN*100+100)+'vh';
 
 /* ================= colour: flat painted backdrop, recoloured by a tide of dots ================= */
 const C={sky:'#1C6DB7',deep:'#1848B8',cream:'#F0E6D3',amber:'#EFA744',night:'#0F1836',clay:'#B04430'};
-const BG=[['sky',0,0,0,0],['amber',13.3,13.95,0,0],['clay',15.65,16.15,0,0],['deep',18.62,19.1,1,1],['cream',20.2,20.7,1,2],['night',25.05,25.6,1,3],['cream',29.74,29.9,0,0],['sky',32.7,33.3,0,0]];
+const BG=[['sky',0,0,0,0],['amber',13.3,13.95,0,0],['clay',15.65,16.15,0,0],['cream',20.02,20.5,1,1],['night',25.05,25.6,1,3],['cream',29.74,29.9,0,0],['sky',32.7,33.3,0,0]];
 const dark=c=>c==='cream'||c==='amber';
 const bgc=$('#bg'),gb=bgc.getContext('webgl',{antialias:false});let BU={};
 {const sh=(k,s)=>{const o=gb.createShader(k);gb.shaderSource(o,s);gb.compileShader(o);if(!gb.getShaderParameter(o,gb.COMPILE_STATUS))console.error(gb.getShaderInfoLog(o));return o;},p=gb.createProgram();
@@ -101,7 +101,7 @@ function flyPlane(t){const P=O.plane;if(GAPS.some(g=>t>g[0]&&t<g[1])){P.g.visibl
 const COCK=[1.1,-9.6];
 
 /* ================= the show ================= */
-let T0=performance.now(),intro=0,caseI=-1,T=null,SND=null;const E={spin:[],kick:[],man:0,manA:0,shade:0,shadeA:0,hov:null,row:null,rowC:null};const hv=(k,i)=>E.hov&&E.hov.k===k&&E.hov.i===i?1:0,ez=(o,k,v)=>{o[k]=(o[k]||0)+(v-(o[k]||0))*.18;return o[k];};
+let T0=performance.now(),intro=0,caseI=-1,T=null,SND=null;const E={kick:[],man:0,manA:0,shade:0,shadeA:0,hov:null,row:null,rowC:null};const hv=(k,i)=>E.hov&&E.hov.k===k&&E.hov.i===i?1:0,ez=(o,k,v)=>{o[k]=(o[k]||0)+(v-(o[k]||0))*.18;return o[k];};
 function show3d(t,time){const bob=still?0:1,P=O.plane;
  flyPlane(t);P.g.matrixAutoUpdate=true;if(P.g.visible){const amp=bob*(t<1.1?mix(.4,.12,t/1.1):.12);const calm=t>9&&t<11.2?R(10.9,11.2,t):t>15.5&&t<16.7?1-R(15.9,16.2,t):1;P.g.position.y+=Math.sin(time*.9)*amp*calm;P.inner.rotation.z=Math.sin(time*.7)*.006*bob*calm;{const cs=(t<4.83||t>6)&&(t<29.3||t>31);if(P.cs!==cs){P.cs=cs;P.g.traverse(m=>{if(m.isMesh)m.castShadow=cs;});}}P.fans.forEach(f=>f.rotation.z=time*7+t*30);
   const gear=t<1.6?0:t<27?1:t<33?0:1,gu=R(1.5,2.1,t)*(1-R(27.6,28.1,t))+R(33,33.2,t);P.gears.forEach(g=>{const[x,v]=g.userData;g.rotation[x]=v*gu;g.visible=gu<.98;});
@@ -131,28 +131,25 @@ function show3d(t,time){const bob=still?0:1,P=O.plane;
   const l2=E.line2;l2.visible=false;if(l2.visible){l2.scale.x=Math.max(.001,L(9.65,10.2,t));l2.position.set(-60,mob?16*R(9.95,10.65,t):0,-6);l2.material.opacity=1-R(10.7,11.1,t);}}
  // towers
  {const o=O.towers,a=A.tow;if(show(o.g,13.5,16.2,t)){put(o.g,a);const out=Math.pow(L(15.35,16.05,t),1.8);o.g.position.x-=out*34;o.items.forEach((it,i)=>{const k=back(L(13.7+i*.12,14.25+i*.18,t));it.a.position.y=-17-(1-k)*48-out*(46+i*5);it.a.rotation.y=t*.5+i;it.a.scale.setScalar(1+.05*ez(it,'hz',hv('tower',i)));});}}
+ /* one seat for two scenes. It comes in facing us with the magazine in its pocket; the magazine goes back in, and the head goes down as the table folds out for the meal */
+ const face=1-R(20.06,20.62,t),SP=E.sp||(E.sp={p:new THREE.Vector3(),q:new THREE.Quaternion(),e:new THREE.Euler(),s:1,m:new THREE.Matrix4(),v:new THREE.Vector3(),mq:new THREE.Quaternion(),me:new THREE.Euler(),mp:new THREE.Vector3()});
+ {const a=A.meal,m=A.mag,sA=mob?.98:.93,inn=1-Math.pow(1-L(15.6,16.16,t),2.6);SP.s=mix(a.s,sA,face);SP.q.setFromEuler(SP.e.set(mix(.74,.07,face),-.1*face+(1-inn)*-.5,0));SP.p.set(mix(a.x,m.x+(mob?0:2.6),face)+(1-inn)*(mob?64:58),mix(a.y,mob?17.5:-1.5,face),-4*face);SP.m.compose(SP.p,SP.q,SP.v.setScalar(SP.s));}
  // magazine
- {const o=O.mag,a=A.mag;if(show(o.g,15.45,19.3,t)){const e=1-Math.pow(1-L(15.5,16.3,t),2.4),op=R(16.7,17.3,t)*(1-R(18.1,18.5,t));o.turn(op);o.g.position.set(a.x+(1-e)*30,a.y+(1-e)*66,0);o.g.scale.setScalar(a.s);o.g.rotation.set(-.12-(1-e)*.35,mix(-.16,-.05,op),mix(.05,-.02,op)-(1-e)*.22);const fall=Math.pow(L(18.78,19.28,t),1.9);o.g.position.y-=fall*(mob?80:66);o.g.rotation.z+=fall*.3;o.g.rotation.x-=fall*.5;o.sun(t<18.64);o.print.visible=t>16.52;
+ {const o=O.mag,a=A.mag;if(show(o.g,15.6,20.7,t)){const op=R(16.7,17.3,t)*(1-R(17.86,18.2,t));o.turn(op);
+  /* in the pocket, and in the hand: k carries it from one to the other and back */
+  const k=R(15.98,16.34,t)*(1-R(18.18,18.5,t)),ps=.74;SP.mp.set(-o.W/2*ps*1.18,-10.2,-16.6).applyMatrix4(SP.m);SP.mq.setFromEuler(SP.me.set(-.12,mix(-.16,-.05,op),mix(.05,-.02,op)));
+  o.g.position.set(mix(SP.mp.x,a.x,k),mix(SP.mp.y,a.y,Math.pow(k,.6)),mix(SP.mp.z,0,R(.25,1,k)));o.g.quaternion.copy(SP.q).slerp(SP.mq,k);o.g.scale.setScalar(mix(SP.s*ps*1.18,a.s,R(.15,1,k)));o.sun(true);o.print.visible=t>16.52;
   /* the aircraft comes down on the cover, is pressed flat, and is the picture printed there: one plane, one shadow that closes up under it */
   const P=O.plane;if(t>16&&t<16.62&&P.g.visible){const q=E.pq||(E.pq={c:new THREE.Matrix4(),i:new THREE.Matrix4(),s:new THREE.Matrix4()}),k=R(16.12,16.5,t);o.g.updateMatrix();q.c.copy(o.g.matrix);q.i.copy(q.c).invert();P.g.updateMatrix();q.s.makeScale(1,1,mix(1,.025,k));q.s.elements[14]=mix(0,.06,k);P.g.matrix.premultiply(q.i).premultiply(q.s).premultiply(q.c);P.g.matrixAutoUpdate=false;}u.mag.r.value=1;}}
- // medals: the sun on the cover comes off as the middle medal, then lies down as the lid of the tray
- {const o=O.medals,a=A.med;if(show(o.g,18.4,20.75,t)){put(o.g,a);const mg=A.mag,sun=[(mg.x+9.3*mg.s-a.x)/a.s,(mg.y-2*mg.s-a.y)/a.s],ss=4.2*mg.s/5.8/a.s,kz=(dist-8)/(dist-(HOLD+3)*A.meal.s),cl=[((A.meal.x-6.5*A.meal.s)*kz-a.x)/a.s,((A.meal.y-2.2*A.meal.s)*kz-a.y)/a.s],cs=7.4*A.meal.s*kz/5.8/a.s;
-   o.items.forEach((it,i)=>{const len=30+(i===1?5:0),mid=i===1,g=mid?R(18.7,19.3,t):back(L(18.95+i*.06,19.45+i*.06,t)),x=mid?R(19.95,20.35,t):R(19.9,20.25,t),sw=(mid?.5:1)*Math.sin((t-19)*9+i)*.16*Math.exp(-Math.max(0,t-19.2)*2.2)+(still?0:Math.sin(time*.8+i)*.012);
-    const px=(i-1)*15.5,py=30,rx=px+Math.sin(sw)*(len+7),ry=py-Math.cos(sw)*(len+7);it.a.position.set(px,py+(mid?(1-R(18.9,19.3,t))*46:(1-g)*60)+x*50,0);it.a.rotation.z=sw;
-    if(mid){const K=E.sun||(E.sun={p:new THREE.Vector3(),q:new THREE.Quaternion(),h:new THREE.Quaternion(),e:new THREE.Euler(),y:new THREE.Quaternion(),Y:new THREE.Vector3(0,1,0)});if(t<19.3){O.mag.g.updateMatrixWorld();K.p.set(9.3,-2,.14).applyMatrix4(O.mag.g.matrixWorld);if(t<18.7||!K.set){K.at=[K.p.x,K.p.y,K.p.z];K.r=O.mag.g.quaternion.clone();K.set=t>18.6;}}
-     const c=K.at||[a.x,a.y,0],up=R(18.64,18.9,t)*(1-R(19.05,19.3,t))*12.5,fl=R(18.84,19.24,t);it.d.position.set(mix(mix((c[0]-a.x)/a.s,rx,g),cl[0],x),mix(mix((c[1]-a.y)/a.s,ry,g),cl[1],x),mix(mix(c[2]/a.s,0,g)+up,8,x));const sc=mix(mix(ss,1,g),cs,x);it.d.scale.set(sc,sc,sc*mix(.1,1,R(18.64,18.86,t)));
-     K.h.setFromEuler(K.e.set(0,0,sw));K.q.copy(K.r||K.h).slerp(K.h,g).multiply(K.y.setFromAxisAngle(K.Y,x>0?Math.PI*x:Math.PI*(1+fl)));it.d.quaternion.copy(K.q);it.d.visible=true;}
-    else{it.d.position.set(rx,ry+(1-g)*60+x*50,0);it.d.rotation.set(0,0,sw);it.d.scale.setScalar(1);}
-    const h=ez(it,'hz',hv('medal',i));if(t<19.93&&t>19.3){it.d.scale.multiplyScalar(1+.05*h);it.d.rotation.y+=h*.35;const k=E.spin[i]?(performance.now()-E.spin[i])/1100:1;if(k<1)it.d.rotation.y+=sm(k)*Math.PI*2;}});
-   u.med.r.value=R(18.5,18.64,t)*(1-R(20.35,20.6,t));}}
  /* one cabin, one head. Food on the table that folds out of the seat in front; the window is in the side wall, at a right angle, on the left.
     Crew hands put the tray down and take the lid; then the head comes up and turns left to the glass. Set coordinates: y up, seat in front at -z, wall at -x */
  const pan=R(22.72,23.7,t),SET=E.set||(E.set={q:new THREE.Quaternion(),e:new THREE.Euler(),w:new THREE.Vector3(),p:new THREE.Vector3(),r:new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,1,0),Math.PI/2)}),zz=Math.pow(R(24.85,25.65,t),1.7);
  {const a=A.meal,b=A.win,W0=[-31,25,7],st=1-R(24.6,25.1,t),qs=(rx,ry)=>SET.q.setFromEuler(SET.e.set(rx,ry,0,'XYZ')),k=mix(1,9.5,zz),yw=-Math.PI/2+.2*st,up=.07*st;
   SET.s=mix(a.s,b.s,pan)*k;qs(up,yw);SET.w.set(...W0).multiplyScalar(b.s*k).applyQuaternion(SET.q);const cx=mix(b.x,0,R(24.75,25.3,t)),cy=mix(b.y,0,R(24.75,25.3,t)),ex=cx-SET.w.x,ey=cy-SET.w.y,ez=-SET.w.z;
-  qs(mix(mix(Math.PI/2,.74,R(20.55,21.12,t)),up,R(22.72,23.45,t)),yw*pan);SET.p.set(mix(a.x,ex,pan),mix(a.y,ey,pan),mix(0,ez,pan));SET.w.set(...W0).multiplyScalar(SET.s).applyQuaternion(SET.q).add(SET.p);}
- {const o=O.meal,on=show(o.g,20.2,25.2,t);O.table.g.visible=on;if(on){for(const g of [o.g,O.table.g]){g.position.copy(SET.p);g.scale.setScalar(SET.s);g.quaternion.copy(SET.q);}
-   u.meal.r.value=R(20.28,20.6,t)*(1-R(24.35,24.6,t));u.tbl.r.value=R(20.5,20.95,t)*(1-R(24.35,24.6,t));o.tray.position.y=HOLD*(1-R(20.68,21.08,t));const l=R(21.15,21.8,t),i1=1-R(20.3,20.62,t),i2=R(21.06,21.4,t);
+  qs(mix(.74,up,R(22.72,23.45,t)),yw*pan);SET.p.set(mix(a.x,ex,pan),mix(a.y,ey,pan),mix(0,ez,pan));SET.w.set(...W0).multiplyScalar(SET.s).applyQuaternion(SET.q).add(SET.p);}
+ {const T=O.table.g,tb=t>15.6&&t<25.2;T.visible=tb;if(tb){const w=t<20.7;T.position.copy(w?SP.p:SET.p);T.scale.setScalar(w?SP.s:SET.s);T.quaternion.copy(w?SP.q:SET.q);const f=1-R(20.12,20.54,t),F=T.userData.fold;F.rotation.x=-Math.PI/2*f;F.position.z=-18.4+2.5*f;F.scale.z=mix(1,.42,f);T.userData.line(t<19?0:1);u.tbl.r.value=R(15.6,15.66,t)*(1-R(24.35,24.6,t));}}
+ {const o=O.meal,on=show(o.g,20.45,25.2,t);if(on){o.g.position.copy(SET.p);o.g.scale.setScalar(SET.s);o.g.quaternion.copy(SET.q);
+   u.meal.r.value=R(20.5,20.74,t)*(1-R(24.35,24.6,t));o.tray.position.y=HOLD*(1-R(20.68,21.08,t));const l=R(21.15,21.8,t),i1=1-R(20.48,20.78,t),i2=R(21.06,21.4,t);
    o.cl.position.set(-6.5+l*70,.6+Math.sin(l*1.5708)*22,2.2+l*4);o.cl.rotation.z=-l*.22;o.cl.visible=l<.99;o.hl.position.x=i1*46;o.hl.position.y=8.1+i1*9;
    const v=i1*44+i2*50;o.ht.rotation.y=-1.02;o.ht.position.set(.5+v*.6,i2*5,9.3+v*.8);o.ht.visible=v<49;}}
  {const o=O.window;if(show(o.g,22.6,25.75,t)){o.g.position.copy(SET.w);o.g.scale.setScalar(SET.s);o.g.quaternion.copy(SET.q).multiply(SET.r);const wr=R(22.62,23.0,t);u.win.r.value=wr;o.shade.scale.y=Math.max(.05,1-R(23.45,23.95,t)*.95,E.shadeA);const v=o.view.uniforms;v.uT.value=t*.5+(still?0:time*.012);v.uD.value=R(24.9,25.3,t);v.uR.value=Math.min(wr,1-R(25.35,25.6,t));}}
@@ -181,22 +178,21 @@ function words(t){for(const c of cards){const on=t>c.a-.02&&t<c.b+c.f+.02;c.e.st
 const mem=$$('#mem i').map(e=>({e,a:+e.dataset.a,b:+e.dataset.b,o:+e.dataset.o,p:new URL('./c/'+e.dataset.p+'.webp',import.meta.url).href,l:0}));
 function photos(t){for(const m of mem){if(!m.l&&t>m.a-2.5&&t<m.b+1){m.l=1;m.e.style.backgroundImage=`url(${m.p})`;}const k=T&&T.busy()?0:R(m.a,m.a+.45,t)*(1-R(m.b,m.b+.3,t))*m.o;m.e.style.display=k>.004?'block':'none';if(k>.004){m.e.style.opacity=k.toFixed(3);m.e.style.transform=`translateY(${((t-m.a)*-1.1).toFixed(2)}%)`;}}}
 const HB=$$('#hud>*');
-function hud(){const g=O.table&&O.table.g,on=g&&g.visible&&u.tbl.r.value>.5,P=E.qp||(E.qp=[[-26,-30],[26,-30],[26,45],[-26,45]].map(()=>new THREE.Vector3()));if(on)[[-26,-30],[26,-30],[26,45],[-26,45]].forEach((c,i)=>{P[i].set(c[0],c[1],-19);g.localToWorld(P[i]).project(cam);});
- HB.forEach(e=>{let k=0;if(on){const b=e.getBoundingClientRect(),x=(b.left+b.width/2)/innerWidth*2-1,y=1-(b.top+b.height/2)/innerHeight*2;let s=0;for(let i=0;i<4;i++){const a=P[i],c=P[(i+1)%4];s+=Math.sign((c.x-a.x)*(y-a.y)-(c.y-a.y)*(x-a.x));}k=Math.abs(s)===4;}if(e._k!==k){e._k=k;e.classList.toggle('onseat',!!k);}});}
-const steps=$$('.steps li'),stops=$$('.stop'),dish=$$('.dish'),pins=$$('.pinw'),aw=$$('.awn'),cc=$('#case');
-function dom(t){hud();{const m=t>9.52&&t<10.23;if(E.cbn!==m){E.cbn=m;document.body.classList.toggle('cabin',m);}}{const m=t>19&&t<20.35;if(E.rb!==m){E.rb=m;document.body.classList.toggle('ribs',m);}}steps.forEach((s,i)=>{const k=R(5.95+i*.19,6.15+i*.19,t);s.style.opacity=k;s.style.transform=`translateX(${(1-k)*-16}px)`;s.style.pointerEvents=k>.5&&t<7.7?'auto':'none';});
+function hud(){const g=O.table&&O.table.g,on=g&&g.visible&&u.tbl.r.value>.5,P=E.qp||(E.qp=[...Array(8)].map(()=>new THREE.Vector3()));/* the seat, and the amber headrest on it: white words on the blue, dark ones on the amber */if(on)[[-26,-33],[26,-33],[26,45],[-26,45],[-24,34.2],[24,34.2],[24,47],[-24,47]].forEach((c,i)=>{P[i].set(c[0],c[1],-19);g.localToWorld(P[i]).project(cam);});
+ HB.forEach(e=>{let k=0;if(on){const b=e.getBoundingClientRect(),x=(b.left+b.width/2)/innerWidth*2-1,y=1-(b.top+b.height/2)/innerHeight*2;const inq=o=>{let s=0;for(let i=0;i<4;i++){const a=P[o+i],c=P[o+(i+1)%4];s+=Math.sign((c.x-a.x)*(y-a.y)-(c.y-a.y)*(x-a.x));}return Math.abs(s)===4;};k=inq(0)&&!inq(4);}if(e._k!==k){e._k=k;e.classList.toggle('onseat',!!k);}});}
+const steps=$$('.steps li'),stops=$$('.stop'),dish=$$('.dish'),pins=$$('.pinw'),cc=$('#case');
+function dom(t){hud();{const m=t>9.52&&t<10.23;if(E.cbn!==m){E.cbn=m;document.body.classList.toggle('cabin',m);}}steps.forEach((s,i)=>{const k=R(5.95+i*.19,6.15+i*.19,t);s.style.opacity=k;s.style.transform=`translateX(${(1-k)*-16}px)`;s.style.pointerEvents=k>.5&&t<7.7?'auto':'none';});
  {cc.style.pointerEvents=t>10.95&&t<13.1?'auto':'none';cc.classList.toggle('on',E.row!=null);const i=E.rowC??E.row??clamp(Math.round(L(11.35,13.0,t)*(CS.length-1)),0,CS.length-1);if(i!==caseI){caseI=i;const c=CASES[i];const rw=document.getElementById('rowno');rw.firstElementChild.textContent=`Row ${i+1} of ${CS.length}`;rw.lastElementChild.innerHTML=CS.map((_,j)=>`<i${j===i?' class="on"':''}></i>`).join('');cc.href='/work/'+c[3];cc.innerHTML=`<span class="tx"><span class="k">${c[1]}</span><b>${c[0]}</b><span class="go">${c[2][0]} ${c[2][1]}</span><span class="op"><span class="ol">Open case study</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></span></span><span class="shot"><img src="${new URL('.',import.meta.url).href}c/th-${CS[i].k}.webp" alt="" width="560" height="450"></span>`;if(!still&&cc.animate)cc.animate([{transform:'translateY(14px)',opacity:.2},{transform:'none',opacity:1}],{duration:260,easing:'ease-out'});}}
  const f=1-R(15.4,15.6,t);stops.forEach((s,i)=>pin(s,O.towers.items[i].a,O.towers.items[i].tip,O.towers.g.visible?R(14.42+i*.36,14.6+i*.36,t)*f:0));
- aw.forEach((s,i)=>{const d=O.medals.items[i].d;pin(s,d,E.awv,O.medals.g.visible?R(19.32+i*.06,19.5+i*.06,t)*(1-R(19.85,20,t)):0);});
  const mk=Object.values(O.meal.pts);dish.forEach((s,i)=>pin(s,O.meal.g,mk[i],O.meal.g.visible?R(21.6+i*.1,21.8+i*.1,t)*(1-R(22.6,22.75,t)):0));
- pins.forEach((s,i)=>pin(s,O.window.g,O.window.pts[i],O.window.g.visible?R(23.92+i*.12,24.1+i*.12,t)*(1-R(24.65,24.8,t)):0));
+ pins.forEach((s,i)=>pin(s,O.window.g,O.window.pts[i],O.window.g.visible?R(23.9+i*.07,24.04+i*.07,t)*(1-R(24.65,24.8,t)):0));
  const ac=$('#acard'),ak=R(31.75,32.05,t)*(1-R(32.4,32.6,t));ac.style.opacity=ak;ac.style.visibility=ak>.01?'visible':'hidden';ac.style.pointerEvents=ak>.6?'auto':'none';ac.style.setProperty('--x',((1-ak)*50)+'px');}
-const AL=[[0,0],[1,0],[4.5,34000],[9,37000],[23,37000],[25.5,18000],[28.6,0],[99,0]],PH=[[0,'Lined up'],[.8,'Take-off'],[2.8,'Climbing'],[5.1,'Flight deck'],[8,'Autopilot'],[10,'Cabin'],[13.7,'Career route'],[15.9,'Seat pocket'],[18.6,'Announcements'],[20.4,'Meal service'],[23,'Window seat'],[25.4,'Night descent'],[28.6,'Touchdown'],[29.5,'Immigration'],[32.8,'Baggage claim']];
+const AL=[[0,0],[1,0],[4.5,34000],[9,37000],[23,37000],[25.5,18000],[28.6,0],[99,0]],PH=[[0,'Lined up'],[.8,'Take-off'],[2.8,'Climbing'],[5.1,'Flight deck'],[8,'Autopilot'],[10,'Cabin'],[13.7,'Career route'],[15.9,'Seat pocket'],[20.4,'Meal service'],[23,'Window seat'],[25.4,'Night descent'],[28.6,'Touchdown'],[29.5,'Immigration'],[32.8,'Baggage claim']];
 
 /* ================= loop ================= */
 let cur=-1,theme=null;
 function paint(t,time){const ov=T&&T.paint();if(ov){tide(ov.a,ov.b,ov.k,0,.5,.5);return;}let i=0;while(i<BG.length-1&&t>=BG[i+1][1])i++;const b=BG[i],p=BG[Math.max(0,i-1)],k=i?L(b[1],b[2],t):1;
- const o=[null,()=>[A.mag.x+9.3*A.mag.s,A.mag.y-2*A.mag.s],()=>[A.meal.x-6.5*A.meal.s,A.meal.y],()=>[mix(A.win.x,0,.6),mix(A.win.y,0,.6)]][b[4]],xy=o?o():[0,0],vh=dist*.4987;
+ const o=[null,()=>[A.mag.x,A.mag.y],()=>[A.meal.x-6.5*A.meal.s,A.meal.y],()=>[mix(A.win.x,0,.6),mix(A.win.y,0,.6)]][b[4]],xy=o?o():[0,0],vh=dist*.4987;
  tide(p[0],b[0],k,b[3],bgc.width/bgc.height/2+xy[0]/vh,.5+xy[1]/vh);
  const cn=(k>.5?b:p)[0];if(document.body.dataset.sky!==cn)document.body.dataset.sky=cn;const th=dark(cn)&&!(t>29.4&&t<30);if(th!==theme){theme=th;document.body.classList.toggle('ink',th);}}
 function tide(a,b,k,m,ox,oy){gb.uniform2f(BU.R,bgc.width,bgc.height);gb.uniform2f(BU.O,ox,oy);gb.uniform3fv(BU.A,rgb(C[a]));gb.uniform3fv(BU.B,rgb(C[b]));gb.uniform1f(BU.t,k);gb.uniform1f(BU.m,m);gb.uniform1f(BU.d,U.cell.value/gl.getPixelRatio()*A.bgk*1.5);gb.drawArrays(gb.TRIANGLES,0,3);}
@@ -212,7 +208,7 @@ function fly(to){const m=Math.max(1,document.documentElement.scrollHeight-innerH
  addEventListener('scroll',()=>{const d=scrollY-y0;y0=scrollY;if(!d)return;run=Math.sign(d)===Math.sign(run)?run+d:d;clearTimeout(tm);if(edge()||run<-14)show();else if(run>26)B.add('away');tm=setTimeout(show,1000);},{passive:true});
  document.addEventListener('focusin',e=>{if(e.target.closest('#hud')||e.target.matches(':focus-visible'))show();});addEventListener('keydown',e=>{if(e.key==='Tab')show();});}
 const target=()=>pw(clamp(scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight))*LEN,0,1);
-function layout(){A.dial=an(18,-1,1,0,24,1.02);A.auto=an(19,1,1.18,0,24,1.28);A.tow=an(17,-2.5,.78,0,11,.83);A.mag=an(20.6,0,1.3,0,20,1.3);A.med=an(15,2,1,0,28,.98);A.meal=an(17.5,-5.5,1.02,0,16,.95);A.win=an(17,0,1,0,18,1.18);A.pas=an(17,0,1.42,0,20,1.42);A.bag=an(16,-4,.8,0,20,1.05);flight();}
+function layout(){A.dial=an(18,-1,1,0,24,1.02);A.auto=an(19,1,1.18,0,24,1.28);A.tow=an(17,-2.5,.78,0,11,.83);A.mag=an(20.6,0,1.3,0,20,1.3);A.meal=an(17.5,-5.5,1.02,0,16,.95);A.win=an(17,0,1,0,18,1.18);A.pas=an(17,0,1.42,0,20,1.42);A.bag=an(16,-4,.8,0,20,1.05);flight();}
 let running=false,slow=0,seen=0,lastT=0;
 function loop(now){if(!running)return;requestAnimationFrame(loop);if(document.hidden||window.__hold)return;const dt=Math.min(.1,(now-lastT)/1000);lastT=now;const tg=target();cur=cur<0||still?tg:cur+(tg-cur)*(1-Math.exp(-dt*7));if(done&&intro<1)intro=still?1:Math.min(1,intro+dt/2.1);
  T.frame(dt,cur);SND.tick(cur,dt,{reading:T.busy(),row:caseI});draw(cur,still?1:(now-T0)/1000);if(done&&++seen>30){slow=slow*.95+dt*.05;if(seen>100&&slow>.028&&quality>.8){quality=Math.max(.8,quality*.8);size();seen=30;slow=0;}}}
@@ -266,13 +262,12 @@ function finish(){if(done)return;done=true;boardTick();setTimeout(function(){LD.
 async function boot(){try{await Promise.race([Promise.all(['300 40px "Cormorant Garamond"','400 40px "Cormorant Garamond"','500 40px "Cormorant Garamond"','italic 400 40px "Cormorant Garamond"','500 20px "Geist Mono"','400 40px "Pinyon Script"','400 20px Inter'].map(f=>document.fonts.load(f))),new Promise(r=>setTimeout(r,3500))]);}catch(e){}
  loaded=3;await new Promise(r=>setTimeout(r,30));O=makeObjects(THREE,U);loaded=6;await new Promise(r=>setTimeout(r,30));
  const rm=O.plane.roof.material=O.plane.roof.material.clone();u.roof=dots(O.plane.roof);u.plane=dots(O.plane.g);
- for(const [k,o] of [['ck',O.ck.g],['cabl',O.cab.lid],['cabx',O.cab.box],['cab',O.cab.g],['dials',O.dials.g],['auto',O.auto.g],['tow',O.towers.g],['mag',O.mag.g],['med',O.medals.g],['meal',O.meal.g],['tbl',O.table.g],['win',O.window.g],['pas',O.pass.g],['bag',O.bag.g]]){o.traverse(m=>{if(m.isMesh&&!m.userData.dot&&!m.material.isShaderMaterial){m.material=m.material.userData.own===k?m.material:Object.assign(m.material.clone(),{});m.material.userData={own:k};}});u[k]=dots(o);}
+ for(const [k,o] of [['ck',O.ck.g],['cabl',O.cab.lid],['cabx',O.cab.box],['cab',O.cab.g],['dials',O.dials.g],['auto',O.auto.g],['tow',O.towers.g],['mag',O.mag.g],['meal',O.meal.g],['tbl',O.table.g],['win',O.window.g],['pas',O.pass.g],['bag',O.bag.g]]){o.traverse(m=>{if(m.isMesh&&!m.userData.dot&&!m.material.isShaderMaterial){m.material=m.material.userData.own===k?m.material:Object.assign(m.material.clone(),{});m.material.userData={own:k};}});u[k]=dots(o);}
  // keep live references after cloning
  O.auto.g.traverse(m=>{if(m.isMesh&&m.material.emissiveIntensity===0&&m.material.emissive&&m.material.emissive.getHex()===0xf2b45c)O.auto.lamp=m.material;});
- O.medals.items.forEach(it=>{O.medals.g.add(it.d);});
- E.awv=new THREE.Vector3(0,-13.2,0);const pth=new THREE.CatmullRomCurve3([[5.2,5.4,3],[10,12,5],[17,9,6],[15,2,7],[9,5,7],[14,15,4],[34,18,0],[60,14,-6]].map(p=>new THREE.Vector3(...p)));
+ const pth=new THREE.CatmullRomCurve3([[5.2,5.4,3],[10,12,5],[17,9,6],[15,2,7],[9,5,7],[14,15,4],[34,18,0],[60,14,-6]].map(p=>new THREE.Vector3(...p)));
  E.line=new THREE.Mesh(new THREE.TubeGeometry(pth,220,.17,8),new THREE.MeshBasicMaterial({color:0xd98a1c}));E.line2=new THREE.Mesh(new THREE.BoxGeometry(150,.22,.22).translate(75,0,0),new THREE.MeshBasicMaterial({color:0xf7c877,transparent:true}));
- for(const o of [O.cab.g,O.ck.g,O.plane.g,O.dials.g,O.auto.g,O.towers.g,O.mag.g,O.medals.g,O.meal.g,O.table.g,O.window.g,O.city.g,O.pass.g,O.bag.g,E.line,E.line2])scene.add(o);
+ for(const o of [O.cab.g,O.ck.g,O.plane.g,O.dials.g,O.auto.g,O.towers.g,O.mag.g,O.meal.g,O.table.g,O.window.g,O.city.g,O.pass.g,O.bag.g,E.line,E.line2])scene.add(o);
  makeClouds();size();layout();T=makeTouch({THREE,E,A,C,clamp,R,mix,still,bg:bgc,scene,cam,u,dots,clouds,O:()=>O,t:()=>cur,mob:()=>mob,asp:()=>cam.aspect,viewW:()=>dist*.4987*cam.aspect,fly,caseI:()=>caseI});T.seats();SND=makeSound({E,flip:new URL('./snd/page-flip.mp3',import.meta.url).href});loaded=8;await new Promise(r=>setTimeout(r,30));
  scene.traverse(o=>{o.userData.v=o.visible;});gl.compile(scene,cam);draw(0,0);loaded=10;running=true;lastT=performance.now();requestAnimationFrame(loop);}
 splitWords();cards.forEach(c=>c.w=$$('.w',c.e));
