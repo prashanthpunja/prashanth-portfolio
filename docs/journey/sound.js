@@ -64,11 +64,11 @@ export function makeAudio(ac,opt={}){
   map:()=>{puff(.4,.020,'bandpass',1300,{a:.18,q:.6,b:pink});tone(440,.9,.009,{rev:.9,a:.04});}};
  /* what happens where: played when you scroll past it */
  const CUE=[[1.72,'gear'],[2.85,'ding'],...[0,1,2,3,4,5,6,7].map(i=>[6.02+i*.19,'tick',i]),[8.95,'lever',1],[9.72,'ding'],[10.0,'roof'],[14.3,'pass',0],[14.7,'pass',1],[15.05,'pass',2],[16.35,'card'],[16.75,'page'],[18.2,'page'],[19.12,'medal',1],[19.3,'medal',0],[19.42,'medal',2],[21.15,'lid'],[23.42,'shade'],[25.35,'ding'],[28.58,'touch'],[30.42,'page'],[31.2,'stamp'],[33.0,'bag']];
- let last=null,row=-1,seq=0,nt=0,bird=0,quiet=1;const T=(p,v,k=.25)=>p.setTargetAtTime(v,now(),k);
- return {F,out,play(n,i){if(F[n])F[n](i);},on(v,k=.6){const t=now();out.gain.cancelScheduledValues(t);out.gain.setTargetAtTime(v?.8:0,t,k/3);},
-  tick(t,dt,o={}){const vel=last==null?0:Math.min(6,Math.abs(t-last)/Math.max(dt,.008));quiet+=((o.reading?.22:1)-quiet)*Math.min(1,dt*3);const m=k=>KF(MIX[k],t);
+ let last=null,row=-1,seq=0,nt=0,bird=0,quiet=1,rd=false; /* rd: a case study is open, so the flight goes silent */const T=(p,v,k=.25)=>p.setTargetAtTime(v,now(),k);
+ return {F,out,play(n,i){if(F[n]&&!(rd&&(n==='slide'||n==='page')))F[n](i);},on(v,k=.6){const t=now();out.gain.cancelScheduledValues(t);out.gain.setTargetAtTime(v?.8:0,t,k/3);},
+  tick(t,dt,o={}){rd=!!o.reading;const vel=last==null?0:Math.min(6,Math.abs(t-last)/Math.max(dt,.008));quiet+=((o.reading?0:1)-quiet)*Math.min(1,dt*3);const m=k=>KF(MIX[k],t);
    T(eng.gain,m('eng')*.75*quiet);const s=m('spin');T(s1.frequency,34+34*s,.35);T(s2.frequency,51+51.5*s,.35);T(wh.frequency,420+1180*s,.45);T(wh2.frequency,633+1772*s,.45);T(wg.gain,.001+.004*Math.pow(s,3),.4);T(roar.frequency,120+260*s,.3);
-   T(wind.gain,(m('wind')+(t<5||t>10.1&&t<15.6||t>25.2&&t<29?Math.min(.16,vel*.05):0))*quiet);T(cabin.gain,m('cabin')*quiet);T(hall.gain,m('hall')*quiet);T(belt.gain,m('belt')*quiet);T(night.gain,m('night')*quiet);T(pad.gain,m('pad')*(o.reading?.7:1),.5);T(duck.frequency,o.reading?1500:15000,.35);
+   T(wind.gain,(m('wind')+(t<5||t>10.1&&t<15.6||t>25.2&&t<29?Math.min(.16,vel*.05):0))*quiet);T(cabin.gain,m('cabin')*quiet);T(hall.gain,m('hall')*quiet);T(belt.gain,m('belt')*quiet);T(night.gain,m('night')*quiet);T(pad.gain,m('pad')*quiet,.3);T(duck.frequency,o.reading?1500:15000,.35);
    let c=0;CHORDS.forEach((x,i)=>{if(t>=x[0])c=i;});chord(c);
    if(last!=null&&!o.reading&&vel<5.5)for(const q of CUE)if((last<q[0]&&t>=q[0])||(q[1]!=='gear'&&q[1]!=='touch'&&q[1]!=='stamp'&&last>=q[0]&&t<q[0]&&vel<2.5))F[q[1]](q[2]);
    if(o.row!=null&&t>11.2&&t<13.1){if(row>=0&&o.row!==row&&!o.reading)F.row();row=o.row;}else row=-1;
