@@ -36,7 +36,7 @@ const O={};
   const R=[];for(let r=0;r<rows;r++){const rg=G();rg.position.set(0,-.12,-8.9+r*1.92);inside.add(rg);const own=mats.map(m=>m.clone());
     for(const x of xs){mesh(seat[0],own[0],rg,x,.32,.42).rotation.x=.16;mesh(seat[1],own[1],rg,x,-.12,.05);mesh(seat[2],own[2],rg,x,.72,.5).rotation.x=.16;}
     rg.userData.m=own;R.push(rg);}
-  const hero=G();hero.add(g);O.plane={g:hero,inner:g,roof,inside,fairing:B.fairing,rows:R,fans:B.fans,gears:B.gears};}
+  const hero=G();hero.add(g);O.plane={g:hero,inner:g,roof,inside,fairing:B.fairing,rows:R,fans:B.fans,gears:B.gears,glass:{o:g,p:g.userData.glass}};}
 
 /* ---- five instruments: the process ---- */
 { const g=G(),L=['Deep dive','Collect data','Research','Empathise','Prioritise','Worst cases','Improve','User testing'],items=[];
