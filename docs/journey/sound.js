@@ -63,8 +63,14 @@ export function makeAudio(ac,opt={}){
   slide:()=>puff(1.0,.040,'bandpass',380,{to:560,q:.6,a:.45,b:pink,pan:.4}),
   back:()=>puff(.9,.040,'bandpass',700,{to:260,q:.6,a:.25,b:pink,rev:.3}),
   map:()=>{puff(.4,.020,'bandpass',1300,{a:.18,q:.6,b:pink});tone(440,.9,.009,{rev:.9,a:.04});}};
+ /* the captain, over the cabin speaker: once on the way up (the greeting fits the visitor's own time of day) and once on the ground.
+    He speaks when someone has settled on that scene, the cabin goes quieter under him, and he stops if they move on */
+ const SAY=[{a:1.5,b:2.95,lo:.7,hi:4.5},{a:28.86,b:29.7,lo:28.1,hi:31}],vb=[null,null],said=[false,false];let vo2=null;
+ (opt.voice||[]).forEach((u,i)=>fetch(u).then(r=>r.ok?r.arrayBuffer():Promise.reject()).then(a=>ac.decodeAudioData(a)).then(b=>vb[i]=b).catch(()=>{}));
+ const hush=()=>{if(!vo2)return;const v=vo2;vo2=null;v.g.gain.cancelScheduledValues(now());v.g.gain.setTargetAtTime(0,now(),.12);try{v.x.stop(now()+.6);}catch(e){}amb.gain.setTargetAtTime(1,now(),.5);};
+ const say=i=>{said[i]=true;F.pa();const x=ac.createBufferSource(),g=G(.95),at=now()+1.3;x.buffer=vb[i];x.connect(g);g.connect(out);x.start(at);const me=vo2={x,g,i};amb.gain.setTargetAtTime(.34,now()+.2,.3);x.onended=()=>{if(vo2===me){vo2=null;amb.gain.setTargetAtTime(1,now(),.7);}};};
  /* what happens where: played when you scroll past it */
- const CUE=[[1.72,'gear'],[2.85,'ding'],...[0,1,2,3,4,5,6,7].map(i=>[6.02+i*.19,'tick',i]),[8.95,'lever',1],[9.72,'ding'],[10.0,'roof'],[14.3,'pass',0],[14.7,'pass',1],[15.05,'pass',2],[16.35,'card'],[16.75,'page'],[18.2,'page'],[21.15,'lid'],[23.42,'shade'],[25.62,'pa'],[28.58,'touch'],[29.95,'ding'],[30.42,'page'],[31.2,'stamp'],[33.45,'bag']];
+ const CUE=[[1.72,'gear'],...[0,1,2,3,4,5,6,7].map(i=>[6.02+i*.19,'tick',i]),[8.95,'lever',1],[9.72,'ding'],[10.0,'roof'],[14.3,'pass',0],[14.7,'pass',1],[15.05,'pass',2],[16.35,'card'],[16.75,'page'],[18.2,'page'],[21.15,'lid'],[23.42,'shade'],[25.62,'pa'],[28.58,'touch'],[30.42,'page'],[31.2,'stamp'],[33.45,'bag']];
  let last=null,row=-1,bird=0,quiet=1,rd=false; /* rd: a case study is open, so the flight goes silent */const T=(p,v,k=.25)=>p.setTargetAtTime(v,now(),k);
  return {F,out,play(n,i){if(F[n]&&!(rd&&(n==='slide'||n==='page')))F[n](i);},on(v,k=.6){const t=now();out.gain.cancelScheduledValues(t);out.gain.setTargetAtTime(v?.8:0,t,k/3);},
   tick(t,dt,o={}){rd=!!o.reading;const vel=last==null?0:Math.min(6,Math.abs(t-last)/Math.max(dt,.008));quiet+=((o.reading?0:1)-quiet)*Math.min(1,dt*3);const m=k=>KF(MIX[k],t);
@@ -72,6 +78,7 @@ export function makeAudio(ac,opt={}){
    T(wind.gain,(m('wind')+(t<5||t>10.1&&t<15.6||t>25.2&&t<29?Math.min(.16,vel*.05):0))*quiet);T(cabin.gain,m('cabin')*quiet);T(hall.gain,m('hall')*quiet);T(belt.gain,m('belt')*quiet);T(night.gain,m('night')*quiet);T(pad.gain,m('pad')*quiet,.3);T(duck.frequency,o.reading?1500:15000,.35);
    let c=0;CHORDS.forEach((x,i)=>{if(t>=x[0])c=i;});chord(c);
    if(last!=null&&!o.reading&&vel<5.5)for(const q of CUE)if((last<q[0]&&t>=q[0])||(q[1]!=='gear'&&q[1]!=='touch'&&q[1]!=='stamp'&&q[1]!=='pa'&&last>=q[0]&&t<q[0]&&vel<2.5))F[q[1]](q[2]);
+   SAY.forEach((q,i)=>{if(!said[i]&&vb[i]&&!vo2&&!o.reading&&last!=null&&vel<2.2&&t>q.a&&t<q.b)say(i);});if(vo2&&(o.reading||t<SAY[vo2.i].lo||t>SAY[vo2.i].hi))hush();
    if(o.row!=null&&t>11.2&&t<13.1){if(row>=0&&o.row!==row&&!o.reading)F.row();row=o.row;}else row=-1;
    if(t<.8&&now()>bird){if(bird){const f=2600+Math.random()*1500,n=2+Math.random()*4|0,p=.006*m('birds');for(let i=0;i<n;i++)tone(f*(1+Math.random()*.12),.09,p,{at:i*.13,to:f*(1.15+Math.random()*.25),rev:1.2,amb:1});}bird=now()+1.4+Math.random()*3;}
    last=t;}};}
@@ -80,7 +87,7 @@ export function makeSound({E,flip}){
  const b=document.querySelector('#sndb');if(!b)return {tick(){}};const lb=b.querySelector('span');let ac=null,A=null,on=false,want=false,ot=0;try{want=localStorage.getItem('ppSound')==='on';}catch(e){}
  const label=t=>{const s=on?'Sound on':t<.6?'Fly with sound':'Sound off';if(lb.textContent!==s)lb.textContent=s;};
  function set(v,save=true){on=v;b.setAttribute('aria-pressed',String(v));b.classList.toggle('on',v);if(save)try{localStorage.setItem('ppSound',v?'on':'off');}catch(e){}
-  if(v){if(!ac){const C=self.AudioContext||self.webkitAudioContext;if(!C){b.hidden=true;return;}ac=new C();A=makeAudio(ac,{flip});}clearTimeout(ot);ac.resume();A.on(1);if(save&&self.gaEv)gaEv('sound_on');}else if(ac){A.on(0,.4);ot=setTimeout(()=>ac.suspend(),900);}}
+  if(v){if(!ac){const C=self.AudioContext||self.webkitAudioContext;if(!C){b.hidden=true;return;}ac=new C();const h=new Date().getHours(),part=h>=4&&h<12?'morning':h>=12&&h<17?'afternoon':'evening';A=makeAudio(ac,{flip,voice:['captain-'+part,'captain-landing'].map(n=>new URL('./snd/'+n+'.mp3',import.meta.url).href)});}clearTimeout(ot);ac.resume();A.on(1);if(save&&self.gaEv)gaEv('sound_on');}else if(ac){A.on(0,.4);ot=setTimeout(()=>ac.suspend(),900);}}
  b.addEventListener('click',e=>{e.stopPropagation();want=false;set(!on);});
  /* someone who had it on last time: browsers still need one tap or key first */
  const wake=e=>{if(!want||on){off();return;}if(e.target.closest&&e.target.closest('#sndb'))return;off();set(true,false);},off=()=>['pointerup','keydown'].forEach(x=>removeEventListener(x,wake,true));if(want)['pointerup','keydown'].forEach(x=>addEventListener(x,wake,true));
