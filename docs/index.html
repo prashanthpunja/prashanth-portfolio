@@ -6129,7 +6129,7 @@ var ci=document.getElementById('csIn');if(ci)new MutationObserver(fix).observe(c
 @media (max-width:700px){#cs .cs-keys-nav .kk{padding:9px 13px}}
 </style>
 <style id="pzNav">
-/* Section rail on every case study (.pz-on). Header bar that steps aside while scrolling: Prezent only (.pz-hdr) */
+/* Every case study: section rail (.pz-on) and a header bar that steps aside while scrolling (.pz-hdr) */
 #cs .pz-bar{position:fixed;left:0;right:0;top:0;height:calc(env(safe-area-inset-top,0px) + 60px);z-index:5;background:rgba(250,251,254,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(22,33,62,.08);display:none;align-items:flex-end;justify-content:center;padding-bottom:20px;box-sizing:border-box;pointer-events:none}
 #cs .pz-bar .pz-links{position:absolute;right:calc(max(14px,env(safe-area-inset-right,0px)) + 196px);bottom:0;top:0;display:flex;align-items:center;gap:26px;pointer-events:auto;padding-top:env(safe-area-inset-top,0px)}
 #cs .pz-bar .pz-links a{font:500 14px var(--sans);color:#3C4A68;text-decoration:none}
@@ -6182,8 +6182,7 @@ var ci=document.getElementById('csIn');if(ci)new MutationObserver(fix).observe(c
  var rail=document.createElement('nav');rail.className='pz-rail';rail.setAttribute('aria-label','Sections');cs.appendChild(rail);
  var top=document.createElement('button');top.type='button';top.className='pz-top';top.innerHTML='<span aria-hidden="true">↑</span><span>Back to top</span>';cs.appendChild(top);top.addEventListener('click',function(){toTop()});
  var G=[],on=false,idle=0;
- function isPz(){return /^\/work\/prezent\/?$/.test(location.pathname)||/overnight design service/i.test(((inn.querySelector('.cs-head h1')||{}).textContent)||'')}
- function build(){on=!cs.hidden&&!!inn.querySelector('.cs-toc a[data-t^="g-"]');cs.classList.toggle('pz-on',on);cs.classList.toggle('pz-hdr',on&&isPz());if(!on||!isPz())cs.classList.remove('pz-scrolling');if(!on){rail.innerHTML='';G=[];var sp0=inn.querySelector('.cs-split2');if(sp0){sp0.style.removeProperty('margin-left');sp0.style.removeProperty('margin-right')}return}
+ function build(){on=!cs.hidden&&!!inn.querySelector('.cs-toc a[data-t^="g-"]');cs.classList.toggle('pz-on',on);cs.classList.toggle('pz-hdr',on);if(!on)cs.classList.remove('pz-scrolling');if(!on){rail.innerHTML='';G=[];var sp0=inn.querySelector('.cs-split2');if(sp0){sp0.style.removeProperty('margin-left');sp0.style.removeProperty('margin-right')}return}
   var toc=inn.querySelector('.cs-toc'),names={};if(toc)[].forEach.call(toc.querySelectorAll('a[data-t]'),function(a){names[a.dataset.t]=a.textContent.trim()});
   var map={},order=[];[].forEach.call(inn.querySelectorAll('[data-toc^="g-"]'),function(el){var k=el.dataset.toc;if(!map[k]){map[k]={k:k,els:[]};order.push(map[k])}map[k].els.push(el)});
   G=order.filter(function(g){return names[g.k]});
