@@ -11,7 +11,7 @@ const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const TOTAL=35;$('#track').style.height=(TOTAL*100+100)+'vh';
 
 /* ================= colour: flat painted backdrop, recoloured by a tide of dots ================= */
-const C={sky:'#2B87DA',deep:'#1848B8',cream:'#F0E6D3',amber:'#EFA744',night:'#0F1836',clay:'#BF4E37'};
+const C={sky:'#1C6DB7',deep:'#1848B8',cream:'#F0E6D3',amber:'#EFA744',night:'#0F1836',clay:'#B04430'};
 const BG=[['sky',0,0,0,0],['deep',4.75,5.35,2,0],['cream',7.75,8.3,0,0],['sky',9.55,10.1,0,0],['amber',13.3,13.95,0,0],['clay',15.65,16.15,0,0],['deep',18.45,18.95,1,1],['cream',20.2,20.7,1,2],['night',25.05,25.6,1,3],['cream',29.74,29.9,0,0],['sky',32.7,33.3,0,0]];
 const dark=c=>c==='cream'||c==='amber';
 const bgc=$('#bg'),gb=bgc.getContext('webgl',{antialias:false});let BU={};
@@ -157,7 +157,7 @@ let cur=-1,theme=null;
 function paint(t,time){const ov=T&&T.paint();if(ov){tide(ov.a,ov.b,ov.k,0,.5,.5);return;}let i=0;while(i<BG.length-1&&t>=BG[i+1][1])i++;const b=BG[i],p=BG[Math.max(0,i-1)],k=i?L(b[1],b[2],t):1;
  const o=[null,()=>[A.mag.x+9.3*A.mag.s,A.mag.y-2*A.mag.s],()=>[A.meal.x-6.5*A.meal.s,A.meal.y],()=>[mix(A.win.x,0,.6),mix(A.win.y,0,.6)]][b[4]],xy=o?o():[0,0],vh=dist*.4987;
  tide(p[0],b[0],k,b[3],bgc.width/bgc.height/2+xy[0]/vh,.5+xy[1]/vh);
- const th=dark((k>.5?b:p)[0])&&!(t>29.4&&t<30);if(th!==theme){theme=th;document.body.classList.toggle('ink',th);}}
+ const cn=(k>.5?b:p)[0];if(document.body.dataset.sky!==cn)document.body.dataset.sky=cn;const th=dark(cn)&&!(t>29.4&&t<30);if(th!==theme){theme=th;document.body.classList.toggle('ink',th);}}
 function tide(a,b,k,m,ox,oy){gb.uniform2f(BU.R,bgc.width,bgc.height);gb.uniform2f(BU.O,ox,oy);gb.uniform3fv(BU.A,rgb(C[a]));gb.uniform3fv(BU.B,rgb(C[b]));gb.uniform1f(BU.t,k);gb.uniform1f(BU.m,m);gb.uniform1f(BU.d,U.cell.value/gl.getPixelRatio()*A.bgk*1.5);gb.drawArrays(gb.TRIANGLES,0,3);}
 function draw(t,time){paint(t,time);if(!T||!T.busy()||!E.blank){show3d(t,time);if(T)T.show();scene.updateMatrixWorld();gl.render(scene,cam);E.blank=!!T&&T.busy();}if(T&&!T.busy())E.blank=false;words(t);dom(t);photos(t);
  let a=0;for(let i=0;i<AL.length-1;i++)if(t>=AL[i][0])a=mix(AL[i][1],AL[i+1][1],L(AL[i][0],AL[i+1][0],t));$('#altv').textContent=(Math.round(a/100)*100).toLocaleString('en-US')+' ft';let ph='';for(const x of PH)if(t>=x[0])ph=x[1];if($('#phase').textContent!==ph)$('#phase').textContent=ph;
