@@ -95,6 +95,9 @@ const O={};
     // the seat, seen from behind: shell, headrest on two posts, cushion, armrests, base on its rail
     const st=G();st.position.set(sx*36,0,66);seats.add(st);g.userData.side.push([st,sx]);
     mesh(rbox(25,40,5.4,6,1.3),shell,st,0,-14,0);mesh(rbox(20,33,1.2,4.6,.5),cush,st,0,-14,3);for(const x of [-3.4,3.4])mesh(new THREE.CylinderGeometry(.55,.55,7,16),M.steel,st,x,7.4,0);mesh(rbox(15,9.4,5,3.4,1.2),amb,st,0,12.4,0);
+    if(sx<0){/* the left seat is mine: my name on the headrest, my mark pressed softly into the back */
+     const nm=face(12.4,4.65,tex(1024,384,(c,w,h)=>{c.clearRect(0,0,w,h);c.fillStyle='#16213E';c.textAlign='center';c.font='600 176px '+SERIF;c.fillText('Capt. Punja',w/2,h/2+56,w-20);}),st,0,12.4,2.56,{transparent:true,roughness:.9});nm.castShadow=false;
+     const lg=face(9.2,6.97,tex(1056,800,(c,w,h)=>{c.clearRect(0,0,w,h);c.scale(8,8);c.fillStyle='#F6F0E3';c.fill(new Path2D('M0 1H101a31 31 0 0 1 0 62H80V99H61V71L25 99 13 88 34 70C20 66 11 56 11 41V15H3.5ZM31 15V41a15 15 0 0 0 30 0V15ZM80 15.5V48H98.5a16.2 16.2 0 0 0 0-32.5Z'),'evenodd');}),st,0,-6.4,3.66,{transparent:true,opacity:.3,roughness:.9});lg.castShadow=false;}
     mesh(rbox(24,6,23,2.4,1),shell,st,0,-34,-11);for(const x of [-1,1])mesh(rbox(3.2,3,18,1.3,.5),cush,st,x*13.4,-21,-8);
     mesh(new THREE.CylinderGeometry(4.4,5.6,8,32),pad,st,0,-41,-10);mesh(rbox(20,1.4,30,.6,.3),scr,st,0,-46,-10);}
   // the captain, in the left seat and seen from behind: cap, white shirt, four gold bars on each shoulder, both hands on the yoke
