@@ -79,7 +79,7 @@ mag:[
  {k:'In the news',h:'Work that made the papers',p:'Sun Mobility’s launch was covered by The Times of India, The Economic Times, Forbes India, Mint and more. Three to read:',ln:[L('E-vehicles with batteries that you can swap, Deccan Herald','https://www.deccanherald.com/india/karnataka/bengaluru/coming-soon-e-vehicles-686476.html'),L('Battery swap solution for EVs, Autocar India','https://www.autocarindia.com/car-news/sun-mobility-reveals-battery-swap-solution-for-evs-408067'),L('Inter-operable battery swapping, Autocar Pro','https://www.autocarpro.in/news-national/sun-mobility-inaugurates-inter-operable-battery-swapping-solution-wheelers-29094')],go:[K('See the project','energy')]}],
 medal:[
  {k:'Dec 2023 · PharmEasy',h:'HackEasy, 1st runner-up',p:'2nd of 24 teams in a 24-hour hackathon, with people from across departments working to simplify healthcare.',img:'aw-hackeasy'},
- {k:'Jan 2020 · Pepper Square',h:'Client Star',p:'For client relationships, extra projects won, timelines met and outstanding feedback on quality.'},
+ {k:'2019 · Pepper Square',h:'Client Star',p:'For client relationships, extra projects won, timelines met and outstanding feedback on quality.',img:'aw-clientstar'},
  {k:'26 categories',h:'Guinness World Records',p:'It began in June 2024, when our team broke the record in 5 of 7 yogasana categories after 20 days of practice. It’s 26 categories now.',img:'aw-guinness'}],
 dish:[
  {k:'Main course',h:'Product strategy',p:'The right problem first, then the plan to solve it, with Product and Engineering leads.',li:['Breaking down complex business problems','Roadmap and priorities','Working with stakeholders'],go:[K('AI platform','prezent')]},

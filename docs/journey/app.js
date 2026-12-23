@@ -12,7 +12,7 @@ const TOTAL=35;$('#track').style.height=(TOTAL*100+100)+'vh';
 
 /* ================= colour: flat painted backdrop, recoloured by a tide of dots ================= */
 const C={sky:'#1C6DB7',deep:'#1848B8',cream:'#F0E6D3',amber:'#EFA744',night:'#0F1836',clay:'#B04430'};
-const BG=[['sky',0,0,0,0],['deep',4.75,5.35,2,0],['cream',7.75,8.3,0,0],['sky',9.55,10.1,0,0],['amber',13.3,13.95,0,0],['clay',15.65,16.15,0,0],['deep',18.45,18.95,1,1],['cream',20.2,20.7,1,2],['night',25.05,25.6,1,3],['cream',29.74,29.9,0,0],['sky',32.7,33.3,0,0]];
+const BG=[['sky',0,0,0,0],['deep',4.75,5.35,2,0],['cream',7.75,8.3,0,0],['sky',9.55,10.1,0,0],['amber',13.3,13.95,0,0],['clay',15.65,16.15,0,0],['deep',18.62,19.1,1,1],['cream',20.2,20.7,1,2],['night',25.05,25.6,1,3],['cream',29.74,29.9,0,0],['sky',32.7,33.3,0,0]];
 const dark=c=>c==='cream'||c==='amber';
 const bgc=$('#bg'),gb=bgc.getContext('webgl',{antialias:false});let BU={};
 {const sh=(k,s)=>{const o=gb.createShader(k);gb.shaderSource(o,s);gb.compileShader(o);if(!gb.getShaderParameter(o,gb.COMPILE_STATUS))console.error(gb.getShaderInfoLog(o));return o;},p=gb.createProgram();
@@ -105,15 +105,17 @@ function show3d(t,time){const bob=still?0:1,P=O.plane;
  // towers
  {const o=O.towers,a=A.tow;if(show(o.g,13.5,16.2,t)){put(o.g,a);const out=Math.pow(L(15.35,16.05,t),1.8);o.g.position.x-=out*34;o.items.forEach((it,i)=>{const k=back(L(13.7+i*.12,14.25+i*.18,t));it.a.position.y=-17-(1-k)*48-out*(46+i*5);it.a.rotation.y=t*.5+i;it.a.scale.setScalar(1+.05*ez(it,'hz',hv('tower',i)));});}}
  // magazine
- {const o=O.mag,a=A.mag;if(show(o.g,15.6,18.95,t)){const e=1-Math.pow(1-L(15.5,16.3,t),2.4),op=R(16.7,17.3,t)*(1-R(18.1,18.5,t));o.turn(op);o.g.position.set(a.x+(1-e)*30,a.y+(1-e)*66,0);o.g.scale.setScalar(a.s);o.g.rotation.set(-.12-(1-e)*.35,mix(-.16,-.05,op),mix(.05,-.02,op)-(1-e)*.22);u.mag.r.value=1-R(18.62,18.9,t);}}
+ {const o=O.mag,a=A.mag;if(show(o.g,15.45,19.3,t)){const e=1-Math.pow(1-L(15.5,16.3,t),2.4),op=R(16.7,17.3,t)*(1-R(18.1,18.5,t));o.turn(op);o.g.position.set(a.x+(1-e)*30,a.y+(1-e)*66,0);o.g.scale.setScalar(a.s);o.g.rotation.set(-.12-(1-e)*.35,mix(-.16,-.05,op),mix(.05,-.02,op)-(1-e)*.22);const fall=Math.pow(L(18.78,19.28,t),1.9);o.g.position.y-=fall*(mob?80:66);o.g.rotation.z+=fall*.3;o.g.rotation.x-=fall*.5;o.sun(t<18.64);u.mag.r.value=1;}}
  // medals: the sun on the cover comes off as the middle medal, then lies down as the lid of the tray
  {const o=O.medals,a=A.med;if(show(o.g,18.4,20.75,t)){put(o.g,a);const mg=A.mag,sun=[(mg.x+9.3*mg.s-a.x)/a.s,(mg.y-2*mg.s-a.y)/a.s],ss=4.2*mg.s/5.8/a.s,kz=(dist-8)/(dist-(HOLD+3)*A.meal.s),cl=[((A.meal.x-6.5*A.meal.s)*kz-a.x)/a.s,((A.meal.y-2.2*A.meal.s)*kz-a.y)/a.s],cs=7.4*A.meal.s*kz/5.8/a.s;
-   o.items.forEach((it,i)=>{const len=30+(i===1?5:0),mid=i===1,g=mid?R(18.6,19.05,t):back(L(18.95+i*.06,19.45+i*.06,t)),x=mid?R(19.95,20.35,t):R(19.9,20.25,t),sw=(mid?.5:1)*Math.sin((t-19)*9+i)*.16*Math.exp(-Math.max(0,t-19.2)*2.2)+(still?0:Math.sin(time*.8+i)*.012);
-    const px=(i-1)*15.5,py=30,rx=px+Math.sin(sw)*(len+7),ry=py-Math.cos(sw)*(len+7);it.a.position.set(px,py+(mid?(1-R(18.8,19.15,t))*46:(1-g)*60)+x*50,0);it.a.rotation.z=sw;
-    if(mid){it.d.position.set(mix(mix(sun[0],rx,g),cl[0],x),mix(mix(sun[1],ry,g),cl[1],x),mix(mix(2,0,g),8,x));it.d.scale.setScalar(mix(mix(ss,1,g),cs,x));it.d.rotation.set(0,mix((1-g)*Math.PI*2,Math.PI,x),sw);it.d.visible=true;}
+   o.items.forEach((it,i)=>{const len=30+(i===1?5:0),mid=i===1,g=mid?R(18.7,19.3,t):back(L(18.95+i*.06,19.45+i*.06,t)),x=mid?R(19.95,20.35,t):R(19.9,20.25,t),sw=(mid?.5:1)*Math.sin((t-19)*9+i)*.16*Math.exp(-Math.max(0,t-19.2)*2.2)+(still?0:Math.sin(time*.8+i)*.012);
+    const px=(i-1)*15.5,py=30,rx=px+Math.sin(sw)*(len+7),ry=py-Math.cos(sw)*(len+7);it.a.position.set(px,py+(mid?(1-R(18.9,19.3,t))*46:(1-g)*60)+x*50,0);it.a.rotation.z=sw;
+    if(mid){const K=E.sun||(E.sun={p:new THREE.Vector3(),q:new THREE.Quaternion(),h:new THREE.Quaternion(),e:new THREE.Euler(),y:new THREE.Quaternion(),Y:new THREE.Vector3(0,1,0)});if(t<19.3){O.mag.g.updateMatrixWorld();K.p.set(9.3,-2,.14).applyMatrix4(O.mag.g.matrixWorld);if(t<18.7||!K.set){K.at=[K.p.x,K.p.y,K.p.z];K.r=O.mag.g.quaternion.clone();K.set=t>18.6;}}
+     const c=K.at||[a.x,a.y,0],up=R(18.64,18.9,t)*(1-R(19.05,19.3,t))*12.5,fl=R(18.84,19.24,t);it.d.position.set(mix(mix((c[0]-a.x)/a.s,rx,g),cl[0],x),mix(mix((c[1]-a.y)/a.s,ry,g),cl[1],x),mix(mix(c[2]/a.s,0,g)+up,8,x));const sc=mix(mix(ss,1,g),cs,x);it.d.scale.set(sc,sc,sc*mix(.1,1,R(18.64,18.86,t)));
+     K.h.setFromEuler(K.e.set(0,0,sw));K.q.copy(K.r||K.h).slerp(K.h,g).multiply(K.y.setFromAxisAngle(K.Y,x>0?Math.PI*x:Math.PI*(1+fl)));it.d.quaternion.copy(K.q);it.d.visible=true;}
     else{it.d.position.set(rx,ry+(1-g)*60+x*50,0);it.d.rotation.set(0,0,sw);it.d.scale.setScalar(1);}
-    const h=ez(it,'hz',hv('medal',i));if(t<19.93&&t>19.1){it.d.scale.multiplyScalar(1+.05*h);it.d.rotation.y+=h*.35;const k=E.spin[i]?(performance.now()-E.spin[i])/1100:1;if(k<1)it.d.rotation.y+=sm(k)*Math.PI*2;}});
-   u.med.r.value=R(18.42,18.62,t)*(1-R(20.35,20.6,t));}}
+    const h=ez(it,'hz',hv('medal',i));if(t<19.93&&t>19.3){it.d.scale.multiplyScalar(1+.05*h);it.d.rotation.y+=h*.35;const k=E.spin[i]?(performance.now()-E.spin[i])/1100:1;if(k<1)it.d.rotation.y+=sm(k)*Math.PI*2;}});
+   u.med.r.value=R(18.5,18.64,t)*(1-R(20.35,20.6,t));}}
  /* one cabin, one head. Food on the table that folds out of the seat in front; the window is in the side wall, at a right angle, on the left.
     Crew hands put the tray down and take the lid; then the head comes up and turns left to the glass. Set coordinates: y up, seat in front at -z, wall at -x */
  const pan=R(22.72,23.7,t),SET=E.set||(E.set={q:new THREE.Quaternion(),e:new THREE.Euler(),w:new THREE.Vector3(),p:new THREE.Vector3(),r:new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,1,0),Math.PI/2)}),zz=Math.pow(R(24.85,25.65,t),1.7);
@@ -155,7 +157,7 @@ const steps=$$('.steps li'),stops=$$('.stop'),dish=$$('.dish'),pins=$$('.pinw'),
 function dom(t){hud();steps.forEach((s,i)=>{const k=R(5.95+i*.19,6.15+i*.19,t);s.style.opacity=k;s.style.transform=`translateX(${(1-k)*-16}px)`;s.style.pointerEvents=k>.5&&t<7.7?'auto':'none';});
  {cc.style.pointerEvents=t>10.95&&t<13.1?'auto':'none';const i=E.rowC??E.row??clamp(Math.round(L(11.35,13.0,t)*(CS.length-1)),0,CS.length-1);if(i!==caseI){caseI=i;const c=CASES[i];cc.href='/work/'+c[3];cc.innerHTML=`<span class="k">Row ${i+1} of ${CS.length} · ${c[1]}</span><b>${c[0]}</b><span class="go">${c[2][0]} ${c[2][1]}</span><span class="op">Open case study →</span>`;if(!still&&cc.animate)cc.animate([{transform:'translateY(14px)',opacity:.2},{transform:'none',opacity:1}],{duration:260,easing:'ease-out'});}}
  const f=1-R(15.4,15.6,t);stops.forEach((s,i)=>pin(s,O.towers.items[i].a,O.towers.items[i].tip,O.towers.g.visible?R(14.42+i*.36,14.6+i*.36,t)*f:0));
- aw.forEach((s,i)=>{const d=O.medals.items[i].d;pin(s,d,E.awv,O.medals.g.visible?R(19.25+i*.08,19.45+i*.08,t)*(1-R(19.85,20,t)):0);});
+ aw.forEach((s,i)=>{const d=O.medals.items[i].d;pin(s,d,E.awv,O.medals.g.visible?R(19.32+i*.06,19.5+i*.06,t)*(1-R(19.85,20,t)):0);});
  const mk=Object.values(O.meal.pts);dish.forEach((s,i)=>pin(s,O.meal.g,mk[i],O.meal.g.visible?R(21.6+i*.1,21.8+i*.1,t)*(1-R(22.6,22.75,t)):0));
  pins.forEach((s,i)=>pin(s,O.window.g,O.window.pts[i],O.window.g.visible?R(23.92+i*.12,24.1+i*.12,t)*(1-R(24.65,24.8,t)):0));
  const ac=$('#acard'),ak=R(31.75,32.05,t)*(1-R(32.4,32.6,t));ac.style.opacity=ak;ac.style.visibility=ak>.01?'visible':'hidden';ac.style.pointerEvents=ak>.6?'auto':'none';ac.style.setProperty('--x',((1-ak)*50)+'px');}
@@ -176,7 +178,7 @@ const fl={on:false};addEventListener('wheel',()=>fl.on=false,{passive:true});add
 /* fast-forward to a stop; the scenes in between fly past */
 function fly(to){const m=Math.max(1,document.documentElement.scrollHeight-innerHeight),a=scrollY,b=to/TOTAL*m,d=still?1:Math.min(3400,900+Math.abs(b-a)/m*TOTAL*95),t0=performance.now();fl.on=true;const f=n=>{if(!fl.on)return;const k=clamp((n-t0)/d);scrollTo(0,mix(a,b,sm(k)));if(k<1)requestAnimationFrame(f);else fl.on=false;};requestAnimationFrame(f);}
 const target=()=>clamp(scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight))*TOTAL;
-function layout(){A.dial=an(18,-1,1,0,24,1.02);A.auto=an(19,1,1.18,0,24,1.28);A.tow=an(17,-2.5,.78,0,11,.83);A.mag=an(21.5,0,1.3,0,20,1.3);A.med=an(15,2,1,0,28,.98);A.meal=an(17.5,-5.5,1.02,0,16,.95);A.win=an(17,0,1,0,18,1.18);A.pas=an(17,0,1.42,0,20,1.42);A.bag=an(16,-4,.8,0,20,1.05);flight();}
+function layout(){A.dial=an(18,-1,1,0,24,1.02);A.auto=an(19,1,1.18,0,24,1.28);A.tow=an(17,-2.5,.78,0,11,.83);A.mag=an(20.6,0,1.3,0,20,1.3);A.med=an(15,2,1,0,28,.98);A.meal=an(17.5,-5.5,1.02,0,16,.95);A.win=an(17,0,1,0,18,1.18);A.pas=an(17,0,1.42,0,20,1.42);A.bag=an(16,-4,.8,0,20,1.05);flight();}
 let running=false,slow=0,seen=0,lastT=0;
 function loop(now){if(!running)return;requestAnimationFrame(loop);if(document.hidden||window.__hold)return;const dt=Math.min(.1,(now-lastT)/1000);lastT=now;const tg=target();cur=cur<0||still?tg:cur+(tg-cur)*(1-Math.exp(-dt*7));if(done&&intro<1)intro=still?1:Math.min(1,intro+dt/2.1);
  T.frame(dt,cur);SND.tick(cur,dt,{reading:T.busy(),row:caseI});draw(cur,still?1:(now-T0)/1000);if(done&&++seen>30){slow=slow*.95+dt*.05;if(seen>100&&slow>.028&&quality>.8){quality=Math.max(.8,quality*.8);size();seen=30;slow=0;}}}
