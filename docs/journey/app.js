@@ -21,7 +21,7 @@ const bgc=$('#bg'),gb=bgc.getContext('webgl',{antialias:false});let BU={};
  float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
  float fb(vec2 p){return n(p)*.5+n(p*2.1)*.26+n(p*4.4)*.15+n(p*9.1)*.09;}
  void main(){vec2 q=gl_FragCoord.xy,u=q/R.y;float f=m<.5?u.y:m<1.5?distance(u,O)/1.5:1.-q.x/R.x;f+= (fb(u*3.)-.5)*.22;
-  float w=clamp((t*1.5-f-.12)*3.2,0.,1.);vec2 g=mat2(.866,.5,-.5,.866)*q/d;float k=length(fract(g)-.5);float s=t<=0.?0.:t>=1.?1.:1.-smoothstep(w*.76-.05,w*.76+.05,k);
+  float w=clamp((t*1.5-f-.12)*3.2,0.,1.);vec2 g=mat2(.866,.5,-.5,.866)*q/d;float k=length(fract(g)-.5);float s=t<=0.?0.:t>=1.?1.:(1.-smoothstep(w*.76-.05,w*.76+.05,k))*smoothstep(0.,.07,w);
   vec3 c=mix(A,B,s);float br=fb(vec2(u.x*2.2+u.y*.9,u.y*5.)*3.)-.5;c*=1.+br*.10;c+=(h(q)-.5)*.022;vec2 v=q/R-.5;c*=1.04-.16*dot(v,v);gl_FragColor=vec4(c,1.);}`));
  gb.linkProgram(p);gb.useProgram(p);gb.bindBuffer(gb.ARRAY_BUFFER,gb.createBuffer());gb.bufferData(gb.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gb.STATIC_DRAW);const l=gb.getAttribLocation(p,'p');gb.enableVertexAttribArray(l);gb.vertexAttribPointer(l,2,gb.FLOAT,false,0,0);
  for(const k of ['R','O','A','B','t','m','d'])BU[k]=gb.getUniformLocation(p,k);}
@@ -112,9 +112,13 @@ function show3d(t,time){const bob=still?0:1,P=O.plane;
     const h=ez(it,'hz',hv('medal',i));if(t<19.93&&t>19.1){it.d.scale.multiplyScalar(1+.05*h);it.d.rotation.y+=h*.35;const k=E.spin[i]?(performance.now()-E.spin[i])/1100:1;if(k<1)it.d.rotation.y+=sm(k)*Math.PI*2;}});
    u.med.r.value=R(18.42,18.62,t)*(1-R(20.35,20.6,t));}}
  // tray, then tilt up to the window above it
- const pan=R(22.75,23.4,t);
- {const o=O.meal,a=A.meal;if(show(o.g,20.2,23.45,t)){put(o.g,a,0,-pan*66/a.s,0);o.g.rotation.x=mix(Math.PI/2,.86,R(20.6,21.15,t))-pan*.3;o.g.rotation.y=0;u.meal.r.value=R(20.28,20.62,t);const l=R(21.1,21.65,t);o.cl.position.set(-6.5-l*7,.6+l*36,2.2-l*8);o.cl.rotation.z=l*.7;o.cl.visible=l<.99;}}
- {const o=O.window,a=A.win;if(show(o.g,22.7,25.75,t)){const z=Math.pow(R(24.85,25.65,t),1.7),s=mix(a.s,a.s*9.5,z);o.g.position.set(mix(a.x,0,R(24.75,25.3,t)),mix(a.y,0,R(24.75,25.3,t))+(1-pan)*66,0);o.g.scale.setScalar(s);o.g.rotation.y=mix(-.24,0,R(24.6,25.1,t));o.shade.scale.y=Math.max(.05,1-R(23.3,23.85,t)*.95,E.shadeA);const v=o.view.uniforms;v.uT.value=t*.5+(still?0:time*.012);v.uD.value=R(24.9,25.3,t);v.uR.value=1-R(25.35,25.6,t);}}
+ /* one place, one head movement: the table is fixed to the wall under the window, and the view tilts up from the food to the glass */
+ const pan=R(22.7,23.6,t),SET=E.set||(E.set={q:new THREE.Quaternion(),e:new THREE.Euler(),w:new THREE.Vector3(),p:new THREE.Vector3()}),zz=Math.pow(R(24.85,25.65,t),1.7);
+ {const a=A.meal,b=A.win,W0=[0,24.4,-17.6],qs=(rx,ry)=>SET.q.setFromEuler(SET.e.set(rx,ry,0,'XYZ')),k=mix(1,9.5,zz);
+  SET.s=mix(a.s,b.s,pan)*k;qs(.09*(1-R(24.6,25.1,t)),-.24*(1-R(24.6,25.1,t)));SET.w.set(...W0).multiplyScalar(b.s*k).applyQuaternion(SET.q);const cx=mix(b.x,0,R(24.75,25.3,t)),cy=mix(b.y,0,R(24.75,25.3,t)),ex=cx-SET.w.x,ey=cy-SET.w.y,ez=-SET.w.z;
+  qs(mix(mix(Math.PI/2,.86,R(20.6,21.15,t)),.09*(1-R(24.6,25.1,t)),pan),-.24*pan*(1-R(24.6,25.1,t)));SET.p.set(mix(a.x,ex,pan),mix(a.y,ey,pan),mix(0,ez,pan));SET.w.set(...W0).multiplyScalar(SET.s).applyQuaternion(SET.q).add(SET.p);}
+ {const o=O.meal,a=A.meal;if(show(o.g,20.2,25.2,t)){o.g.position.copy(SET.p);o.g.scale.setScalar(SET.s);o.g.quaternion.copy(SET.q);u.meal.r.value=R(20.28,20.62,t);const l=R(21.1,21.65,t);o.cl.position.set(-6.5-l*7,.6+l*36,2.2-l*8);o.cl.rotation.z=l*.7;o.cl.visible=l<.99;}}
+ {const o=O.window,a=A.win;if(show(o.g,21.2,25.75,t)){o.g.position.copy(SET.w);o.g.scale.setScalar(SET.s);o.g.quaternion.copy(SET.q);const wr=R(21.25,21.9,t);u.win.r.value=wr;o.shade.scale.y=Math.max(.05,1-R(23.3,23.85,t)*.95,E.shadeA);const v=o.view.uniforms;v.uT.value=t*.5+(still?0:time*.012);v.uD.value=R(24.9,25.3,t);v.uR.value=Math.min(wr,1-R(25.35,25.6,t));}}
  // night
  {const o=O.city;if(show(o.g,25.2,29.85,t)){o.m.uniforms.k.value=R(25.3,25.9,t)*(1-R(29.4,29.8,t));o.g.position.set(0,mix(-34,-15,R(25.2,28.5,t)),mix(-70,6,L(25.2,28.7,t))+L(28.7,29.8,t)*70);o.g.rotation.z=mix(-.10,0,R(26.8,28.2,t));o.g.rotation.x=mix(.16,.03,R(26,28.6,t));}}
  // passport: the plane rolls away into the emblem, and the night around it is the cover
@@ -208,7 +212,7 @@ function finish(){if(done)return;done=true;boardTick();setTimeout(function(){LD.
 async function boot(){try{await Promise.race([Promise.all(['300 40px "Cormorant Garamond"','400 40px "Cormorant Garamond"','500 40px "Cormorant Garamond"','italic 400 40px "Cormorant Garamond"','500 20px "Geist Mono"','400 40px "Pinyon Script"','400 20px Inter'].map(f=>document.fonts.load(f))),new Promise(r=>setTimeout(r,3500))]);}catch(e){}
  loaded=3;await new Promise(r=>setTimeout(r,30));O=makeObjects(THREE,U);loaded=6;await new Promise(r=>setTimeout(r,30));
  const rm=O.plane.roof.material=O.plane.roof.material.clone();u.roof=dots(O.plane.roof);u.plane=dots(O.plane.g);
- for(const [k,o] of [['dials',O.dials.g],['auto',O.auto.g],['tow',O.towers.g],['mag',O.mag.g],['med',O.medals.g],['meal',O.meal.g],['pas',O.pass.g],['bag',O.bag.g]]){o.traverse(m=>{if(m.isMesh&&!m.material.isShaderMaterial){m.material=m.material.userData.own===k?m.material:Object.assign(m.material.clone(),{});m.material.userData={own:k};}});u[k]=dots(o);}
+ for(const [k,o] of [['dials',O.dials.g],['auto',O.auto.g],['tow',O.towers.g],['mag',O.mag.g],['med',O.medals.g],['meal',O.meal.g],['win',O.window.g],['pas',O.pass.g],['bag',O.bag.g]]){o.traverse(m=>{if(m.isMesh&&!m.material.isShaderMaterial){m.material=m.material.userData.own===k?m.material:Object.assign(m.material.clone(),{});m.material.userData={own:k};}});u[k]=dots(o);}
  // keep live references after cloning
  O.auto.g.traverse(m=>{if(m.isMesh&&m.material.emissiveIntensity===0&&m.material.emissive&&m.material.emissive.getHex()===0xf2b45c)O.auto.lamp=m.material;});
  O.medals.items.forEach(it=>{O.medals.g.add(it.d);});
