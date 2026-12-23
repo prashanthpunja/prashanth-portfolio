@@ -57,6 +57,7 @@ Standing rules from Prashanth. Follow them on every change.
 ## Case study overlay
 - Every case study opens with a visible Back button at the top-left (the `#csBackTop` control on the `#cs` overlay itself). It must be present on every open, on desktop and narrow widths, and it must never be added inside the case content, because content re-renders can drop it.
 - Before pushing a change to the case study overlay, check in a rendered view at 1440 and 390 widths that the Back button is visible at the top of the overlay, including after scrolling down and after opening a second case.
+- Every case study has the same frame: header bar (Back, Work/About/Contact, Prev/Next) that steps aside while scrolling and returns when it stops, the section rail on the left below the banner, and Back to top at the bottom left. Never limit any of these to one case.
 
 ## Never let an old case study layout come back
 - A case study opens two ways: clicking its card, and its direct link (`/work/<slug>`). A direct link renders before the page's rebuild code is listening, so old blocks can survive there. Anything that changes a case study must work both ways.
