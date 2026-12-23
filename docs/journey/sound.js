@@ -44,6 +44,8 @@ export function makeAudio(ac,opt={}){
   pa:()=>{for(const [f,at,d] of [[587.3,0,1.5],[466.2,.52,2.4]]){tone(f,d,.13,{at,a:.006,rev:.5});tone(f*2,d*.55,.024,{at,a:.004});tone(f*3.01,d*.3,.007,{at,a:.003});}puff(1.1,.007,'bandpass',1500,{at:1.5,q:.5,a:.25,b:pink});},
   gear:()=>{puff(1.1,.030,'lowpass',260,{a:.35,b:brown});tone(62,.45,.10,{to:42,at:.9,a:.02});},
   tick:i=>{puff(.05,.022,'bandpass',1300+i*60,{q:1.5,a:.008});tone(330+i*22,.35,.010,{rev:.6,a:.012});},
+  /* a pen on paper: a short stroke down, a longer one up, the dial's soft note under it */
+  pen:i=>{puff(.06,.034,'bandpass',2100,{to:2700,q:.9,a:.012,b:pink});puff(.12,.040,'bandpass',2500,{to:3600,q:.8,at:.075,a:.03,b:pink});tone(330+i*22,.35,.008,{at:.05,rev:.6,a:.012});},
   lever:on=>{puff(.06,.06,'lowpass',1100,{a:.006});tone(110,.16,.07,{to:78,a:.008});if(on!==0)tone(523,.9,.010,{at:.14,rev:.9,a:.03});},
   roof:()=>puff(1.6,.030,'bandpass',500,{to:1100,q:.5,a:.6,rev:.4,b:pink}),
   row:()=>puff(.05,.010,'bandpass',1000,{q:1.2,a:.01}),
@@ -70,7 +72,7 @@ export function makeAudio(ac,opt={}){
  const hush=()=>{if(!vo2)return;const v=vo2;vo2=null;v.g.gain.cancelScheduledValues(now());v.g.gain.setTargetAtTime(0,now(),.12);try{v.x.stop(now()+.6);}catch(e){}amb.gain.setTargetAtTime(1,now(),.5);};
  const say=i=>{said[i]=true;F.pa();const x=ac.createBufferSource(),g=G(.95),at=now()+1.3;x.buffer=vb[i];x.connect(g);g.connect(out);x.start(at);const me=vo2={x,g,i};amb.gain.setTargetAtTime(.34,now()+.2,.3);x.onended=()=>{if(vo2===me){vo2=null;amb.gain.setTargetAtTime(1,now(),.7);}};};
  /* what happens where: played when you scroll past it */
- const CUE=[[1.72,'gear'],...[0,1,2,3,4,5,6,7].map(i=>[6.02+i*.19,'tick',i]),[8.95,'lever',1],[9.72,'ding'],[10.0,'roof'],[14.3,'pass',0],[14.7,'pass',1],[15.05,'pass',2],[16.35,'card'],[16.75,'page'],[18.2,'page'],[21.15,'lid'],[23.42,'shade'],[25.62,'pa'],[28.58,'touch'],[30.42,'page'],[31.2,'stamp'],[33.45,'bag']];
+ const CUE=[[1.72,'gear'],...[0,1,2,3,4,5,6,7].map(i=>[6.02+i*.19,'pen',i]),[5.5,'card'],[8.95,'lever',1],[9.72,'ding'],[10.0,'roof'],[14.3,'pass',0],[14.7,'pass',1],[15.05,'pass',2],[16.35,'card'],[16.75,'page'],[18.2,'page'],[21.15,'lid'],[23.42,'shade'],[25.62,'pa'],[28.58,'touch'],[30.42,'page'],[31.2,'stamp'],[33.45,'bag']];
  let last=null,row=-1,bird=0,quiet=1,rd=false; /* rd: a case study is open, so the flight goes silent */const T=(p,v,k=.25)=>p.setTargetAtTime(v,now(),k);
  return {F,out,play(n,i){if(F[n]&&!(rd&&(n==='slide'||n==='page')))F[n](i);},on(v,k=.6){const t=now();out.gain.cancelScheduledValues(t);out.gain.setTargetAtTime(v?.8:0,t,k/3);},
   tick(t,dt,o={}){rd=!!o.reading;const vel=last==null?0:Math.min(6,Math.abs(t-last)/Math.max(dt,.008));quiet+=((o.reading?0:1)-quiet)*Math.min(1,dt*3);const m=k=>KF(MIX[k],t);

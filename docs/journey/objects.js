@@ -161,6 +161,15 @@ const O={};
    items.push({a,h,tip:V(0,h+9.6,0)});});
   O.towers={g,items};}
 
+/* ---- the captain's clipboard. Its size follows the printed list laid over it (w, h: the paper; both in scene units) ---- */
+{const g=G(),wood=gloss({color:0xb9772f,roughness:.5,clearcoat:.35}),pap=new THREE.MeshBasicMaterial({color:0xfffaec,toneMapped:false}),pap2=std({color:0xe9e0cb,roughness:.95}),mk=m=>mesh(new THREE.BufferGeometry(),m,g),bd=mk(wood),p2=mk(pap2),p1=mk(pap),cl=G(),pen=G();g.add(cl,pen);bd.castShadow=p2.castShadow=p1.castShadow=false; /* or it would leave the dials beside it in the dark */
+ mesh(rbox(9.5,2.5,.9,.7,.3),M.steel,cl,0,0,.3);mesh(new THREE.CylinderGeometry(.62,.62,8.2,28).rotateZ(Math.PI/2),M.steel,cl,0,.75,.75);mesh(rbox(5.4,1.9,.5,.85,.2),M.steel,cl,0,2,.25);mesh(new THREE.TorusGeometry(.5,.16,12,32),M.steel,cl,0,2.35,.6);
+ for(const x of [-3.7,3.7])mesh(new THREE.SphereGeometry(.28,18,12),M.gold,cl,x,-.55,.75);
+ {const b=mesh(new THREE.CapsuleGeometry(.44,9.4,8,24),M.navy,pen);mesh(new THREE.CylinderGeometry(.47,.47,.5,28),M.gold,pen,0,1.2,0);mesh(new THREE.ConeGeometry(.42,1.3,24).rotateX(Math.PI),M.gold,pen,0,-5.6,0);mesh(rbox(.26,3,.22,.1,.05),M.gold,pen,0,3.4,.55);mesh(new THREE.CylinderGeometry(.45,.45,.35,28),M.gold,pen,0,5,0);}
+ pen.traverse(m=>{m.castShadow=false;});
+ let key='';O.pad={g,fit(w,h){const k=w.toFixed(1)+'/'+h.toFixed(1);if(k===key)return;key=k;for(const [m,q] of [[bd,rbox(w+2.6,h+3.6,1,1.3,.3)],[p2,rbox(w,h,.12,.25,.03)],[p1,rbox(w,h,.12,.25,.03)]]){m.geometry.dispose();m.geometry=q;}
+  bd.position.set(0,.5,-.9);p2.position.set(.35,-.3,-.3);p2.rotation.z=-.012;p1.position.set(0,0,-.14);cl.position.set(0,h/2+.45,.1);const s=Math.min(1,w/34);cl.scale.setScalar(s);pen.position.set(w/2+1.5,h*.02,.35);pen.scale.setScalar(s);}};}
+
 /* ---- the inflight magazine ---- */
 { const g=G(),W=15,H=20,pg=(d)=>tex(1350,1800,c=>{const w=900,h=1200;c.scale(1.5,1.5);c.fillStyle='#FFFAEC';c.fillRect(0,0,w,h);c.fillStyle='#16213E';c.textAlign='left';d(c,w,h);});
   const wrap=(c,s,x,y,mw,lh)=>{let l='';for(const w of s.split(' ')){if(c.measureText(l+w).width>mw){c.fillText(l,x,y);y+=lh;l='';}l+=w+' ';}c.fillText(l,x,y);return y+lh;};
