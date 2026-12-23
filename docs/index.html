@@ -6,7 +6,7 @@
 <title>Prashanth Punja · Principal UX Designer</title>
 <meta name="description" content="Prashanth Punja, Principal UX Designer in Bengaluru. Fly through ten case studies, from take-off to baggage claim.">
 <meta property="og:title" content="Prashanth Punja · Principal UX Designer"><meta property="og:description" content="Nearly 10 years turning complex problems into simple, human-centred products."><meta property="og:type" content="website"><meta property="og:url" content="https://prashanthpunja.com/">
-<meta name="theme-color" content="#2B87DA">
+<meta name="theme-color" content="#1C6DB7">
 <link rel="icon" href="/favicon.ico?v=3" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=3"><link rel="icon" type="image/png" sizes="64x64" href="/favicon-64.png?v=3"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3">
 <script>/* old links that asked for the minimal site */if(/[?&](site|static)\b/.test(location.search))location.replace('/minimal/'+location.hash)</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-8RF5PYSNCH"></script><script id="ga4">window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}
@@ -22,8 +22,8 @@ function gaEv(n,o){try{gtag('event',n,o||{})}catch(e){}}</script>
 <style>
 /* Statements in Cormorant Light, one word a scene in Pinyon Script, reading text in Inter, labels in Geist Mono */
 :root{--navy:#16213E;--gold:#F2B45C;--cream:#FBF7EC;--fg:#FBF7EC;--soft:rgba(251,247,236,.86);--acc:#FFD690;--serif:"Cormorant Garamond",Georgia,serif;--script:"Pinyon Script","Snell Roundhand",cursive;--sans:Inter,system-ui,sans-serif;--mono:"Geist Mono",ui-monospace,Menlo,monospace}
-body.ink{--fg:#16213E;--soft:#36425F;--acc:#8A4B12}
-html,body{margin:0;background:#2B87DA;color:var(--fg);font-family:var(--sans);-webkit-font-smoothing:antialiased}body.locked{overflow:hidden}a{color:inherit}*{font-variant-numeric:lining-nums!important}#alt *,#sheet .nv *{font-variant-numeric:lining-nums tabular-nums!important}
+body.ink{--fg:#16213E;--soft:#36425F;--acc:#8A4B12}/* 4.5:1 for small text on every painted colour */body[data-sky=sky],body[data-sky=clay]{--soft:#FBF7EC;--acc:#FBF7EC}body.ink[data-sky=amber]{--soft:#24304F;--acc:#4A2404}
+html,body{margin:0;background:#1C6DB7;color:var(--fg);font-family:var(--sans);-webkit-font-smoothing:antialiased}body.locked{overflow:hidden}a{color:inherit}*{font-variant-numeric:lining-nums!important}#alt *,#sheet .nv *{font-variant-numeric:lining-nums tabular-nums!important}
 .k{font:500 11px/1.4 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--acc)}
 .sc{font-family:var(--script);font-weight:400;font-size:1.16em;line-height:.7;letter-spacing:0;padding:0 .06em}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -181,7 +181,7 @@ body.rd #ov,body.rd #hud,body.rd #alt,body.rd #hint,body.rd #prog{opacity:0!impo
 @media (max-width:760px){#map .in{grid-template-columns:1fr;padding-top:76px}#stops{grid-template-columns:1fr;grid-auto-flow:row;grid-template-rows:none}#stops button{padding:6px 0}#stops li::after{top:15px}#stops li.on::after{top:11px}}
 </style>
 <style>
-#rd section[data-c=clay],#rd section[data-c=sky]{--acc:#FBF7EC}#rd section[data-c=amber]{--acc:#16213E}
+#rd section[data-c=clay],#rd section[data-c=sky]{--acc:#FBF7EC;--soft:#FBF7EC}#rd section[data-c=amber]{--acc:#16213E;--soft:#24304F}
 /* ---------- the full case study: long reading in the flight's own look ---------- */
 #rd .fl{min-height:100vh;padding-top:clamp(110px,17vh,170px);padding-bottom:clamp(100px,16vh,160px);--line:rgba(251,247,236,.42);--soft:#FBF7EC}#rd .fl.ink{--line:rgba(22,33,62,.32);--soft:#2A3654}
 #rd .fl>h3{max-width:13em;font-size:clamp(42px,5.4vw,88px);line-height:.98;text-wrap:balance}#rd .fl .ld{margin:26px 0 0;max-width:680px;font:400 clamp(17px,1.32vw,20px)/1.62 var(--sans);color:var(--soft)}
@@ -230,7 +230,8 @@ body.rd #ov,body.rd #hud,body.rd #alt,body.rd #hint,body.rd #prog{opacity:0!impo
 </style>
 <div id="hud"><span class="b"><svg class="lg" viewBox="0 0 132 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M0 1H101a31 31 0 0 1 0 62H80V99H61V71L25 99 13 88 34 70C20 66 11 56 11 41V15H3.5ZM31 15V41a15 15 0 0 0 30 0V15ZM80 15.5V48H98.5a16.2 16.2 0 0 0 0-32.5Z"/></svg><span>PP <span class="sc">Air</span></span></span><button type="button" id="mapb">Route map</button><a href="/minimal/">Minimal portfolio</a></div>
 <div id="hint" aria-hidden="true"></div>
-
+<style>#sndb{position:fixed;right:clamp(20px,5.6vw,92px);bottom:18px;z-index:23;display:flex;align-items:center;gap:10px;height:38px;padding:0 16px 0 14px;border:0;border-radius:999px;background:#FFFBF0;color:#16213E;font:500 14px/38px var(--sans);cursor:pointer;transition:background .2s}#sndb:hover{background:#F2E6CB}#sndb:focus-visible{outline:2px solid #3557C8;outline-offset:3px}#sndb i{display:flex;align-items:center;gap:2.5px;height:16px}#sndb b{display:block;width:2.5px;height:16px;border-radius:2px;background:currentColor;transform:scaleY(.22);transition:transform .25s}#sndb.on b{animation:eq 1.1s ease-in-out infinite alternate}#sndb.on b:nth-child(2){animation-duration:.7s}#sndb.on b:nth-child(3){animation-duration:.9s}#sndb.on b:nth-child(4){animation-duration:.6s}@keyframes eq{from{transform:scaleY(.25)}to{transform:scaleY(1)}}@media (prefers-reduced-motion:reduce){#sndb.on b{transform:scaleY(.8)}}@media (max-width:760px){#sndb{right:20px;top:50px;bottom:auto;width:36px;height:36px;padding:0;justify-content:center}#sndb::after{content:"";position:absolute;inset:-6px}#sndb span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}</style>
+<button type="button" id="sndb" aria-pressed="false"><i aria-hidden="true"><b></b><b></b><b></b><b></b></i><span>Fly with sound</span></button>
 <div id="alt"><span id="phase">Lined up</span><span id="altv">0 ft</span></div><div id="cue">Scroll to take off ↓</div><div id="prog"></div><div id="track"></div>
 <script type="module" src="/journey/app.js"></script>
 
