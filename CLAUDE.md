@@ -6,6 +6,8 @@
 - `/work/<slug>` and `/life/<album>` open the minimal site through `docs/_redirects`. Never break these; they have been shared.
 - The old flight is kept at `/minimal/?flight`.
 - Backup of the homepage before the switch: branch `backup/minimal-homepage-2026-12-23`. To go back, restore `docs/index.html` from it and delete `docs/_redirects`.
+- Full case studies in the flight design live in `docs/journey/full.js` (Prezent and coaching so far). Other cases still open `/work/<slug>`. When a case study's text changes on the minimal site, update it there too.
+- Sound (`docs/journey/sound.js`) stays out of the live page until Prashanth approves it (`--sound`).
 - Hidden cases must be hidden in both places: `HIDE_CASES` in the minimal site and `HIDE` in `docs/journey/data.js`.
 - Before pushing a layout change, run the site with `npx wrangler dev` and check `/`, `/minimal/` and `/work/prezent`.
 

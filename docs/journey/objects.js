@@ -107,6 +107,8 @@ const O={};
   mesh(lathe([[0,0],[1.75,0],[2.1,5.6],[2.0,5.6],[1.68,.25],[0,.25]]),new THREE.MeshPhysicalMaterial({color:0xffffff,transparent:true,opacity:.32,roughness:.04,clearcoat:1}),g,1.6,.2,-6.6);mesh(new THREE.CylinderGeometry(1.92,1.68,3.9,48),gloss({color:0xf39a1d}),g,1.6,2.4,-6.6);
   const cake=G();cake.position.set(9.4,.3,-6);g.add(cake);dish(3.4,.7,9.4,-6);[[0x5a2f1b,.9],[0xf6e6cb,.45],[0x5a2f1b,.9],[0xf6e6cb,.4]].reduce((h,[c,t])=>{mesh(y(rbox(3.6,2.7,t,.2,.05)),std({color:c,roughness:.8}),cake,0,h+t/2,0);return h+t;},.4);mesh(new THREE.SphereGeometry(.55,24,18),M.red,cake,0,3.4,0);
   mesh(y(rbox(1.0,11,.18,.4,.06)),M.steel,g,-15.6,.45,2.5);mesh(y(rbox(.8,10,.18,.35,.06)),M.steel,g,2.4,.45,4.2).visible=false;
+  /* the fold-out table the meal tray stands on; it is fixed to the cabin wall under the window */
+  {const tb=gloss({color:0xe6dcc8,roughness:.55,clearcoat:.25}),br=std({color:0xb9ac93,roughness:.6});mesh(y(rbox(43,29,1.3,3.4,.45)),tb,g,0,-1.95,-1.2);for(const x of [-15,15]){mesh(rbox(3.4,1.5,6,.6,.25),br,g,x,-2.3,-17.2);mesh(new THREE.CylinderGeometry(.62,.62,4.4,20).rotateZ(Math.PI/2),M.gold,g,x,-2,-15.4);}}
   O.meal={g,cl,pts:{strategy:V(-6.5,3,2.2),research:V(7.2,3.2,5.4),proto:V(14.4,3,-.6),systems:V(.6,8.4,-6.6),ai:V(10.6,7.4,-6)}};}
 
 /* ---- the window ---- */
@@ -124,6 +126,8 @@ const O={};
     g=mix(g,vec3(.055,.085,.20),uD);if(uR<.999&&length(d)>uR*.8)discard;gl_FragColor=vec4(g,1.);}`});
   const vm=new THREE.Mesh(new THREE.ShapeGeometry(rr(19.4,29.6,9.2),32),view);vm.position.z=-1.9;g.add(vm);
   const sh=G();sh.position.set(0,14.6,-1.2);g.add(sh);const pan=mesh(new THREE.ShapeGeometry(rr(19.2,29.4,9.1),24).translate(0,-14.6,0),std({color:0xe9e2d2,roughness:.8,side:THREE.DoubleSide}),sh);mesh(rbox(6,1,.8,.45,.2),M.gold,sh,0,-27,.5);
+  /* the wall around it: panel joints only, the painted backdrop is the wall itself */
+  {const jm=new THREE.MeshBasicMaterial({color:0xcdbf9f,transparent:true,opacity:.55}),jn=(w,h,x,y)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),jm);m.position.set(x,y,-2.6);g.add(m);};jn(.28,150,-19.5,20);jn(.28,150,31,20);jn(50.5,.28,5.75,-25.6);}
   O.window={g,view,shade:sh,pts:[V(-6.5,6,-1),V(6.5,-.5,-1),V(-6.5,-9.5,-1)]};}
 
 /* ---- the city at night ---- */
