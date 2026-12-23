@@ -4,15 +4,14 @@ const KF=(p,t)=>{if(t<=p[0][0])return p[0][1];for(let i=1;i<p.length;i++)if(t<p[
 const n2=m=>440*Math.pow(2,(m-69)/12);
 /* how loud each layer is along the journey: [scroll position, level] */
 const MIX={
- eng:[[0,.10],[.7,.14],[1.4,.34],[2.4,.27],[4.5,.19],[5,.26],[5.5,.09],[9.5,.12],[10,.2],[10.8,.15],[13,.15],[13.7,.24],[15.4,.2],[16.4,.08],[23,.1],[25.4,.17],[28.3,.24],[28.65,.26],[28.9,.32],[29.3,.14],[29.6,0]],
+ eng:[[0,.10],[.7,.14],[1.4,.34],[2.4,.27],[4.5,.19],[5,.26],[5.5,.09],[9.5,.12],[10,.2],[10.8,.15],[13,.15],[13.7,.24],[15.4,.2],[16.4,.08],[23,.1],[25.4,.17],[28.3,.24],[28.65,.26],[28.9,.32],[29.35,.12],[30.1,0]],
  spin:[[0,.36],[.7,.42],[1.25,1],[2.4,.94],[4.4,.8],[5,.92],[5.5,.6],[9,.58],[24,.55],[27.5,.42],[28.6,.4],[28.85,.95],[29.3,.3],[29.6,.2]],
  wind:[[0,.05],[1.2,.16],[2,.3],[4.4,.24],[5.2,.015],[10,.02],[10.45,.16],[10.8,.22],[13,.2],[14,.25],[15.4,.2],[16.2,.015],[24.8,.015],[25.4,.28],[26.3,.14],[28.5,.2],[29.2,0]],
  cabin:[[5.1,0],[5.6,.15],[9.5,.15],[9.8,.2],[10.05,.18],[10.45,.05],[15.8,.04],[16.3,.16],[24.6,.16],[25.3,0]],
  night:[[25.5,0],[26.4,1],[28.2,.8],[28.6,0]],
- hall:[[29.5,0],[30.3,.15],[32.5,.15],[35,.13]],
- belt:[[32.6,0],[33.2,.2],[33.7,.12],[35,.1]],
+ hall:[[0,0]],belt:[[0,0]], /* after landing it is quiet: only the things you touch make a sound */
  birds:[[0,1],[.8,0]],
- pad:[[0,.5],[1.4,.35],[3,.55],[5,.4],[10,.5],[25.2,.45],[26.4,.75],[28.6,.4],[29.5,.12],[32.5,.15],[33.2,.6]]};
+ pad:[[0,.5],[1.4,.35],[3,.55],[5,.4],[10,.5],[25.2,.45],[26.4,.75],[28.6,.4],[29.6,0]]};
 const CHORDS=[[0,[50,57,64,66]],[2.8,[45,52,59,61]],[5.3,[47,54,57,62]],[7.9,[43,50,59,66]],[9.8,[50,57,62,66]],[13.6,[45,57,61,64]],[16,[40,55,59,66]],[18.6,[43,55,59,62]],[20.4,[50,57,59,66]],[23.1,[47,54,62,66]],[25.3,[43,50,57,59]],[28.5,[45,52,57,64]],[29.7,[38,50,57,62]],[32.8,[50,57,64,66]]];
 export function makeAudio(ac,opt={}){
  const now=()=>ac.currentTime,out=ac.createGain(),duck=ac.createBiquadFilter(),cmp=ac.createDynamicsCompressor(),amb=ac.createGain(),fx=ac.createGain();out.gain.value=0;duck.type='lowpass';duck.frequency.value=15000;cmp.threshold.value=-16;cmp.ratio.value=5;cmp.attack.value=.004;cmp.release.value=.25;
@@ -37,12 +36,12 @@ export function makeAudio(ac,opt={}){
  const puff=(dur,v,type,f,o={})=>{const t=now()+(o.at||0),s=ac.createBufferSource(),b=bq(type,f,o.q||.8),g=G(0);s.buffer=o.b||white;s.loop=true;b.frequency.setValueAtTime(f,t);if(o.to)b.frequency.exponentialRampToValueAtTime(o.to,t+dur);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+(o.a||.005));g.gain.exponentialRampToValueAtTime(.0001,t+dur);s.connect(b);b.connect(g);let e=g;if(o.pan){const p=ac.createStereoPanner();p.pan.setValueAtTime(-o.pan,t);p.pan.linearRampToValueAtTime(o.pan,t+dur);g.connect(p);e=p;}e.connect(fx);if(o.rev){const r=G(o.rev);e.connect(r);r.connect(rev);}s.start(t,Math.random()*1.5);s.stop(t+dur+.05);};
  /* a soft glassy note: slow start, few partials, long tail */
  const bell=(f,dur,v,p=[1,2,3.01])=>p.forEach((m,i)=>tone(f*m,dur/(1+i*.9),v/(1+i*3.2),{rev:.9,a:.02+i*.01}));
- let jw=null;const jawari=()=>jw||(jw=(()=>{const n=30,r=new Float32Array(n),i=new Float32Array(n);for(let k=1;k<n;k++)i[k]=(k<3?1:.85)/Math.pow(k,.75);return ac.createPeriodicWave(r,i);})());
- function tanpura(m,v=.075){const t=now(),x=ac.createOscillator(),b=bq('bandpass',n2(m)*2,1.1),l=bq('lowpass',1700,.5),g=G(0),d=G(.45);x.setPeriodicWave(jawari());x.frequency.value=n2(m);b.frequency.setValueAtTime(n2(m)*2,t);b.frequency.exponentialRampToValueAtTime(n2(m)*7,t+.9);b.frequency.exponentialRampToValueAtTime(n2(m)*3,t+3.6);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.03);g.gain.exponentialRampToValueAtTime(.0001,t+4.4);x.connect(b);x.connect(d);d.connect(l);b.connect(l);l.connect(g);g.connect(amb);const r=G(.45);g.connect(r);r.connect(rev);x.start(t);x.stop(t+4.6);}
  let flip=null;if(opt.flip)fetch(opt.flip).then(r=>r.ok?r.arrayBuffer():Promise.reject()).then(a=>ac.decodeAudioData(a)).then(b=>flip=b).catch(()=>{});
  const F={
   /* cabin chime: the mellow two-note one, far away */
   ding:()=>{tone(587,2.2,.034,{rev:1,a:.03});tone(294,1.6,.010,{a:.04});tone(494,2.8,.034,{at:.62,rev:1,a:.03});tone(247,2,.010,{at:.62,a:.04});},
+  /* the cabin's own two-note call, close by and through its small speaker: someone is about to speak */
+  pa:()=>{for(const [f,at,d] of [[587.3,0,1.5],[466.2,.52,2.4]]){tone(f,d,.13,{at,a:.006,rev:.5});tone(f*2,d*.55,.024,{at,a:.004});tone(f*3.01,d*.3,.007,{at,a:.003});}puff(1.1,.007,'bandpass',1500,{at:1.5,q:.5,a:.25,b:pink});},
   gear:()=>{puff(1.1,.030,'lowpass',260,{a:.35,b:brown});tone(62,.45,.10,{to:42,at:.9,a:.02});},
   tick:i=>{puff(.05,.022,'bandpass',1300+i*60,{q:1.5,a:.008});tone(330+i*22,.35,.010,{rev:.6,a:.012});},
   lever:on=>{puff(.06,.06,'lowpass',1100,{a:.006});tone(110,.16,.07,{to:78,a:.008});if(on!==0)tone(523,.9,.010,{at:.14,rev:.9,a:.03});},
@@ -55,24 +54,25 @@ export function makeAudio(ac,opt={}){
   dish:()=>{bell(659,1.3,.017);puff(.05,.02,'lowpass',900,{a:.01});},
   shade:()=>{puff(.6,.035,'bandpass',480,{to:760,q:.8,a:.2,b:pink});puff(.09,.05,'lowpass',340,{at:.55,a:.012});},
   touch:()=>{puff(.45,.030,'bandpass',900,{to:560,q:1.2,a:.05,b:pink});tone(52,.8,.16,{to:34,at:.03,a:.02});puff(2,.09,'lowpass',180,{at:.08,a:.12,b:brown});},
-  stamp:()=>{tone(88,.24,.17,{to:50,a:.006});puff(.08,.07,'lowpass',520,{a:.006});},
-  bag:()=>{tone(74,.35,.10,{to:50,a:.012});puff(.22,.04,'lowpass',380,{a:.015});},
+  /* a rubber stamp on paper on a wooden desk: the handle, the desk under it, the ink letting go */
+  stamp:()=>{puff(.03,.05,'bandpass',1500,{q:.9,a:.002});tone(172,.09,.10,{to:120,a:.002});tone(78,.2,.13,{to:56,a:.004});puff(.16,.012,'bandpass',2300,{at:.17,q:.7,a:.05,b:pink});},
+  /* a case set down softly, then its two latches */
+  bag:()=>{tone(82,.24,.09,{to:58,a:.01});puff(.16,.03,'lowpass',420,{a:.012});for(const at of [.42,.58]){puff(.025,.028,'bandpass',2100,{at,q:1.4,a:.002});tone(at<.5?620:560,.05,.012,{at,a:.002});}},
   card:()=>puff(.28,.022,'bandpass',1500,{to:2100,q:.6,a:.1,b:pink}),
   seat:()=>{puff(1.2,.050,'bandpass',260,{to:760,q:.6,a:.6,b:pink,rev:.4});tone(440,1.1,.009,{at:1.0,rev:.9,a:.05});tone(659,1.3,.008,{at:1.14,rev:.9,a:.05});},
   slide:()=>puff(1.0,.040,'bandpass',380,{to:560,q:.6,a:.45,b:pink,pan:.4}),
   back:()=>puff(.9,.040,'bandpass',700,{to:260,q:.6,a:.25,b:pink,rev:.3}),
   map:()=>{puff(.4,.020,'bandpass',1300,{a:.18,q:.6,b:pink});tone(440,.9,.009,{rev:.9,a:.04});}};
  /* what happens where: played when you scroll past it */
- const CUE=[[1.72,'gear'],[2.85,'ding'],...[0,1,2,3,4,5,6,7].map(i=>[6.02+i*.19,'tick',i]),[8.95,'lever',1],[9.72,'ding'],[10.0,'roof'],[14.3,'pass',0],[14.7,'pass',1],[15.05,'pass',2],[16.35,'card'],[16.75,'page'],[18.2,'page'],[21.15,'lid'],[23.42,'shade'],[25.35,'ding'],[28.58,'touch'],[30.42,'page'],[31.2,'stamp'],[33.0,'bag']];
- let last=null,row=-1,seq=0,nt=0,bird=0,quiet=1,rd=false; /* rd: a case study is open, so the flight goes silent */const T=(p,v,k=.25)=>p.setTargetAtTime(v,now(),k);
+ const CUE=[[1.72,'gear'],[2.85,'ding'],...[0,1,2,3,4,5,6,7].map(i=>[6.02+i*.19,'tick',i]),[8.95,'lever',1],[9.72,'ding'],[10.0,'roof'],[14.3,'pass',0],[14.7,'pass',1],[15.05,'pass',2],[16.35,'card'],[16.75,'page'],[18.2,'page'],[21.15,'lid'],[23.42,'shade'],[25.62,'pa'],[28.58,'touch'],[29.95,'ding'],[30.42,'page'],[31.2,'stamp'],[33.45,'bag']];
+ let last=null,row=-1,bird=0,quiet=1,rd=false; /* rd: a case study is open, so the flight goes silent */const T=(p,v,k=.25)=>p.setTargetAtTime(v,now(),k);
  return {F,out,play(n,i){if(F[n]&&!(rd&&(n==='slide'||n==='page')))F[n](i);},on(v,k=.6){const t=now();out.gain.cancelScheduledValues(t);out.gain.setTargetAtTime(v?.8:0,t,k/3);},
   tick(t,dt,o={}){rd=!!o.reading;const vel=last==null?0:Math.min(6,Math.abs(t-last)/Math.max(dt,.008));quiet+=((o.reading?0:1)-quiet)*Math.min(1,dt*3);const m=k=>KF(MIX[k],t);
    T(eng.gain,m('eng')*.75*quiet);const s=m('spin');T(s1.frequency,34+34*s,.35);T(s2.frequency,51+51.5*s,.35);T(wh.frequency,420+1180*s,.45);T(wh2.frequency,633+1772*s,.45);T(wg.gain,.001+.004*Math.pow(s,3),.4);T(roar.frequency,120+260*s,.3);
    T(wind.gain,(m('wind')+(t<5||t>10.1&&t<15.6||t>25.2&&t<29?Math.min(.16,vel*.05):0))*quiet);T(cabin.gain,m('cabin')*quiet);T(hall.gain,m('hall')*quiet);T(belt.gain,m('belt')*quiet);T(night.gain,m('night')*quiet);T(pad.gain,m('pad')*quiet,.3);T(duck.frequency,o.reading?1500:15000,.35);
    let c=0;CHORDS.forEach((x,i)=>{if(t>=x[0])c=i;});chord(c);
-   if(last!=null&&!o.reading&&vel<5.5)for(const q of CUE)if((last<q[0]&&t>=q[0])||(q[1]!=='gear'&&q[1]!=='touch'&&q[1]!=='stamp'&&last>=q[0]&&t<q[0]&&vel<2.5))F[q[1]](q[2]);
+   if(last!=null&&!o.reading&&vel<5.5)for(const q of CUE)if((last<q[0]&&t>=q[0])||(q[1]!=='gear'&&q[1]!=='touch'&&q[1]!=='stamp'&&q[1]!=='pa'&&last>=q[0]&&t<q[0]&&vel<2.5))F[q[1]](q[2]);
    if(o.row!=null&&t>11.2&&t<13.1){if(row>=0&&o.row!==row&&!o.reading)F.row();row=o.row;}else row=-1;
-   if(t>29.7&&t<32.7&&!o.reading){if(now()>nt){tanpura([57,62,62,50][seq%4],seq%4===3?.055:.04);seq++;nt=now()+(seq%4===0?1.15:.82);}}
    if(t<.8&&now()>bird){if(bird){const f=2600+Math.random()*1500,n=2+Math.random()*4|0,p=.006*m('birds');for(let i=0;i<n;i++)tone(f*(1+Math.random()*.12),.09,p,{at:i*.13,to:f*(1.15+Math.random()*.25),rev:1.2,amb:1});}bird=now()+1.4+Math.random()*3;}
    last=t;}};}
 

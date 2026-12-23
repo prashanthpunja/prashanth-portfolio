@@ -58,9 +58,9 @@ const clouds=[];function makeClouds(){const m=new THREE.ShaderMaterial({transpar
 
 /* ================= layout ================= */
 let O,u={},W=1,H=1,dist=100,mob=false,A={};
-function size(){const w=innerWidth,h=innerHeight,r=Math.min(devicePixelRatio||1,quality);gl.setPixelRatio(r);gl.setSize(w,h,false);W=Math.round(w*r);H=Math.round(h*r);const k=Math.min(1,r);bgc.width=Math.round(w*k);bgc.height=Math.round(h*k);gb.viewport(0,0,bgc.width,bgc.height);
+function size(){const w=innerWidth,h=innerHeight,r=Math.min(devicePixelRatio||1,sharp?2:quality);gl.setPixelRatio(r);gl.setSize(w,h,false);W=Math.round(w*r);H=Math.round(h*r);const k=Math.min(sharp?1.5:1,r);bgc.width=Math.round(w*k);bgc.height=Math.round(h*k);gb.viewport(0,0,bgc.width,bgc.height);
  const a=w/h;mob=a<.9;dist=Math.max(100,(mob?48:86)/(.4987*a));cam.aspect=a;cam.position.set(0,0,dist);cam.updateProjectionMatrix();U.H.value=H;U.cell.value=Math.max(4,6.2*r*Math.min(1.2,Math.max(.8,h/900)));A.bgk=k;}
-let quality=1.75;
+let quality=2,sharp=true; /* quality: how fine the picture is while it moves; at rest it is always drawn at the screen's own sharpness (up to 2x) */
 const an=(x,y,s,mx=0,my=20,ms=s)=>mob?{x:mx,y:my,s:ms}:{x,y,s};
 const put=(o,p,x=0,y=0,z=0)=>{o.position.set(p.x+x*p.s,p.y+y*p.s,z*p.s);o.scale.setScalar(p.s);};
 const show=(o,a,b,t)=>{const v=t>a&&t<b;o.visible=v;return v;};
@@ -138,8 +138,9 @@ function show3d(t,time){const bob=still?0:1,P=O.plane;
  // magazine
  {const o=O.mag,a=A.mag;if(show(o.g,15.6,20.7,t)){const op=R(16.7,17.3,t)*(1-R(17.86,18.2,t));o.turn(op);
   /* in the pocket, and in the hand: k carries it from one to the other and back */
-  const k=R(15.98,16.34,t)*(1-R(18.18,18.5,t)),ps=.74;SP.mp.set(-o.W/2*ps*1.18,-10.2,-16.6).applyMatrix4(SP.m);SP.mq.setFromEuler(SP.me.set(-.12,mix(-.16,-.05,op),mix(.05,-.02,op)));
-  o.g.position.set(mix(SP.mp.x,a.x,k),mix(SP.mp.y,a.y,Math.pow(k,.6)),mix(SP.mp.z,0,R(.25,1,k)));o.g.quaternion.copy(SP.q).slerp(SP.mq,k);o.g.scale.setScalar(mix(SP.s*ps*1.18,a.s,R(.15,1,k)));o.sun(true);o.print.visible=t>16.52;
+  const k=R(16.08,16.42,t)*(1-R(18.14,18.37,t)),ps=.74,LEAN=.2,sl=2.65+8*R(15.92,16.14,t)*(1-R(18.33,18.5,t))-2.2*R(20.02,20.2,t); /* it leans out over the pocket's edge and slides up along that lean, so it passes in front of the stowed table; only then is it lifted into the hand */
+  SP.mp.set(-o.W/2*ps*1.18,-12.85+sl*Math.cos(LEAN),-16.1+sl*Math.sin(LEAN)).applyMatrix4(SP.m);SP.pq=(SP.pq||new THREE.Quaternion()).setFromAxisAngle(SP.v.set(1,0,0),LEAN).premultiply(SP.q);SP.mq.setFromEuler(SP.me.set(-.12,mix(-.16,-.05,op),mix(.05,-.02,op)));
+  o.g.position.set(mix(SP.mp.x,a.x,k),mix(SP.mp.y,a.y,Math.pow(k,.6)),mix(SP.mp.z,0,Math.pow(k,.7)));o.g.quaternion.copy(SP.pq).slerp(SP.mq,k);o.g.scale.setScalar(mix(SP.s*ps*1.18,a.s,k));o.sun(true);o.print.visible=t>16.52;
   /* the aircraft comes down on the cover, is pressed flat, and is the picture printed there: one plane, one shadow that closes up under it */
   const P=O.plane;if(t>16&&t<16.62&&P.g.visible){const q=E.pq||(E.pq={c:new THREE.Matrix4(),i:new THREE.Matrix4(),s:new THREE.Matrix4()}),k=R(16.12,16.5,t);o.g.updateMatrix();q.c.copy(o.g.matrix);q.i.copy(q.c).invert();P.g.updateMatrix();q.s.makeScale(1,1,mix(1,.025,k));q.s.elements[14]=mix(0,.06,k);P.g.matrix.premultiply(q.i).premultiply(q.s).premultiply(q.c);P.g.matrixAutoUpdate=false;}u.mag.r.value=1;}}
  /* one cabin, one head. Food on the table that folds out of the seat in front; the window is in the side wall, at a right angle, on the left.
@@ -210,9 +211,16 @@ function fly(to){const m=Math.max(1,document.documentElement.scrollHeight-innerH
  document.addEventListener('focusin',e=>{if(e.target.closest('#hud')||e.target.matches(':focus-visible'))show();});addEventListener('keydown',e=>{if(e.key==='Tab')show();});}
 const target=()=>pw(clamp(scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight))*LEN,0,1);
 function layout(){A.dial=an(18,-1,1,0,24,1.02);A.auto=an(19,1,1.18,0,24,1.28);A.tow=an(17,-2.5,.78,0,11,.83);A.mag=an(20.6,0,1.3,0,20,1.3);A.meal=an(17.5,-5.5,1.02,0,16,.95);A.win=an(17,0,1,0,18,1.18);A.pas=an(17,0,1.42,0,20,1.42);A.bag=an(16,-4,.8,0,20,1.05);flight();}
-let running=false,slow=0,seen=0,lastT=0;
+let running=false,slow=0,seen=0,lastT=0,calm=0,ups=0,skip=0;const FULL=()=>Math.min(devicePixelRatio||1,2);
+/* never leave a soft picture behind: only a moving picture may drop, only as far as 1x, and it comes back as soon as the scroll rests */
+function pace(dt,moving){
+ if(dt<.09)slow=slow*.95+dt*.05;seen++;
+ if(moving){calm=0;if(sharp&&quality<FULL()){sharp=false;size();slow=.017;seen=60;}
+  if(done&&seen>100){if(slow>.028&&quality>1){quality=Math.max(1,Math.min(quality,FULL())*.8);sharp=false;size();seen=30;slow=.017;}else if(slow<.0175&&seen>300&&quality<FULL()&&ups<2){ups++;quality=Math.min(FULL(),quality*1.25);size();seen=30;}}}
+ else{calm+=dt;if(!sharp&&calm>.18){sharp=true;size();slow=.017;}}}
 function loop(now){if(!running)return;requestAnimationFrame(loop);if(document.hidden||window.__hold)return;const dt=Math.min(.1,(now-lastT)/1000);lastT=now;const tg=target();cur=cur<0||still?tg:cur+(tg-cur)*(1-Math.exp(-dt*7));if(done&&intro<1)intro=still?1:Math.min(1,intro+dt/2.1);
- T.frame(dt,cur);SND.tick(cur,dt,{reading:T.busy(),row:caseI});draw(cur,still?1:(now-T0)/1000);if(done&&++seen>30){slow=slow*.95+dt*.05;if(seen>100&&slow>.028&&quality>.8){quality=Math.max(.8,quality*.8);size();seen=30;slow=0;}}}
+ const mv=Math.abs(tg-cur)>.004;pace(dt,mv);if(!mv&&slow>.03&&++skip%3)return; /* a slow machine at rest: fewer frames, not a softer picture */
+ T.frame(dt,cur);SND.tick(cur,dt,{reading:T.busy(),row:caseI});draw(cur,still?1:(now-T0)/1000);}
 addEventListener('resize',()=>{if(O){size();layout();if(T){T.resize();E.blank=false;}}});
 
 /* ---------- arrival card: no server behind it, so it opens mail or copies the note ---------- */
