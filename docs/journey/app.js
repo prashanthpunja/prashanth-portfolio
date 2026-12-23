@@ -230,23 +230,30 @@ setInterval(()=>{if(!done||document.hidden||window.__hold||cur>1.2)return;const 
  out.onfinish=()=>{const a=e.getBoundingClientRect().width;next();const b=e.getBoundingClientRect().width;out.cancel();e.animate([{opacity:0,transform:'translateY(.5em)',width:a+'px'},{opacity:1,transform:'none',width:b+'px'}],{duration:440,easing:'cubic-bezier(.2,.8,.2,1)'});};},2600);
 
 /* ---------- loader ---------- */
+/* the boarding pass is written for whoever opens it. Name: only if the link carries one (?for=Asha). City: from /api/here, which reads it off the connection and keeps nothing.
+   If either is missing or slow, the pass simply prints its plain words */
+const WHO=(()=>{let n='';try{n=(new URLSearchParams(location.search).get('for')||'').normalize('NFC').replace(/[^\p{L}\p{M} .'’-]/gu,'').replace(/\s+/g,' ').trim().slice(0,22);}catch(e){}return {name:n,city:'',at:new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit',hour12:false})};})();
+const HERE=Promise.race([fetch('/api/here',{headers:{accept:'application/json'}}).then(r=>r.ok&&/json/.test(r.headers.get('content-type')||'')?r.json():null),new Promise(r=>setTimeout(r,1500))]).then(d=>{const c=d&&(d.city||d.country);if(typeof c==='string'&&c.length<=24)WHO.city=c;return WHO.city;}).catch(()=>'');
 let loaded=0;const SC={length:10},kick=()=>{};
 var LD=$('#ld'),IN=$('#ldIn'),kind='flap';
 try{kind=localStorage.getItem('ppLoader')==='flap'?'pass':'flap';localStorage.setItem('ppLoader',kind)}catch(e){kind=Math.random()<.5?'flap':'pass'}
 var CH='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789',progress=0,boardTick=null;
 if(kind==='flap'){
- var rows=[['FLIGHT','PP2026'],['CAPTAIN','PRASHANTH PUNJA'],['ROUTE','IDEA > IMPACT'],['STATUS','CHECK-IN']],LN=15;
- IN.innerHTML='<div class="flap"><div class="ttl"><span class="k">Departures · PP Air</span><span class="k">Gate 17</span></div>'+rows.map(function(r,ri){var h='<div class="row'+(ri===3?' st':'')+'"><span class="lab">'+r[0]+'</span>';for(var j=0;j<LN;j++)h+='<span class="t">&nbsp;</span>';return h+'</div>'}).join('')+'<div class="bar"><i></i></div></div>';
+ var rows=[['FLIGHT','PP2026'],['CAPTAIN','PRASHANTH PUNJA'],['PASSENGER','YOU'],['FROM','SOMEWHERE NICE'],['STATUS','CHECK-IN']],LN=15,flat=s=>s.normalize('NFD').replace(/\p{M}/gu,'').toUpperCase(),ST=rows.length-1;
+ if(WHO.name&&/^[\x20-\x7e]+$/.test(flat(WHO.name)))rows[2][1]=flat(WHO.name).slice(0,LN);
+ HERE.then(c=>{c=flat(c||'');if(c&&c.length<=LN&&/^[\x20-\x7e]+$/.test(c)){rows[3][1]=c;cells[3].forEach((q,j)=>q.d=Math.max(q.d,performance.now()-start+j*45));}});
+ IN.innerHTML='<div class="flap"><div class="ttl"><span class="k">Departures · PP Air</span><span class="k">Gate 17</span></div>'+rows.map(function(r,ri){var h='<div class="row'+(ri===ST?' st':'')+'"><span class="lab">'+r[0]+'</span>';for(var j=0;j<LN;j++)h+='<span class="t">&nbsp;</span>';return h+'</div>'}).join('')+'<div class="bar"><i></i></div></div>';
  var rowsEl=$$('.flap .row',IN),start=performance.now(),status='CHECK-IN',chg=0;
  var cells=rowsEl.map(function(r,ri){return $$('.t',r).map(function(t,j){return {t:t,d:ri*180+j*45}})});
  boardTick=function(){var now=performance.now()-start,st=progress<.4?'CHECK-IN':progress<.85?'BOARDING':'TAKING OFF';
    /* the status is always a whole word: the tiles turn over once, and never sit on random letters while the page is busy */
-   if(st!==status||!chg){status=st;chg=1;var word=(st+'               ').slice(0,LN);cells[3].forEach(function(c,j){if(c.v===word[j])return;c.v=word[j];c.t.innerHTML=word[j]===' '?'&nbsp;':word[j];c.t.style.animation='none';void c.t.offsetWidth;c.t.style.animation='flapT .42s cubic-bezier(.3,.7,.3,1) '+j*28+'ms backwards'})}
-  cells.forEach(function(r,ri){if(ri===3)return;var val=(rows[ri][1]+'               ').slice(0,LN);r.forEach(function(c,j){var d=c.d,ch=val[j],show;
+   if(st!==status||!chg){status=st;chg=1;var word=(st+'               ').slice(0,LN);cells[ST].forEach(function(c,j){if(c.v===word[j])return;c.v=word[j];c.t.innerHTML=word[j]===' '?'&nbsp;':word[j];c.t.style.animation='none';void c.t.offsetWidth;c.t.style.animation='flapT .42s cubic-bezier(.3,.7,.3,1) '+j*28+'ms backwards'})}
+  cells.forEach(function(r,ri){if(ri===ST)return;var val=(rows[ri][1]+'               ').slice(0,LN);r.forEach(function(c,j){var d=c.d,ch=val[j],show;
    if(now<d)show=' ';else if(now<d+520)show=ch===' '&&now>d+260?' ':CH[Math.random()*36|0];else show=ch;c.t.innerHTML=show===' '?'&nbsp;':show})});
   $('.flap .bar i',IN).style.width=(progress*100)+'%'};
 }else{
- IN.innerHTML='<div class="bp"><div class="slot"></div><div class="clip"><div class="pass"><div class="main"><div><small>Passenger</small><div class="n">You</div></div><div class="rt">Idea <i></i> ✈ <i></i> Impact</div><div><small>Captain</small> <span style="font:500 14px var(--sans)">Prashanth Punja</span></div></div><div class="stub"><span>GATE<b>17</b></span><span>SEAT<b>1A</b></span><span>PP 2026</span></div></div></div><p class="msg k">Printing your boarding pass</p></div>';
+ IN.innerHTML='<div class="bp"><div class="slot"></div><div class="clip"><div class="pass"><div class="main"><div><small>Passenger</small><div class="n" id="bpN">You</div></div><div class="rt"><span id="bpF">Idea</span> <i></i> ✈ <i></i> Impact</div><div><small>Captain</small> <span style="font:500 14px var(--sans)">Prashanth Punja</span></div></div><div class="stub"><span>GATE<b>17</b></span><span>SEAT<b>1A</b></span><span>BOARDS<b id="bpT"></b></span></div></div></div><p class="msg k">Printing your boarding pass</p></div>';
+ $('#bpT').textContent=WHO.at;if(WHO.name)$('#bpN').textContent=WHO.name;HERE.then(c=>{const f=$('#bpF');if(c&&f)f.textContent=c;});
  boardTick=function(){$('.bp .pass',IN).style.transform='translateY('+(-100+Math.floor(progress*10)/10*100)+'%)'};
 }
 var shownAt=performance.now(),done=false;

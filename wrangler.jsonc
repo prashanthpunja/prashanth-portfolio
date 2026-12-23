@@ -1,5 +1,6 @@
 {
   "name": "prashanth-portfolio",
+  "main": "./worker.js",
   "compatibility_date": "2025-06-01",
-  "assets": { "directory": "./docs", "not_found_handling": "single-page-application" }
+  "assets": { "directory": "./docs", "binding": "ASSETS", "not_found_handling": "single-page-application", "run_worker_first": ["/api/*"] }
 }
