@@ -6,8 +6,8 @@ const n2=m=>440*Math.pow(2,(m-69)/12);
 const MIX={
  eng:[[0,.10],[.7,.14],[1.4,.34],[2.4,.27],[4.5,.19],[5,.26],[5.5,.09],[9.5,.12],[10,.2],[10.8,.15],[13,.15],[13.7,.24],[15.4,.2],[16.4,.08],[23,.1],[25.4,.17],[28.3,.24],[28.65,.26],[28.9,.32],[29.3,.14],[29.6,0]],
  spin:[[0,.36],[.7,.42],[1.25,1],[2.4,.94],[4.4,.8],[5,.92],[5.5,.6],[9,.58],[24,.55],[27.5,.42],[28.6,.4],[28.85,.95],[29.3,.3],[29.6,.2]],
- wind:[[0,.05],[1.2,.16],[2,.3],[4.4,.24],[5.2,.015],[9.6,.02],[10,.12],[10.8,.22],[13,.2],[14,.25],[15.4,.2],[16.2,.015],[24.8,.015],[25.4,.28],[26.3,.14],[28.5,.2],[29.2,0]],
- cabin:[[5.1,0],[5.6,.15],[9.6,.15],[10.2,.05],[15.8,.04],[16.3,.16],[24.6,.16],[25.3,0]],
+ wind:[[0,.05],[1.2,.16],[2,.3],[4.4,.24],[5.2,.015],[10,.02],[10.45,.16],[10.8,.22],[13,.2],[14,.25],[15.4,.2],[16.2,.015],[24.8,.015],[25.4,.28],[26.3,.14],[28.5,.2],[29.2,0]],
+ cabin:[[5.1,0],[5.6,.15],[9.5,.15],[9.8,.2],[10.05,.18],[10.45,.05],[15.8,.04],[16.3,.16],[24.6,.16],[25.3,0]],
  night:[[25.5,0],[26.4,1],[28.2,.8],[28.6,0]],
  hall:[[29.5,0],[30.3,.15],[32.5,.15],[35,.13]],
  belt:[[32.6,0],[33.2,.2],[33.7,.12],[35,.1]],
@@ -63,12 +63,12 @@ export function makeAudio(ac,opt={}){
   back:()=>puff(.9,.040,'bandpass',700,{to:260,q:.6,a:.25,b:pink,rev:.3}),
   map:()=>{puff(.4,.020,'bandpass',1300,{a:.18,q:.6,b:pink});tone(440,.9,.009,{rev:.9,a:.04});}};
  /* what happens where: played when you scroll past it */
- const CUE=[[1.72,'gear'],[2.85,'ding'],...[0,1,2,3,4,5,6,7].map(i=>[6.02+i*.19,'tick',i]),[8.95,'lever',1],[9.98,'ding'],[10.75,'roof'],[14.3,'pass',0],[14.7,'pass',1],[15.05,'pass',2],[16.35,'card'],[16.75,'page'],[18.2,'page'],[19.12,'medal',1],[19.3,'medal',0],[19.42,'medal',2],[21.15,'lid'],[23.42,'shade'],[25.35,'ding'],[28.58,'touch'],[30.42,'page'],[31.2,'stamp'],[33.0,'bag']];
+ const CUE=[[1.72,'gear'],[2.85,'ding'],...[0,1,2,3,4,5,6,7].map(i=>[6.02+i*.19,'tick',i]),[8.95,'lever',1],[9.72,'ding'],[10.0,'roof'],[14.3,'pass',0],[14.7,'pass',1],[15.05,'pass',2],[16.35,'card'],[16.75,'page'],[18.2,'page'],[19.12,'medal',1],[19.3,'medal',0],[19.42,'medal',2],[21.15,'lid'],[23.42,'shade'],[25.35,'ding'],[28.58,'touch'],[30.42,'page'],[31.2,'stamp'],[33.0,'bag']];
  let last=null,row=-1,seq=0,nt=0,bird=0,quiet=1;const T=(p,v,k=.25)=>p.setTargetAtTime(v,now(),k);
  return {F,out,play(n,i){if(F[n])F[n](i);},on(v,k=.6){const t=now();out.gain.cancelScheduledValues(t);out.gain.setTargetAtTime(v?.8:0,t,k/3);},
   tick(t,dt,o={}){const vel=last==null?0:Math.min(6,Math.abs(t-last)/Math.max(dt,.008));quiet+=((o.reading?.22:1)-quiet)*Math.min(1,dt*3);const m=k=>KF(MIX[k],t);
    T(eng.gain,m('eng')*.75*quiet);const s=m('spin');T(s1.frequency,34+34*s,.35);T(s2.frequency,51+51.5*s,.35);T(wh.frequency,420+1180*s,.45);T(wh2.frequency,633+1772*s,.45);T(wg.gain,.001+.004*Math.pow(s,3),.4);T(roar.frequency,120+260*s,.3);
-   T(wind.gain,(m('wind')+(t<5||t>9.8&&t<15.6||t>25.2&&t<29?Math.min(.16,vel*.05):0))*quiet);T(cabin.gain,m('cabin')*quiet);T(hall.gain,m('hall')*quiet);T(belt.gain,m('belt')*quiet);T(night.gain,m('night')*quiet);T(pad.gain,m('pad')*(o.reading?.7:1),.5);T(duck.frequency,o.reading?1500:15000,.35);
+   T(wind.gain,(m('wind')+(t<5||t>10.1&&t<15.6||t>25.2&&t<29?Math.min(.16,vel*.05):0))*quiet);T(cabin.gain,m('cabin')*quiet);T(hall.gain,m('hall')*quiet);T(belt.gain,m('belt')*quiet);T(night.gain,m('night')*quiet);T(pad.gain,m('pad')*(o.reading?.7:1),.5);T(duck.frequency,o.reading?1500:15000,.35);
    let c=0;CHORDS.forEach((x,i)=>{if(t>=x[0])c=i;});chord(c);
    if(last!=null&&!o.reading&&vel<5.5)for(const q of CUE)if((last<q[0]&&t>=q[0])||(q[1]!=='gear'&&q[1]!=='touch'&&q[1]!=='stamp'&&last>=q[0]&&t<q[0]&&vel<2.5))F[q[1]](q[2]);
    if(o.row!=null&&t>11.2&&t<13.1){if(row>=0&&o.row!==row&&!o.reading)F.row();row=o.row;}else row=-1;
