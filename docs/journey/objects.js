@@ -89,14 +89,31 @@ const O={};
   const shell=gloss({color:0xf2eada,roughness:.6,clearcoat:.2}),cush=std({color:0x1b2a55,roughness:.9}),amb=gloss({color:0xe2a245,roughness:.5,clearcoat:.35}),yks=[],seats=G();g.add(seats);
   const cv=new THREE.CatmullRomCurve3([[-11,11,0],[-11.6,5,.4],[-9,.6,.8],[-4,-.6,1],[0,-.8,1],[4,-.6,1],[9,.6,.8],[11.6,5,.4],[11,11,0]].map(p=>new THREE.Vector3(...p)));
   for(const sx of [-1,1]){
-    const col=mesh(new THREE.CylinderGeometry(1.7,2.3,30,24),pad,g,sx*36,-35,5);col.rotation.x=.42;
-    const yk=G();yk.position.set(sx*36,-22.6,12.4);yk.scale.setScalar(.82);g.add(yk);yks.push(yk);
+    const col=mesh(new THREE.CylinderGeometry(1.7,2.3,30,24),pad,g,sx*36,-35,5);col.rotation.x=.42;(g.userData.side||(g.userData.side=[])).push([col,sx]);
+    const yk=G();yk.position.set(sx*36,-22.6,12.4);yk.scale.setScalar(.82);g.add(yk);yks.push(yk);g.userData.side.push([yk,sx]);
     mesh(new THREE.TubeGeometry(cv,90,1.25,18),pad,yk);for(const x of [-1,1]){mesh(new THREE.SphereGeometry(1.3,24,18),pad,yk,x*11,11,0);mesh(new THREE.CylinderGeometry(.5,.5,.5,20).rotateX(Math.PI/2),M.red,yk,x*11.05,9.7,1.2);}mesh(rbox(9,5.6,2.6,1.4,.5),pad,yk,0,-.8,1.2);
     // the seat, seen from behind: shell, headrest on two posts, cushion, armrests, base on its rail
-    const st=G();st.position.set(sx*36,0,66);seats.add(st);
+    const st=G();st.position.set(sx*36,0,66);seats.add(st);g.userData.side.push([st,sx]);
     mesh(rbox(25,40,5.4,6,1.3),shell,st,0,-14,0);mesh(rbox(20,33,1.2,4.6,.5),cush,st,0,-14,3);for(const x of [-3.4,3.4])mesh(new THREE.CylinderGeometry(.55,.55,7,16),M.steel,st,x,7.4,0);mesh(rbox(15,9.4,5,3.4,1.2),amb,st,0,12.4,0);
     mesh(rbox(24,6,23,2.4,1),shell,st,0,-34,-11);for(const x of [-1,1])mesh(rbox(3.2,3,18,1.3,.5),cush,st,x*13.4,-21,-8);
     mesh(new THREE.CylinderGeometry(4.4,5.6,8,32),pad,st,0,-41,-10);mesh(rbox(20,1.4,30,.6,.3),scr,st,0,-46,-10);}
+  // the captain, in the left seat and seen from behind: cap, white shirt, four gold bars on each shoulder, both hands on the yoke
+  const cap=G(),head=G();cap.position.set(-36,0,55);seats.add(cap);g.userData.side.push([cap,-1]);
+  {const sk=std({color:0xb57d55,roughness:.75}),hr=std({color:0x17141a,roughness:.85}),sh=std({color:0xf7f3e8,roughness:.85}),nv=std({color:0x16224a,roughness:.7});
+   mesh(rbox(25,32,11,5,2.2),sh,cap,0,-16,0);const bar=mesh(new THREE.CapsuleGeometry(5.6,18.5,12,28).rotateZ(Math.PI/2),sh,cap,0,-3.6,0);bar.scale.set(1,1,.95);
+   for(const x of [-1,1]){const e=G();e.position.set(x*10.6,1.7,0);e.rotation.z=-x*.16;cap.add(e);mesh(rbox(8.6,.9,5.2,.4,.2),nv,e);for(let k=0;k<4;k++)mesh(rbox(.75,.4,5.3,.12,.08),M.gold,e,x*(3.2-k*1.45),.55,0);
+    // long sleeves that narrow to the cuff, then a hand closed round the horn of the yoke
+    const arm=new THREE.CatmullRomCurve3([[x*13.6,-4.4,.3],[x*16,-12,-2.6],[x*16.2,-18.6,-13],[x*12.6,-19.8,-26],[x*10,-19.2,-36.5]].map(p=>new THREE.Vector3(...p))),tg=new THREE.TubeGeometry(arm,60,1,24),P=tg.attributes.position,v=new THREE.Vector3(),c=new THREE.Vector3();
+    for(let a=0;a<=60;a++){const u=a/60;arm.getPointAt(u,c);const r=5-2.85*Math.pow(u,.7);for(let b=0;b<=24;b++){const n=a*25+b;v.fromBufferAttribute(P,n).sub(c).multiplyScalar(r).add(c);P.setXYZ(n,v.x,v.y,v.z);}}tg.computeVertexNormals();mesh(tg,sh,cap);mesh(new THREE.SphereGeometry(5.35,30,22),sh,cap,x*13.6,-4.4,.3);
+    const hd=G();hd.position.set(x*9.6,-18.6,-40.4);cap.add(hd);mesh(new THREE.SphereGeometry(2.5,26,20),sk,hd,0,0,1.2).scale.set(.9,1.05,1.15);for(let k=0;k<4;k++)mesh(new THREE.CapsuleGeometry(.62,2.5,6,14).rotateZ(Math.PI/2),sk,hd,-x*.3,1.75-k*1.18,-1.5);mesh(new THREE.CapsuleGeometry(.62,1.7,6,14),sk,hd,-x*1.7,2.3,-.2).rotation.z=x*.35;}
+   mesh(new THREE.CylinderGeometry(3.3,3.9,8,28),sk,cap,0,5,-.6);mesh(new THREE.TorusGeometry(4.1,1.25,14,36).rotateX(Math.PI/2),sh,cap,0,3,-.4).scale.set(1,1.25,1);
+   head.position.set(0,15.4,-1);cap.add(head);
+   mesh(new THREE.SphereGeometry(6,40,30),sk,head).scale.set(.93,1.14,1.02);const h=mesh(new THREE.SphereGeometry(6.25,40,30),hr,head,0,.7,.75);h.scale.set(.96,1.08,1);
+   for(const x of [-1,1]){const e=mesh(new THREE.SphereGeometry(1.5,20,16),sk,head,x*5.95,-.6,-.2);e.scale.set(.5,1.15,.85);}
+   const L=(q,m)=>mesh(new THREE.LatheGeometry(q.map(v=>new THREE.Vector2(...v)),56),m,head,0,0,.1);
+   L([[6.1,3.1],[6.45,3.2],[6.5,6],[6.3,6.2]],nv);L([[6.52,4.05],[6.72,4.2],[6.72,5.1],[6.52,5.25]],M.gold);
+   L([[6.2,6],[7.6,7.1],[8.5,8.5],[8.35,9.5],[6.6,10.3],[3.4,10.8],[.01,10.9]],sh);
+   const pk=mesh(new THREE.CylinderGeometry(6.9,7.2,.5,40,1,false,Math.PI*.62,Math.PI*.76),nv,head,0,3.2,-1.4);pk.rotation.x=.18;}
   // pedestal: thrust levers and a few switches, between the two seats
   {const p=G();p.position.set(0,-46,0);g.add(p);const top=mesh(rbox(17,2.6,44,1.6,.6),pan,p,0,20.5,24);top.rotation.x=.2;mesh(rbox(15.6,22,43,1.6,.5),pan2,p,0,8.6,24);
    for(const x of [-3.2,0,3.2]){mesh(rbox(1.1,.5,13,.3,.1),M.dark,p,x,24.3,13).rotation.x=.2;const l=G();l.position.set(x,22.6,11+(x?0:2));l.rotation.x=-.34;p.add(l);mesh(new THREE.CylinderGeometry(.42,.5,8,16),M.steel,l,0,4,0);mesh(new THREE.CapsuleGeometry(1.15,1.5,8,20).rotateZ(Math.PI/2),M.gold,l,0,8.4,0);}
@@ -104,7 +121,7 @@ const O={};
   // side walls, each with its own window, so the room is closed when seen from the back
   for(const sx of [-1,1]){const sh=new THREE.Shape();sh.moveTo(-8,-48);sh.lineTo(150,-48);sh.lineTo(150,96);sh.lineTo(-8,96);sh.closePath();const w=new THREE.Path();w.moveTo(6,22);w.lineTo(44,22);w.quadraticCurveTo(50,22,49,28);w.lineTo(42,58);w.quadraticCurveTo(40,64,34,64);w.lineTo(6,64);w.quadraticCurveTo(0,64,0,58);w.lineTo(0,28);w.quadraticCurveTo(0,22,6,22);sh.holes.push(w);
    const wl=mesh(new THREE.ExtrudeGeometry(sh,{depth:2,bevelEnabled:false,curveSegments:10}),frm,g,sx*104,0,0);wl.rotation.y=-Math.PI/2;wl.castShadow=false;}
-  O.ck={g,lamps,yks,seats,top};}
+  O.ck={g,lamps,yks,seats,top,cap:head};}
 
 /* ---- the cabin from inside ---- looking forward down the aisle. z=0 is the cockpit door; the rows come towards the viewer */
 { const g=G(),lid=G(),box=G();g.add(lid,box); // box: the walls. They give way to the aircraft's own skin as the view rises
@@ -148,8 +165,12 @@ const O={};
   const drawCover=sun=>pg((c,w,h)=>{c.fillStyle='#2D6FD0';c.fillRect(0,0,w,h);c.fillStyle='#F6F0E3';c.font='300 230px '+SERIF;c.fillText('PP Air',62,236);c.font='500 27px '+MONO;c.fillText('THE PARTNERS ISSUE · 2026',74,306);
     if(sun){c.fillStyle='#F2B45C';c.beginPath();c.arc(w*.62,h*.6,250,0,7);c.fill();}c.fillStyle='#F6F0E3';
     c.font='400 62px '+SERIF;c.fillText('Ten brands, one designer',70,h-96);}),cover=drawCover(true),cover2=drawCover(false); /* cover2: after the sun has lifted off to become the medal */
-  const p1=pg((c,w)=>{k(c,'PARTNERS · 10 BRANDS',110);c.font='500 104px '+SERIF;wrap(c,'Who trusted the design',66,226,w-120,98);c.font='500 50px '+SERIF;['Prezent','PharmEasy','Retailio','Sun Mobility','Soliton','Fitness Court','Akshayakalpa','My Dream Garden','Texas Instruments','Pepper Square'].forEach((b,i)=>{const x=70+(i%2)*400,y=500+Math.floor(i/2)*104;c.fillText(b,x,y);c.fillStyle='rgba(22,33,62,.2)';c.fillRect(x,y+26,340,2);c.fillStyle='#16213E';});});
-  const p2=pg((c,w)=>{k(c,'IN THE NEWS',110);c.font='500 104px '+SERIF;wrap(c,'Work that made the papers',66,226,w-120,98);c.font='500 36px '+SANS;c.fillStyle='#26324f';let y=wrap(c,'The EV battery-swapping product I designed for Sun Mobility was covered by national business, tech and auto media.',70,500,w-150,52);c.fillStyle='#16213E';c.font='italic 400 62px '+SERIF;y=wrap(c,'“Your designs are out there in all the news articles that came out.”',70,y+70,w-150,66);c.font='500 24px '+MONO;c.fillStyle='#A86F1F';c.fillText('YUVRAJ SARDA · SUN MOBILITY',70,y+20);});
+  const p1=pg((c,w)=>{k(c,'PARTNERS · 10 BRANDS',110);c.font='500 104px '+SERIF;wrap(c,'Who trusted the design',66,226,w-120,98);c.font='500 50px '+SERIF;for(let i=0;i<4;i++){c.fillStyle='rgba(22,33,62,.16)';for(const x of [70,470])c.fillRect(x,533+i*128,350,2);}c.fillStyle='#16213E';c.font='500 40px '+SERIF;c.fillText('Fitness Court',560,740);c.font='500 48px '+SERIF;c.fillText('My Dream Garden',470,870);});
+  const p2=pg((c,w)=>{k(c,'IN THE NEWS',110);c.font='500 104px '+SERIF;wrap(c,'Work that made the papers',66,226,w-120,98);c.font='500 32px '+SANS;c.fillStyle='#26324f';wrap(c,'The EV battery-swapping product I designed for Sun Mobility was covered by national business, tech and auto media.',70,418,w-130,45);
+    c.fillStyle='rgba(22,33,62,.16)';for(let i=0;i<3;i++)c.fillRect(70,633+i*90,750,2);c.fillStyle='#16213E';c.font='500 40px '+SERIF;c.fillText('Deccan Herald',160,871);
+    c.font='italic 400 52px '+SERIF;let y=wrap(c,'“Your designs are out there in all the news articles that came out.”',70,994,w-150,56);c.font='500 24px '+MONO;c.fillStyle='#A86F1F';c.fillText('YUVRAJ SARDA · SUN MOBILITY',70,y+2);});
+  /* brands and papers in their own marks, all printed in the page's one ink */
+  [p1,p2].forEach((t,i)=>{const m=new Image();m.onload=()=>{t.image.getContext('2d').drawImage(m,0,0,900,1200);t.needsUpdate=true;};m.src=new URL(`c/mag-logos-${i+1}.webp`,import.meta.url).href;});
   mesh(rbox(W,H,.5,.15,.08),M.cream,g,W/2,0,-.35);paper(W,H,p2,g,W/2,0,-.02);
   const N=26,geo=new THREE.PlaneGeometry(W,H,N,1).translate(W/2,0,0),fr=new THREE.Mesh(geo,std({map:cover,roughness:.4})),bk=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({map:p1,color:0xffffff,toneMapped:false,side:THREE.BackSide}));
   p1.wrapS=THREE.RepeatWrapping;p1.repeat.x=-1;p1.offset.x=1;fr.castShadow=bk.castShadow=fr.receiveShadow=bk.receiveShadow=true;g.add(fr,bk);const pt=new THREE.TextureLoader().load(new URL('c/cover-plane.webp',import.meta.url).href);pt.colorSpace=THREE.SRGBColorSpace;pt.anisotropy=8;const pr=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({map:pt,transparent:true,toneMapped:false,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-4}));pr.renderOrder=1;pr.visible=false;pr.castShadow=pr.receiveShadow=false;g.add(pr);const PA=geo.attributes.position;
