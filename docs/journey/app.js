@@ -89,7 +89,7 @@ const GAPS=[[5.08,10.08],[16.6,27.4],[29.75,33.7]];
 const cabAt=(t,w,m)=>{const q=E.cq||(E.cq={q:new THREE.Quaternion(),a:new THREE.Quaternion(),X:new THREE.Vector3(1,0,0),Z:new THREE.Vector3(0,0,1),v:new THREE.Vector3(),p:new THREE.Vector3(),s:new THREE.Vector3(),m:new THREE.Matrix4(),e:new THREE.Matrix4(),f:new THREE.Matrix4()}),ri=R(9.86,10.62,t),yw=R(9.94,10.62,t),k=mix(1,CABS*(mob?2.9/3.5:1),sm(ri)),piv=31;
  q.q.setFromAxisAngle(q.Z,-Math.PI/2*yw).multiply(q.a.setFromAxisAngle(q.X,ri*1.43));q.v.set(0,-30,piv).multiplyScalar(k).applyQuaternion(q.q);
  q.p.set(mix(0,rowMid(),ri)-q.v.x,mix(-30,mob?18:9,ri)-q.v.y,mix(130+piv-OUT(t),0,ri)-q.v.z);q.s.set(k*w,k,k);return m.compose(q.p,q.q,q.s);};
-const NARROW=.5;
+const NARROW=.4226;
 function flyPlane(t){const P=O.plane;if(GAPS.some(g=>t>g[0]&&t<g[1])){P.g.visible=false;return;}P.g.visible=true;let i=0;while(i<KEYS.length-2&&t>KEYS[i+1].k[0])i++;const a=KEYS[i],b=KEYS[i+1],h=b.k[0]-a.k[0],f=clamp((t-a.k[0])/h),pa=KEYS[i-1]||a,nb=KEYS[i+2]||b;
  const rest=x=>KEYS.some(y=>y!==x&&y.k[0]>x.k[0]&&y.k[0]-x.k[0]<.31&&[1,2,3,8].every(n=>y.k[n]===x.k[n]));const ra=rest(a),rb=rest(b);
  const v=j=>{const gap=(x,y)=>GAPS.some(g=>g[0]===x.k[0]&&g[1]===y.k[0]);if(ra)return a.k[j];const m0=pa===a||gap(pa,a)?b.k[j]-a.k[j]:(b.k[j]-pa.k[j])/(b.k[0]-pa.k[0])*h,m1=rb?0:nb===b||gap(b,nb)?b.k[j]-a.k[j]:(nb.k[j]-a.k[j])/(nb.k[0]-a.k[0])*h,f2=f*f,f3=f2*f;return (2*f3-3*f2+1)*a.k[j]+(f3-2*f2+f)*m0+(-2*f3+3*f2)*b.k[j]+(f3-f2)*m1;};
@@ -105,11 +105,11 @@ let T0=performance.now(),intro=0,caseI=-1,T=null,SND=null;const E={spin:[],kick:
 function show3d(t,time){const bob=still?0:1,P=O.plane;
  flyPlane(t);if(P.g.visible){const amp=bob*(t<1.1?mix(.4,.12,t/1.1):.12);const calm=t>9&&t<11.2?R(10.9,11.2,t):1;P.g.position.y+=Math.sin(time*.9)*amp*calm;P.inner.rotation.z=Math.sin(time*.7)*.006*bob*calm;{const cs=(t<4.83||t>6)&&(t<29.3||t>31);if(P.cs!==cs){P.cs=cs;P.g.traverse(m=>{if(m.isMesh)m.castShadow=cs;});}}P.fans.forEach(f=>f.rotation.z=time*7+t*30);
   const gear=t<1.6?0:t<27?1:t<33?0:1,gu=R(1.5,2.1,t)*(1-R(27.6,28.1,t))+R(33,33.2,t);P.gears.forEach(g=>{const[x,v]=g.userData;g.rotation[x]=v*gu;g.visible=gu<.98;});
-  u.plane.p.value=intro<1?.1+intro*.55:1;u.plane.r.value=Math.min(1-R(4.88,5.06,t)+(t>6?R(10.12,10.44,t):0),1-R(16.32,16.55,t)+(t>20?1:0),1-R(29.52,29.74,t)+(t>31?1:0));
-  const op=R(10.0,10.02,t)*(1-R(13.02,13.45,t));P.roof.visible=op<.99;P.roof.position.set(0,op*7,0);u.roof.p.value=intro<1?.1+intro*.55:1;u.roof.r.value=Math.min(u.plane.r.value,1-R(.35,1,op));P.inside.visible=op>0&&!(t<10.56);P.fairing.visible=!(op>0);
+  u.plane.p.value=intro<1?.1+intro*.55:1;u.plane.r.value=Math.min(1-R(4.88,5.06,t)+(t>6?R(10.05,10.2,t):0),1-R(16.32,16.55,t)+(t>20?1:0),1-R(29.52,29.74,t)+(t>31?1:0));
+  const op=R(10.0,10.02,t)*(1-R(13.02,13.45,t));P.roof.visible=op<.99;P.roof.position.set(0,op*7,0);u.roof.p.value=intro<1?.1+intro*.55:1;u.roof.r.value=Math.min(u.plane.r.value,1-R(.35,1,op));P.inside.visible=op>0&&!(t<10.24);P.fairing.visible=!(op>0);
   const c=E.rowC??E.row??L(11.35,13.0,t)*(CS.length-1);P.rows.forEach((g,i)=>{const k=op*clamp(1-Math.abs(c-i)*1.15);g.position.y=-.12+k*.75;g.userData.m.forEach((m,j)=>{if(j<2)m.color.setRGB(mix(.88,1,k),mix(.80,.60,k),mix(.68,.22,k));});});}
  // the cockpit: one room. Gauges on the panel, the autopilot on the hood above them, the sky outside
- {const o=O.ck,a=A.dial,on=t>4.84&&t<10.6;for(const k of [o,O.dials,O.auto])k.g.visible=on;
+ {const o=O.ck,a=A.dial,on=t>4.84&&t<10.21;for(const k of [o,O.dials,O.auto])k.g.visible=on;
   if(on){const up=R(7.65,8.6,t),inn=1,rt=R(9.32,10.02,t),D=OUT(t),sc=a.s*mix(.5,1,inn),lift=mix(0,37.5,up),lean=still?0:Math.sin(time*.5)*.12;
    const cx=mix(mix(2,a.x,inn),0,rt),cy=mix(-2,a.y,inn)+lean*(1-rt)-lift*sc+rt*10-(mob?up*(37-rt*12):0);
    if(t<5.72){ /* the way in, told as a camera in the room: from above and behind the seats, down between them, up to the gauges */
@@ -118,13 +118,13 @@ function show3d(t,time){const bob=still?0:1,P=O.plane;
    else{o.g.position.set(cx,cy,-D);o.g.scale.setScalar(sc);o.g.rotation.set(mix(-.05,.05,up),0,(still?0:Math.sin(time*.37)*.004)*R(5.72,6.2,t));}o.g.updateMatrixWorld();
    for(const k of [O.dials,O.auto]){k.g.position.copy(o.g.position);k.g.quaternion.copy(o.g.quaternion);k.g.scale.copy(o.g.scale);}
    O.auto.g.position.set(0,37.4,.6).applyMatrix4(o.g.matrixWorld);
-   const vis=R(4.84,4.85,t)*(1-R(10.14,10.36,t));u.ck.r.value=u.dials.r.value=u.auto.r.value=vis;
+   const vis=R(4.84,4.85,t)*(1-R(10.1,10.2,t));u.ck.r.value=u.dials.r.value=u.auto.r.value=vis;
    O.dials.items.forEach((it,i)=>{it.a.position.set((i%4-1.5)*11.6,i<4?5.9:-5.9,-.9);it.a.scale.setScalar(.74);it.a.rotation.set(0,0,0);it.a.visible=true;const lit=R(5.95+i*.19,6.2+i*.19,t);it.nd.rotation.z=mix(2.35,-1.3,back(lit))+(still?0:Math.sin(time*3+i*2)*.012);it.a.scale.multiplyScalar(1+.05*ez(it,'hz',hv('dial',i)));if(E.kick[i]){const k=(performance.now()-E.kick[i])/1000;if(k<2)it.nd.rotation.z+=Math.sin(k*7)*Math.exp(-k*2.4)*1.1;}o.lamps[i].material.emissiveIntensity=2.3*lit;});
    o.top.visible=!mob;o.seats.position.z=95*R(5.28,5.62,t)*(1-R(9.34,9.6,t));for(const y of o.yks)y.rotation.z=(still?0:Math.sin(time*.45)*.05)+Math.sin(L(7.6,8.7,t)*Math.PI)*.1;
    {const q=O.auto,f=back(L(8.75,9.05,t))*(1-E.manA);q.lever.rotation.x=mix(.62,-.62,f);q.lamp.emissiveIntensity=2.6*R(8.95,9.02,t)*(1-E.manA);q.knobs[0].rotation.z=-R(8.4,9.2,t)*.5;q.knobs[1].rotation.z=-R(8.9,9.5,t)*3.6;}}
   // the cabin: we back out through the cockpit door, down the aisle; the roof lifts off and the view rises until it looks straight down on the ten rows
-  {const c=O.cab;c.g.visible=t>9.3&&t<10.95;if(c.g.visible){const ri=R(9.86,10.62,t),w=mix(1,NARROW,R(9.96,10.4,t)),q=(cabAt(t,w,c.g.matrix),E.cq),k=q.s.y;c.g.matrix.decompose(c.g.position,c.g.quaternion,c.g.scale);
-    const up=R(9.84,10.16,t);c.lid.position.y=up*46;c.lid.visible=up<.98;u.cabl.r.value=1-R(9.86,10.08,t);u.cabx.r.value=1-R(10.16,10.4,t);u.cab.r.value=1-R(10.58,10.8,t);
+  {const c=O.cab;c.g.visible=t>9.3&&t<10.46;if(c.g.visible){const ri=R(9.86,10.62,t),w=mix(1,NARROW,R(9.94,10.3,t)),q=(cabAt(t,w,c.g.matrix),E.cq),k=q.s.y;c.g.matrix.decompose(c.g.position,c.g.quaternion,c.g.scale);
+    const up=R(9.84,10.16,t);c.lid.position.y=up*46;c.lid.visible=up<.98;u.cabl.r.value=1-R(9.86,10.08,t);u.cabx.r.value=1-R(10.17,10.33,t);u.cab.r.value=1-R(10.27,10.43,t);c.box.visible=t<10.34;{const cs=t<10.1;if(c.cs!==cs){c.cs=cs;c.box.traverse(m=>{if(m.isMesh)m.castShadow=cs;});}} /* walls that are going no longer throw a shadow on the nose */
     if(ri>0){const m=O.ck.g;m.position.set(0,-28.5,-130).multiplyScalar(k).applyQuaternion(q.q).add(c.g.position);m.quaternion.copy(q.q);m.scale.set(k*w,k,k);m.updateMatrixWorld();for(const z of [O.dials,O.auto]){z.g.position.copy(m.position);z.g.quaternion.copy(m.quaternion);z.g.scale.copy(m.scale);}O.auto.g.position.set(0,37.4,.6).applyMatrix4(m.matrixWorld);}}}
   const l=E.line;l.visible=false;if(l.visible){l.geometry.setDrawRange(0,Math.floor(l.geometry.index.count*L(9.0,9.75,t)/6)*6);l.position.set(a.x,a.y+R(9.6,10.05,t)*44,0);l.scale.setScalar(a.s);}
   const l2=E.line2;l2.visible=false;if(l2.visible){l2.scale.x=Math.max(.001,L(9.65,10.2,t));l2.position.set(-60,mob?16*R(9.95,10.65,t):0,-6);l2.material.opacity=1-R(10.7,11.1,t);}}
@@ -180,7 +180,7 @@ const HB=$$('#hud>*');
 function hud(){const g=O.table&&O.table.g,on=g&&g.visible&&u.tbl.r.value>.5,P=E.qp||(E.qp=[[-26,-30],[26,-30],[26,45],[-26,45]].map(()=>new THREE.Vector3()));if(on)[[-26,-30],[26,-30],[26,45],[-26,45]].forEach((c,i)=>{P[i].set(c[0],c[1],-19);g.localToWorld(P[i]).project(cam);});
  HB.forEach(e=>{let k=0;if(on){const b=e.getBoundingClientRect(),x=(b.left+b.width/2)/innerWidth*2-1,y=1-(b.top+b.height/2)/innerHeight*2;let s=0;for(let i=0;i<4;i++){const a=P[i],c=P[(i+1)%4];s+=Math.sign((c.x-a.x)*(y-a.y)-(c.y-a.y)*(x-a.x));}k=Math.abs(s)===4;}if(e._k!==k){e._k=k;e.classList.toggle('onseat',!!k);}});}
 const steps=$$('.steps li'),stops=$$('.stop'),dish=$$('.dish'),pins=$$('.pinw'),aw=$$('.awn'),cc=$('#case');
-function dom(t){hud();{const m=t>9.52&&t<10.28;if(E.cbn!==m){E.cbn=m;document.body.classList.toggle('cabin',m);}}{const m=t>19&&t<20.35;if(E.rb!==m){E.rb=m;document.body.classList.toggle('ribs',m);}}steps.forEach((s,i)=>{const k=R(5.95+i*.19,6.15+i*.19,t);s.style.opacity=k;s.style.transform=`translateX(${(1-k)*-16}px)`;s.style.pointerEvents=k>.5&&t<7.7?'auto':'none';});
+function dom(t){hud();{const m=t>9.52&&t<10.23;if(E.cbn!==m){E.cbn=m;document.body.classList.toggle('cabin',m);}}{const m=t>19&&t<20.35;if(E.rb!==m){E.rb=m;document.body.classList.toggle('ribs',m);}}steps.forEach((s,i)=>{const k=R(5.95+i*.19,6.15+i*.19,t);s.style.opacity=k;s.style.transform=`translateX(${(1-k)*-16}px)`;s.style.pointerEvents=k>.5&&t<7.7?'auto':'none';});
  {cc.style.pointerEvents=t>10.95&&t<13.1?'auto':'none';const i=E.rowC??E.row??clamp(Math.round(L(11.35,13.0,t)*(CS.length-1)),0,CS.length-1);if(i!==caseI){caseI=i;const c=CASES[i];const rw=document.getElementById('rowno');rw.firstElementChild.textContent=`Row ${i+1} of ${CS.length}`;rw.lastElementChild.innerHTML=CS.map((_,j)=>`<i${j===i?' class="on"':''}></i>`).join('');cc.href='/work/'+c[3];cc.innerHTML=`<span class="k">${c[1]}</span><b>${c[0]}</b><span class="go">${c[2][0]} ${c[2][1]}</span><span class="op">Open case study →</span>`;if(!still&&cc.animate)cc.animate([{transform:'translateY(14px)',opacity:.2},{transform:'none',opacity:1}],{duration:260,easing:'ease-out'});}}
  const f=1-R(15.4,15.6,t);stops.forEach((s,i)=>pin(s,O.towers.items[i].a,O.towers.items[i].tip,O.towers.g.visible?R(14.42+i*.36,14.6+i*.36,t)*f:0));
  aw.forEach((s,i)=>{const d=O.medals.items[i].d;pin(s,d,E.awv,O.medals.g.visible?R(19.32+i*.06,19.5+i*.06,t)*(1-R(19.85,20,t)):0);});
@@ -236,8 +236,10 @@ if(kind==='flap'){
  IN.innerHTML='<div class="flap"><div class="ttl"><span class="k">Departures · PP Air</span><span class="k">Gate 17</span></div>'+rows.map(function(r,ri){var h='<div class="row'+(ri===3?' st':'')+'"><span class="lab">'+r[0]+'</span>';for(var j=0;j<LN;j++)h+='<span class="t">&nbsp;</span>';return h+'</div>'}).join('')+'<div class="bar"><i></i></div></div>';
  var rowsEl=$$('.flap .row',IN),start=performance.now(),status='CHECK-IN',chg=0;
  var cells=rowsEl.map(function(r,ri){return $$('.t',r).map(function(t,j){return {t:t,d:ri*180+j*45}})});
- boardTick=function(){var now=performance.now()-start,st=progress<.4?'CHECK-IN':progress<.85?'BOARDING':'DEPARTING';if(st!==status){status=st;chg=now;rows[3][1]=st}
-  cells.forEach(function(r,ri){var val=(rows[ri][1]+'               ').slice(0,LN);r.forEach(function(c,j){var d=ri===3&&chg?chg+j*35:c.d,ch=val[j],show;
+ boardTick=function(){var now=performance.now()-start,st=progress<.4?'CHECK-IN':progress<.85?'BOARDING':'TAKING OFF';
+   /* the status is always a whole word: the tiles turn over once, and never sit on random letters while the page is busy */
+   if(st!==status||!chg){status=st;chg=1;var word=(st+'               ').slice(0,LN);cells[3].forEach(function(c,j){if(c.v===word[j])return;c.v=word[j];c.t.innerHTML=word[j]===' '?'&nbsp;':word[j];c.t.style.animation='none';void c.t.offsetWidth;c.t.style.animation='flapT .42s cubic-bezier(.3,.7,.3,1) '+j*28+'ms backwards'})}
+  cells.forEach(function(r,ri){if(ri===3)return;var val=(rows[ri][1]+'               ').slice(0,LN);r.forEach(function(c,j){var d=c.d,ch=val[j],show;
    if(now<d)show=' ';else if(now<d+520)show=ch===' '&&now>d+260?' ':CH[Math.random()*36|0];else show=ch;c.t.innerHTML=show===' '?'&nbsp;':show})});
   $('.flap .bar i',IN).style.width=(progress*100)+'%'};
 }else{
