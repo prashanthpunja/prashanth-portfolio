@@ -7,7 +7,7 @@
 <meta name="description" content="Prashanth Punja, Principal UX Designer in Bengaluru. Fly through ten case studies, from take-off to baggage claim.">
 <meta property="og:title" content="Prashanth Punja · Principal UX Designer"><meta property="og:description" content="Nearly 10 years turning complex problems into simple, human-centred products."><meta property="og:type" content="website"><meta property="og:url" content="https://prashanthpunja.com/">
 <meta name="theme-color" content="#1C6DB7">
-<link rel="icon" href="/favicon.ico?v=3" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=3"><link rel="icon" type="image/png" sizes="64x64" href="/favicon-64.png?v=3"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3">
+<link rel="icon" href="/favicon.ico?v=4" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=4"><link rel="icon" type="image/png" sizes="64x64" href="/favicon-64.png?v=4"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=4">
 <script>/* old links that asked for the minimal site */if(/[?&](site|static)\b/.test(location.search))location.replace('/minimal/'+location.hash)</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-8RF5PYSNCH"></script><script id="ga4">window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}
 var GA_ID='G-8RF5PYSNCH',GA_OK=0;try{GA_OK=localStorage.getItem('ppConsent')==='yes'}catch(e){}
@@ -68,7 +68,7 @@ html,body{margin:0;background:#1C6DB7;color:var(--fg);font-family:var(--sans);-w
 #name{position:absolute;left:0;right:0;top:clamp(84px,13vh,140px);text-align:center;color:#FBF7EC}
 #name h1{margin:0;font:300 clamp(58px,13.4vw,214px)/.8 var(--serif);letter-spacing:-.035em;white-space:nowrap}
 #name p{margin:0 0 clamp(16px,3vh,30px);color:#fff}
-#name .k{font:400 clamp(24px,2.35vw,36px)/1.3 var(--serif);letter-spacing:0;text-transform:none;color:#FBF7EC;white-space:nowrap}
+#name .k{font:400 clamp(20px,1.88vw,29px)/1.3 var(--serif);letter-spacing:0;text-transform:none;color:#FBF7EC;white-space:nowrap}
 #hi{display:inline-block;white-space:nowrap;font:500 .86em/1.3 var(--sans);letter-spacing:0;color:#FFD690}
 @media (max-height:560px){#intro p{display:none}}
 @media (max-width:760px){#name{top:12vh}#name h1{font-size:23.5vw;line-height:.74}#name h1 .sc{display:block;line-height:.9}}
@@ -271,7 +271,14 @@ body.ink #sndb,body.cabin #sndb{background:rgba(255,251,240,.74);color:#16213E;b
 .cp.chk{--fg:#16213E;--soft:#33405F;width:max-content;max-width:none;color:#16213E;transform:translateY(calc(-50% + var(--y,0px))) rotate(-1.03deg);left:clamp(34px,7.2vw,118px)}.chk h2{color:#16213E;font-weight:400;font-size:clamp(32px,3.05vw,50px)}.chk .pk:not(.k){color:#8A4B12}
 .chk .steps b{color:#16213E!important}.chk .steps .bx{border-radius:3px;box-shadow:inset 0 0 0 1.6px #5A6580}.chk .bx::before{display:none}.chk .bx svg{overflow:visible;stroke:#1848B8;stroke-width:3.4;stroke-dasharray:32;stroke-dashoffset:calc(32*(1 - var(--d,0)))}
 .chk .steps li{border-bottom:1px solid rgba(22,33,62,.13);padding:5.5px 0 6.5px}.chk .steps li:last-child{border-bottom:0}
-@media (max-width:760px){.cp.chk{left:24px;right:auto;transform:translateY(var(--y,0px)) rotate(-.46deg)}.chk h2{font-size:8.2vw}.chk .steps li{padding:2.5px 0 3px}.chk .steps{margin-top:8px}}</style><style id="dishcss">.dish.tall::after{height:58px}@media (max-width:760px){.dish.tall::after{height:44px}}</style><style id="hdcss">/* the airline's name in one face, weighted to sit beside the monogram; the short way out is a button, the map stays a link */
+@media (max-width:760px){.cp.chk{left:24px;right:auto;transform:translateY(var(--y,0px)) rotate(-.46deg)}.chk h2{font-size:8.2vw}.chk .steps li{padding:2.5px 0 3px}.chk .steps{margin-top:8px}}</style><style id="dishcss">.dish.tall::after{height:58px}@media (max-width:760px){.dish.tall::after{height:44px}}</style><style id="cvcss">/* what's in the bag: name first, role under it, dates down one edge */
+#sheet .cv{display:grid;grid-template-columns:64px 1fr;margin-top:18px;padding-top:16px;border-top:1px solid #DDD2B8}#sheet .cv+.cv{margin-top:16px}
+#sheet .cv h4{margin:0;font:500 14px/27px var(--sans);color:#8A4B12}#sheet .cv ul{margin:0;border:0;display:grid;gap:10px}#sheet:not([hidden]):has(.cv){max-height:min(84vh,720px)}
+#sheet .cv li{display:grid;grid-template-columns:1fr auto;column-gap:14px;align-items:baseline;padding:0;border:0}
+#sheet .cv b{font:500 23px/27px var(--serif);letter-spacing:-.005em;color:#16213E}#sheet .cv i{font:400 14px/1.4 var(--sans);color:#4A5875;white-space:nowrap}#sheet .cv span{grid-column:1/-1;margin-top:2px;font:400 14.5px/1.45 var(--sans);color:#4A5875}
+#sheet .cv+.cv b{font-size:20px;line-height:24px}#sheet .cv+.cv h4{line-height:24px}
+#sheet .cv~.ln{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;margin-top:20px;padding-top:20px;border-top:1px solid #DDD2B8}#sheet .cv~.ln a:first-child{padding:11px 18px;border-radius:999px;background:#16213E;color:#FBF7EC;text-decoration:none}#sheet .cv~.ln a:first-child:hover{background:#1848B8}
+@media (max-width:760px){#sheet:not([hidden]):has(.cv){max-height:86vh}#sheet .cv{grid-template-columns:52px 1fr;margin-top:14px;padding-top:13px}#sheet .cv+.cv{margin-top:13px}#sheet .cv ul{gap:8px}#sheet .cv span{margin-top:0}#sheet .cv~.ln{margin-top:15px;padding-top:15px}#sheet .cv b{font-size:21px}}</style><style id="hdcss">/* the airline's name in one face, weighted to sit beside the monogram; the short way out is a button, the map stays a link */
 #hud .b{gap:10px}#hud .airn{font:500 25px/1 var(--serif);letter-spacing:.005em}
 #hud a.mp,body.cabin #hud a.mp,#hud a.mp.onseat{height:36px;padding:0 17px;border:0;border-radius:999px;background:#FFFBF0;color:#16213E!important;font:500 14px/36px var(--sans);text-shadow:none!important;box-shadow:0 6px 16px rgba(10,20,50,.16);transition:background .2s}
 #hud a.mp:hover{background:#F2E6CB}body.ink #hud a.mp:not(.onseat),body.cabin #hud a.mp:not(.onseat){background:#16213E;color:#FFFBF0!important}body.ink #hud a.mp:not(.onseat):hover,body.cabin #hud a.mp:not(.onseat):hover{background:#2A3A66}#hud a.mp:focus-visible{outline:2px solid #3557C8;outline-offset:3px}
