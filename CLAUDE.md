@@ -74,3 +74,9 @@ Standing rules from Prashanth. Follow them on every change.
 - A case study opens two ways: clicking its card, and its direct link (`/work/<slug>`). A direct link renders before the page's rebuild code is listening, so old blocks can survive there. Anything that changes a case study must work both ways.
 - Case steps are placed by position in the `PHASES` plan. When a section is added to or removed from a case's `sections`, renumber that case's `PHASES` entry in the same change.
 - Before pushing any case study change, run `python3 tools/check_cases.py`. It opens all 11 cases both ways and must print `ok` for every line.
+
+## Sharpness (both sites): nothing may look pixelated
+- Before every push that touches pictures, the 3D scenes or a layout, run `python3 tools/check_sharpness.py`. It measures both sites at 2x, desktop and phone, and must end with no `SOFT` line. (`--desktop` or `--phone` runs one half.)
+- The 3D picture may drop its resolution only while it is moving, never below 1x, and must be back at the screen's full sharpness (up to 2x) as soon as the scroll rests. Never add a permanent quality drop.
+- Every picture needs about twice as many pixels as the size it is shown at, and no more. Aim for that size at the lowest file weight that still looks clean (WebP, quality 76 to 82). Do not fix softness by sending a much larger file; anything over 350 KB needs a reason.
+- Never stretch a small original. If the original is too small, flag it to Prashanth, say which picture and what size is needed, and ask him before doing anything else. Only pictures he has been told about go in `tools/known_soft.json`.

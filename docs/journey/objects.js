@@ -162,7 +162,7 @@ const O={};
   O.towers={g,items};}
 
 /* ---- the inflight magazine ---- */
-{ const g=G(),W=15,H=20,pg=(d)=>tex(900,1200,(c,w,h)=>{c.fillStyle='#FFFAEC';c.fillRect(0,0,w,h);c.fillStyle='#16213E';c.textAlign='left';d(c,w,h);});
+{ const g=G(),W=15,H=20,pg=(d)=>tex(1350,1800,c=>{const w=900,h=1200;c.scale(1.5,1.5);c.fillStyle='#FFFAEC';c.fillRect(0,0,w,h);c.fillStyle='#16213E';c.textAlign='left';d(c,w,h);});
   const wrap=(c,s,x,y,mw,lh)=>{let l='';for(const w of s.split(' ')){if(c.measureText(l+w).width>mw){c.fillText(l,x,y);y+=lh;l='';}l+=w+' ';}c.fillText(l,x,y);return y+lh;};
   const k=(c,s,y)=>{c.font='500 26px '+MONO;c.fillStyle='#A86F1F';c.letterSpacing='5px';c.fillText(s,70,y);c.letterSpacing='0px';c.fillStyle='#16213E';};
   const drawCover=sun=>pg((c,w,h)=>{c.fillStyle='#2D6FD0';c.fillRect(0,0,w,h);c.fillStyle='#F6F0E3';c.font='300 230px '+SERIF;c.fillText('PP Air',62,236);c.font='500 27px '+MONO;c.fillText('THE PARTNERS ISSUE · 2026',74,306);
