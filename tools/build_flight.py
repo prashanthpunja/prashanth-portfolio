@@ -7,11 +7,12 @@ os.makedirs(os.path.join(J, 'c'), exist_ok=True)
 for f in os.listdir(os.path.join(J, 'c')): os.remove(os.path.join(J, 'c', f))
 for f in os.listdir(os.path.join(SRC, 'c')): shutil.copy(os.path.join(SRC, 'c', f), os.path.join(J, 'c', f))
 shutil.rmtree(os.path.join(J, 'f'), ignore_errors=True); shutil.copytree(os.path.join(SRC, 'f'), os.path.join(J, 'f'))
+shutil.rmtree(os.path.join(J, 'e'), ignore_errors=True); shutil.copytree(os.path.join(SRC, 'e'), os.path.join(J, 'e'))
 os.makedirs(os.path.join(J, 'snd'), exist_ok=True); [shutil.copy(os.path.join(SRC, 'snd', f), os.path.join(J, 'snd', f)) for f in os.listdir(os.path.join(SRC, 'snd'))]
 def sub(s, a, b):
     assert a in s, a
     return s.replace(a, b)
-for f in ('objects.js', 'hands.js', 'plane.js', 'touch.js', 'data.js', 'full.js', 'cases.js', 'page.js', 'reader.js', 'sound.js', 'details.js', 'app.js'):
+for f in ('objects.js', 'hands.js', 'plane.js', 'touch.js', 'data.js', 'full.js', 'cases.js', 'page.js', 'reader.js', 'sound.js', 'details.js', 'postcard.js', 'belt.js', 'app.js'):
     s = open(os.path.join(SRC, f), encoding='utf8').read().replace('https://prashanthpunja.com/', '/')
     if f == 'app.js':
         s = sub(s, 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js', './three.module.min.js')

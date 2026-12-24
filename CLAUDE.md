@@ -9,6 +9,9 @@
 - Case studies are the same on both sites since 24 Dec 2026, drawn from one place: `docs/journey/page.js` (the page), `data.js` (the short story), `full.js` and `cases.js` (the full story). The flight opens them from its seats; the minimal site opens them through `docs/journey/reader.js` inside a shadow root, with `case.css` cut from the flight's own styles by `build_flight.py`. Change them there, never in `docs/minimal/index.html`: the case study text still inside that file is only used for the project cards.
 - Backup of the minimal site with its own case studies: branch `backup/minimal-before-new-case-studies-2026-12-24`.
 - His phone number appears only in the résumé PDF. Never put it on a page.
+- The last screen of the flight is a baggage belt that never stops (`docs/journey/belt.js`), since 24 Dec 2026. Every bag opens something, the belt slows under a pointer and waits while a bag is open. The résumé button and the links above it stay still, and must cover everything that is on the belt, so nobody has to chase a bag. The postcard is `docs/journey/postcard.js`; its pictures load only near the end of the flight.
+- The picture of him on his floating home is `docs/cs/home-in-the-sky.webp` (minimal hero) and `docs/journey/e/home.webp` (postcard): the same file, change both. He chose the face; do not redraw it. No headphones, and he does not sit on clouds. The photos on its wall and screen are his own.
+- Check the last screen at the true end of the scroll (story time 35), not only at 34.4: the jet is still moving in between.
 - Sound (`docs/journey/sound.js`) is live and always starts off; it plays only after the visitor presses the button (for someone who left it on last time, after their first tap).
 - Painted colours in the flight must keep small text at 4.5:1 in their lightest patches, not just on the colour code.
 - Hidden cases must be hidden in both places: `HIDE_CASES` in the minimal site and `HIDE` in `docs/journey/data.js`.

@@ -4,6 +4,7 @@ import {makeObjects} from './objects.js';
 import {makeTouch} from './touch.js';
 import {CASES as CS} from './data.js';
 import {makeSound} from './sound.js';
+import {makeBelt} from './belt.js';
 import {makeDetails} from './details.js';
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),sm=v=>{v=clamp(v);return v*v*(3-2*v);},R=(a,b,t)=>sm((t-a)/(b-a)),L=(a,b,t)=>clamp((t-a)/(b-a)),mix=(a,b,t)=>a+(b-a)*t,D2=Math.PI/180;
@@ -71,7 +72,7 @@ function pin(el,o,v,k){el.style.pointerEvents=k>.5?'auto':'none';el.style.visibi
 /* ================= the plane's flight path: time, x, y, z, outer tilt, roll, pitch, turn, size ================= */
 const Q=k=>{const X=new THREE.Vector3(1,0,0),Y=new THREE.Vector3(0,1,0),Z=new THREE.Vector3(0,0,1),q=new THREE.Quaternion().setFromAxisAngle(X,k[4]*D2);return q.multiply(new THREE.Quaternion().setFromAxisAngle(Z,k[5]*D2)).multiply(new THREE.Quaternion().setFromAxisAngle(X,k[6]*D2)).multiply(new THREE.Quaternion().setFromAxisAngle(Y,k[7]*D2));};
 let KEYS=[];
-function flight(){const d=A.dial,sE=1.7,r=7.35*d.s,ze=dist-1.2*sE*dist/r,fx=d.x*(dist-ze)/dist,fy=d.y*(dist-ze)/dist;
+function flight(){const EX=dist*.4987*cam.aspect,d=A.dial,sE=1.7,r=7.35*d.s,ze=dist-1.2*sE*dist/r,fx=d.x*(dist-ze)/dist,fy=d.y*(dist-ze)/dist;
  const eng=[fx-5.75*sE,fy+2.02*sE,ze-6.49*sE],sf=mob?.7:1,mg=A.mag,cov=[mg.x+7.7*mg.s,mg.y-1.9*mg.s,7.6],tw=A.tow,rowX=(r,s)=>(-8.9+1.92*r)*s,cs=mob?2.9:3.5,cy=mob?18:9;
  const tp=(i,dx,dy)=>[tw.x+(i-1)*17*tw.s+dx,tw.y+([15,22,30][i]-17+13.6)*tw.s+dy];
  const t0=tp(0,-1,0),t1=tp(1,-1,0),t2=tp(2,-1,-1);
@@ -83,7 +84,7 @@ function flight(){const d=A.dial,sE=1.7,r=7.35*d.s,ze=dist-1.2*sE*dist/r,fx=d.x*
   ...[[15.56,34,11,34,-8,20,-176,.42],[15.74,13,3,52,-18,18,-258,.42],[15.93,-13,-7,40,-14,16,-336,.41],[16.12,-10,-10,24,6,22,-404,.4]].map(k=>[k[0],k[1]*(mob?.5:1),k[2]+(mob?10:0),k[3]*(mob?1.5:1),0,...k.slice(4)]),
   [16.32,cov[0]-(mob?6:9),cov[1]-5.5,cov[2]+7,0,24,31,-442,.33*mg.s],[16.5,...cov,0,29,34,-448,.29*mg.s],[16.6,...cov,0,29,34,-448,.29*mg.s],
   [27.4,mob?6:22,46,46,0,-10,4,20,.95*sf],[28.1,mob?1:5,12,10,0,-4,9,8,.95*sf],[28.7,0,-7.6,0,0,0,7,0,.95*sf],[29.0,0,-8.2,-6,0,0,2,0,.95*sf],[29.5,0,-1.5,0,0,0,0,0,.95*big0()/7.4],[29.75,0,-1.5,0,0,0,0,0,.95*big0()/7.4],
-  [33.7,A.bag.x+4,A.bag.y+4,-16,0,20,20,-70,.3],[34.2,mob?16:34,mob?40:15,-6,0,18,24,-100,.32],[34.65,mob?0:10,mob?45:21,-20,0,10,20,-250,.3],[35.2,mob?-14:-12,mob?42:19,-10,0,-8,18,-268,.32]].map(k=>({k,q:Q(k)}));}
+  [33.7,A.bag.x+4,A.bag.y+4,-16,0,20,20,-70,.3],[34.2,mob?16:34,mob?40:15,-6,0,18,24,-100,.32],[34.65,mob?0:EX*.29,mob?45:18.6,-20,0,10,20,-250,.3],[35.2,mob?-14:EX*.26,mob?42:17.6,-10,0,-8,18,-268,.32]].map(k=>({k,q:Q(k)}));}
 const big0=()=>Math.max(mob?6.4:7.4,dist*.4987*cam.aspect*1.1/16); /* the passport starts so large that its cover is the whole night */
 const OUT=t=>R(9.32,10.06,t)*205; /* how far back through the door and down the aisle */
 const CABS=1.92*3.5/34,rowMid=()=>(-8.9+1.92*(CS.length-1)/2)*(mob?2.9:3.5);
@@ -105,7 +106,7 @@ function flyPlane(t){const P=O.plane;if(GAPS.some(g=>t>g[0]&&t<g[1])){P.g.visibl
 let cockP=null;const COCK=()=>{if(!cockP){const P=O.plane;P.g.updateWorldMatrix(true,true);const pl=P.glass;cockP=P.g.worldToLocal(pl.o.localToWorld(new THREE.Vector3(...pl.p)));}return cockP;};
 
 /* ================= the show ================= */
-let T0=performance.now(),intro=0,caseI=-1,T=null,SND=null,DT=null;const E={kick:[],man:0,manA:0,shade:0,shadeA:0,hov:null,row:null,rowC:null};const hv=(k,i)=>E.hov&&E.hov.k===k&&E.hov.i===i?1:0,ez=(o,k,v)=>{o[k]=(o[k]||0)+(v-(o[k]||0))*.18;return o[k];};
+let T0=performance.now(),intro=0,caseI=-1,T=null,SND=null,DT=null,EN=null;const E={kick:[],man:0,manA:0,shade:0,shadeA:0,hov:null,row:null,rowC:null};const hv=(k,i)=>E.hov&&E.hov.k===k&&E.hov.i===i?1:0,ez=(o,k,v)=>{o[k]=(o[k]||0)+(v-(o[k]||0))*.18;return o[k];};
 function show3d(t,time){const bob=still?0:1,P=O.plane;
  flyPlane(t);P.g.matrixAutoUpdate=true;if(P.g.visible){const amp=bob*(t<1.1?mix(.4,.12,t/1.1):.12);const calm=t>9&&t<11.2?R(10.9,11.2,t):t>15.5&&t<16.7?1-R(15.9,16.2,t):1;P.g.position.y+=Math.sin(time*.9)*amp*calm;P.inner.rotation.z=Math.sin(time*.7)*.006*bob*calm;{const cs=(t<4.8||t>6)&&(t<29.3||t>31);if(P.cs!==cs){P.cs=cs;P.g.traverse(m=>{if(m.isMesh)m.castShadow=cs;});}}P.fans.forEach(f=>f.rotation.z=time*7+t*30);
   const gear=t<1.6?0:t<27?1:t<33?0:1,gu=R(1.5,2.1,t)*(1-R(27.6,28.1,t))+R(33,33.2,t);P.gears.forEach(g=>{const[x,v]=g.userData;g.rotation[x]=v*gu;g.visible=gu<.98;});
@@ -175,7 +176,7 @@ function show3d(t,time){const bob=still?0:1,P=O.plane;
  // suitcase
  {const o=O.bag,a=A.bag;if(show(o.g,32.6,99,t)){const k=R(32.7,33.35,t),v=Math.sin(clamp((t-33.3)/.4)*Math.PI*2)*.05*(1-L(33.3,33.7,t));put(o.g,a);o.g.position.x+=(1-k)*70;o.g.rotation.set(.06,-.42+(1-k)*.5+(still?0:Math.sin(time*.4)*.03),-(1-k)*.13+v);o.loop.rotation.z=(1-k)*.5+Math.sin(t*14)*.2*Math.exp(-Math.max(0,t-33.2)*3)*(t>32.8?1:0)+(still?0:Math.sin(time*1.1)*.018);o.loop.scale.setScalar(mob?1.22:1);o.lock.position.x=mob?5.2:4.6;o.lock.position.y=mob?-8.6:-1.5;o.pt.set(o.lock.position.x,o.lock.position.y+2.1,7);o.lock.position.z=5.9+(E.hov&&E.hov.k==='bag'&&!still?.35+Math.sin(time*6)*.12:0);}}
  // clouds
- const inck=t>5.05&&t<10.3,cl=t<5?.95*(1-R(4.3,4.55,t)):t<14?(1-R(13.2,13.7,t))*.95:R(33,33.6,t);const climb=t<6?R(.7,3.2,t)*50+t*3:t*9,side=t<6?(d=>d*d/(d+.7)*21)(Math.max(0,t-1.3)):0; /* once we turn, the clouds go by from right to left */
+ const inck=t>5.05&&t<10.3,cl=t<5?.95*(1-R(4.3,4.55,t)):t<14?(1-R(13.2,13.7,t))*.95:(mob?0:R(33,33.6,t));const climb=t<6?R(.7,3.2,t)*50+t*3:t*9,side=t<6?(d=>d*d/(d+.7)*21)(Math.max(0,t-1.3)):0; /* once we turn, the clouds go by from right to left */
  clouds.forEach((o,i)=>{o.visible=cl>.02&&!(inck&&o.userData.b[2]>-34)&&!(t>9.3&&t<10.66)&&!(t>4.8&&t<7.5);if(!o.visible)return;const b=o.userData.b,sp=1+(b[2]+90)/90,half=(dist-b[2])*.2494+18;let y=b[1]+(t<1?0:0)-climb*sp*.8;const span=half*2+30;y=((y+half+15)%span+span)%span-half-15;let x=b[0]*(mob?.55:1)+(still?0:Math.sin(time*.05+i)*3)+(t>9&&t<14?-L(9.6,13.5,t)*30*sp:-side*sp);const xs=(dist-b[2])*.2494*cam.aspect+24;x=((x+xs)%(2*xs)+2*xs)%(2*xs)-xs;o.position.set(x,y,b[2]);{const vh=(dist-b[2])*.2494,nx=x/(vh*cam.aspect),ny=y/vh,hw=b[3]*.42/(vh*cam.aspect),hh=b[3]*.2/vh,rect=(x0,x1,y0,y1)=>{const dx=Math.max(x0-(nx+hw),(nx-hw)-x1),dy=Math.max(y0-(ny+hh),(ny-hh)-y1);return sm(Math.max(dx,dy)/.09+.35);};let f=1;if(t<1.25)f=Math.min(mob?rect(-1,1,.2,.78):rect(-.9,.9,.36,.86),rect(-1,mob?1:-.42,-.96,-.5));else if(t<9)f=mob?rect(-1,1,-1,-.12):rect(-1,-.12,-.62,.62);else if(t<14)f=rect(-1,1,-1,-.3);else f=mob?rect(-1,1,-1,-.12):rect(-1,-.05,-.7,.66);f=Math.min(f,rect(-1,1,mob?.86:.9,1.3));o.userData.mt.uniforms.k.value=cl*f;if(f<.02)o.visible=false;}if(b[2]>0&&t>9&&t<14)o.visible=false;});
 }
 
@@ -213,7 +214,7 @@ function paint(t,time){const ov=T&&T.paint();if(ov){tide(ov.a,ov.b,ov.k,0,.5,.5)
  tide(p[0],b[0],k,b[3],bgc.width/bgc.height/2+xy[0]/vh,.5+xy[1]/vh);
  const cn=(k>.5?b:p)[0];if(document.body.dataset.sky!==cn)document.body.dataset.sky=cn;const th=dark(cn)&&!(t>29.4&&t<30);if(th!==theme){theme=th;document.body.classList.toggle('ink',th);}}
 function tide(a,b,k,m,ox,oy){gb.uniform2f(BU.R,bgc.width,bgc.height);gb.uniform2f(BU.O,ox,oy);gb.uniform3fv(BU.A,rgb(C[a]));gb.uniform3fv(BU.B,rgb(C[b]));gb.uniform1f(BU.t,k);gb.uniform1f(BU.m,m);gb.uniform1f(BU.d,U.cell.value/gl.getPixelRatio()*A.bgk*1.5);gb.drawArrays(gb.TRIANGLES,0,3);}
-function draw(t,time){paint(t,time);if(!T||!T.busy()||!E.blank){show3d(t,time);if(T)T.show();scene.updateMatrixWorld();gl.render(scene,cam);E.blank=!!T&&T.busy();}if(T&&!T.busy())E.blank=false;words(t);dom(t);photos(t);
+function draw(t,time){paint(t,time);if(!T||!T.busy()||!E.blank){show3d(t,time);if(T)T.show();scene.updateMatrixWorld();if(EN)EN.frame(E.dt||0,t);gl.render(scene,cam);E.blank=!!T&&T.busy();}if(T&&!T.busy())E.blank=false;words(t);dom(t);photos(t);
  let a=0;for(let i=0;i<AL.length-1;i++)if(t>=AL[i][0])a=mix(AL[i][1],AL[i+1][1],L(AL[i][0],AL[i+1][0],t));$('#altv').textContent=(Math.round(a/100)*100).toLocaleString('en-US')+' ft';let ph='';for(const x of PH)if(t>=x[0])ph=x[1];if($('#phase').textContent!==ph)$('#phase').textContent=ph;
  $('#prog').style.transform=`scaleX(${t/TOTAL})`;$('#cue').style.opacity=(1-R(.1,.4,t))*(intro>.9?1:0);
  const n=$('#name');n.style.opacity=1-R(.75,1.25,t);n.style.transform=`translateY(${-R(.3,1.3,t)*34}vh)`;n.style.visibility=t>1.3?'hidden':'visible';}
@@ -235,7 +236,7 @@ function pace(dt,moving){
  else{calm+=dt;if(!sharp&&calm>.18){sharp=true;size();slow=.017;}}}
 function loop(now){if(!running)return;requestAnimationFrame(loop);if(document.hidden||window.__hold)return;const dt=Math.min(.1,(now-lastT)/1000);lastT=now;const tg=target();cur=cur<0||still?tg:cur+(tg-cur)*(1-Math.exp(-dt*7));if(done&&intro<1)intro=still?1:Math.min(1,intro+dt/2.1);
  const mv=Math.abs(tg-cur)>.004;pace(dt,mv);if(!mv&&slow>.03&&++skip%3)return; /* a slow machine at rest: fewer frames, not a softer picture */
- T.frame(dt,cur);if(DT)DT.frame(dt,cur,tg);SND.tick(cur,dt,{reading:T.busy(),row:caseI});draw(cur,still?1:(now-T0)/1000);}
+ E.dt=dt;T.frame(dt,cur);if(DT)DT.frame(dt,cur,tg);SND.tick(cur,dt,{reading:T.busy(),row:caseI});draw(cur,still?1:(now-T0)/1000);}
 addEventListener('resize',()=>{if(O){size();layout();if(T){T.resize();E.blank=false;}}});
 
 /* ---------- arrival card: no server behind it, so it opens mail or copies the note ---------- */
@@ -293,8 +294,8 @@ async function boot(){try{await Promise.race([Promise.all(['300 40px "Cormorant 
  E.line=new THREE.Mesh(new THREE.TubeGeometry(pth,220,.17,8),new THREE.MeshBasicMaterial({color:0xd98a1c}));E.line2=new THREE.Mesh(new THREE.BoxGeometry(150,.22,.22).translate(75,0,0),new THREE.MeshBasicMaterial({color:0xf7c877,transparent:true}));
  for(const o of [O.cab.g,O.ck.g,O.plane.g,O.dials.g,O.auto.g,O.towers.g,O.mag.g,O.meal.g,O.table.g,O.window.g,O.city.g,O.pass.g,O.bag.g,O.pad.g,E.line,E.line2])scene.add(o);
  makeClouds();size();layout();T=makeTouch({THREE,E,A,C,clamp,R,mix,still,bg:bgc,scene,cam,u,dots,clouds,O:()=>O,t:()=>cur,mob:()=>mob,asp:()=>cam.aspect,viewW:()=>dist*.4987*cam.aspect,fly,caseI:()=>caseI});T.seats();SND=makeSound({E,flip:new URL('./snd/page-flip.mp3',import.meta.url).href});loaded=8;await new Promise(r=>setTimeout(r,30));
- scene.traverse(o=>{o.userData.v=o.visible;});gl.compile(scene,cam);draw(0,0);DT=makeDetails({THREE,cam,O:()=>O,E,WHO,HERE,still,busy:()=>T.busy()||document.body.classList.contains('sh')||document.body.classList.contains('rd'),snd:n=>E.snd&&E.snd(n),flying:()=>fl.on});loaded=10;running=true;lastT=performance.now();requestAnimationFrame(loop);}
+ scene.traverse(o=>{o.userData.v=o.visible;});gl.compile(scene,cam);draw(0,0);DT=makeDetails({THREE,cam,O:()=>O,E,WHO,HERE,still,busy:()=>T.busy()||document.body.classList.contains('sh')||document.body.classList.contains('rd'),snd:n=>E.snd&&E.snd(n),flying:()=>fl.on});E.cam=cam;EN=makeBelt({THREE,scene,O,E,dots,still,mob:()=>mob,viewW:()=>dist*.4987*cam.aspect,HERE,secs:()=>Math.round((performance.now()-(window.__born||0))/1000),bagAt:()=>A.bag,snd:(n,i)=>E.snd&&E.snd(n,i),openBag:()=>T.openBag(),busy:()=>T.busy()||document.body.classList.contains('sh')||document.body.classList.contains('rd')});loaded=10;running=true;lastT=performance.now();requestAnimationFrame(loop);}
 splitWords();cards.forEach(c=>c.w=$$('.w',c.e));
 boot().catch(e=>{console.error(e);location.replace('/minimal/');});
-window.__at=(t,time=2)=>{window.__hold=1;intro=window.__intro==null?1:window.__intro;cur=t;T.frame(.001,t);E.blank=false;draw(t,time);return true;};window.__T=()=>T;window.__O=()=>O;window.__D=()=>DT;
+window.__at=(t,time=2,ed=0)=>{window.__hold=1;E.dt=ed;intro=window.__intro==null?1:window.__intro;cur=t;T.frame(.001,t);E.blank=false;draw(t,time);return true;};window.__T=()=>T;window.__O=()=>O;window.__D=()=>DT;window.__E=()=>EN;
 window.__ready=()=>running;
