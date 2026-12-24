@@ -62,6 +62,7 @@ Standing rules from Prashanth. Follow them on every change.
 - The note under each number is two lines at most, at every width. The short versions live in `CW2`; the case studies keep the full sentence.
 
 ## Flight sound
+- The magazine hand: thumb on the cover, four fingers behind it, arm above the seat pocket. Nothing in the hand may cross the page at any point of the scroll; measure it, do not trust one still.
 - Engines are a steady low rumble with a turbine whine on top. Never let hiss swell with the scroll or drift by itself: that sounds like the sea. Scroll speed moves the pitch first, the loudness second.
 
 ## Overlays and album panels

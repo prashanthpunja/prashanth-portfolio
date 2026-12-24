@@ -149,7 +149,7 @@ function show3d(t,time){const bob=still?0:1,P=O.plane;
   SP.mp.set(-o.W/2*ps*1.18,-12.85+sl*Math.cos(LEAN),-16.1+sl*Math.sin(LEAN)).applyMatrix4(SP.m);SP.pq=(SP.pq||new THREE.Quaternion()).setFromAxisAngle(SP.v.set(1,0,0),LEAN).premultiply(SP.q);SP.mq.setFromEuler(SP.me.set(-.12,mix(-.16,-.05,op),mix(.05,-.02,op)));
   o.g.position.set(mix(SP.mp.x,a.x,k),mix(SP.mp.y,a.y,Math.pow(k,.6)),mix(SP.mp.z,0,Math.pow(k,.7)));o.g.quaternion.copy(SP.pq).slerp(SP.mq,k);o.g.scale.setScalar(mix(SP.s*ps*1.18,a.s,k));o.sun(true);o.print.visible=t>16.52;
   /* a hand reaches in, takes it by the edge, lifts it out, and lets go before the page turns; it comes back to put it away */
-  {const a1=1-R(15.62,15.83,t),a2=R(16.54,16.74,t)*(1-R(17.98,18.14,t)),a3=R(18.46,18.62,t),q=Math.max(a1,a2,a3);o.hand.g.visible=q<.995&&t<18.7;o.hand.mv(q*34,-q*26,q*5,.2+.5*(1-k));}
+  {const a1=1-R(15.62,15.83,t),a2=R(16.54,16.74,t)*(1-R(17.98,18.14,t)),a3=R(18.46,18.62,t),q=Math.max(a1,a2,a3);o.hand.g.visible=q<.995&&t<18.7;o.hand.mv(q*36,-q*4*clamp(q*4-.8),6*clamp(q*3-.7));}
   /* the aircraft comes down on the cover, is pressed flat, and is the picture printed there: one plane, one shadow that closes up under it */
   const P=O.plane;if(t>16.26&&t<16.62&&P.g.visible){const q=E.pq||(E.pq={c:new THREE.Matrix4(),i:new THREE.Matrix4(),s:new THREE.Matrix4()}),k=R(16.28,16.5,t);o.g.updateMatrix();q.c.copy(o.g.matrix);q.i.copy(q.c).invert();P.g.updateMatrix();q.s.makeScale(1,1,mix(1,.025,k));q.s.elements[14]=mix(0,.06,k);P.g.matrix.premultiply(q.i).premultiply(q.s).premultiply(q.c);P.g.matrixAutoUpdate=false;}u.mag.r.value=1;}}
  /* one cabin, one head. Food on the table that folds out of the seat in front; the window is in the side wall, at a right angle, on the left.
