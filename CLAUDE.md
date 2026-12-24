@@ -11,6 +11,9 @@
 - His phone number appears only in the résumé PDF. Never put it on a page.
 - The last screen of the flight is a baggage belt that never stops (`docs/journey/belt.js`), since 24 Dec 2026. Every bag opens something, the belt slows under a pointer and waits while a bag is open. The résumé button and the links above it stay still, and must cover everything that is on the belt, so nobody has to chase a bag. The postcard is `docs/journey/postcard.js`; its pictures load only near the end of the flight.
 - The picture of him on his floating home is `docs/cs/home-in-the-sky.webp` (minimal hero) and `docs/journey/e/home.webp` (postcard): the same file, change both. He chose the face; do not redraw it. No headphones, and he does not sit on clouds. The photos on its wall and screen are his own.
+- AI explorations (since 24 Dec 2026) are on the minimal site only: section `#s-ai`, pages `/ai/sahaara`, `/ai/belong`, `/ai/futurespark` (`docs/ai/ai.js`, `ai.css`), drawn by the case study reader (`makeReader`) with their own page order. Each is one full-length page: no short version, no "Read the full case study" button. They are side projects: say "the brief", never "competition" or a client, and claim no results. Their names go in `docs/_redirects` one by one.
+- Never label people in these pages: write what a child needs ("extra support"), not a condition.
+- Belong's second version is served from `docs/lab/belong/`. FutureSpark has no "Open" button until it has a link that does not go to sleep.
 - Check the last screen at the true end of the scroll (story time 35), not only at 34.4: the jet is still moving in between.
 - Sound (`docs/journey/sound.js`) is live and always starts off; it plays only after the visitor presses the button (for someone who left it on last time, after their first tap).
 - Painted colours in the flight must keep small text at 4.5:1 in their lightest patches, not just on the colour code.
