@@ -169,7 +169,7 @@ function show3d(t,time){const bob=still?0:1,P=O.plane;
  // night
  {const o=O.city;if(show(o.g,25.2,30,t)){o.m.uniforms.k.value=R(25.3,25.9,t)*(1-R(29.74,30.0,t));o.m.uniforms.q.value=L(28.8,29.6,t);o.g.position.set(0,mix(-34,-15,R(25.2,28.5,t)),mix(-70,6,L(25.2,28.7,t))+L(28.7,29.8,t)*46);o.g.rotation.z=mix(-.10,0,R(26.8,28.2,t));o.g.rotation.x=mix(.16,.03,R(26,28.6,t));}}
  // passport: the plane rolls away into the emblem, and the night around it is the cover
- {const o=O.pass,a=A.pas,b=A.bag;if(show(o.g,28.75,33.55,t)){const z=R(29.75,30.45,t),op=R(30.42,30.98,t)*(1-R(32.45,32.8,t)),mv=R(31.55,31.95,t),go=R(32.75,33.3,t),big=big0(),s=mix(big*Math.pow(mix(a.s,mob?a.s:1.2,mv)/big,z),.3*b.s/.74,go),cx=mix(0,mix(a.x,mob?0:-18,mv),z),cy=mix(0,mix(a.y,mob?26:-3,mv),z);
+ {const o=O.pass,a=A.pas,b=A.bag;if(show(o.g,28.75,33.55,t)){const z=R(29.75,30.45,t),op=R(30.42,30.98,t)*(1-R(32.45,32.8,t)),mv=R(31.55,31.95,t),go=R(32.75,33.3,t),big=big0(),s=mix(big*Math.pow(mix(a.s,mob?a.s:1.2,mv)/big,z),.3*b.s/.74,go),cx=mix(0,mix(a.x,mob?0:-18,mv),z),cy=mix(0,mix(a.y,mob?a.up??26:-3,mv),z);
    o.g.position.set(mix(cx,b.x,go)-(o.W/2)*(1-op)*s,mix(cy,b.y,go),mix(0,-6,go));o.g.scale.setScalar(s*(mob?mix(1,.86,mv*(1-go)):1));o.g.rotation.set(-.1*z,mix(0,.1,z)*(1-op*.6),mix(0,-.04,z));o.lid.rotation.y=-op*Math.PI*.985;
    const st=t-31.2,dn=R(31.0,31.2,t),up=R(31.28,31.5,t);o.st.visible=t>30.85&&t<31.6;o.st.position.set(o.W/2+2.6+up*12,-5.6+up*8,.4+(1-dn)*46+up*46);o.st.rotation.y=(1-dn)*.3+up*.5;o.ink.visible=t>31.21;
    if(st>0&&st<.12)o.g.position.y-=Math.sin(st/.12*Math.PI)*.8;o.cvm.material.color.setScalar(mix(.42,1,R(29.72,30.25,t)));const cs=t>29.8;if(o.cs!==cs){o.cs=cs;o.g.traverse(m=>{if(m.isMesh&&m!==o.ink)m.castShadow=cs;});}
@@ -228,7 +228,7 @@ function fly(to){const m=Math.max(1,document.documentElement.scrollHeight-innerH
  addEventListener('scroll',()=>{const d=scrollY-y0;y0=scrollY;if(!d)return;run=Math.sign(d)===Math.sign(run)?run+d:d;clearTimeout(tm);if(edge()||run<-14)show();else if(run>26)B.add('away');tm=setTimeout(show,1000);},{passive:true});
  document.addEventListener('focusin',e=>{if(e.target.closest('#hud')||e.target.matches(':focus-visible'))show();});addEventListener('keydown',e=>{if(e.key==='Tab')show();});}
 const target=()=>pw(clamp(scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight))*LEN,0,1);
-function layout(){A.dial=an(18,-1,1,0,24,1.02);A.auto=an(19,1,1.18,0,24,1.28);A.tow=an(17,-2.5,.78,0,11,.83);A.mag=an(20.6,0,1.3,0,20,1.3);A.meal=an(17.5,-5.5,1.02,0,16,.95);A.win=an(17,0,1,0,18,1.18);A.pas=an(17,0,1.42,0,20,1.42);A.bag=an(16,-4,.8,0,20,1.05);flight();}
+function layout(){A.dial=an(18,-1,1,0,24,1.02);A.auto=an(19,1,1.18,0,24,1.28);A.tow=an(17,-2.5,.78,0,11,.83);A.mag=an(20.6,0,1.3,0,20,1.3);A.meal=an(17.5,-5.5,1.02,0,16,.95);A.win=an(17,0,1,0,18,1.18);A.pas=an(17,0,1.42,0,20,1.42);if(mob&&innerWidth>760){const v=dist*.4987;A.pas.s=Math.min(1.42,v*.33/24);A.pas.y=v*.43-12*A.pas.s;A.pas.up=A.pas.y;} /* a tablet held upright: the open passport fits between the menu and the words */A.bag=an(16,-4,.8,0,20,1.05);flight();}
 let running=false,slow=0,seen=0,lastT=0,calm=0,ups=0,skip=0;const FULL=()=>Math.min(devicePixelRatio||1,2);
 /* never leave a soft picture behind: only a moving picture may drop, only as far as 1x, and it comes back as soon as the scroll rests */
 function pace(dt,moving){
