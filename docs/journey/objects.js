@@ -1,4 +1,5 @@
 /* Every cut-out object in the journey, built in code. Each is centred on its own origin and faces +Z. */
+import {EXIT} from './data.js';
 import {buildPlane} from './plane.js';
 import {LID,TRAY,READ,SALUTE,GRIP,HEAD} from './hands.js';
 export const NAVY='#16213E',GOLD='#F2B45C',CREAM='#F6F0E3',BLUE='#3557C8',RED='#B0413E';
@@ -40,7 +41,15 @@ const O={};
   const R=[];for(let r=0;r<rows;r++){const rg=G();rg.position.set(0,-.12,-8.9+r*1.92);inside.add(rg);const own=mats.map(m=>m.clone());
     for(const x of xs){mesh(seat[0],own[0],rg,x,.32,.42).rotation.x=.16;mesh(seat[1],own[1],rg,x,-.12,.05);mesh(seat[2],own[2],rg,x,.72,.5).rotation.x=.16;}
     rg.userData.m=own;R.push(rg);}
-  const hero=G();hero.add(g);O.plane={g:hero,inner:g,roof,inside,fairing:B.fairing,rows:R,fans:B.fans,gears:B.gears,glass:{o:g,p:g.userData.glass}};}
+  /* the exit row: the last row, behind a curtain. Three seats with more room, each in its project's own colour */
+  const X=R[rows-1],exit=[];X.clear();X.position.z=10.72;X.userData.m=[];
+  EXIT.forEach((p,k)=>{const s=G();s.position.set((k-1)*1.18,0,0);s.scale.setScalar(1.18);X.add(s);const b=gloss({color:p.c}),h=gloss({color:0xfffbf0});
+    mesh(seat[0],b,s,0,.32,.42).rotation.x=.16;mesh(seat[1],b,s,0,-.12,.05);mesh(seat[2],h,s,0,.72,.5).rotation.x=.16;s.userData={b,own:b.color.clone(),dim:b.color.clone().lerp(new THREE.Color(0xd8d2c4),.68)};exit.push(s);});
+  const strip=face(3.56,.86,tex(1424,344,(c,w,h)=>{c.fillStyle='#1F7A55';c.fillRect(0,0,w,h);c.fillStyle='#FFFBF0';c.font='500 190px '+MONO;c.textAlign='center';c.textBaseline='middle';c.fillText('EXIT ROW',w/2,h/2+10);}),inside,0,-.385,9.86);strip.rotation.x=-Math.PI/2;strip.castShadow=false;
+  const cloth=[std({color:0xb04430,roughness:.85}),std({color:0xc4523c,roughness:.85})],fold=new THREE.CylinderGeometry(.1,.1,1.25,12);
+  for(const s of [-1,1])for(let i=0;i<7;i++)mesh(fold,cloth[i%2],inside,s*(1.72-i*.135),.2,9.17+(i%2?.03:-.03));
+  mesh(new THREE.CylinderGeometry(.035,.035,3.6,10),std({color:0xf2b45c}),inside,0,.84,9.17).rotation.z=Math.PI/2;
+  const hero=G();hero.add(g);O.plane={exit,g:hero,inner:g,roof,inside,fairing:B.fairing,rows:R,fans:B.fans,gears:B.gears,glass:{o:g,p:g.userData.glass}};}
 
 /* ---- five instruments: the process ---- */
 { const g=G(),L=['Deep dive','Collect data','Research','Empathise','Prioritise','Worst cases','Improve','User testing'],items=[];
@@ -273,10 +282,17 @@ const O={};
   const pt=new THREE.Points(ge,m);pt.frustumCulled=false;g.add(pt);O.city={g,m,ge};}
 
 /* ---- passport and stamp ---- */
-{ const g=G(),W=16,H=22,page=d=>tex(800,1100,(c,w,h)=>{c.fillStyle='#FDF5E1';c.fillRect(0,0,w,h);c.strokeStyle='rgba(53,87,200,.13)';c.lineWidth=2;for(let i=0;i<26;i++){c.beginPath();for(let x=0;x<=w;x+=20)c.lineTo(x,i*46+Math.sin(x*.012+i*.5)*26);c.stroke();}d(c,w,h);});
+{ const g=G(),W=16,H=22,page=(d,z=1)=>tex(800*z,1100*z,(c,w,h)=>{c.scale(z,z);w/=z;h/=z;c.fillStyle='#FDF5E1';c.fillRect(0,0,w,h);c.strokeStyle='rgba(53,87,200,.13)';c.lineWidth=2;for(let i=0;i<26;i++){c.beginPath();for(let x=0;x<=w;x+=20)c.lineTo(x,i*46+Math.sin(x*.012+i*.5)*26);c.stroke();}d(c,w,h);});
   const kv=(c,k,v,x,y)=>{c.font='500 23px '+MONO;c.fillStyle='#A86F1F';c.fillText(k,x,y);c.font='500 54px '+SERIF;c.fillStyle='#101a35';c.fillText(v,x,y+52);};
   const cov=tex(800,1100,(c,w,h)=>{c.fillStyle='#1b2a55';c.fillRect(0,0,w,h);c.textAlign='center';c.fillStyle=GOLD;c.strokeStyle=GOLD;c.font='400 66px '+SERIF;c.letterSpacing='8px';c.fillText('REPUBLIC OF',w/2,200);c.fillText('DESIGN',w/2,278);c.lineWidth=6;c.beginPath();c.arc(w/2,560,150,0,7);c.stroke();WING.forEach(p=>{c.beginPath();p.forEach(([x,y])=>c.lineTo(w/2+x,560+y));c.closePath();c.fill();});c.font='400 66px '+SERIF;c.fillText('PASSPORT',w/2,900);});
-  const id=page((c,w,h)=>{c.font='500 23px '+MONO;c.fillStyle='#A86F1F';c.fillText('PASSPORT · REPUBLIC OF DESIGN',56,86);c.fillStyle='#1b2a55';c.fillRect(56,130,250,320);c.fillStyle=GOLD;c.font='400 170px '+SCRIPT;c.textAlign='center';c.fillText('PP',181,350);c.textAlign='left';kv(c,'SURNAME','Punja',346,156);kv(c,'GIVEN NAME','Prashanth',346,268);kv(c,'BORN','Kolar Gold Fields',346,380);kv(c,'PROFESSION','Principal UX Designer',56,530);kv(c,'RESIDENCE','Bengaluru, since 2011',56,650);c.font='400 27px '+MONO;c.fillStyle='#3C4A68';c.fillText('P<DSNPUNJA<<PRASHANTH<<<<<<<<<<<<<',56,970);c.fillText('PPAIR<KGF<BLR<<<<<<<<<<<<<<<<<<<<2',56,1014);});
+  const id=page((c,w,h)=>{c.font='500 23px '+MONO;c.fillStyle='#A86F1F';c.fillText('PASSPORT · REPUBLIC OF DESIGN',56,86);c.fillStyle='#dfe2e4';c.fillRect(56,130,250,320);kv(c,'SURNAME','Punja',346,156);kv(c,'GIVEN NAME','Prashanth',346,268);kv(c,'BORN','Kolar Gold Fields',346,380);kv(c,'PROFESSION','Principal UX Designer',56,530);kv(c,'RESIDENCE','Bengaluru, since 2011',56,650);c.font='400 27px '+MONO;c.fillStyle='#3C4A68';c.fillText('P<DSNPUNJA<<PRASHANTH<<<<<<<<<<<<<',56,970);c.fillText('PPAIR<KGF<BLR<<<<<<<<<<<<<<<<<<<<2',56,1014);},2);
+  /* his photo, printed into the page: the page's own waves run over it, a gold seal holds its corner, and a faint second print sits lower down, as in a real passport */
+  Promise.all(['passport','passport-ghost'].map(n=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=new URL('./e/'+n+'.webp',import.meta.url).href;}))).then(([ph,gh])=>{const c=id.image.getContext('2d');
+   c.drawImage(ph,56,130,250,320);c.save();c.beginPath();c.rect(56,130,250,320);c.clip();
+   c.lineWidth=1.1;for(let i=0;i<64;i++){c.strokeStyle=i%2?'rgba(53,87,200,.13)':'rgba(255,250,236,.15)';c.beginPath();for(let x=50;x<=312;x+=4)c.lineTo(x,112+i*5.6+Math.sin(x*.026+i*.23)*9);c.stroke();}c.restore();
+   c.strokeStyle='rgba(27,42,85,.55)';c.lineWidth=1.5;c.strokeRect(56,130,250,320);
+   c.save();c.translate(276,420);c.globalAlpha=.9;c.strokeStyle=c.fillStyle='#C08A35';c.lineWidth=2.6;c.beginPath();c.arc(0,0,39,0,7);c.stroke();c.lineWidth=1.2;c.beginPath();c.arc(0,0,33.5,0,7);c.stroke();c.scale(.27,.27);WING.forEach(p=>{c.beginPath();p.forEach(([x,y])=>c.lineTo(x,y));c.closePath();c.fill();});c.restore();
+   c.save();c.globalAlpha=.34;c.drawImage(gh,574,664,150,192);c.restore();id.needsUpdate=true;}).catch(()=>{});
   const rm=page(c=>{c.font='500 23px '+MONO;c.fillStyle='#A86F1F';c.fillText('REMARKS',56,86);kv(c,'2011–15','BE, Information Science',56,160);c.font='500 31px '+SANS;c.fillStyle='#3C4A68';c.fillText('RNSIT, Bengaluru',56,254);kv(c,'2015–17','PG, Interaction Design',56,330);c.font='500 31px '+SANS;c.fillStyle='#3C4A68';c.fillText('NICC, Bengaluru',56,424);kv(c,'SPEAKS','South Indian languages, Hindi',56,500);});
   mesh(rbox(W,H,.7,.9,.15),M.navy,g,W/2,0,-.5);mesh(rbox(W-.6,H-.6,.5,.6,.05),M.cream,g,W/2,0,-.1);paper(W-.6,H-.6,rm,g,W/2,0,.17);
   const lid=G();lid.position.z=.3;g.add(lid);mesh(rbox(W,H,.36,.9,.12),M.navy,lid,W/2,0,.1);const cvm=face(W-.3,H-.3,cov,lid,W/2,0,.3);const idm=paper(W-.6,H-.6,id,lid,W/2,0,-.1);idm.rotation.y=Math.PI;

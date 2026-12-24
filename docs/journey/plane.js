@@ -59,7 +59,7 @@ function foil(sec,nv=10){
   const n=(sec.length-1)*nv;
   return grid(44,n,(u,v)=>{const k=Math.min(v*(sec.length-1),sec.length-1.0001),i=Math.floor(k),t=k-i,s=sec[i].map((a,j)=>mix(a,sec[i+1][j],t)),[x,y]=C(u),h=y*s[4]*s[3];
     return [s[0]-Math.sin(s[5])*h,s[1]+Math.cos(s[5])*h,s[2]+x*s[3]];});}
-const wingTex=canvasTex(1024,1024,(g,W,H)=>{g.fillStyle='#c3c7cd';g.fillRect(0,0,W,H);g.strokeStyle='rgba(50,60,80,.35)';g.lineWidth=2;
+const wingTex=canvasTex(2048,2048,(g,W,H)=>{g.scale(2,2);W/=2;H/=2;g.fillStyle='#c3c7cd';g.fillRect(0,0,W,H);g.strokeStyle='rgba(50,60,80,.35)';g.lineWidth=2;
   for(const x of [.09,.16,.38,.62,.84,.91]){g.beginPath();g.moveTo(W*x,0);g.lineTo(W*x,H);g.stroke();}
   for(let y=.08;y<1;y+=.115){g.beginPath();g.moveTo(0,H*y);g.lineTo(W,H*y);g.stroke();}
   g.fillStyle='#dfe2e6';g.fillRect(W*.45,0,W*.1,H);});

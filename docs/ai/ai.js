@@ -15,6 +15,7 @@ aiBe2:{ui:'phone',ar:ph,s:[[I('be5'),'What the place has, and who confirmed it',
 aiBe3:{ui:'web',ar:'1600/1000',s:[[I('be8'),'The plan remembers what is left to ask',[53.8,70.7]],[I('be9'),'Asked, so the family can go']]},
 aiFs1:{ui:'web',ar:'1280/800',s:[[I('fs1'),'The way in, with the citizens of 2127 below',[50,45.8]],[I('fs2'),'One question, one tap',[53.9,65.6]],[I('fs3'),'Ten worlds to like, from lakes to space',[53.9,74.3]],[I('fs4'),'AI writes a small quest from those choices']]},
 aiFs2:{ui:'phone',ar:ph,s:[[I('fs5'),'A job in 2127, with a mission and tools']]}});
+let home='Back to all work'; /* the flight says "Back to cabin" */
 export const AI=[
 {k:'sahaara',n:'Sahaara',col:['deep','cream'],by:'Codex',
  t:'When you lose someone close, what do you do next?',
@@ -72,7 +73,7 @@ ${c.dr?`<section class="fl drf" data-c="deep"><h3>${c.dr.h}</h3><p class="ld">${
 <section class="fl look ${cl(lc)}" data-c="${lc}"><h3>${lk.h}</h3><p class="ld">${lk.ld}</p><div class="lkg"><div class="spec" data-rv><p class="a" style="font-family:${lk.f[0][0]}">${lk.f[0][2]}</p><p class="b" style="font-family:${lk.f[1][0]}">${lk.f[1][2]}</p><p class="nmf">${lk.f[0][1]}${lk.f[1][1].length<14?' and '+lk.f[1][1]:''}</p><ul>${lk.c.map(x=>`<li><i style="background:${x[0]}"></i><span>${x[1]}</span></li>`).join('')}</ul></div><dl>${lk.pt.map(x=>`<div data-rv><dt>${x[0]}</dt><dd>${x[1]}</dd></div>`).join('')}</dl></div></section>
 <section class="fl duo ink" data-c="${a==='amber'?'amber':'cream'}"><h3>Me and <span class="sc">the machine</span></h3><div class="hm"><div><h4>What I decided</h4><ul>${c.me.map(x=>`<li>${x}</li>`).join('')}</ul></div><div><h4>What AI did</h4><ul>${c.ai.map(x=>`<li>${x}</li>`).join('')}</ul></div></div></section>
 <section class="rw" data-c="night"><h3>Rules I <span class="sc">set</span></h3><ol>${c.rules.map(o=>`<li><b>${o[0]}</b><span>${o[1]}</span></li>`).join('')}</ol></section>
-<section class="rl ${cl(a)}" data-c="${a}"><h3>Where it <span class="sc">stands</span></h3><p class="big">${c.o}</p><div class="nm">${c.num.map(o=>`<div><b>${o[0]}</b><span>${o[1]}</span></div>`).join('')}</div><div class="ac">${open(c)}<button type="button" class="btn${c.url?' g':''}" data-r="back">Back to all work</button></div></section>
+<section class="rl ${cl(a)}" data-c="${a}"><h3>Where it <span class="sc">stands</span></h3><p class="big">${c.o}</p><div class="nm">${c.num.map(o=>`<div><b>${o[0]}</b><span>${o[1]}</span></div>`).join('')}</div><div class="ac">${open(c)}<button type="button" class="btn${c.url?' g':''}" data-r="back">${home}</button></div></section>
 <section class="rn ${cl(nb===a?'cream':nb)}" data-c="${nb===a?'cream':nb}"><button type="button" data-r="next"><span class="k">Next exploration</span><b>${nx.n}</b><span class="g">With ${nx.by} →</span></button><img src="${B}${nx.k}-cover.webp" alt="" loading="lazy"></section>`;}
-const R=makeReader({list:AI,body,id:'aireader',css2:new URL('./ai.css'+new URL(import.meta.url).search,import.meta.url).href,w:{back:()=>'Back to all work',next:'Next exploration',row:(i,n)=>`AI exploration ${i+1} of ${n}`,full:['','','']}});
-export const openAI=R.open,closeAI=R.close,state=R.state;
+const R=makeReader({list:AI,body,id:'aireader',css2:new URL('./ai.css'+new URL(import.meta.url).search,import.meta.url).href,w:{back:()=>home,next:'Next exploration',row:(i,n)=>`AI exploration ${i+1} of ${n}`,full:['','','']}});
+export const openAI=(k,o={})=>{home=o.home||'Back to all work';return R.open(k,o);},closeAI=R.close,state=R.state;

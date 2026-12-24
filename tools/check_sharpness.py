@@ -67,7 +67,7 @@ with sync_playwright() as p:
         pg.context.close()
         # 2. surfaces printed in the 3D scenes, and the photos in the flight's cards
         pg = page(True)
-        for t in (5.2, 6.9, 7.5, 9.0, 9.9, 14.7, 16.5, 17.5, 20.02, 22.3, 24.4, 30.9, 33.8):
+        for t in (5.2, 6.9, 7.5, 9.0, 9.9, 14.7, 16.5, 17.5, 20.02, 22.3, 24.4, 30.9, 33.8, 11.5, 12.87):
             for _ in range(2): pg.evaluate(f'__at({t})')
             pg.wait_for_timeout(250); note(f'flight {tag} at {t}', [['3D ' + r[0], *r[1:]] for r in pg.evaluate(PRINT)]); note(f'flight {tag} at {t}', pg.evaluate(PICS))
         for t, kind, n in ((6.9, 'dial', 8), (12, None, 0), (15, 'tower', 3), (17.3, 'mag', 2), (22.3, 'dish', 8), (24.4, 'pinw', 4), (30.8, 'pass', 3), (34, 'bag', 1)):
