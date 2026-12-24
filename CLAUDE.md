@@ -14,6 +14,7 @@
 - Every address in `docs/minimal/index.html` starts with `/`: the page is served from `/minimal/`, `/work/…`, `/life/…` and `/ai/…`, so `files/x.pdf` breaks. The live server answers a missing file with a normal web page, so nothing looks wrong: run `python3 tools/check_links.py`.
 - The same three projects are the flight's exit row (since 24 Dec 2026): `EXIT` in `docs/journey/data.js`, three coloured seats behind a curtain after row 10, never a class (business, economy), because a class would rank them. They open the pages below over the flight, and the button says "Back to cabin".
 - The passport photo is `docs/journey/e/passport.webp`, printed in ink from his real photo `docs/img/id-photo.jpg`. Do not redraw his face.
+- Sound never plays unasked. "Hear the captain" on the welcome screen shows only while sound is off; the "Fly with sound" button stays in its corner (he chose this on 25 Dec 2026).
 - The captain's two announcements always play to the end, wherever the visitor scrolls. Only the sound button stops them.
 - Check flight changes at 820x1180 too: upright tablets use the phone's composition (`#tabcss`, and `size()` in `app.js`).
 - The résumé bag has a small red cloth tie with a gold edge on its carry handle (not the trolley bar, never a bow), the way Indian families mark their bags.

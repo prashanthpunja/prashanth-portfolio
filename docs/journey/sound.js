@@ -83,11 +83,11 @@ export function makeAudio(ac,opt={}){
  /* once the captain starts he always finishes, wherever the visitor has scrolled to: everyone on board hears the whole announcement. Only the sound button stops him */
  const SAY=[{a:1.5,b:4.2},{a:28.86,b:30.2}],vb=[null,null],said=[false,false];let vo2=null;
  (opt.voice||[]).forEach((u,i)=>fetch(u).then(r=>r.ok?r.arrayBuffer():Promise.reject()).then(a=>ac.decodeAudioData(a)).then(b=>vb[i]=b).catch(()=>{}));
- const say=i=>{said[i]=true;F.pa();const x=ac.createBufferSource(),g=G(.95),at=now()+1.3;x.buffer=vb[i];x.connect(g);g.connect(out);x.start(at);const me=vo2={x,g,i};amb.gain.setTargetAtTime(.34,now()+.2,.3);x.onended=()=>{if(vo2===me){vo2=null;amb.gain.setTargetAtTime(1,now(),.7);}};};
+ const say=(i,end)=>{said[i]=true;F.pa();const x=ac.createBufferSource(),g=G(.95),at=now()+1.3;x.buffer=vb[i];x.connect(g);g.connect(out);x.start(at);const me=vo2={x,g,i};amb.gain.setTargetAtTime(.34,now()+.2,.3);x.onended=()=>{if(end)end();if(vo2===me){vo2=null;amb.gain.setTargetAtTime(1,now(),.7);}};};
  /* what happens where: played when you scroll past it */
  const CUE=[[1.72,'gear'],...[0,1,2,3,4,5,6,7].map(i=>[6.02+i*.19,'pen',i]),[5.5,'card'],[8.95,'lever',1],[9.72,'ding'],[10.0,'roof'],[14.3,'pass',0],[14.7,'pass',1],[15.05,'pass',2],[16.35,'card'],[16.75,'page'],[18.2,'page'],[21.15,'lid'],[23.42,'shade'],[25.62,'pa'],[28.58,'touch'],[30.42,'page'],[31.2,'stamp'],[33.45,'bag']];
  let last=null,thr=0,tink=0,row=-1,bird=0,quiet=1,rd=false; /* rd: a case study is open, so the flight goes silent */const T=(p,v,k=.25)=>p.setTargetAtTime(v,now(),k);
- return {F,out,play(n,i){if(F[n]&&!(rd&&(n==='slide'||n==='page')))F[n](i);},on(v,k=.6){const t=now();out.gain.cancelScheduledValues(t);out.gain.setTargetAtTime(v?.8:0,t,k/3);},
+ return {F,out,hear(i,end){said[i]=true;let n=0;const go=()=>{if(vo2)vo2.i===i?(n=99,setTimeout(go,250)):setTimeout(go,250);else if(n===99)end();else if(vb[i])say(i,end);else if(n++<40)setTimeout(go,150);else end();};go();},play(n,i){if(F[n]&&!(rd&&(n==='slide'||n==='page')))F[n](i);},on(v,k=.6){const t=now();out.gain.cancelScheduledValues(t);out.gain.setTargetAtTime(v?.8:0,t,k/3);},
   tick(t,dt,o={}){rd=!!o.reading;const vel=last==null?0:Math.min(6,Math.abs(t-last)/Math.max(dt,.008));quiet+=((o.reading?0:1)-quiet)*Math.min(1,dt*3);const m=k=>KF(MIX[k],t);
    /* thrust: scroll harder and the engines spool up, in pitch first and loudness second; let go and they wind down slowly, as heavy things do */
    {const want=o.reading?0:Math.min(1,vel/1.5);thr+=(want-thr)*Math.min(1,dt/(want>thr?.45:1.9));}
@@ -107,7 +107,11 @@ export function makeAudio(ac,opt={}){
 
 export function makeSound({E,flip}){
  const b=document.querySelector('#sndb');if(!b)return {tick(){}};const lb=b.querySelector('span');let ac=null,A=null,on=false,want=false,ot=0;try{want=localStorage.getItem('ppSound')==='on';}catch(e){}
- const label=t=>{const s=on?'Sound on':t<.6?'Fly with sound':'Sound off';if(lb.textContent!==s)lb.textContent=s;};
+ /* "Hear the captain": shown only to someone flying without sound. One tap turns the sound on and he speaks */
+ const hr=document.querySelector('#hear');let hearing=false;
+ if(hr)hr.addEventListener('click',e=>{e.stopPropagation();if(hearing||hr.classList.contains('done'))return;hearing=true;want=false;hr.classList.add('on');hr.querySelector('span').textContent='Captain speaking';if(!on)set(true);if(self.gaEv)gaEv('hear_captain');A.hear(0,()=>{if(!hearing)return;hearing=false;hr.classList.add('done');});});
+ const hearSync=()=>{if(!hr)return;if(hearing){if(on)return;hearing=false;}if(hr.classList.contains('done')!==on)hr.classList.toggle('done',on);if(!on&&hr.classList.contains('on')){hr.classList.remove('on');hr.querySelector('span').textContent='Hear the captain';}};
+ const label=t=>{hearSync();const s=on?'Sound on':t<.6?'Fly with sound':'Sound off';if(lb.textContent!==s)lb.textContent=s;};
  function set(v,save=true){on=v;b.setAttribute('aria-pressed',String(v));b.classList.toggle('on',v);if(save)try{localStorage.setItem('ppSound',v?'on':'off');}catch(e){}
   if(v){if(!ac){const C=self.AudioContext||self.webkitAudioContext;if(!C){b.hidden=true;return;}ac=new C();const h=new Date().getHours(),part=h>=4&&h<12?'morning':h>=12&&h<17?'afternoon':'evening';A=makeAudio(ac,{flip,murmur:new URL('./snd/cabin-murmur.mp3',import.meta.url).href,voice:['captain-'+part,'captain-landing'].map(n=>new URL('./snd/'+n+'.mp3',import.meta.url).href)});}clearTimeout(ot);ac.resume();A.on(1);if(save&&self.gaEv)gaEv('sound_on');}else if(ac){A.on(0,.4);ot=setTimeout(()=>ac.suspend(),900);}}
  b.addEventListener('click',e=>{e.stopPropagation();want=false;set(!on);});
