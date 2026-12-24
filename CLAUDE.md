@@ -16,6 +16,12 @@
 
 Standing rules from Prashanth. Follow them on every change.
 
+## Honest design review (never skip)
+- Do not simply agree. Judge every suggestion, piece of feedback and idea from Prashanth as an expert UX and UI designer first.
+- If it is right, do it. If it is not, stop before building and tell him: what the problem is, who it hurts (visitor, recruiter, brand), and what to do instead. Then let him decide.
+- If part of it is right, do that part and flag the rest. Say so too when an earlier choice, his or Claude's, was wrong.
+- Never invent or round up a number, a result or a quote to make something look better.
+
 ## Contrast (never skip)
 - Every tag, badge, chip, pill, label or button must meet WCAG AA contrast:
   4.5:1 for normal text, 3:1 for large text (18.5px+, or 14px+ bold).
@@ -47,9 +53,16 @@ Standing rules from Prashanth. Follow them on every change.
 - Lastlap finance stays hidden (`HIDE_CASES`) until he says "last lap finance app".
 
 ## Header (static version)
-- Desktop header: at the top of the page show only the logo tile (its own rounded edge, no pill behind it). After the hero banner scrolls past, the pill appears with the name, and the logo drops its own edge inside it. One boundary at a time, never a tile inside a pill.
+- The header shows the monogram alone, without its blue tile: cream (#FFFBF0) over the sky, ink (#16213E) over paper. The tile stays for the favicon and app icon only.
 - Nav pill holds Work, About and Contact only (in that order); Résumé is not in the nav. The action pill holds only the single gold "Interactive portfolio" chip.
 - Never leave the name showing on the landing view, and never put Résumé in the action pill or the nav.
+
+## Project cards (static version)
+- The heading, the 1 to 10 counter, the arrows and one whole card must fit on one screen, from 640 px tall up. The picture gives up height; the words do not shrink.
+- The note under each number is two lines at most, at every width. The short versions live in `CW2`; the case studies keep the full sentence.
+
+## Flight sound
+- Engines are a steady low rumble with a turbine whine on top. Never let hiss swell with the scroll or drift by itself: that sounds like the sea. Scroll speed moves the pitch first, the loudness second.
 
 ## Overlays and album panels
 - Every overlay (album, lightbox, travel viewer) is a floating panel over a dimmed backdrop. The page stays visible behind it. Never a full-page takeover.
