@@ -41,7 +41,9 @@ export function makeBelt(X){const {THREE,scene,O,E,dots,still,mob,viewW,HERE,sec
  const rc=new THREE.Raycaster(),m2=new THREE.Vector2(),hit=(x,y)=>{m2.set(x/innerWidth*2-1,1-y/innerHeight*2);rc.setFromCamera(m2,E.cam);const h=rc.intersectObjects(bags.map(b=>b.g),true)[0];if(h)for(let o=h.object;o;o=o.parent){const r=bags.find(b=>b.g===o);if(r)return r;}return null;};
  const free=e=>on&&!pick&&!busy()&&!e.target.closest('a,button,#hud,#sheet,#map,#rd');let ptr=null;
  addEventListener('pointermove',e=>{ptr=e.pointerType==='touch'||!free(e)?null:[e.clientX,e.clientY];});
- document.addEventListener('click',e=>{if(free(e)){const b=hit(e.clientX,e.clientY);if(b)take(b);}});
+ /* a click that closes an open card must not also pick up the bag behind it */
+ let was=false;document.addEventListener('click',()=>{was=busy();},true);
+ document.addEventListener('click',e=>{if(!was&&free(e)){const b=hit(e.clientX,e.clientY);if(b)take(b);}});
  ui.addEventListener('click',e=>{const d=e.target.closest('[data-do]');if(!d)return card.click(e,snd);const a=d.dataset.do;if(a==='exit')exit();else if(a==='copy'){navigator.clipboard&&navigator.clipboard.writeText(MAIL).catch(()=>{});d.textContent='Copied';}else if(a==='bag'){exit();openBag();}else card.act(a);});
  document.addEventListener('keydown',e=>{if(e.key==='Escape')exit();});
  /* the same postcard from the row of links, for a keyboard or for anyone who will not wait for the bag */
