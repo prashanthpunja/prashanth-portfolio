@@ -29,6 +29,13 @@ Standing rules from Prashanth. Follow them on every change.
 - If part of it is right, do that part and flag the rest. Say so too when an earlier choice, his or Claude's, was wrong.
 - Never invent or round up a number, a result or a quote to make something look better.
 
+## Nightly check (every night, between 10 and 11 pm India time)
+- A scheduled task runs this. Run `sh tools/nightly.sh` on the latest `main`: every link and download works, every case study and AI page opens on desktop and phone, every address opens the current site and never an old section or layout, and every picture is sharp.
+- Then look at the live site: the last deploy succeeded, the main pages load, and the résumé is a real PDF.
+- Fix clear bugs at the root (broken link, missing file, script error, soft picture with a bigger original at hand), rerun the check that failed, commit and push, and confirm the deploy.
+- Do not change design, wording, numbers or photos at night. Write those down as suggestions for him.
+- Tell him in a few plain lines: what was checked, what was broken, what was fixed, what needs him. If all is well, say so in one line.
+
 ## Contrast (never skip)
 - Every tag, badge, chip, pill, label or button must meet WCAG AA contrast:
   4.5:1 for normal text, 3:1 for large text (18.5px+, or 14px+ bold).

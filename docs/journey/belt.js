@@ -14,7 +14,7 @@ const BAGS=[
  {n:'Not mine',s:'Tag missing',a:0x7d879f,b:0x949db3,c:'silver',h:.9,r:1,joke:1,t:'Not <i>mine</i>',go:[]},
  {n:'Instagram',s:'Where I’ve been',a:0xefe5cf,b:0xfbf4e2,c:'dark',h:.9,t:'Where I’ve <i>been</i>',p:'@prashanth_punja, mostly out of a plane window.',go:[['Open Instagram','https://www.instagram.com/prashanth_punja/']]},
  {n:'YouTube',s:'Watch',a:0x2f8f83,b:0x45a99c,c:'dark',h:.88,r:1,t:'Watch the <i>trips</i>',p:'@PrashanthPunja',go:[['Open YouTube','https://www.youtube.com/@PrashanthPunja']]}];
-const JOKES=['400 sticky notes. Somebody’s been in a workshop.','final_v9_FINAL_new.fig. We don’t talk about this one.','Eleven chargers. None of them fit.','One user’s “quick feedback”. It weighs 23 kg.'];
+const JOKES=['Full of sticky notes. It must be another designer’s bag.','final_v9_FINAL_new.fig. We don’t talk about this one.','Eleven chargers. None of them fit.','One user’s “quick feedback”. It weighs 23 kg.'];
 export function makeBelt(X){const {THREE,scene,O,E,dots,still,mob,viewW,HERE,secs,bagAt,snd,openBag,busy=()=>false}=X;
  const G=()=>new THREE.Group(),std=o=>new THREE.MeshStandardMaterial({roughness:.6,...o}),add=(g,m,p,x=0,y=0,z=0)=>{const o=new THREE.Mesh(g,m);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;p.add(o);return o;};
  const rr=(w,h,r)=>{const s=new THREE.Shape(),x=-w/2,y=-h/2;s.moveTo(x+r,y);s.lineTo(x+w-r,y);s.absarc(x+w-r,y+r,r,-Math.PI/2,0);s.lineTo(x+w,y+h-r);s.absarc(x+w-r,y+h-r,r,0,Math.PI/2);s.lineTo(x+r,y+h);s.absarc(x+r,y+h-r,r,Math.PI/2,Math.PI);s.lineTo(x,y+r);s.absarc(x+r,y+r,r,Math.PI,Math.PI*1.5);return s;};
