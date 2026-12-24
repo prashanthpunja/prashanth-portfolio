@@ -25,9 +25,18 @@ export function makeAudio(ac,opt={}){
  const ir=buf(2.6,d=>{for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,3.2);}),rev=ac.createConvolver(),rg=ac.createGain();rev.buffer=ir;rg.gain.value=.5;rev.connect(rg);rg.connect(duck);
  const loop=(b,r=1)=>{const s=ac.createBufferSource();s.buffer=b;s.loop=true;s.playbackRate.value=r;s.start(0,Math.random()*2);return s;},bq=(t,f,q=.7)=>{const b=ac.createBiquadFilter();b.type=t;b.frequency.value=f;b.Q.value=q;return b;},G=v=>{const g=ac.createGain();g.gain.value=v;return g;},osc=(t,f)=>{const o=ac.createOscillator();o.type=t;o.frequency.value=f;o.start();return o;};
  const ch=(...n)=>{for(let i=0;i<n.length-1;i++)n[i].connect(n[i+1]);return n[n.length-1];};
- /* engines: roar, low harmonics, a thin turbine whine */
- const eng=G(0),roar=bq('lowpass',260,.4),s1=osc('sawtooth',56),s2=osc('sawtooth',84.5),wh=osc('sine',900),wh2=osc('triangle',1352),wg=G(.012);ch(loop(brown),roar,G(1.25),eng);const lo=bq('lowpass',210,.6);s1.connect(lo);s2.connect(lo);ch(lo,G(.045),eng);const rush=G(0),rb=bq('bandpass',820,.55);ch(loop(pink,1.15),rb,G(1.1),rush,eng);const rg0=G(1),fl=osc('sine',.11),fl2=osc('sine',.27);ch(fl,G(.09),rg0.gain);ch(fl2,G(.05),rg0.gain);ch(roar,rg0,G(.35),eng);wh.connect(wg);ch(wh2,G(.5),wg);wg.connect(eng);eng.connect(amb);
- const wind=G(0),wf=bq('bandpass',520,.55);ch(loop(pink),bq('lowpass',1900,.3),wf,G(1.2),wind,amb);const wl=osc('sine',.13);ch(wl,G(170),wf.frequency);
+ /* two jet engines. A jet is a steady rumble with tones riding on it: the buzz of the fan and the whine of the turbine, and both climb with the revs.
+    Nothing in the noise may swell or drift by itself, and the noise may only follow the scroll a little: hiss that comes and goes is the sound of the sea */
+ const eng=G(0),pk=(f,q,g)=>{const b=bq('peaking',f,q);b.gain.value=g;return b;},roar=bq('lowpass',300,.3),core=G(.85);
+ ch(loop(brown),bq('highpass',42,.7),pk(88,1.1,7),pk(176,1.4,4),pk(330,1.1,6),roar,core,eng);
+ const hiss=G(.05);ch(loop(pink,1.15),bq('highpass',500,.4),bq('lowpass',2600,.4),hiss,eng);
+ const N=48,re=new Float32Array(N),im=new Float32Array(N);for(let k=1;k<N;k++)im[k]=(.35+.65*Math.abs(Math.sin(k*12.9898+4.1)*43758.5453%1))*Math.pow(k,-.75)*(k===18||k===19?1.7:1);const saw=ac.createPeriodicWave(re,im);
+ const fan=G(0),fl0=bq('lowpass',700,.5),wg=G(0),nw=G(0),fans=[],whs=[],nbs=[];
+ for(const [d,x] of [[1,-.45],[1.006,.45]]){const p=ac.createStereoPanner();p.pan.value=x;const o=ac.createOscillator();o.setPeriodicWave(saw);o.start();fans.push([o.frequency,d]);ch(o,p,fl0);
+  const q=ac.createStereoPanner();q.pan.value=x*1.2;for(const [m,g] of [[1,1],[1.483,.42],[2.01,.16]]){const w=osc('sine',900);whs.push([w.frequency,m*d]);ch(w,G(g),q);}ch(q,wg);}
+ for(const [m,g] of [[1,1],[1.483,.5]]){const b=bq('bandpass',900,22);nbs.push([b.frequency,m]);ch(loop(white),b,G(g*2.2),nw);} /* a little breath around the whine, so it is a machine and not a beep */
+ ch(fl0,fan,eng);ch(wg,eng);ch(nw,eng);eng.connect(amb);
+ const wind=G(0);ch(loop(pink),bq('highpass',90,.4),bq('lowpass',420,.4),G(.5),wind,amb);
  const cabin=G(0);ch(loop(pink,.8),bq('lowpass',900,.3),bq('highpass',110,.3),G(.8),cabin,amb);ch(osc('sine',118),G(.05),cabin);
  /* people in the cabin: one long loop of many voices at once, too soft and too far to follow */
  const talk=G(0);if(opt.murmur)fetch(opt.murmur).then(r=>r.ok?r.arrayBuffer():Promise.reject()).then(a=>ac.decodeAudioData(a)).then(b=>{const x=ac.createBufferSource();x.buffer=b;x.loop=true;x.loopStart=.06;x.loopEnd=b.duration-.06;x.connect(talk);x.start(0,Math.random()*b.duration*.9);}).catch(()=>{});talk.connect(amb);
@@ -52,7 +61,8 @@ export function makeAudio(ac,opt={}){
   lever:on=>{puff(.06,.06,'lowpass',1100,{a:.006});tone(110,.16,.07,{to:78,a:.008});if(on!==0)tone(523,.9,.010,{at:.14,rev:.9,a:.03});},
   roof:()=>puff(1.6,.030,'bandpass',500,{to:1100,q:.5,a:.6,rev:.4,b:pink}),
   row:()=>puff(.05,.010,'bandpass',1000,{q:1.2,a:.01}),
-  pass:i=>puff(1.4,.045+.01*i,'bandpass',300,{to:760,q:.6,a:.55,pan:.7,rev:.4,b:pink}),
+  /* a company goes by: one soft note each, a step higher every time. No rush of air */
+  pass:i=>bell([392,494,587][i],2.2,.016),
   page:()=>{if(flip){const x=ac.createBufferSource(),g=G(.20);x.buffer=flip;x.connect(bq('lowpass',4200)).connect(g);g.connect(fx);x.start();}else puff(.35,.03,'bandpass',1800,{a:.14,q:.6,b:pink});},
   medal:i=>{bell([523,587,784][i],2.4,.021);puff(.5,.012,'bandpass',900,{a:.2,q:.6,b:pink});},
   lid:()=>{bell(392,3,.022);puff(.8,.018,'lowpass',900,{a:.3,b:pink});},
@@ -79,10 +89,13 @@ export function makeAudio(ac,opt={}){
  let last=null,thr=0,tink=0,row=-1,bird=0,quiet=1,rd=false; /* rd: a case study is open, so the flight goes silent */const T=(p,v,k=.25)=>p.setTargetAtTime(v,now(),k);
  return {F,out,play(n,i){if(F[n]&&!(rd&&(n==='slide'||n==='page')))F[n](i);},on(v,k=.6){const t=now();out.gain.cancelScheduledValues(t);out.gain.setTargetAtTime(v?.8:0,t,k/3);},
   tick(t,dt,o={}){rd=!!o.reading;const vel=last==null?0:Math.min(6,Math.abs(t-last)/Math.max(dt,.008));quiet+=((o.reading?0:1)-quiet)*Math.min(1,dt*3);const m=k=>KF(MIX[k],t);
-   /* thrust: scroll harder and the engines spool up, let go and they settle again */
-   {const want=o.reading?0:Math.min(1,vel/1.7);thr+=(want-thr)*Math.min(1,dt/(want>thr?.35:1.1));}
-   T(eng.gain,m('eng')*(.52+1.15*thr)*quiet);T(rush.gain,.05+1.05*thr,.2);T(rb.frequency,700+900*thr,.3);T(talk.gain,m('talk')*TALK*quiet,.5);const s=m('spin')*(1+.38*thr);T(s1.frequency,34+34*s,.35);T(s2.frequency,51+51.5*s,.35);T(wh.frequency,420+1180*s,.45);T(wh2.frequency,633+1772*s,.45);T(wg.gain,.001+.004*Math.pow(s,3),.4);T(roar.frequency,120+260*s+260*thr,.3);
-   T(wind.gain,(m('wind')+(t<4.9||t>13.6&&t<15.6||t>25.5&&t<29?.16*thr:0))*quiet);T(cabin.gain,m('cabin')*quiet);T(night.gain,m('night')*quiet);T(pad.gain,m('pad')*quiet,.3);T(duck.frequency,o.reading?1500:15000,.35);
+   /* thrust: scroll harder and the engines spool up, in pitch first and loudness second; let go and they wind down slowly, as heavy things do */
+   {const want=o.reading?0:Math.min(1,vel/1.5);thr+=(want-thr)*Math.min(1,dt/(want>thr?.45:1.9));}
+   const s=m('spin')*(1+.75*thr),f0=30+44*s,wf=520+1750*s;
+   T(eng.gain,m('eng')*(.72+.6*thr)*quiet,.35);T(roar.frequency,170+190*s+150*thr,.4);T(hiss.gain,.035+.05*s+.05*thr,.6);T(fl0.frequency,240+900*s*s+900*thr,.35);T(fan.gain,.05+.10*s*s+.12*thr,.35);T(wg.gain,.004+.016*Math.pow(s,2.4)+.012*thr,.35);T(nw.gain,.02+.10*s*s,.4);
+   fans.forEach(x=>T(x[0],f0*x[1],.3));whs.forEach(x=>T(x[0],wf*x[1],.3));nbs.forEach(x=>T(x[0],wf*x[1],.3));
+   T(talk.gain,m('talk')*TALK*quiet,.5);
+   T(wind.gain,m('wind')*(.8+.35*thr)*quiet,.6);T(cabin.gain,m('cabin')*quiet);T(night.gain,m('night')*quiet);T(pad.gain,m('pad')*quiet,.3);T(duck.frequency,o.reading?1500:15000,.35);
    let c=0;CHORDS.forEach((x,i)=>{if(t>=x[0])c=i;});chord(c);
    if(last!=null&&!o.reading&&vel<5.5)for(const q of CUE)if((last<q[0]&&t>=q[0])||(q[1]!=='gear'&&q[1]!=='touch'&&q[1]!=='stamp'&&q[1]!=='pa'&&last>=q[0]&&t<q[0]&&vel<2.5))F[q[1]](q[2]);
    SAY.forEach((q,i)=>{if(!said[i]&&vb[i]&&!vo2&&!o.reading&&last!=null&&vel<2.2&&t>q.a&&t<q.b)say(i);});if(vo2&&(o.reading||t<SAY[vo2.i].lo||t>SAY[vo2.i].hi))hush();

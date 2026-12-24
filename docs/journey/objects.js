@@ -1,6 +1,6 @@
 /* Every cut-out object in the journey, built in code. Each is centred on its own origin and faces +Z. */
 import {buildPlane} from './plane.js';
-import {LID,TRAY} from './hands.js';
+import {LID,TRAY,READ,SALUTE,GRIP,HEAD} from './hands.js';
 export const NAVY='#16213E',GOLD='#F2B45C',CREAM='#F6F0E3',BLUE='#3557C8',RED='#B0413E';
 /* the aircraft seen from behind, as it is on the runway: the stamp on the passport cover (traced from the 3D plane) */
 const WING=[[[36.0,20.2],[31.4,19.9],[28.4,18.1],[27.9,19.7],[26.3,19.9],[25.6,19.5],[25.3,17.1],[26.7,16.0],[25.3,12.5],[25.3,10.4],[26.0,8.4],[20.1,8.4],[18.5,9.7],[14.7,10.0],[13.7,10.6],[12.8,12.4],[10.6,14.0],[6.1,15.9],[2.3,16.7],[-2.0,16.7],[-8.5,15.1],[-12.5,12.7],[-13.9,10.2],[-18.5,9.7],[-19.8,8.4],[-25.7,8.4],[-25.3,12.8],[-27.0,16.3],[-26.0,16.2],[-25.1,17.1],[-25.3,19.5],[-26.0,19.9],[-27.9,19.7],[-28.2,17.8],[-29.8,19.1],[-32.5,20.2],[-36.0,20.2],[-38.9,18.9],[-41.2,16.6],[-42.0,15.0],[-42.6,13.3],[-42.6,10.6],[-41.0,7.1],[-41.6,6.5],[-51.1,5.4],[-52.7,5.4],[-54.3,6.5],[-55.1,6.5],[-56.7,4.9],[-58.1,4.6],[-74.8,2.7],[-75.9,2.7],[-77.5,4.0],[-79.1,4.0],[-80.7,2.2],[-81.8,1.9],[-104.7,-0.5],[-108.7,-1.9],[-112.9,-5.5],[-115.1,-10.6],[-116.7,-17.1],[-115.8,-18.1],[-114.3,-17.7],[-111.8,-10.6],[-109.7,-6.6],[-107.1,-4.3],[-103.9,-3.5],[-38.4,1.6],[-36.9,1.5],[-37.2,-0.4],[-36.5,-1.3],[-33.8,-1.6],[-32.9,-0.7],[-32.5,1.6],[-14.4,1.9],[-13.6,-4.3],[-47.8,-8.4],[-50.8,-9.4],[-51.2,-10.1],[-50.5,-11.0],[-48.4,-11.6],[-10.6,-8.6],[-7.7,-11.3],[-3.0,-13.3],[-1.9,-58.1],[-0.8,-61.0],[-0.1,-61.4],[0.8,-61.0],[1.3,-60.0],[1.9,-56.5],[3.0,-13.3],[8.2,-11.0],[10.6,-8.6],[48.4,-11.6],[50.5,-11.0],[51.2,-10.1],[50.3,-9.2],[47.6,-8.4],[13.6,-4.3],[14.4,1.9],[32.5,1.6],[32.9,-0.7],[33.8,-1.6],[36.5,-1.3],[36.9,1.5],[38.4,1.6],[103.9,-3.5],[107.1,-4.3],[109.7,-6.6],[111.8,-10.6],[114.3,-17.7],[115.8,-18.1],[116.7,-17.1],[115.3,-11.5],[112.9,-5.5],[108.7,-1.9],[104.4,-0.5],[81.8,1.9],[80.7,2.2],[80.3,3.1],[78.8,4.0],[77.5,4.0],[75.9,2.7],[74.8,2.7],[58.1,4.6],[56.7,4.9],[56.3,5.8],[55.1,6.5],[54.3,6.5],[52.7,5.4],[41.6,6.5],[40.7,6.9],[42.6,10.6],[42.3,14.4],[41.2,16.6],[38.9,18.9]]];
@@ -17,6 +17,10 @@ const lathe=(pts,seg=64)=>new THREE.LatheGeometry(pts.map(p=>new THREE.Vector2(p
 const curve=(pts,n=40)=>new THREE.SplineCurve(pts.map(p=>new THREE.Vector2(p[0],p[1]))).getPoints(n).map(p=>[Math.max(0,p.x),p.y]);
 function tex(w,h,draw){const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t;}
 const SERIF='"Cormorant Garamond",Georgia,serif',MONO='"Geist Mono",Menlo,monospace',SANS='Inter,Arial,sans-serif',SCRIPT='"Pinyon Script",cursive';
+/* sculpted skin: positions x1000, normals, colour, triangles */
+const skin=(d,p)=>{const b=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)).buffer,ge=new THREE.BufferGeometry(),P=new Int16Array(b(d.p)),q=new Float32Array(P.length);for(let i=0;i<P.length;i++)q[i]=P[i]/1000;
+  ge.setAttribute('position',new THREE.BufferAttribute(q,3));ge.setAttribute('normal',new THREE.BufferAttribute(new Int8Array(b(d.n)),3,true));const u=new Uint8Array(b(d.c)),cl=new Float32Array(u.length);for(let i=0;i<u.length;i++)cl[i]=Math.pow(u[i]/255,2.2);ge.setAttribute('color',new THREE.BufferAttribute(cl,3));ge.setIndex(new THREE.BufferAttribute(new Uint16Array(b(d.i)),1));
+  return mesh(ge,std({color:0xffffff,vertexColors:true,roughness:.62}),p);};
 const face=(w,h,t,p,x=0,y=0,z=0,o={})=>mesh(new THREE.PlaneGeometry(w,h),std({map:t,roughness:.75,...o}),p,x,y,z);
 /* print stays crisp: pages carry their own colour instead of being lit */
 const paper=(w,h,t,p,x,y,z)=>mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:t,color:0xffffff,toneMapped:false}),p,x,y,z);
@@ -101,7 +105,7 @@ const O={};
     mesh(rbox(24,6,23,2.4,1),shell,st,0,-34,-11);for(const x of [-1,1])mesh(rbox(3.2,3,18,1.3,.5),cush,st,x*13.4,-21,-8);
     mesh(new THREE.CylinderGeometry(4.4,5.6,8,32),pad,st,0,-41,-10);mesh(rbox(20,1.4,30,.6,.3),scr,st,0,-46,-10);}
   // the captain, in the left seat and seen from behind: cap, white shirt, four gold bars on each shoulder, both hands on the yoke
-  const cap=G(),head=G();cap.position.set(-36,0,55);seats.add(cap);g.userData.side.push([cap,-1]);
+  let right=null;const hat=G();const cap=G(),head=G();cap.position.set(-36,0,55);seats.add(cap);g.userData.side.push([cap,-1]);
   {const sk=std({color:0xb57d55,roughness:.75}),hr=std({color:0x17141a,roughness:.85}),sh=std({color:0xf7f3e8,roughness:.85}),nv=std({color:0x16224a,roughness:.7});
    /* a body with a chest, a waist and a belt, then trousers, knees and shoes on the floor: the camera comes past his side, so all of it is seen */
    const loft=(rows,m,p,nx=2.5)=>{const h0=rows[0][0],h1=rows[rows.length-1][0],ge=new THREE.CylinderGeometry(1,1,1,56,40),Q=ge.attributes.position;
@@ -117,17 +121,16 @@ const O={};
    const bar=mesh(new THREE.CapsuleGeometry(5.6,18.5,12,28).rotateZ(Math.PI/2),sh,cap,0,-3.6,0);bar.scale.set(1,1,.95);
    for(const x of [-1,1]){const e=G();e.position.set(x*10.6,1.7,0);e.rotation.z=-x*.16;cap.add(e);mesh(rbox(8.6,.9,5.2,.4,.2),nv,e);for(let k=0;k<4;k++)mesh(rbox(.75,.4,5.3,.12,.08),M.gold,e,x*(3.2-k*1.45),.55,0);
     // long sleeves that narrow to the cuff, then a hand closed round the horn of the yoke
-    const arm=new THREE.CatmullRomCurve3([[x*13.6,-4.4,.3],[x*16,-12,-2.6],[x*16.2,-18.6,-13],[x*12.6,-19.8,-26],[x*10,-19.2,-36.5]].map(p=>new THREE.Vector3(...p))),tg=new THREE.TubeGeometry(arm,60,1,24),P=tg.attributes.position,v=new THREE.Vector3(),c=new THREE.Vector3();
-    for(let a=0;a<=60;a++){const u=a/60;arm.getPointAt(u,c);const r=5-2.85*Math.pow(u,.7);for(let b=0;b<=24;b++){const n=a*25+b;v.fromBufferAttribute(P,n).sub(c).multiplyScalar(r).add(c);P.setXYZ(n,v.x,v.y,v.z);}}tg.computeVertexNormals();mesh(tg,sh,cap);mesh(new THREE.SphereGeometry(5.35,30,22),sh,cap,x*13.6,-4.4,.3);
-    const hd=G();hd.position.set(x*9.6,-18.6,-40.4);cap.add(hd);mesh(new THREE.SphereGeometry(2.5,26,20),sk,hd,0,0,1.2).scale.set(.9,1.05,1.15);for(let k=0;k<4;k++)mesh(new THREE.CapsuleGeometry(.62,2.5,6,14).rotateZ(Math.PI/2),sk,hd,-x*.3,1.75-k*1.18,-1.5);mesh(new THREE.CapsuleGeometry(.62,1.7,6,14),sk,hd,-x*1.7,2.3,-.2).rotation.z=x*.35;}
-   mesh(new THREE.CylinderGeometry(3.3,3.9,8,28),sk,cap,0,5,-.6);mesh(new THREE.TorusGeometry(4.1,1.25,14,36).rotateX(Math.PI/2),sh,cap,0,3,-.4).scale.set(1,1.25,1);
+    const sleeve=pts=>{const arm=new THREE.CatmullRomCurve3(pts.map(p=>new THREE.Vector3(...p))),tg=new THREE.TubeGeometry(arm,60,1,40),P=tg.attributes.position,v=new THREE.Vector3(),c=new THREE.Vector3();
+    for(let a=0;a<=60;a++){const u=a/60;arm.getPointAt(u,c);const r=5-2.85*Math.pow(u,.7);for(let b=0;b<=40;b++){const n=a*41+b;v.fromBufferAttribute(P,n).sub(c).multiplyScalar(r).add(c);P.setXYZ(n,v.x,v.y,v.z);}}tg.computeVertexNormals();return tg;},REST=[[x*13.6,-4.4,.3],[x*16,-12,-2.6],[x*16.2,-18.6,-13],[x*12.6,-19.8,-26],[x*10,-19.2,-36.5]],am=mesh(sleeve(REST),sh,cap);mesh(new THREE.SphereGeometry(5.35,30,22),sh,cap,x*13.6,-4.4,.3);
+    const hd=G();hd.position.set(x*9.6,-18.6,-40.4);cap.add(hd);if(x>0)right={am,sleeve,REST,hd};const gr=skin(GRIP,hd);gr.scale.set(.9,.9,x*.9);gr.rotation.set(0,-Math.PI/2,0);gr.position.set(x*1.85,0,-3.6);if(x>0){const fl=skin(SALUTE,hd);fl.scale.setScalar(.9);fl.visible=false;right.gr=gr;right.fl=fl;}}
+   mesh(new THREE.TorusGeometry(4.1,1.25,14,36).rotateX(Math.PI/2),sh,cap,0,3,-.4).scale.set(1,1.25,1);
    head.position.set(0,15.4,-1);cap.add(head);
-   mesh(new THREE.SphereGeometry(6,40,30),sk,head).scale.set(.93,1.14,1.02);const h=mesh(new THREE.SphereGeometry(6.25,40,30),hr,head,0,.7,.75);h.scale.set(.96,1.08,1);
-   for(const x of [-1,1]){const e=mesh(new THREE.SphereGeometry(1.5,20,16),sk,head,x*5.95,-.6,-.2);e.scale.set(.5,1.15,.85);}
-   const L=(q,m)=>mesh(new THREE.LatheGeometry(q.map(v=>new THREE.Vector2(...v)),56),m,head,0,0,.1);
-   L([[6.1,3.1],[6.45,3.2],[6.5,6],[6.3,6.2]],nv);L([[6.52,4.05],[6.72,4.2],[6.72,5.1],[6.52,5.25]],M.gold);
-   L([[6.2,6],[7.6,7.1],[8.5,8.5],[8.35,9.5],[6.6,10.3],[3.4,10.8],[.01,10.9]],sh);
-   const pk=mesh(new THREE.CylinderGeometry(6.9,7.2,.5,40,1,false,Math.PI*.62,Math.PI*.76),nv,head,0,3.2,-1.4);pk.rotation.x=.18;}
+   skin(HEAD,head);
+   head.add(hat);const L=(q,m,f=0)=>{const ge=new THREE.LatheGeometry(q.map(v=>new THREE.Vector2(...v)),88);if(f){const Q=ge.attributes.position;for(let i=0;i<Q.count;i++){const y=Q.getY(i),k=Math.min(1,Math.max(0,(y-5.6)/4));Q.setY(i,y-Q.getZ(i)*.17*k+k*.2);Q.setZ(i,Q.getZ(i)*(1+.05*k));}ge.computeVertexNormals();}const o=mesh(ge,m,hat,0,0,.15);o.scale.z=1.1;return o;};
+   L([[5.95,2.7],[6.15,2.75],[6.25,2.9],[6.3,5.9],[6.1,6.1]],nv);L([[6.31,3.85],[6.46,3.92],[6.5,4.05],[6.5,4.85],[6.46,4.98],[6.31,5.05]],M.gold);
+   const cr=new THREE.CatmullRomCurve3([[6.05,5.9],[6.75,6.5],[7.75,7.6],[8.25,8.5],[8.12,9.15],[7.2,9.55],[4.6,9.8],[2,9.9],[.01,9.92]].map(v=>new THREE.Vector3(v[0],v[1],0)),false,'catmullrom',.5);L(cr.getPoints(56).map(v=>[Math.max(.01,v.x),v.y]),sh,1);
+   const pk=mesh(new THREE.CylinderGeometry(6.6,7.1,.5,48,1,false,Math.PI*.62,Math.PI*.76),nv,hat,0,3,-1.7);pk.rotation.x=.18;}
   // pedestal: thrust levers and a few switches, between the two seats
   {const p=G();p.position.set(0,-46,0);g.add(p);const top=mesh(rbox(17,2.6,44,1.6,.6),pan,p,0,20.5,24);top.rotation.x=.2;mesh(rbox(15.6,22,43,1.6,.5),pan2,p,0,8.6,24);
    for(const x of [-3.2,0,3.2]){mesh(rbox(1.1,.5,13,.3,.1),M.dark,p,x,24.3,13).rotation.x=.2;const l=G();l.position.set(x,22.6,11+(x?0:2));l.rotation.x=-.34;p.add(l);mesh(new THREE.CylinderGeometry(.42,.5,8,16),M.steel,l,0,4,0);mesh(new THREE.CapsuleGeometry(1.15,1.5,8,20).rotateZ(Math.PI/2),M.gold,l,0,8.4,0);}
@@ -135,7 +138,14 @@ const O={};
   // side walls, each with its own window, so the room is closed when seen from the back
   for(const sx of [-1,1]){const sh=new THREE.Shape();sh.moveTo(-8,-48);sh.lineTo(150,-48);sh.lineTo(150,96);sh.lineTo(-8,96);sh.closePath();const w=new THREE.Path();w.moveTo(6,22);w.lineTo(44,22);w.quadraticCurveTo(50,22,49,28);w.lineTo(42,58);w.quadraticCurveTo(40,64,34,64);w.lineTo(6,64);w.quadraticCurveTo(0,64,0,58);w.lineTo(0,28);w.quadraticCurveTo(0,22,6,22);sh.holes.push(w);
    const wl=mesh(new THREE.ExtrudeGeometry(sh,{depth:2,bevelEnabled:false,curveSegments:10}),frm,g,sx*104,0,0);wl.rotation.y=-Math.PI/2;wl.castShadow=false;}
-  O.ck={g,lamps,yks,seats,top,cap:head};}
+  /* a salute: the right hand leaves the yoke, comes up flat with the fingertips to the edge of his cap, and goes back; his head dips a little */
+  const UP=[[13.6,-4.4,.3],[21.2,-5.6,-2],[26.4,-3.2,-3.4],[20.3,3.6,-3.4],[14.3,10.6,-3.3]],TIP=new THREE.Vector3(7.75,18.7,-3.9);let was=-1;
+  const FX=new THREE.Vector3(.655,-.755,.01).normalize(),FZ=new THREE.Vector3(-.3,-.22,-.92),FY=new THREE.Vector3().crossVectors(FZ,FX).normalize();FZ.crossVectors(FX,FY);const Q1=new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(FX,FY,FZ)),Q0=new THREE.Quaternion().setFromEuler(new THREE.Euler(0,-Math.PI/2,0)),WR=new THREE.Vector3(9.6*.9,0,0),V1=new THREE.Vector3();
+  const salute=k=>{if(k===was)return;was=k;const f=Math.min(1,k/.86),l=Math.max(0,(k-.8)/.2),b=Math.sin(f*Math.PI)*4.5,m=(a,z)=>a+(z-a)*f,pts=right.REST.map((p,i)=>[m(p[0],UP[i][0])+(i>1?b*.6:0),m(p[1],UP[i][1]),m(p[2],UP[i][2])]);right.am.geometry.dispose();right.am.geometry=right.sleeve(pts);
+   const up=f>.16;right.gr.visible=!up;right.fl.visible=up;
+   if(up){const e=pts[4],a=pts[3],h=right.fl;V1.set(e[0]-a[0],e[1]-a[1],e[2]-a[2]).normalize();right.hd.position.set(e[0],e[1],e[2]);h.quaternion.copy(Q0).slerp(Q1,f);h.position.copy(WR).applyQuaternion(h.quaternion).multiplyScalar(-1).addScaledVector(V1,.3);}else right.hd.position.set(9.6,-18.6,-40.4);
+   head.rotation.x=-l*.05;head.rotation.z=l*.03;hat.userData.k=l;};
+  O.ck={g,lamps,yks,seats,top,cap:head,man:cap,salute};}
 
 /* ---- the cabin from inside ---- looking forward down the aisle. z=0 is the cockpit door; the rows come towards the viewer */
 { const g=G(),lid=G(),box=G();g.add(lid,box); // box: the walls. They give way to the aircraft's own skin as the view rises
@@ -213,13 +223,13 @@ const O={};
   const cake=G();cake.position.set(9.4,.3,-6);g.add(cake);dish(3.4,.7,9.4,-6);[[0x5a2f1b,.9],[0xf6e6cb,.45],[0x5a2f1b,.9],[0xf6e6cb,.4]].reduce((h,[c,t])=>{mesh(y(rbox(3.6,2.7,t,.2,.05)),std({color:c,roughness:.8}),cake,0,h+t/2,0);return h+t;},.4);mesh(new THREE.SphereGeometry(.55,24,18),M.red,cake,0,3.4,0);
   mesh(y(rbox(1.0,11,.18,.4,.06)),M.steel,g,-15.6,.45,2.5);mesh(y(rbox(.8,10,.18,.35,.06)),M.steel,g,2.4,.45,4.2).visible=false;
   /* cabin crew hands: one on the lid's knob, one on the tray's rim. The sleeve carries on out of the picture */
-  const hand=(d,sl)=>{const b=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)).buffer,ge=new THREE.BufferGeometry(),p=new Int16Array(b(d.p)),q=new Float32Array(p.length);for(let i=0;i<p.length;i++)q[i]=p[i]/1000;
-    ge.setAttribute('position',new THREE.BufferAttribute(q,3));ge.setAttribute('normal',new THREE.BufferAttribute(new Int8Array(b(d.n)),3,true));{const u=new Uint8Array(b(d.c)),cl=new Float32Array(u.length);for(let i=0;i<u.length;i++)cl[i]=Math.pow(u[i]/255,2.2);ge.setAttribute('color',new THREE.BufferAttribute(cl,3));}ge.setIndex(new THREE.BufferAttribute(new Uint16Array(b(d.i)),1));
-    const h=G();mesh(ge,std({color:0xffffff,vertexColors:true,roughness:.58}),h);const c=G();c.position.set(sl[0],sl[1],-.1);c.rotation.z=sl[2]-Math.PI/2;h.add(c);const L=(a,m)=>mesh(lathe(a,48),m,c);
+  const hand=(d,sl)=>{const h=G();skin(d,h);const c=G();c.position.set(sl[0],sl[1],-.1);c.rotation.z=sl[2]-Math.PI/2;h.add(c);const L=(a,m)=>mesh(lathe(a,48),m,c);
     L([[1.6,0],[2.02,0],[2.08,.1],[2.1,1.6]],std({color:0xfbf7ec,roughness:.8}));L([[1.9,.95],[2.3,.95],[2.42,1.08],[2.75,8],[3.5,60]],std({color:0x1d2c55,roughness:.75}));for(const z of [2.1,3.1])L([[2.4,z],[2.53,z+.05],[2.55,z+.5],[2.42,z+.55]],M.gold);return h;};
   const hl=hand(LID,[12.7,4.15,.245]);hl.position.set(0,8.1,0);cl.add(hl);const ht=hand(TRAY,[12.5,1.7,.31]);ht.scale.z=-1;g.add(ht);
-  /* the reader's hand: the same grip, turned to hold the magazine by its right edge. Tray axes to page axes: up is towards us, the rim is the right edge */
-  {const w=G(),h=hand(TRAY,[12.5,1.7,.31]);h.scale.z=-1;h.rotation.y=-1.02;h.position.set(.5,0,9.3);w.add(h);w.matrixAutoUpdate=false;const mv=(out,al,up)=>{w.matrix.set(0,0,1,3+out, -1,0,0,-3.2+al, 0,1,0,.35+up, 0,0,0,1);w.matrixWorldNeedsUpdate=true;};mv(0,0,0);w.visible=false;O.mag.g.add(w);O.mag.hand={g:w,mv};}
+  /* the reader's hand, in page axes: the thumb lies on the cover, the fingers go behind it, and we look into the palm */
+  {const w=G(),h=hand(READ,[10.4,-.05,0]);h.rotation.order='ZYX';h.scale.setScalar(1.12);w.add(h);const PV=new THREE.Vector3(1.6,1.9,0).multiplyScalar(1.12),a=new THREE.Vector3();
+   /* lean: the forearm comes towards us, turning about the thumb, so it stays in front of the seat's pocket */
+   const mv=(out,al,up,lean=.25)=>{w.position.set(O.mag.W-3.1+out,-3.6+al,.2+up);h.rotation.set(0,0,-.62);h.position.copy(a.copy(PV).applyEuler(h.rotation));h.rotation.y=-lean;h.position.sub(a.copy(PV).applyEuler(h.rotation));};mv(0,0,0);w.visible=false;O.mag.g.add(w);O.mag.hand={g:w,mv};}
   /* the seat in front, and the table that folds out of it. The tray is put down on this */
   const T=G();{const tb=gloss({color:0xe9e0cd,roughness:.55,clearcoat:.25}),c1=gloss({color:0x2a4a94,roughness:.62,clearcoat:.18}),c2=gloss({color:0xe2a245,roughness:.5,clearcoat:.4}),st=std({color:0x4d6db8});
     const fold=G();fold.position.set(0,-3.2,-18.4);T.add(fold);T.userData.fold=fold;mesh(y(rbox(43,29,1.3,3.4,.45)),tb,fold,0,1.25,17.2);const bk=(w,h,d,r,b,m,x,yy,z,p=T)=>mesh(rbox(w,h,d,r,b),m,p,x,yy,z);
@@ -296,8 +306,17 @@ O.makeSeats=(asp,draw)=>{const g=G(),port=asp<.9,sw=port?15:23,sh=sw/asp,W=30,H=
   for(const x of [-1,1])for(const y of [-1,1]){mesh(new THREE.SphereGeometry(2.5,28,20),M.gold,g,x*10.2,y*13.7,3.9).scale.set(1,1,.8);}
   for(const x of [-1,1]){mesh(new THREE.CylinderGeometry(.42,.42,12,16),M.steel,g,x*4.6,20.5,-3);mesh(new THREE.TorusGeometry(1.7,.62,14,32).rotateY(Math.PI/2),M.dark,g,x*8.6,-17,2.6);mesh(new THREE.TorusGeometry(1.7,.62,14,32).rotateY(Math.PI/2),M.dark,g,x*8.6,-17,-2.8);}
   mesh(rbox(11,2,2,1,.4),M.dark,g,0,26.8,-3);mesh(rbox(8,1.6,1.6,.7,.3),M.gold,g,0,16.6,2);
-  const tag=G();tag.position.set(5.2,16.4,3.6);g.add(tag);mesh(new THREE.CylinderGeometry(.12,.12,5,8),M.red,tag,0,-2,2.6);const card=G();card.position.set(0,-9.4,3.6);tag.add(card);mesh(rbox(7.6,11,.35,1,.1),M.cream,card);
-  face(7.2,10.6,tex(540,795,(c,w)=>{c.clearRect(0,0,w,795);c.textAlign='center';c.fillStyle='#A86F1F';c.font='500 34px '+MONO;c.fillText('IDEA → IMPACT',w/2,150);c.fillStyle='#16213E';c.font='300 150px '+SERIF;c.fillText('Résumé',w/2,360,470);c.font='400 60px '+SERIF;c.fillText('Prashanth Punja',w/2,470);c.fillStyle='#16213E';for(let i=0;i<34;i++)c.fillRect(74+i*11.6,560,[3,7,4,9,3][i*7%5],130);}),card,0,0,.2,{transparent:true}).castShadow=false;
-  O.bag={g,tag};}
+  /* the lock: the one thing on the case that looks like it opens, and where the label points */
+  const lock=G();lock.position.set(4.6,-1.5,5.9);g.add(lock);mesh(rbox(5.4,3.6,.9,.9,.25),M.gold,lock);mesh(rbox(3.5,1.05,.5,.5,.18),M.dark,lock,0,.35,.42);mesh(new THREE.CapsuleGeometry(.42,.9,8,18).rotateZ(Math.PI/2),M.gold,lock,0,.35,.72);
+  /* the airline's own tag, looped round the handle: this visitor's trip, printed when they land */
+  const loop=G();loop.position.set(-6.4,17.2,3.4);g.add(loop);const cvT=document.createElement('canvas');cvT.width=900;cvT.height=2100;const tt=new THREE.CanvasTexture(cvT);tt.colorSpace=THREE.SRGBColorSpace;tt.anisotropy=8;const pap=std({color:0xfffdf6,roughness:.7});
+  mesh(rbox(8.4,19.6,.16,.7,.05),pap,loop,0,-9.6,3.1);mesh(rbox(8.4,3.4,.16,.5,.05),pap,loop,0,.3,1.6).rotation.x=-1.05;const tf=face(8.2,19.13,tt,loop,0,-9.6,3.21,{roughness:.75});tf.castShadow=false;
+  const trip=(city,s,big)=>{const c=cvT.getContext('2d'),w=900,h=2100,home=/^(bengaluru|bangalore)$/i.test(city);c.fillStyle='#FFFDF6';c.fillRect(0,0,w,h);c.fillStyle='#1848B8';c.fillRect(0,0,w,190);c.fillStyle='#FFFDF6';c.textAlign='center';c.font='400 '+(big?130:104)+'px '+SERIF;c.fillText('PP Air',w/2,big?138:128);
+   c.fillStyle='#16213E';c.font='400 '+(big?330:420)+'px '+SERIF;c.fillText('BLR',w/2,big?490:570,w-60);c.setLineDash([22,18]);c.strokeStyle='#CDBF9F';c.lineWidth=7;c.beginPath();c.moveTo(60,big?575:680);c.lineTo(w-60,big?575:680);c.stroke();c.setLineDash([]);
+   /* on a phone the tag is small, so its words are drawn larger */
+   const row=(k,v,y)=>{c.fillStyle='#8A4B12';c.font='600 '+(big?122:82)+'px '+SANS;c.fillText(k,w/2,y,w-50);c.fillStyle='#16213E';let f=big?250:168;do{c.font=(big?'600 ':'500 ')+f+'px '+SERIF;f-=4;}while(c.measureText(v).width>w-(big?50:80)&&f>70);c.fillText(v,w/2,y+(big?205:150));};
+   const m=Math.floor(s/60);row(home?(big?'Scenic route':'The scenic route from'):'Flown in from',city||'Your desk',big?735:820);row('in',m?m+' min '+(s%60)+' sec':s+' sec',big?1100:1120);
+   c.fillStyle='#16213E';let x=80,n=s||7;while(x<w-90){n=(n*73+41)%97;const t=6+(n%4)*7;c.fillRect(x,big?1450:1400,Math.min(t,w-80-x),big?380:430);x+=t+7+(n%3)*6;}c.font='500 66px '+MONO;c.fillText('0'+String(1000000+s*7919%8999999),w/2,1930);tt.needsUpdate=true;};trip('',0);
+  O.bag={g,trip,loop,lock,pt:new THREE.Vector3(4.6,.6,7)};}
 return O;
 }
