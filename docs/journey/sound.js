@@ -79,10 +79,10 @@ export function makeAudio(ac,opt={}){
   back:()=>puff(.9,.040,'bandpass',700,{to:260,q:.6,a:.25,b:pink,rev:.3}),
   map:()=>{puff(.4,.020,'bandpass',1300,{a:.18,q:.6,b:pink});tone(440,.9,.009,{rev:.9,a:.04});}};
  /* the captain, over the cabin speaker: once on the way up (the greeting fits the visitor's own time of day) and once on the ground.
-    He speaks when someone has settled on that scene, the cabin goes quieter under him, and he stops if they move on */
- const SAY=[{a:1.5,b:2.95,lo:.7,hi:4.5},{a:28.86,b:29.7,lo:28.1,hi:31}],vb=[null,null],said=[false,false];let vo2=null;
+    The cabin goes quieter under him */
+ /* once the captain starts he always finishes, wherever the visitor has scrolled to: everyone on board hears the whole announcement. Only the sound button stops him */
+ const SAY=[{a:1.5,b:4.2},{a:28.86,b:30.2}],vb=[null,null],said=[false,false];let vo2=null;
  (opt.voice||[]).forEach((u,i)=>fetch(u).then(r=>r.ok?r.arrayBuffer():Promise.reject()).then(a=>ac.decodeAudioData(a)).then(b=>vb[i]=b).catch(()=>{}));
- const hush=()=>{if(!vo2)return;const v=vo2;vo2=null;v.g.gain.cancelScheduledValues(now());v.g.gain.setTargetAtTime(0,now(),.12);try{v.x.stop(now()+.6);}catch(e){}amb.gain.setTargetAtTime(1,now(),.5);};
  const say=i=>{said[i]=true;F.pa();const x=ac.createBufferSource(),g=G(.95),at=now()+1.3;x.buffer=vb[i];x.connect(g);g.connect(out);x.start(at);const me=vo2={x,g,i};amb.gain.setTargetAtTime(.34,now()+.2,.3);x.onended=()=>{if(vo2===me){vo2=null;amb.gain.setTargetAtTime(1,now(),.7);}};};
  /* what happens where: played when you scroll past it */
  const CUE=[[1.72,'gear'],...[0,1,2,3,4,5,6,7].map(i=>[6.02+i*.19,'pen',i]),[5.5,'card'],[8.95,'lever',1],[9.72,'ding'],[10.0,'roof'],[14.3,'pass',0],[14.7,'pass',1],[15.05,'pass',2],[16.35,'card'],[16.75,'page'],[18.2,'page'],[21.15,'lid'],[23.42,'shade'],[25.62,'pa'],[28.58,'touch'],[30.42,'page'],[31.2,'stamp'],[33.45,'bag']];
@@ -98,7 +98,7 @@ export function makeAudio(ac,opt={}){
    T(wind.gain,m('wind')*(.8+.35*thr)*quiet,.6);T(cabin.gain,m('cabin')*quiet);T(night.gain,m('night')*quiet);T(pad.gain,m('pad')*quiet,.3);T(duck.frequency,o.reading?1500:15000,.35);
    let c=0;CHORDS.forEach((x,i)=>{if(t>=x[0])c=i;});chord(c);
    if(last!=null&&!o.reading&&vel<5.5)for(const q of CUE)if((last<q[0]&&t>=q[0])||(q[1]!=='gear'&&q[1]!=='touch'&&q[1]!=='stamp'&&q[1]!=='pa'&&last>=q[0]&&t<q[0]&&vel<2.5))F[q[1]](q[2]);
-   SAY.forEach((q,i)=>{if(!said[i]&&vb[i]&&!vo2&&!o.reading&&last!=null&&vel<2.2&&t>q.a&&t<q.b)say(i);});if(vo2&&(o.reading||t<SAY[vo2.i].lo||t>SAY[vo2.i].hi))hush();
+   SAY.forEach((q,i)=>{if(!said[i]&&vb[i]&&!vo2&&!o.reading&&last!=null&&vel<4&&t>q.a&&t<q.b)say(i);});
    
    /* a fork on a plate now and then while the meal is served */
    if(t>20.7&&t<22.9&&!o.reading&&now()>tink){if(tink){const f=2100+Math.random()*1300;tone(f,.22,.0045,{a:.002,rev:.5,amb:1});tone(f*1.51,.12,.0022,{a:.002,amb:1});if(Math.random()<.4)tone(f*.94,.18,.003,{a:.002,at:.13,rev:.5,amb:1});}tink=now()+2.6+Math.random()*4;}

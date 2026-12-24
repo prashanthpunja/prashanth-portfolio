@@ -14,6 +14,8 @@
 - Every address in `docs/minimal/index.html` starts with `/`: the page is served from `/minimal/`, `/work/…`, `/life/…` and `/ai/…`, so `files/x.pdf` breaks. The live server answers a missing file with a normal web page, so nothing looks wrong: run `python3 tools/check_links.py`.
 - The same three projects are the flight's exit row (since 24 Dec 2026): `EXIT` in `docs/journey/data.js`, three coloured seats behind a curtain after row 10, never a class (business, economy), because a class would rank them. They open the pages below over the flight, and the button says "Back to cabin".
 - The passport photo is `docs/journey/e/passport.webp`, printed in ink from his real photo `docs/img/id-photo.jpg`. Do not redraw his face.
+- The captain's two announcements always play to the end, wherever the visitor scrolls. Only the sound button stops them.
+- Check flight changes at 820x1180 too: upright tablets use the phone's composition (`#tabcss`, and `size()` in `app.js`).
 - The "Not mine" bag shows a different line on each visit (`JOKES` in `belt.js`). Every line is something you would see by opening the bag, and about designers.
 - AI explorations (since 24 Dec 2026) on the minimal site: section `#s-ai`, pages `/ai/sahaara`, `/ai/belong`, `/ai/futurespark` (`docs/ai/ai.js`, `ai.css`), drawn by the case study reader (`makeReader`) with their own page order. Each is one full-length page: no short version, no "Read the full case study" button. They are side projects: say "the brief", never "competition" or a client, and claim no results. Their names go in `docs/_redirects` one by one.
 - Never label people in these pages: write what a child needs ("extra support"), not a condition.
