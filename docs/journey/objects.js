@@ -227,9 +227,9 @@ const O={};
     L([[1.6,0],[2.02,0],[2.08,.1],[2.1,1.6]],std({color:0xfbf7ec,roughness:.8}));L([[1.9,.95],[2.3,.95],[2.42,1.08],[2.75,8],[3.5,60]],std({color:0x1d2c55,roughness:.75}));for(const z of [2.1,3.1])L([[2.4,z],[2.53,z+.05],[2.55,z+.5],[2.42,z+.55]],M.gold);return h;};
   const hl=hand(LID,[12.7,4.15,.245]);hl.position.set(0,8.1,0);cl.add(hl);const ht=hand(TRAY,[12.5,1.7,.31]);ht.scale.z=-1;g.add(ht);
   /* the reader's hand, in page axes: the thumb lies on the cover, the fingers go behind it, and we look into the palm */
-  {const w=G(),h=hand(READ,[10.4,-.05,0]);h.rotation.order='ZYX';h.scale.setScalar(1.12);w.add(h);const PV=new THREE.Vector3(1.6,1.9,0).multiplyScalar(1.12),a=new THREE.Vector3();
-   /* lean: the forearm comes towards us, turning about the thumb, so it stays in front of the seat's pocket */
-   const mv=(out,al,up,lean=.25)=>{w.position.set(O.mag.W-3.1+out,-3.6+al,.2+up);h.rotation.set(0,0,-.62);h.position.copy(a.copy(PV).applyEuler(h.rotation));h.rotation.y=-lean;h.position.sub(a.copy(PV).applyEuler(h.rotation));};mv(0,0,0);w.visible=false;O.mag.g.add(w);O.mag.hand={g:w,mv};}
+  {const w=G(),h=hand(READ,[10.4,-.05,0]);h.scale.setScalar(1.12);h.rotation.z=-.1;w.add(h);
+   /* it takes the corner that sticks out of the pocket: the arm comes in from the right, above the pocket, the thumb goes on the cover and the four fingers behind it */
+   const mv=(out,al,up)=>w.position.set(O.mag.W-3+out,3.6+al,.12+up);mv(0,0,0);w.visible=false;O.mag.g.add(w);O.mag.hand={g:w,h,mv};}
   /* the seat in front, and the table that folds out of it. The tray is put down on this */
   const T=G();{const tb=gloss({color:0xe9e0cd,roughness:.55,clearcoat:.25}),c1=gloss({color:0x2a4a94,roughness:.62,clearcoat:.18}),c2=gloss({color:0xe2a245,roughness:.5,clearcoat:.4}),st=std({color:0x4d6db8});
     const fold=G();fold.position.set(0,-3.2,-18.4);T.add(fold);T.userData.fold=fold;mesh(y(rbox(43,29,1.3,3.4,.45)),tb,fold,0,1.25,17.2);const bk=(w,h,d,r,b,m,x,yy,z,p=T)=>mesh(rbox(w,h,d,r,b),m,p,x,yy,z);
