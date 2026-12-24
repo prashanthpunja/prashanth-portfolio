@@ -1,4 +1,4 @@
-"""Every link and picture that points inside the site must exist.  python3 tools/check_links.py   (about a minute)"""
+"""Every link and picture that points inside the site must exist, and every address must open the new site, not an old version.  python3 tools/check_links.py   (about a minute)"""
 import http.server, os, sys, threading
 from urllib.parse import urlparse
 from playwright.sync_api import sync_playwright
@@ -22,6 +22,20 @@ with sync_playwright() as p:
         pg.goto(U + start, wait_until='domcontentloaded'); pg.wait_for_timeout(5000)
         for h in pg.evaluate("()=>{const o=[],f=r=>{r.querySelectorAll('a[href],img[src]').forEach(e=>o.push(e.href||e.src));r.querySelectorAll('*').forEach(e=>e.shadowRoot&&f(e.shadowRoot))};f(document);return o}"):
             if h.startswith(U) and not there(urlparse(h).path): bad.setdefault(urlparse(h).path, start)
+        b.close()
+# is each address the current site? what must be there, and what must not show
+NOW = {'/': "!!document.querySelector('#track')&&!!document.querySelector('script[src*=\"journey/app.js\"]')",
+       '/minimal/': "document.documentElement.classList.contains('static')&&document.querySelectorAll('#s-ai [data-ai]').length===3&&!!document.querySelector('.cw-cd')&&['cs','sc-takeoff'].every(i=>{const e=document.getElementById(i);return !e||!e.getClientRects().length})",
+       '/work/prezent': "document.querySelector('#reader')?.shadowRoot?.querySelector('.rc h2')?.textContent.length>0&&(document.querySelector('#cs')?.hidden??true)",
+       '/life/travel': "document.documentElement.classList.contains('static')",
+       '/ai/belong': "document.querySelector('#aireader')?.shadowRoot?.querySelector('.rc h2')?.textContent.length>0"}
+with sync_playwright() as p:
+    for path, js in NOW.items():
+        b = p.chromium.launch(); pg = b.new_page(viewport={'width': 1440, 'height': 900}); errs = []; pg.on('pageerror', lambda e: errs.append(str(e)[:150]))
+        pg.route('**/*', lambda r: r.continue_() if r.request.url.startswith((U, 'data:', 'blob:')) else r.abort()); pg.goto(U + path, wait_until='domcontentloaded')
+        try: pg.wait_for_function(js, timeout=30000); print('ok   current site at', path)
+        except Exception: print('OLD  or broken at', path); bad[path] = 'the version check'
+        if errs and path != '/': print('ERROR', path, errs[:2]); bad[path + ' script'] = errs[0]
         b.close()
 for k, v in bad.items(): print('MISSING', k, 'asked for by', v)
 print('ok' if not bad else f'{len(bad)} missing'); sys.exit(1 if bad else 0)
