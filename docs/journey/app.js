@@ -62,7 +62,7 @@ const clouds=[];function makeClouds(){const m=new THREE.ShaderMaterial({transpar
 /* ================= layout ================= */
 let O,u={},W=1,H=1,dist=100,mob=false,A={};
 function size(){const w=innerWidth,h=innerHeight,r=Math.min(devicePixelRatio||1,sharp?2:quality);gl.setPixelRatio(r);gl.setSize(w,h,false);W=Math.round(w*r);H=Math.round(h*r);const k=Math.min(sharp?1.5:1,r);bgc.width=Math.round(w*k);bgc.height=Math.round(h*k);gb.viewport(0,0,bgc.width,bgc.height);
- const a=w/h;mob=a<.9;dist=Math.max(100,(mob?48:86)/(.4987*a));cam.aspect=a;cam.position.set(0,0,dist);cam.updateProjectionMatrix();U.H.value=H;U.cell.value=Math.max(4,6.2*r*Math.min(1.2,Math.max(.8,h/900)));A.bgk=k;}
+ const a=w/h;mob=a<.9;dist=Math.max(100,(mob?Math.max(48,84*a):86)/(.4987*a)); /* upright: 48 wide on a phone; on a tablet, step back until there is a phone's height to work with */cam.aspect=a;cam.position.set(0,0,dist);cam.updateProjectionMatrix();U.H.value=H;U.cell.value=Math.max(4,6.2*r*Math.min(1.2,Math.max(.8,h/900)));A.bgk=k;}
 let quality=2,sharp=true; /* quality: how fine the picture is while it moves; at rest it is always drawn at the screen's own sharpness (up to 2x) */
 const an=(x,y,s,mx=0,my=20,ms=s)=>mob?{x:mx,y:my,s:ms}:{x,y,s};
 const put=(o,p,x=0,y=0,z=0)=>{o.position.set(p.x+x*p.s,p.y+y*p.s,z*p.s);o.scale.setScalar(p.s);};
@@ -160,9 +160,9 @@ function show3d(t,time){const bob=still?0:1,P=O.plane;
  {const a=A.meal,b=A.win,W0=[-31,25,7],st=1-R(24.6,25.1,t),qs=(rx,ry)=>SET.q.setFromEuler(SET.e.set(rx,ry,0,'XYZ')),k=mix(1,9.5,zz),yw=-Math.PI/2+.2*st,up=.07*st;
   SET.s=mix(a.s,b.s,pan)*k;qs(up,yw);SET.w.set(...W0).multiplyScalar(b.s*k).applyQuaternion(SET.q);const cx=mix(b.x,0,R(24.75,25.3,t)),cy=mix(b.y,0,R(24.75,25.3,t)),ex=cx-SET.w.x,ey=cy-SET.w.y,ez=-SET.w.z;
   qs(mix(.74,up,R(22.72,23.45,t)),yw*pan);SET.p.set(mix(a.x,ex,pan),mix(a.y,ey,pan),mix(0,ez,pan));SET.w.set(...W0).multiplyScalar(SET.s).applyQuaternion(SET.q).add(SET.p);}
- {const T=O.table.g,tb=t>15.6&&t<25.2;T.visible=tb;if(tb){const w=t<20.7;T.position.copy(w?SP.p:SET.p);T.scale.setScalar(w?SP.s:SET.s);T.quaternion.copy(w?SP.q:SET.q);const f=1-R(20.12,20.54,t),F=T.userData.fold;F.rotation.x=-Math.PI/2*f;F.position.z=-18.4+2.5*f;F.scale.z=mix(1,.42,f);T.userData.line(t<19?0:1);u.tbl.r.value=R(15.6,15.66,t)*(1-R(24.35,24.6,t));}}
+ {const T=O.table.g,tb=t>15.6&&t<25.2;T.visible=tb;if(tb){const w=t<20.7;T.position.copy(w?SP.p:SET.p);T.scale.setScalar(w?SP.s:SET.s);T.quaternion.copy(w?SP.q:SET.q);const f=1-R(20.12,20.54,t),F=T.userData.fold;F.rotation.x=-Math.PI/2*f;F.position.z=-18.4+2.5*f;F.scale.z=mix(1,.42,f);T.userData.line(t<19?0:1);u.tbl.r.value=R(15.6,15.66,t)*(1-(mob?R(23.35,23.62,t):R(24.35,24.6,t)));}}
  {const o=O.meal,on=show(o.g,20.45,25.2,t);if(on){o.g.position.copy(SET.p);o.g.scale.setScalar(SET.s);o.g.quaternion.copy(SET.q);
-   u.meal.r.value=R(20.5,20.74,t)*(1-R(24.35,24.6,t));o.tray.position.y=HOLD*(1-R(20.68,21.08,t));const l=R(21.15,21.8,t),i1=1-R(20.48,20.78,t),i2=R(21.06,21.4,t);
+   u.meal.r.value=R(20.5,20.74,t)*(1-(mob?R(23.35,23.62,t):R(24.35,24.6,t)));o.tray.position.y=HOLD*(1-R(20.68,21.08,t));const l=R(21.15,21.8,t),i1=1-R(20.48,20.78,t),i2=R(21.06,21.4,t);
    o.cl.position.set(-6.5+l*70,.6+Math.sin(l*1.5708)*22,2.2+l*4);o.cl.rotation.z=-l*.22;o.cl.visible=l<.99;o.hl.position.x=i1*46;o.hl.position.y=8.1+i1*9;
    const v=i1*44+i2*50;o.ht.rotation.y=-1.02;o.ht.position.set(.5+v*.6,i2*5,9.3+v*.8);o.ht.visible=v<49;}}
  {const o=O.window;if(show(o.g,22.6,25.75,t)){o.g.position.copy(SET.w);o.g.scale.setScalar(SET.s);o.g.quaternion.copy(SET.q).multiply(SET.r);const wr=R(22.62,23.0,t);u.win.r.value=wr;o.shade.scale.y=Math.max(.05,1-R(23.45,23.95,t)*.95,E.shadeA);const v=o.view.uniforms;v.uT.value=t*.5+(still?0:time*.012);v.uD.value=R(24.9,25.3,t);v.uR.value=Math.min(wr,1-R(25.35,25.6,t));}}
@@ -228,7 +228,7 @@ function fly(to){const m=Math.max(1,document.documentElement.scrollHeight-innerH
  addEventListener('scroll',()=>{const d=scrollY-y0;y0=scrollY;if(!d)return;run=Math.sign(d)===Math.sign(run)?run+d:d;clearTimeout(tm);if(edge()||run<-14)show();else if(run>26)B.add('away');tm=setTimeout(show,1000);},{passive:true});
  document.addEventListener('focusin',e=>{if(e.target.closest('#hud')||e.target.matches(':focus-visible'))show();});addEventListener('keydown',e=>{if(e.key==='Tab')show();});}
 const target=()=>pw(clamp(scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight))*LEN,0,1);
-function layout(){A.dial=an(18,-1,1,0,24,1.02);A.auto=an(19,1,1.18,0,24,1.28);A.tow=an(17,-2.5,.78,0,11,.83);A.mag=an(20.6,0,1.3,0,20,1.3);A.meal=an(17.5,-5.5,1.02,0,16,.95);A.win=an(17,0,1,0,18,1.18);A.pas=an(17,0,1.42,0,20,1.42);if(mob&&innerWidth>760){const v=dist*.4987;A.pas.s=Math.min(1.42,v*.33/24);A.pas.y=v*.43-12*A.pas.s;A.pas.up=A.pas.y;} /* a tablet held upright: the open passport fits between the menu and the words */A.bag=an(16,-4,.8,0,20,1.05);flight();}
+function layout(){A.dial=an(18,-1,1,0,24,1.02);A.auto=an(19,1,1.18,0,24,1.28);A.tow=an(17,-2.5,.78,0,11,.83);A.mag=an(20.6,0,1.3,0,20,1.3);A.meal=an(17.5,-5.5,1.02,0,16,.95);A.win=an(17,0,1,0,18,1.18);A.pas=an(17,0,1.42,0,20,1.42);if(mob&&innerWidth>760)A.pas.up=20;A.bag=an(16,-4,.8,0,20,1.05);flight();}
 let running=false,slow=0,seen=0,lastT=0,calm=0,ups=0,skip=0;const FULL=()=>Math.min(devicePixelRatio||1,2);
 /* never leave a soft picture behind: only a moving picture may drop, only as far as 1x, and it comes back as soon as the scroll rests */
 function pace(dt,moving){
