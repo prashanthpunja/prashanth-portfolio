@@ -16,6 +16,8 @@
 - The passport photo is `docs/journey/e/passport.webp`, printed in ink from his real photo `docs/img/id-photo.jpg`. Do not redraw his face.
 - The captain's two announcements always play to the end, wherever the visitor scrolls. Only the sound button stops them.
 - Check flight changes at 820x1180 too: upright tablets use the phone's composition (`#tabcss`, and `size()` in `app.js`).
+- The résumé bag has a small red cloth tie with a gold edge on its carry handle (not the trolley bar, never a bow), the way Indian families mark their bags.
+- Each postcard stamp brings a design thought (`THOUGHTS` in `postcard.js`): his own lines, never a famous quote.
 - The "Not mine" bag shows a different line on each visit (`JOKES` in `belt.js`). Every line is something you would see by opening the bag, and about designers.
 - AI explorations (since 24 Dec 2026) on the minimal site: section `#s-ai`, pages `/ai/sahaara`, `/ai/belong`, `/ai/futurespark` (`docs/ai/ai.js`, `ai.css`), drawn by the case study reader (`makeReader`) with their own page order. Each is one full-length page: no short version, no "Read the full case study" button. They are side projects: say "the brief", never "competition" or a client, and claim no results. Their names go in `docs/_redirects` one by one.
 - Never label people in these pages: write what a child needs ("extra support"), not a condition.
