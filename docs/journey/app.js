@@ -70,11 +70,14 @@ const show=(o,a,b,t)=>{const v=t>a&&t<b;o.visible=v;return v;};
 const nd=new THREE.Vector3();
 function pin(el,o,v,k){el.style.pointerEvents=k>.5?'auto':'none';el.style.visibility=k>.001?'visible':'hidden';if(k<=.001){el.style.opacity=0;return;}nd.copy(v);o.localToWorld(nd).project(cam);el.style.opacity=k;el.style.transform=`translate(-50%,-100%) translate(${((nd.x*.5+.5)*innerWidth).toFixed(1)}px,${((.5-nd.y*.5)*innerHeight+(1-k)*22).toFixed(1)}px)`;}
 
+/* the last stretch on to the magazine is one straight line: along the way the nose points in the printed picture, and down the line of sight, so on screen it never bends */
+function landing(mg,cov){const V=(x,y,z)=>new THREE.Vector3(x,y,z),rot=new THREE.Quaternion().setFromEuler(new THREE.Euler(-.12,-.16,.05)),C=new THREE.Matrix4().compose(V(mg.x,mg.y,0),rot,V(mg.s,mg.s,mg.s)),end=V(...cov).applyMatrix4(C.clone().invert());end.z=end.z*.025+.06;end.applyMatrix4(C);
+ const inv=rot.clone().invert(),nose=V(0,0,-1).applyQuaternion(Q([0,0,0,0,0,29,34,-448])).applyQuaternion(inv);nose.z=0;nose.normalize().applyQuaternion(rot);const eye=V(0,0,dist).sub(end).normalize();return {end,from:end.clone().addScaledVector(nose,-(mob?15:19)).addScaledVector(eye,mob?6:8)};}
 /* ================= the plane's flight path: time, x, y, z, outer tilt, roll, pitch, turn, size ================= */
 const Q=k=>{const X=new THREE.Vector3(1,0,0),Y=new THREE.Vector3(0,1,0),Z=new THREE.Vector3(0,0,1),q=new THREE.Quaternion().setFromAxisAngle(X,k[4]*D2);return q.multiply(new THREE.Quaternion().setFromAxisAngle(Z,k[5]*D2)).multiply(new THREE.Quaternion().setFromAxisAngle(X,k[6]*D2)).multiply(new THREE.Quaternion().setFromAxisAngle(Y,k[7]*D2));};
 let KEYS=[];
 function flight(){const EX=dist*.4987*cam.aspect,d=A.dial,sE=1.7,r=7.35*d.s,ze=dist-1.2*sE*dist/r,fx=d.x*(dist-ze)/dist,fy=d.y*(dist-ze)/dist;
- const eng=[fx-5.75*sE,fy+2.02*sE,ze-6.49*sE],sf=mob?.7:1,mg=A.mag,cov=[mg.x+7.7*mg.s,mg.y-1.9*mg.s,7.6],tw=A.tow,rowX=(r,s)=>(-8.9+1.92*r)*s,cs=mob?2.9:3.5,cy=mob?18:9;
+ const eng=[fx-5.75*sE,fy+2.02*sE,ze-6.49*sE],sf=mob?.7:1,mg=A.mag,cov=[mg.x+7.7*mg.s,mg.y-1.9*mg.s,7.6],tw=A.tow,rowX=(r,s)=>(-8.9+1.92*r)*s,cs=mob?2.9:3.5,cy=mob?18:9,ln=landing(mg,cov),LT=.2;
  const tp=(i,dx,dy)=>[tw.x+(i-1)*17*tw.s+dx,tw.y+([15,22,30][i]-17+13.6)*tw.s+dy];
  const t0=tp(0,-1,0),t1=tp(1,-1,0),t2=tp(2,-1,-1);
  /* take-off to cruise: up from the runway, a banked turn to the right, then level flight seen from the side, tail and all */
@@ -82,10 +85,11 @@ function flight(){const EX=dist*.4987*cam.aspect,d=A.dial,sE=1.7,r=7.35*d.s,ze=d
   [10.6,rowX(0,cs),cy,0,-10,-90,82,0,cs],[10.95,rowX(0,cs),cy,0,-10,-90,82,0,cs],[11.35,rowX(0,cs),cy,0,-10,-90,82,0,cs],...[[1,1],[ROWS-1,ROWS-1],[ROWS,10.03],[LAST,10.03]].map(k=>[11.35+k[0]*SEAT,rowX(k[1],cs),cy,0,-10,-90,82,0,cs]),[13.5,mob?0:8,mob?18:4,0,-6,-60,60,-20,1.1*sf],
   [14.0,t0[0]-14,t0[1]-4,0,0,14,22,-82,.46],[14.3,...t0,0,0,12,20,-88,.42],[14.7,...t1,0,0,12,20,-92,.42],[15.05,...t2,0,0,6,20,-96,.42],[15.36,t2[0]+(mob?3:5),t2[1]+3,10,0,10,20,-104,.4],
   /* a wide swoop: towards us, past the camera, round to the left, and up on to the cover the way it is printed there. It never waits: the magazine is lifted while it turns */
-  ...[[15.56,34,11,34,-8,20,-176,.42],[15.74,13,3,52,-18,18,-258,.42],[15.93,-13,-7,40,-14,16,-336,.41],[16.12,-10,-10,24,6,22,-404,.4]].map(k=>[k[0],k[1]*(mob?.5:1),k[2]+(mob?10:0),k[3]*(mob?1.5:1),0,...k.slice(4)]),
-  [16.32,cov[0]-(mob?6:9),cov[1]-5.5,cov[2]+7,0,24,31,-442,.33*mg.s],[16.5,...cov,0,29,34,-448,.29*mg.s],[16.6,...cov,0,29,34,-448,.29*mg.s],
+  ...[[15.56,34,11,34,-8,20,-176,.42],[15.74,13,3,52,-18,18,-258,.42],[15.93,-13,mob?-7:0,40,-14,16,-336,.41]].map(k=>[k[0],k[1]*(mob?.5:1),k[2]+(mob?10:0),k[3]*(mob?1.5:1),0,...k.slice(4)]),
+  [16.5-LT,...ln.from.toArray(),0,29,34,-448,.32*mg.s],[16.5,...ln.end.toArray(),0,29,34,-448,.29*mg.s],[16.6,...ln.end.toArray(),0,29,34,-448,.29*mg.s],
   [27.4,mob?6:22,46,46,0,-10,4,20,.95*sf],[28.1,mob?1:5,12,10,0,-4,9,8,.95*sf],[28.7,0,-7.6,0,0,0,7,0,.95*sf],[29.0,0,-8.2,-6,0,0,2,0,.95*sf],[29.5,0,-1.5,0,0,0,0,0,.95*big0()/7.4],[29.75,0,-1.5,0,0,0,0,0,.95*big0()/7.4],
-  [33.7,A.bag.x+4,A.bag.y+4,-16,0,20,20,-70,.3],[34.2,mob?16:34,mob?40:15,-6,0,18,24,-100,.32],[34.65,mob?0:EX*.29,mob?45:18.6,-20,0,10,20,-250,.3],[35.2,mob?-14:EX*.26,mob?42:17.6,-10,0,-8,18,-268,.32]].map(k=>({k,q:Q(k)}));}
+  [33.7,A.bag.x+4,A.bag.y+4,-16,0,20,20,-70,.3],[34.2,mob?16:34,mob?40:15,-6,0,18,24,-100,.32],[34.65,mob?0:EX*.29,mob?45:18.6,-20,0,10,20,-250,.3],[35.2,mob?-14:EX*.26,mob?42:17.6,-10,0,-8,18,-268,.32]].map(k=>({k,q:Q(k)}));
+ {const j=KEYS.findIndex(x=>x.k[0]===16.5),a=KEYS[j-1],b=KEYS[j];a.m=[0,1,2,3].map(i=>i?(b.k[i]-a.k[i])*1.55/LT:0);}}
 const big0=()=>Math.max(mob?6.4:7.4,dist*.4987*cam.aspect*1.1/16); /* the passport starts so large that its cover is the whole night */
 const OUT=t=>R(9.32,10.06,t)*205; /* how far back through the door and down the aisle */
 const CABS=1.92*3.5/34,rowMid=()=>(-8.9+1.92*(CS.length-1)/2)*(mob?2.9:3.5);
@@ -98,7 +102,7 @@ const cabAt=(t,w,m)=>{const q=E.cq||(E.cq={q:new THREE.Quaternion(),a:new THREE.
 const NARROW=.4226;
 function flyPlane(t){const P=O.plane;if(GAPS.some(g=>t>g[0]&&t<g[1])){P.g.visible=false;return;}P.g.visible=true;let i=0;while(i<KEYS.length-2&&t>KEYS[i+1].k[0])i++;const a=KEYS[i],b=KEYS[i+1],h=b.k[0]-a.k[0],f=clamp((t-a.k[0])/h),pa=KEYS[i-1]||a,nb=KEYS[i+2]||b;
  const rest=x=>KEYS.some(y=>y!==x&&y.k[0]>x.k[0]&&y.k[0]-x.k[0]<.45&&[1,2,3,8].every(n=>y.k[n]===x.k[n]));const ra=rest(a),rb=rest(b),rp=pa!==a&&rest(pa); /* a hold is a hold: it is entered and left at a standstill, never drifted through */
- const v=j=>{const gap=(x,y)=>GAPS.some(g=>g[0]===x.k[0]&&g[1]===y.k[0]);if(ra)return a.k[j];const m0=rp?0:pa===a||gap(pa,a)?b.k[j]-a.k[j]:(b.k[j]-pa.k[j])/(b.k[0]-pa.k[0])*h,m1=rb?0:nb===b||gap(b,nb)?b.k[j]-a.k[j]:(nb.k[j]-a.k[j])/(nb.k[0]-a.k[0])*h,f2=f*f,f3=f2*f;return (2*f3-3*f2+1)*a.k[j]+(f3-2*f2+f)*m0+(-2*f3+3*f2)*b.k[j]+(f3-f2)*m1;};
+ const v=j=>{const gap=(x,y)=>GAPS.some(g=>g[0]===x.k[0]&&g[1]===y.k[0]);if(ra)return a.k[j];const m0=a.m&&a.m[j]!==undefined?a.m[j]*h:rp?0:pa===a||gap(pa,a)?b.k[j]-a.k[j]:(b.k[j]-pa.k[j])/(b.k[0]-pa.k[0])*h,m1=b.m&&b.m[j]!==undefined?b.m[j]*h:rb?0:nb===b||gap(b,nb)?b.k[j]-a.k[j]:(nb.k[j]-a.k[j])/(nb.k[0]-a.k[0])*h,f2=f*f,f3=f2*f;return (2*f3-3*f2+1)*a.k[j]+(f3-2*f2+f)*m0+(-2*f3+3*f2)*b.k[j]+(f3-f2)*m1;};
  P.g.position.set(v(1),v(2),v(3));P.g.scale.setScalar(Math.max(.05,v(8)));if(b.k[0]<5.5)P.g.quaternion.copy(Q([0,0,0,0,v(4),v(5),v(6),v(7)]));else P.g.quaternion.slerpQuaternions(a.q,b.q,mix(f,sm(f),.5));
  /* the rise out of the cabin: the same aircraft around the same seats, so nothing is added at the end */
  if(t>10&&t<10.62){const q=(cabAt(10.62,NARROW,E.mEnd||(E.mEnd=new THREE.Matrix4())),E.cq),K=KEYS.find(k=>k.k[0]===10.6);cabAt(t,NARROW,q.m);q.e.copy(E.mEnd).invert();q.f.compose(q.v.set(K.k[1],K.k[2],K.k[3]),K.q,q.s.setScalar(K.k[8]));q.m.multiply(q.e).multiply(q.f).decompose(P.g.position,P.g.quaternion,P.g.scale);}
@@ -153,7 +157,7 @@ function show3d(t,time){const bob=still?0:1,P=O.plane;
   /* a hand reaches in, takes it by the edge, lifts it out, and lets go before the page turns; it comes back to put it away */
   {const a1=1-R(15.62,15.83,t),a2=R(16.54,16.74,t)*(1-R(17.98,18.14,t)),a3=R(18.46,18.62,t),q=Math.max(a1,a2,a3);o.hand.g.visible=q<.995&&t<18.7;o.hand.mv(q*36,-q*4*clamp(q*4-.8),6*clamp(q*3-.7));}
   /* the aircraft comes down on the cover, is pressed flat, and is the picture printed there: one plane, one shadow that closes up under it */
-  const P=O.plane;if(t>16.26&&t<16.62&&P.g.visible){const q=E.pq||(E.pq={c:new THREE.Matrix4(),i:new THREE.Matrix4(),s:new THREE.Matrix4()}),k=R(16.28,16.5,t);o.g.updateMatrix();q.c.copy(o.g.matrix);q.i.copy(q.c).invert();P.g.updateMatrix();q.s.makeScale(1,1,mix(1,.025,k));q.s.elements[14]=mix(0,.06,k);P.g.matrix.premultiply(q.i).premultiply(q.s).premultiply(q.c);P.g.matrixAutoUpdate=false;}u.mag.r.value=1;}}
+  const P=O.plane;if(t>16.3&&t<16.62&&P.g.visible){const q=E.pq||(E.pq={r:new THREE.Matrix4(),i:new THREE.Matrix4(),s:new THREE.Matrix4(),p:new THREE.Vector3()});P.g.updateMatrix();q.p.copy(P.g.position);q.r.makeRotationFromQuaternion(o.g.quaternion);q.i.copy(q.r).invert();q.s.makeScale(1,1,mix(1,.025,R(16.34,16.5,t)));P.g.matrix.setPosition(0,0,0).premultiply(q.i).premultiply(q.s).premultiply(q.r).setPosition(q.p);P.g.matrixAutoUpdate=false;}u.mag.r.value=1;}}
  /* one cabin, one head. Food on the table that folds out of the seat in front; the window is in the side wall, at a right angle, on the left.
     Crew hands put the tray down and take the lid; then the head comes up and turns left to the glass. Set coordinates: y up, seat in front at -z, wall at -x */
  const pan=R(22.72,23.7,t),SET=E.set||(E.set={q:new THREE.Quaternion(),e:new THREE.Euler(),w:new THREE.Vector3(),p:new THREE.Vector3(),r:new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,1,0),Math.PI/2)}),zz=Math.pow(R(24.85,25.65,t),1.7);
@@ -304,5 +308,5 @@ async function boot(){try{await Promise.race([Promise.all(['300 40px "Cormorant 
  scene.traverse(o=>{o.userData.v=o.visible;});gl.compile(scene,cam);draw(0,0);DT=makeDetails({THREE,cam,O:()=>O,E,WHO,HERE,still,busy:()=>T.busy()||document.body.classList.contains('sh')||document.body.classList.contains('rd'),snd:n=>E.snd&&E.snd(n),flying:()=>fl.on});E.cam=cam;EN=makeBelt({THREE,scene,O,E,dots,still,mob:()=>mob,viewW:()=>dist*.4987*cam.aspect,HERE,secs:()=>Math.round((performance.now()-(window.__born||0))/1000),bagAt:()=>A.bag,snd:(n,i)=>E.snd&&E.snd(n,i),openBag:()=>T.openBag(),busy:()=>T.busy()||document.body.classList.contains('sh')||document.body.classList.contains('rd')});loaded=10;running=true;lastT=performance.now();requestAnimationFrame(loop);}
 splitWords();cards.forEach(c=>c.w=$$('.w',c.e));
 boot().catch(e=>{console.error(e);location.replace('/minimal/');});
-window.__at=(t,time=2,ed=0)=>{window.__hold=1;E.dt=ed;intro=window.__intro==null?1:window.__intro;cur=t;T.frame(.001,t);E.blank=false;draw(t,time);return true;};window.__T=()=>T;window.__O=()=>O;window.__D=()=>DT;window.__E=()=>EN;
+window.__at=(t,time=2,ed=0)=>{window.__hold=1;E.dt=ed;intro=window.__intro==null?1:window.__intro;cur=t;T.frame(.001,t);E.blank=false;draw(t,time);return true;};window.__T=()=>T;window.__O=()=>O;window.__D=()=>DT;window.__E=()=>EN;window.__px=(x,y,z)=>{const v=new THREE.Vector3(x,y,z).project(cam);return [(v.x+1)/2*innerWidth,(1-v.y)/2*innerHeight];};
 window.__ready=()=>running;
