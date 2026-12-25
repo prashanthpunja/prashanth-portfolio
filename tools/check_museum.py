@@ -43,7 +43,7 @@ with sync_playwright() as p:
             if not asked and M("$('.ask').classList.contains('on')"):
                 asked = i; time.sleep(.6); run(400); shot('door'); ok('it is night: the doors are shut and both answers can be tapped', bool(night) and M("m.W().st.door===0") and M(fits + "('[data-n=torch]')") and M(fits + "('[data-n=dawn]')")); M(f"$('[data-n={night}]').click()")
             if M("!!$('.h.in')"): break
-        if night: ok('the museum asked at the door', asked); ok('torch on, or morning light', M("m.W().st.to>.9&&m.W().st.dk===1&&$('.nl').textContent==='Lights on'" if night == 'torch' else "m.W().st.to===0&&m.W().st.dk===0&&m.W().st.nt===0&&$('.nl').textContent==='Lights off'"))
+        if night: ok('the museum asked at the door', asked); ok('torch on, or morning light', M("m.W().st.to>.9&&m.W().st.dk===1&&$('.nl').textContent==='Lights on'" if night == 'torch' else "m.W().st.to===0&&m.W().st.dk===0&&m.W().st.nt===0&&$('.nl').textContent==='Try the torch'"))
         if skip: ok('Skip shortens the jump', skipped and i - skipped < 60)
         ok('walked in', M("!!$('.h.in')") and '/museum/' in pg.url)
         if blind: ok('shows the plain list', M("$('.ls').classList.contains('on')&&$$('.gr button').length===24"))
@@ -52,7 +52,7 @@ with sync_playwright() as p:
                 if M("m.W().limit()>1e6"): break
                 time.sleep(.5)
             time.sleep(.5); run(300); shot('inside'); ok('the lights button can be tapped', M(fits + "('.nl')"))
-            if night == 'torch': M("$('.nl').click()"); run(900); ok('the lights go on', M("m.W().st.dk===0&&m.W().st.to===0&&$('.nl').textContent==='Lights off'")); M("$('.nl').click()"); run(900); M("m.set(12)"); run(1500); shot('torch'); M("$('.nl').click()"); run(900)
+            if night == 'torch': M("$('.nl').click()"); run(900); ok('the lights go on', M("m.W().st.dk===0&&m.W().st.to===0&&$('.nl').textContent==='Try the torch'")); M("$('.nl').click()"); run(900); M("m.set(12)"); run(1500); shot('torch'); M("$('.nl').click()"); run(900)
             seen = []
             for f in (.15, .32, .5, .66, .84, 1): M(f"$('.sc').scrollTop=($('.sc').scrollHeight-innerHeight)*{f}"); run(2600); seen.append(M("$('.rt').textContent")[:6])
             ok('all five rooms and the sky: ' + ', '.join(seen), len({s for s in seen if s.startswith('Room')}) >= 4 and seen[-1] == 'The sk' and M("$('.end').classList.contains('on')"))
@@ -64,6 +64,7 @@ with sync_playwright() as p:
             ok('the list has 24 photos', M("$$('.ls img').filter(i=>i.naturalWidth>800).length===24")); ok('the list fits the screen', M("$('.ls').scrollWidth<=innerWidth"))
             M("$('.gr button').click()"); run(200); time.sleep(.5); ok('a photo opens', M("$('.vw').classList.contains('lit')&&$('.vw img').naturalWidth>800&&!!$('.cp h2').textContent"))
             pg.keyboard.press('ArrowRight'); run(100); pg.keyboard.press('Escape'); time.sleep(.4); pg.keyboard.press('Escape'); run(200); time.sleep(.3); ok('Escape closes one layer at a time', M("!$('.vw').classList.contains('on')&&!$('.ls').classList.contains('on')"))
+        blind or ok('one way back at the end', M("!$('.h').classList.contains('fin')||getComputedStyle($('.bk')).visibility==='hidden'"))
         M("$('.bk').click()")
         for _ in range(70):
             run(100); time.sleep(.08)
