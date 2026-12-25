@@ -37,6 +37,7 @@ for g in 'ext ent r1 r2 r3 r4 r5 bay'.split():
         if m and m[-1][0]==p[0]=='base' and m[-1][1]+m[-1][2]==p[1]:m[-1][2]+=p[2]
         else:m.append(p)
     json.dump({'max':round(MX,5),'mid':[round(float(q),5) for q in mid],'half':[round(float(q),5) for q in half],'parts':m},open(O+f'geo/{g}.json','w'));print(g,round(MX,3),len(parts),'->',len(m),len(b))
+tx.add('sign-7')
 for r in tx:
     im=Image.open(r+'.png');im.save(O+f'tx/{r}.webp',quality=90,method=6)
 for q in('intro','front'):Image.open(W+q+'.png').save(O+f'tx/{q}.webp',quality=90,method=6)

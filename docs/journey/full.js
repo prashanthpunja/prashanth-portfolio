@@ -99,8 +99,11 @@ export function fullHTML(k,B,w=['The full flight','The full <span class="sc">fli
   nums:a=>`<div class="nm2">${a.map(x=>`<div data-rv><span>${e(x[0])}</span><b>${e(x[1])}</b><span>${e(x[2])}</span></div>`).join('')}</div>`,
   quote:(q,w)=>`<blockquote data-rv><p>“${e(q)}”</p><footer>${e(w)}</footer></blockquote>`,
   lists:a=>`<div class="lst n${a.length}">${a.map(x=>`<div data-rv><h4>${e(x[0])}</h4><ul>${x[1].map(y=>`<li>${e(y)}</li>`).join('')}</ul></div>`).join('')}</div>`};
+ if(w===1){const c=F.ch[0];return `<h3>${scr(c.h)}</h3>${c.b.map(b=>X[b[0]](...b.slice(1))).join('')}`;}
  return `<section class="fl fi ink" data-c="amber" data-n="${w[0]}"><h3>${w[1]}</h3><p class="ld">${F.len}, in ${F.ch.length} ${w[2]}. Jump to any of them.</p><ol>${F.ch.map((c,i)=>`<li><button type="button" data-leg="${i+1}">${e(c.n)}</button></li>`).join('')}</ol></section>`+F.ch.map(c=>`<section class="fl${ink(c.c)}" data-c="${c.c}" data-n="${e(c.n)}"><h3 data-rv>${scr(c.h)}</h3>${c.p?`<p class="ld" data-rv>${e(c.p)}</p>`:''}${c.b.map(b=>X[b[0]](...b.slice(1))).join('')}</section>`).join('');}
 
+/* only the first part, for the end of the short version */
+export const firstHTML=(k,B)=>fullHTML(k,B,1);
 /* walkthroughs: glide to the real button, one click, next screen. They run only while on screen */
 export function runDemos(root,B,still){const im=n=>src(B,n),all=[...root.querySelectorAll('[data-demo]')].map(f=>{const D=DEMO[f.dataset.demo],sm=!!D.s,s=D.s||D,q=x=>f.querySelector(x),a=f.querySelector('.scn img'),b=q('.nx'),o={f,vis:false,off:still,i:0,t:0,busy:false};const ptr=q('.ptr'),cap=q('.cap'),dots=[...f.querySelectorAll('.st i')],btn=q('[data-pause]');let tm=0,cur=a,nx=b;
   const lab=()=>{btn.textContent=o.off?'Play':'Pause';btn.setAttribute('aria-label',(o.off?'Play':'Pause')+' walkthrough');};lab();

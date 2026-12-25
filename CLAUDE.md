@@ -119,3 +119,9 @@ Standing rules from Prashanth. Follow them on every change.
 - The 3D picture may drop its resolution only while it is moving, never below 1x, and must be back at the screen's full sharpness (up to 2x) as soon as the scroll rests. Never add a permanent quality drop.
 - Every picture needs about twice as many pixels as the size it is shown at, and no more. Aim for that size at the lowest file weight that still looks clean (WebP, quality 76 to 82). Do not fix softness by sending a much larger file; anything over 350 KB needs a reason.
 - Never stretch a small original. If the original is too small, flag it to Prashanth, say which picture and what size is needed, and ask him before doing anything else. Only pictures he has been told about go in `tools/known_soft.json`.
+
+## Since 25 Dec 2026, evening
+- Last screen of the flight: the visible links are only Download résumé, Email, LinkedIn and Fly again. Instagram, YouTube and Postcard stay as links for keyboards (`a.kb`), because their bags carry them. Every bag except the résumé (it has its ribbon) has one travel sticker, all in the same navy and cream (`STICK` in `belt.js`).
+- The short case study ends with the start of the full one ("Continue reading") and a small glimpse of the next project. The next project gets its big page only after the full story. (`page.js`: `peek`, `.rx`, `.rn`.)
+- Framed screens in case studies are really turned in space (`.dv` in the flight's `index.html`), so the dark side reads as the edge of a device. Never put that side on a frame that faces the viewer straight.
+- Photography on the minimal site: `/life/photography`, a plain page of photos drawn by `docs/museum/museum.js` (`openMuseum({list:true})`), with one button into the museum. The 3D library loads only when someone walks in.
