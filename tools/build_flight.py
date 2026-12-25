@@ -26,7 +26,7 @@ css += re.search(r'^\.k\{.*$', h, re.M).group() + '\n' + re.search(r'^\.sc\{.*$'
 css += cut('#rd{position:fixed', '/* ---------- route map') + cut('#rd section[data-c=clay]', '</style>') + cut('.fl .tx2{', '</style>')
 open(os.path.join(J, 'case.css'), 'w', encoding='utf8').write(css)
 h = sub(h, 'src="app.js"', 'src="/journey/app.js"')
-h = sub(h, 'src="c/mus-161.webp"', 'src="/journey/c/mus-161.webp"')
+h = sub(h, 'src="c/mus-out.webp"', 'src="/journey/c/mus-out.webp"')
 h = sub(h, '<a href="/" target="_blank" rel="noopener">Minimal portfolio</a>', '<a href="/minimal/">Minimal portfolio</a>')
 h = sub(h, '<a class="mp" href="/" target="_blank" rel="noopener">Minimal portfolio</a>', '<a class="mp" href="/minimal/">Minimal portfolio</a>')
 assert h.count('>Minimal portfolio</a>') == h.count('href="/minimal/">Minimal portfolio</a>') == 2, 'a Minimal portfolio link would open the flight again'
