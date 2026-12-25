@@ -263,17 +263,15 @@ setInterval(()=>{if(!done||document.hidden||window.__hold||cur>1.2)return;const 
 /* the boarding pass is written for whoever opens it. Name: only if the link carries one (?for=Asha). City: from /api/here, which reads it off the connection and keeps nothing.
    If either is missing or slow, the pass simply prints its plain words */
 const WHO=(()=>{let n='';try{n=(new URLSearchParams(location.search).get('for')||'').normalize('NFC').replace(/[^\p{L}\p{M} .'’-]/gu,'').replace(/\s+/g,' ').trim().slice(0,22);}catch(e){}return {name:n,city:'',at:new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit',hour12:false})};})();
-const HERE=Promise.race([fetch('/api/here',{headers:{accept:'application/json'}}).then(r=>r.ok&&/json/.test(r.headers.get('content-type')||'')?r.json():null),new Promise(r=>setTimeout(r,1500))]).then(d=>{const c=d&&(d.city||d.country);if(typeof c==='string'&&c.length<=24)WHO.city=c;return WHO.city;}).catch(()=>'');
+/* nobody is told where they fly from: a guessed city is often wrong. Every flight only says where it goes, Bengaluru */
 /* every flight lands in Bengaluru, so someone already there flies in from their desk, not from Bengaluru to Bengaluru */
-const LOCAL=c=>/^(bengaluru|bangalore)/i.test(c);
 let loaded=0;const SC={length:10},kick=()=>{};
 var LD=$('#ld'),IN=$('#ldIn'),kind='flap';
 try{kind=localStorage.getItem('ppLoader')==='flap'?'pass':'flap';localStorage.setItem('ppLoader',kind)}catch(e){kind=Math.random()<.5?'flap':'pass'}
 var CH='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789',progress=0,boardTick=null;
 if(kind==='flap'){
- var rows=[['FLIGHT','PP2026'],['CAPTAIN','PRASHANTH PUNJA'],['PASSENGER','YOU'],['FROM','YOUR DESK'],['TO','BENGALURU'],['STATUS','CHECK-IN']],LN=15,flat=s=>s.normalize('NFD').replace(/\p{M}/gu,'').toUpperCase(),ST=rows.length-1;
+ var rows=[['FLIGHT','PP2026'],['CAPTAIN','PRASHANTH PUNJA'],['PASSENGER','YOU'],['TO','BENGALURU'],['STATUS','CHECK-IN']],LN=15,flat=s=>s.normalize('NFD').replace(/\p{M}/gu,'').toUpperCase(),ST=rows.length-1;
  if(WHO.name&&/^[\x20-\x7e]+$/.test(flat(WHO.name)))rows[2][1]=flat(WHO.name).slice(0,LN);
- HERE.then(c=>{c=flat(c||'');if(c&&!LOCAL(c)&&c.length<=LN&&/^[\x20-\x7e]+$/.test(c)){rows[3][1]=c;cells[3].forEach((q,j)=>q.d=Math.max(q.d,performance.now()-start+j*45));}});
  IN.innerHTML='<div class="flap"><div class="ttl"><span class="k">Departures · PP Air</span><span class="k">Gate 17</span></div>'+rows.map(function(r,ri){var h='<div class="row'+(ri===ST?' st':'')+'"><span class="lab">'+r[0]+'</span>';for(var j=0;j<LN;j++)h+='<span class="t">&nbsp;</span>';return h+'</div>'}).join('')+'<div class="bar"><i></i></div></div>';
  var rowsEl=$$('.flap .row',IN),start=performance.now(),status='CHECK-IN',chg=0;
  var cells=rowsEl.map(function(r,ri){return $$('.t',r).map(function(t,j){return {t:t,d:ri*180+j*45}})});
@@ -284,10 +282,8 @@ if(kind==='flap'){
    if(now<d)show=' ';else if(now<d+520)show=ch===' '&&now>d+260?' ':CH[Math.random()*36|0];else show=ch;c.t.innerHTML=show===' '?'&nbsp;':show})});
   $('.flap .bar i',IN).style.width=(progress*100)+'%'};
 }else{
- IN.innerHTML='<div class="bp"><div class="slot"></div><div class="clip"><div class="pass"><div class="main"><div><small>Passenger</small><div class="n" id="bpN">You</div></div><div class="rt"><span id="bpF">Your desk</span> <i></i> ✈ <i></i> <span>Bengaluru</span></div><div><small>Captain</small> <span style="font:500 14px var(--sans)">Prashanth Punja</span></div></div><div class="stub"><span>GATE<b>17</b></span><span>SEAT<b>1A</b></span><span>BOARDS<b id="bpT"></b></span></div></div></div><p class="msg k">Printing your boarding pass</p></div>';
+ IN.innerHTML='<div class="bp"><div class="slot"></div><div class="clip"><div class="pass"><div class="main"><div><small>Passenger</small><div class="n" id="bpN">You</div></div><div class="rt"><span>To Bengaluru</span> <i></i> ✈</div><div><small>Captain</small> <span style="font:500 14px var(--sans)">Prashanth Punja</span></div></div><div class="stub"><span>GATE<b>17</b></span><span>SEAT<b>1A</b></span><span>BOARDS<b id="bpT"></b></span></div></div></div><p class="msg k">Printing your boarding pass</p></div>';
  $('#bpT').textContent=WHO.at;if(WHO.name)$('#bpN').textContent=WHO.name;
- const fit=()=>{const l=$('.bp .rt',IN);if(!l)return;l.style.fontSize='';l.classList.remove('tight');const over=()=>l.scrollWidth>l.clientWidth+1;let z=parseFloat(getComputedStyle(l).fontSize);const big=z;while(over()&&z>big*.8)l.style.fontSize=(z-=1)+'px';if(over())l.classList.add('tight');while(over()&&z>12)l.style.fontSize=(z-=.5)+'px';};
- HERE.then(c=>{const f=$('#bpF');if(c&&f&&!LOCAL(c)){f.textContent=c;fit();}});document.fonts.ready.then(fit);
  boardTick=function(){$('.bp .pass',IN).style.transform='translateY('+(-100+Math.floor(progress*10)/10*100)+'%)'};
 }
 var shownAt=performance.now(),done=false;
@@ -306,7 +302,7 @@ async function boot(){try{await Promise.race([Promise.all(['300 40px "Cormorant 
  E.line=new THREE.Mesh(new THREE.TubeGeometry(pth,220,.17,8),new THREE.MeshBasicMaterial({color:0xd98a1c}));E.line2=new THREE.Mesh(new THREE.BoxGeometry(150,.22,.22).translate(75,0,0),new THREE.MeshBasicMaterial({color:0xf7c877,transparent:true}));
  for(const o of [O.cab.g,O.ck.g,O.plane.g,O.dials.g,O.auto.g,O.towers.g,O.mag.g,O.meal.g,O.table.g,O.window.g,O.city.g,O.pass.g,O.bag.g,O.pad.g,E.line,E.line2])scene.add(o);
  makeClouds();size();layout();T=makeTouch({THREE,E,A,C,clamp,R,mix,still,bg:bgc,scene,cam,u,dots,clouds,O:()=>O,t:()=>cur,mob:()=>mob,asp:()=>cam.aspect,viewW:()=>dist*.4987*cam.aspect,fly,caseI:()=>caseI});T.seats();SND=makeSound({E,flip:new URL('./snd/page-flip.mp3',import.meta.url).href});loaded=8;await new Promise(r=>setTimeout(r,30));
- scene.traverse(o=>{o.userData.v=o.visible;});gl.compile(scene,cam);draw(0,0);DT=makeDetails({THREE,cam,O:()=>O,E,WHO,HERE,still,busy:()=>T.busy()||document.body.classList.contains('sh')||document.body.classList.contains('rd'),snd:n=>E.snd&&E.snd(n),flying:()=>fl.on});E.cam=cam;EN=makeBelt({THREE,scene,O,E,dots,still,mob:()=>mob,viewW:()=>dist*.4987*cam.aspect,HERE,secs:()=>Math.round((performance.now()-(window.__born||0))/1000),bagAt:()=>A.bag,snd:(n,i)=>E.snd&&E.snd(n,i),openBag:()=>T.openBag(),busy:()=>T.busy()||document.body.classList.contains('sh')||document.body.classList.contains('rd')});loaded=10;running=true;lastT=performance.now();requestAnimationFrame(loop);}
+ scene.traverse(o=>{o.userData.v=o.visible;});gl.compile(scene,cam);draw(0,0);DT=makeDetails({THREE,cam,O:()=>O,E,still,busy:()=>T.busy()||document.body.classList.contains('sh')||document.body.classList.contains('rd'),snd:n=>E.snd&&E.snd(n),flying:()=>fl.on});E.cam=cam;EN=makeBelt({THREE,scene,O,E,dots,still,mob:()=>mob,viewW:()=>dist*.4987*cam.aspect,secs:()=>Math.round((performance.now()-(window.__born||0))/1000),bagAt:()=>A.bag,snd:(n,i)=>E.snd&&E.snd(n,i),openBag:()=>T.openBag(),busy:()=>T.busy()||document.body.classList.contains('sh')||document.body.classList.contains('rd')});loaded=10;running=true;lastT=performance.now();requestAnimationFrame(loop);}
 splitWords();cards.forEach(c=>c.w=$$('.w',c.e));
 boot().catch(e=>{console.error(e);location.replace('/minimal/');});
 window.__at=(t,time=2,ed=0)=>{window.__hold=1;E.dt=ed;intro=window.__intro==null?1:window.__intro;cur=t;T.frame(.001,t);E.blank=false;draw(t,time);return true;};window.__T=()=>T;window.__O=()=>O;window.__D=()=>DT;window.__E=()=>EN;window.__px=(x,y,z)=>{const v=new THREE.Vector3(x,y,z).project(cam);return [(v.x+1)/2*innerWidth,(1-v.y)/2*innerHeight];};

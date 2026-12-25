@@ -1,6 +1,6 @@
 /* Small things for people who look closely. None of them is needed to read the page.
    1. scroll too fast and the seat-belt sign comes on  2. the captain tips his cap  3. the bag wears a tag for this visitor's own trip */
-export function makeDetails({THREE,cam,O,E,WHO,HERE,still,busy,snd,flying}){
+export function makeDetails({THREE,cam,O,E,still,busy,snd,flying}){
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),sm=v=>{v=clamp(v);return v*v*(3-2*v);};
 const born=performance.now();
 /* ---- 1. seat-belt sign ---- */
@@ -19,5 +19,5 @@ function captain(dt,t,moving){const o=O().ck,on=o&&o.g.visible&&((t>4.94&&t<5.5)
  if(near())until=Math.max(until,performance.now()+500);else if(!moving&&!shown){wait+=dt;if(wait>1.1){shown=true;until=performance.now()+1700;}} /* someone who stops to look gets one anyway */
  tipT=performance.now()<until?1:0;tip+=Math.sign(tipT-tip)*Math.min(Math.abs(tipT-tip),dt/(tipT?.55:.7));o.salute(sm(tip));}
 /* ---- 3. the bag tag ---- */
-let tagged=false;function trip(t){if(tagged||t<32)return;tagged=true;const s=Math.round((performance.now()-born)/1000);HERE.then(c=>O().bag.trip(c||'',s,innerWidth<760));}
-return {frame(dt,t,tg){turbulence(dt,t,tg);captain(dt,t,Math.abs(tg-t)>.02);trip(t);},test:{belt:v=>belt.classList.toggle('on',v),tip:v=>O().ck.salute(v),trip:(c,s)=>O().bag.trip(c,s,innerWidth<760)}};}
+let tagged=false;function trip(t){if(tagged||t<32)return;tagged=true;const s=Math.round((performance.now()-born)/1000);O().bag.trip(s,innerWidth<760);}
+return {frame(dt,t,tg){turbulence(dt,t,tg);captain(dt,t,Math.abs(tg-t)>.02);trip(t);},test:{belt:v=>belt.classList.toggle('on',v),tip:v=>O().ck.salute(v),trip:s=>O().bag.trip(s,innerWidth<760)}};}
