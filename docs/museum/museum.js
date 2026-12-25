@@ -104,19 +104,20 @@ function ambience() {
   const ac = new C(), out = ac.createGain(), R = ac.sampleRate, buf = ac.createBuffer(2, R * 4, R); out.gain.value = 0; out.connect(ac.destination);
   for (let c = 0; c < 2; c++) { const d = buf.getChannelData(c); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; }
   const noise = (f, q, type = 'bandpass') => { const s = ac.createBufferSource(), b = ac.createBiquadFilter(), g = ac.createGain(); s.buffer = buf; s.loop = true; b.type = type; b.frequency.value = f; b.Q.value = q; g.gain.value = 0; s.connect(b); b.connect(g); g.connect(out); s.start(0, Math.random() * 4); return g; };
-  const L = { room: noise(230, .5), fire: noise(210, .6), water: noise(720, .5), high: noise(460, .5), wind: noise(420, .45) }, pad = ac.createGain(); pad.gain.value = 0; pad.connect(out);
+  const L = { fire: noise(210, .6), water: noise(720, .5), high: noise(460, .5), wind: noise(420, .45) }, pad = ac.createGain(); pad.gain.value = 0; pad.connect(out);
   [[146.8, .30], [220, .24], [293.7, .16], [440, .08]].forEach(([f, v]) => { const o = ac.createOscillator(), g = ac.createGain(); o.frequency.value = f; g.gain.value = v; o.connect(g); g.connect(pad); o.start(); });
   const set = (p, v, s = .5) => p.setTargetAtTime(v, ac.currentTime, s), hit = (f, d, v, type = 'sine', to) => { const o = ac.createOscillator(), g = ac.createGain(), n = ac.currentTime; o.type = type; o.frequency.setValueAtTime(f, n); if (to) o.frequency.exponentialRampToValueAtTime(to, n + d); g.gain.setValueAtTime(v, n); g.gain.exponentialRampToValueAtTime(1e-4, n + d); o.connect(g); g.connect(out); o.start(); o.stop(n + d); };
   const crack = v => { const s = ac.createBufferSource(), b = ac.createBiquadFilter(), g = ac.createGain(), n = ac.currentTime; s.buffer = buf; b.type = 'bandpass'; b.frequency.value = 900 + Math.random() * 3800; g.gain.setValueAtTime(v, n); g.gain.exponentialRampToValueAtTime(1e-4, n + .012 + Math.random() * .05); s.connect(b); b.connect(g); g.connect(out); s.start(n, Math.random() * 3.8, .08); };
-  let step = 0, py = null, drip = 0;
+  let step = 0, py = null, drip = 0, beat = 0, n8 = 0;
   return { on(v) { if (v) ac.resume(); set(out.gain, v ? .9 : 0, .25); if (!v) setTimeout(() => out.gain.value < .02 && ac.suspend(), 1500); }, end() { set(out.gain, 0, .2); setTimeout(() => ac.close(), 1200); },
         /* feet on the steps: a soft thud, then one low note in a big quiet hall */
     land() { hit(74, .34, .5, 'sine', 42); hit(130, .10, .10, 'triangle', 70); [[110, .16], [164.8, .09], [220, .06], [329.6, .025]].forEach(([f, v], i) => setTimeout(() => hit(f, 4.6, v), 420 + i * 60)); },
     click() { hit(2300, .03, .10, 'square', 900); setTimeout(() => hit(1500, .025, .07, 'square', 700), 60); },
     creak() { hit(150, .9, .035, 'sawtooth', 210); hit(233, .7, .018, 'sawtooth', 300); setTimeout(() => hit(62, .3, .22, 'sine', 44), 900); },
     morning() { [[196, 0], [293.7, .35], [392, .8], [587.3, 1.3]].forEach(([f, a]) => setTimeout(() => hit(f, 3.4, .055), a * 1000)); },
-    tick(y, t, speed = 0) { const w = (a, b, s = 1.6) => 1 / (1 + Math.exp(-(y - a) / s * 3)) / (1 + Math.exp((y - b) / s * 3)), sky = Math.max(clamp((-3 - y) / 6), clamp((y - 62) / 5)), wv = .6 + .4 * Math.sin(t * 1.05 + Math.sin(t * .31) * 2), F = w(6, 20), Q = w(29, 43);
-      set(L.room.gain, .035); set(L.fire.gain, F * (.16 + .06 * Math.sin(t * 1.9))); set(L.water.gain, Q * .06 * wv); set(L.wind.gain, sky * (.10 + .05 * Math.sin(t * 1.3)) + speed * .85, .12); set(L.high.gain, w(42, 55) * .05 * wv + speed * speed * .34, .12); set(pad.gain, w(54, 72, 2.4) * .16);
+    tick(y, t, speed = 0) { const w = (a, b, s = 1.6) => 1 / (1 + Math.exp(-(y - a) / s * 3)) / (1 + Math.exp((y - b) / s * 3)), wv = .6 + .4 * Math.sin(t * 1.05 + Math.sin(t * .31) * 2), F = w(6, 20), Q = w(29, 43);
+      set(L.fire.gain, F * (.16 + .06 * Math.sin(t * 1.9))); set(L.water.gain, Q * .06 * wv); set(L.wind.gain, speed * .85, .12); /* wind only while flying */ set(L.high.gain, w(42, 55) * .05 * wv + speed * speed * .34, .12); set(pad.gain, Math.max(w(54, 72, 2.4) * .16, w(-6, 5, 2) * .05)); /* a light tone at the entrance */
+      const V = w(20, 29); if (V > .5 && t > beat) { hit(104, .42, .08 * V, 'sine', 70); if (n8 % 4 === 2) setTimeout(() => hit(156, .26, .04, 'sine', 118), 330); n8++; beat = t + 1.25; } /* a soft hand drum for Movement */
       if (F > .3 && Math.random() < .34) crack(.05 + Math.random() ** 3 * .30 * F); if (Q > .5 && t > drip) { if (drip) hit(900 + Math.random() * 700, .28, .03, 'sine', 1300 + Math.random() * 600); drip = t + 1 + Math.random() * 1.6; }
       if (py != null && y > -1 && y < 69) { step += Math.abs(y - py); if (step > .8) { step = 0; const wood = y > 30 && y < 42; hit(wood ? 150 : 88, .10, wood ? .10 : .07); } } py = y; } };
 }
