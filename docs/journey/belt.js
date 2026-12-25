@@ -21,12 +21,12 @@ const STICK={LinkedIn:'M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.0
 /* the bag that is not his: a different line on every visit and every pick, always something you could see by opening it */
 const JOKES=['Full of sticky notes. It must be another designer’s bag.','Winter jackets, for Bengaluru. An optimist’s bag.','Twelve new notebooks. Only page one is used.','Eleven black T-shirts. The owner says they are all different blacks.'];
 const joke=()=>{let n=0;try{n=+localStorage.getItem('ppBag')||0;localStorage.setItem('ppBag',(n+1)%JOKES.length);}catch(e){n=jk0++;}return JOKES[n%JOKES.length];};let jk0=0;
-export function makeBelt(X){const {THREE,scene,O,E,dots,still,mob,viewW,HERE,secs,bagAt,snd,openBag,busy=()=>false}=X;
+export function makeBelt(X){const {THREE,scene,O,E,dots,still,mob,viewW,secs,bagAt,snd,openBag,busy=()=>false}=X;
  const G=()=>new THREE.Group(),std=o=>new THREE.MeshStandardMaterial({roughness:.6,...o}),add=(g,m,p,x=0,y=0,z=0)=>{const o=new THREE.Mesh(g,m);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;p.add(o);return o;};
  const rr=(w,h,r)=>{const s=new THREE.Shape(),x=-w/2,y=-h/2;s.moveTo(x+r,y);s.lineTo(x+w-r,y);s.absarc(x+w-r,y+r,r,-Math.PI/2,0);s.lineTo(x+w,y+h-r);s.absarc(x+w-r,y+h-r,r,0,Math.PI/2);s.lineTo(x+r,y+h);s.absarc(x+r,y+h-r,r,Math.PI/2,Math.PI);s.lineTo(x,y+r);s.absarc(x+r,y+r,r,Math.PI,Math.PI*1.5);return s;};
  const rb=(w,h,d,r=1,b=.3)=>{const g=new THREE.ExtrudeGeometry(rr(w-2*b,h-2*b,Math.max(.01,r-b)),{depth:Math.max(.01,d-2*b),bevelEnabled:true,bevelThickness:b,bevelSize:b,bevelSegments:4,curveSegments:14});g.translate(0,0,-(d-2*b)/2);return g;};
  const tex=(w,h,f)=>{const c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t;};
- const card=makeCard({HERE,secs});
+ const card=makeCard({secs});
  const bl=G();bl.visible=false;scene.add(bl);const plates=[],bags=[],tails=[],N=BAGS.length,GAP=20,SP=GAP*N;let run=0,vel=1,clock=0,pick=null,pk=0,on=false,hov=null,flash=0;
  {const rub=std({color:0x20283f,roughness:.9}),st=std({color:0xd5d9df,metalness:1,roughness:.25}),nv=std({color:0x18244a,roughness:.6});for(let i=0;i<40;i++){const p=add(rb(5.4,13,.6,.5,.15),rub,bl,0,-16.2,0);p.rotation.x=-Math.PI/2;plates.push(p);}add(new THREE.BoxGeometry(220,.5,13.6),nv,bl,0,-17,0);add(rb(220,1.3,1.2,.5,.3),st,bl,0,-16.3,7.2);add(rb(220,1.3,1.2,.5,.3),st,bl,0,-15.9,-7.2);add(rb(220,24,1,.4,.2),nv,bl,0,-28.9,6.8);
   const met={gold:{color:0xe9ab4e,metalness:1,roughness:.26},silver:{color:0xd5d9df,metalness:1,roughness:.2},dark:{color:0x1a2238,roughness:.6}};
@@ -50,7 +50,7 @@ export function makeBelt(X){const {THREE,scene,O,E,dots,still,mob,viewW,HERE,sec
  /* ---- words ---- */
  const ui=document.createElement('div');ui.id='endu';ui.hidden=true;ui.setAttribute('role','region');ui.setAttribute('aria-label','From the baggage belt');document.body.append(ui);const brd=$('#brd');
  const V=new THREE.Vector3(),px=(o,x,y,z)=>{V.set(x,y,z);o.localToWorld(V).project(E.cam);return [(V.x*.5+.5)*innerWidth,(.5-V.y*.5)*innerHeight];};
- let from='';HERE.then(c=>{from=c||'';});const LINES=()=>['Tap a bag. Each one opens something',from?'All bags from '+from+' are on this belt':'All bags are on this belt','Yours is always the last one','Still waiting? That’s the most realistic part','Someone’s sticky notes just went past'];let li=-1;
+ const LINES=()=>['Tap a bag. Each one opens something','All bags are on this belt','Yours is always the last one','Still waiting? That’s the most realistic part','Someone’s sticky notes just went past'];let li=-1;
  const html=B=>B.n==='Postcard'?card.ui():`<div class="tx"><h2>${B.t.replace('<i>','<span class="sc">').replace('</i>','</span>')}</h2><p>${B.joke?joke():B.p}</p><div class="go">${B.go.map((g,i)=>g[1][0]==='#'?`<button type="button" class="l" data-do="${g[1].slice(1)}">${g[0]}</button>`:`<a class="${i?'l':'b'}" href="${g[1]}"${/^http/.test(g[1])?' target="_blank" rel="noopener"':''}>${g[0]}</a>`).join('')}<button type="button" class="l" data-do="exit">${B.joke?'Put it back':'Back to the belt'}</button></div></div>`;
  function take(b){if(pick||!on)return;pick=b;pk=0;ui.className=b.B.n==='Postcard'?'card':'bag';ui.innerHTML=html(b.B);ui.hidden=false;document.body.classList.add('ending');if(b.B.n==='Postcard')card.start(ui);if(snd)snd(b.B.joke?'dish':'bag');}
  let closing=false;function exit(){if(pick&&!closing){closing=true;document.body.classList.remove('ending');if(snd)snd('back');}}
@@ -81,4 +81,4 @@ export function makeBelt(X){const {THREE,scene,O,E,dots,still,mob,viewW,HERE,sec
   const g=O.bag.g;if(land>0){const me=bags[0].g;g.visible=land<1;g.position.lerp(V.set(me.position.x,me.position.y+bl.position.y,0),land);g.position.y+=Math.sin(land*Math.PI)*4;g.scale.setScalar(mix(a.s,S,land));}
   $$('.tx',ui).forEach(e=>{e.style.opacity=cl(q*1.8-.8);e.style.setProperty('--y',(1-q)*26+'px');});if(pick&&pick.B.n==='Postcard')card.frame(dt,pk,q,closing,snd);
   bl.position.y-=q*(mob()?(pick&&pick.B.n==='Postcard'?60:26):pick&&pick.B.n==='Postcard'?21:17);}
- return {frame,take,exit,bags,hit,px,card,get on(){return on;},get pick(){return pick;},set ptr(v){ptr=v;},set from(v){from=v;card.from=v;}};}
+ return {frame,take,exit,bags,hit,px,card,get on(){return on;},get pick(){return pick;},set ptr(v){ptr=v;}};}

@@ -327,12 +327,12 @@ O.makeSeats=(asp,draw)=>{const g=G(),port=asp<.9,sw=port?15:23,sh=sw/asp,W=30,H=
   /* the airline's own tag, looped round the handle: this visitor's trip, printed when they land */
   const loop=G();loop.position.set(-6.4,17.2,3.4);g.add(loop);const cvT=document.createElement('canvas');cvT.width=900;cvT.height=2100;const tt=new THREE.CanvasTexture(cvT);tt.colorSpace=THREE.SRGBColorSpace;tt.anisotropy=8;const pap=std({color:0xfffdf6,roughness:.7});
   mesh(rbox(8.4,19.6,.16,.7,.05),pap,loop,0,-9.6,3.1);mesh(rbox(8.4,3.4,.16,.5,.05),pap,loop,0,.3,1.6).rotation.x=-1.05;const tf=face(8.2,19.13,tt,loop,0,-9.6,3.21,{roughness:.75});tf.castShadow=false;
-  const trip=(city,s,big)=>{const c=cvT.getContext('2d'),w=900,h=2100,home=/^(bengaluru|bangalore)$/i.test(city);c.fillStyle='#FFFDF6';c.fillRect(0,0,w,h);c.fillStyle='#1848B8';c.fillRect(0,0,w,190);c.fillStyle='#FFFDF6';c.textAlign='center';c.font='400 '+(big?130:104)+'px '+SERIF;c.fillText('PP Air',w/2,big?138:128);
+  const trip=(s,big)=>{const c=cvT.getContext('2d'),w=900,h=2100;c.fillStyle='#FFFDF6';c.fillRect(0,0,w,h);c.fillStyle='#1848B8';c.fillRect(0,0,w,190);c.fillStyle='#FFFDF6';c.textAlign='center';c.font='400 '+(big?130:104)+'px '+SERIF;c.fillText('PP Air',w/2,big?138:128);
    c.fillStyle='#16213E';c.font='400 '+(big?330:420)+'px '+SERIF;c.fillText('BLR',w/2,big?490:570,w-60);c.setLineDash([22,18]);c.strokeStyle='#CDBF9F';c.lineWidth=7;c.beginPath();c.moveTo(60,big?575:680);c.lineTo(w-60,big?575:680);c.stroke();c.setLineDash([]);
    /* on a phone the tag is small, so its words are drawn larger */
    const row=(k,v,y)=>{c.fillStyle='#8A4B12';c.font='600 '+(big?122:82)+'px '+SANS;c.fillText(k,w/2,y,w-50);c.fillStyle='#16213E';let f=big?250:168;do{c.font=(big?'600 ':'500 ')+f+'px '+SERIF;f-=4;}while(c.measureText(v).width>w-(big?50:80)&&f>70);c.fillText(v,w/2,y+(big?205:150));};
-   const m=Math.floor(s/60);row(home?(big?'Scenic route':'The scenic route from'):'Flown in from',city||'Your desk',big?735:820);row('in',m?m+' min '+(s%60)+' sec':s+' sec',big?1100:1120);
-   c.fillStyle='#16213E';let x=80,n=s||7;while(x<w-90){n=(n*73+41)%97;const t=6+(n%4)*7;c.fillRect(x,big?1450:1400,Math.min(t,w-80-x),big?380:430);x+=t+7+(n%3)*6;}c.font='500 66px '+MONO;c.fillText('0'+String(1000000+s*7919%8999999),w/2,1930);tt.needsUpdate=true;};trip('',0);
+   const m=Math.floor(s/60);row('Landed in','Bengaluru',big?735:820);row('in',m?m+' min '+(s%60)+' sec':s+' sec',big?1100:1120);
+   c.fillStyle='#16213E';let x=80,n=s||7;while(x<w-90){n=(n*73+41)%97;const t=6+(n%4)*7;c.fillRect(x,big?1450:1400,Math.min(t,w-80-x),big?380:430);x+=t+7+(n%3)*6;}c.font='500 66px '+MONO;c.fillText('0'+String(1000000+s*7919%8999999),w/2,1930);tt.needsUpdate=true;};trip(0);
   O.bag={g,trip,loop,lock,pt:new THREE.Vector3(4.6,.6,7)};}
 return O;
 }

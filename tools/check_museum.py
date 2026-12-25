@@ -74,7 +74,7 @@ with sync_playwright() as p:
     def page(tag, w, h):
         b = p.chromium.launch(args=['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist']); errs = []; cx = b.new_context(viewport={'width': w, 'height': h})
         def tab(old=None):  # a new tab for each link: the moving clouds of the minimal page keep a machine without a graphics card too busy to leave it in time
-            g = cx.new_page(); g.set_default_timeout(120000); g.add_init_script(HOUR(12) + "localStorage.setItem('ppJump','1');"); g.on('pageerror', lambda e: errs.append(str(e)[:200])); g.route('**/*', lambda r: r.continue_() if r.request.url.startswith((U, 'data:', 'blob:')) else r.abort()); old and old.close(); return g
+            g = cx.new_page(); g.set_default_timeout(120000); g.add_init_script(HOUR(12) + "sessionStorage.setItem('ppJump','1');"); g.on('pageerror', lambda e: errs.append(str(e)[:200])); g.route('**/*', lambda r: r.continue_() if r.request.url.startswith((U, 'data:', 'blob:')) else r.abort()); old and old.close(); return g
         pg = tab()
         def ok(name, v): print(('ok   ' if v else 'FAIL ') + tag + ': ' + name, '' if v else errs[:3]); v or bad.append(tag + ' ' + name)
         M = lambda e: pg.evaluate("e=>{const h=document.querySelector('#museum');if(!h)return null;const r=h.shadowRoot,$=s=>r.querySelector(s),$$=s=>[...r.querySelectorAll(s)];return eval(e);}", e)
