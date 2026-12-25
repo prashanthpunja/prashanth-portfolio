@@ -1,0 +1,23 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Looking out: a photography museum | Prashanth Punja</title>
+<meta name="description" content="24 photos by Prashanth Punja, in five rooms of a museum above the clouds. Scroll to walk through.">
+<meta property="og:title" content="Looking out: a photography museum"><meta property="og:description" content="24 photos by Prashanth Punja, in five rooms of a museum above the clouds."><meta property="og:type" content="website"><meta property="og:url" content="https://prashanthpunja.com/museum/"><meta property="og:image" content="https://prashanthpunja.com/museum/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://prashanthpunja.com/museum/"><meta name="theme-color" content="#DCE8F1">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=5"><link rel="icon" href="/favicon.ico?v=5" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=5"><link rel="icon" type="image/png" sizes="64x64" href="/favicon-64.png?v=5"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=5">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-8RF5PYSNCH"></script><script id="ga4">window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}
+var GA_ID='G-8RF5PYSNCH',GA_OK=0;try{GA_OK=localStorage.getItem('ppConsent')==='yes'}catch(e){}
+var PP_OFF=(function(){try{if(/[?&]notrack\b/.test(location.search))localStorage.setItem('ppNoTrack','1');if(/[?&]track\b/.test(location.search))localStorage.removeItem('ppNoTrack');if(localStorage.getItem('ppNoTrack')==='1')return true}catch(e){}return /^(localhost|127\.0\.0\.1|\[::1\])$|\.localhost$/.test(location.hostname)||navigator.webdriver===true})();
+if(PP_OFF)window['ga-disable-'+GA_ID]=true;
+gtag('consent','default',{analytics_storage:GA_OK?'granted':'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+gtag('js',new Date());gtag('config',GA_ID,{anonymize_ip:true,allow_google_signals:false,site_mode:/[?&#\/]flight\b/.test(location.pathname+location.search+location.hash)?'flight':'static'});
+function gaEv(n,o){try{gtag('event',n,o||{})}catch(e){}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Pinyon+Script&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>html,body{margin:0;height:100%;background:#DCE8F1;color:#16213E;font:400 17px/1.6 Inter,system-ui,sans-serif}p{padding:30px}a{color:inherit}</style></head><body>
+<noscript><p>The museum needs JavaScript. <a href="/minimal/">See the rest of the site</a></p></noscript>
+<script type="module">
+/* the museum by its own link: straight in through the clouds. Back leads to the plain page of photos, and from there to the site */
+import {openMuseum} from '/museum/museum.js';
+const P = '/life/photography', inside = () => /^\/museum\/?$/.test(location.pathname), M = openMuseum({ list: true, start: true, home: 'Back to the site', close: () => location.assign('/minimal/'),
+  walk: i => { if (i) history.pushState({}, '', '/museum/'); else history.replaceState({}, '', P); document.title = (i ? 'Looking out: a photography museum' : 'Photography') + ' | Prashanth Punja'; } });
+addEventListener('popstate', () => { if (inside()) { if (!M.walking) M.goIn(true); } else if (location.pathname === P) { if (M.walking) M.toList(true); } else location.reload(); });
+</script></body></html>

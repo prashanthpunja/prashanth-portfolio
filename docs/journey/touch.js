@@ -37,6 +37,7 @@ function openAI(j){if(E.ai)return;const k=EXIT[j].k,set=n=>{E.rowC=N+EXIT.findIn
 /* the photography museum stands on the clouds outside this window. Its picture sits between the wall and the cut-outs, so the frame and the shade cover it by themselves */
 const musJs=new URL('../museum/museum.js',import.meta.url).href;let mW=false;
 function warmMus(){mW=true;const c=navigator.connection;if(c&&c.saveData)return;import(musJs).then(m=>m.warm()).catch(()=>{});}
+let mM=null;addEventListener('popstate',()=>{if(mM&&!/^\/museum/.test(location.pathname))mM.leave();});
 function openMus(){if(E.mus||E.ai||sh||mo||qT)return;const O=X.O().window,st=$('#stage'),gl=$('#gl'),ls=[bg,$('#mem'),gl].filter(Boolean),bd=document.body,wait=f=>new Promise(r=>{const g=()=>f()?r():requestAnimationFrame(g);g();});let P=null,cv=null;
  const hole=()=>{const v=new THREE.Vector3(),q=[];for(let i=0;i<72;i++){const a=i/72*Math.PI*2,c=Math.cos(a),s=Math.sin(a),e=.62;v.set(Math.sign(c)*Math.abs(c)**e*10.6,Math.sign(s)*Math.abs(s)**e*15.8,-.3);q.push(px(O.g,v));}const xs=q.map(p=>p[0]),ys=q.map(p=>p[1]),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);return {q,c:[(x0+x1)/2,(y0+y1)/2],S:Math.hypot(innerWidth/(x1-x0),innerHeight/(y1-y0))*1.62};};
  const plain=()=>ls.forEach(n=>{n.style.transform='';n.style.visibility='';n.style.willChange='';}),run=n=>E.ai=performance.now()+(n?1e7:-2000);
@@ -51,7 +52,7 @@ function openMus(){if(E.mus||E.ai||sh||mo||qT)return;const O=X.O().window,st=$('
   async back(){ls.forEach(n=>n.style.visibility='');if(P.w!==innerWidth||P.h!==innerHeight){plain();P=null;run(1);let i=0;await wait(()=>++i>4);}st.insertBefore(cv,gl);},
   async end(cb){plain();if(cv){E.mus=1;run(1);if(E.snd)E.snd('shade');await wait(()=>E.shadeA>.985);}O.vm.visible=true;cb();E.mus=2;await wait(()=>E.shadeA<.3);bd.classList.remove('msm');E.mus=0;E.shade=0;E.ai=0;setTimeout(()=>mub.focus({preventScroll:true}),60);},
   restore(){plain();O.vm.visible=true;E.mus=2;}};
- import(musJs).then(m=>m.openMuseum({door,home:'Back to your seat',sound:$('#sndb')?.getAttribute('aria-pressed')==='true'})).catch(e=>{console.error(e);door.restore();E.mus=0;E.ai=0;bd.classList.remove('msm');});}
+ import(musJs).then(m=>m.openMuseum({door,home:'Back to your seat',sound:$('#sndb')?.getAttribute('aria-pressed')==='true',close:()=>{mM=null;if(/^\/museum/.test(location.pathname))history.replaceState({},'','/');}})).then(m=>{mM=m;try{if(location.protocol!=='file:')history.pushState({},'','/museum/');}catch(e){}}).catch(e=>{console.error(e);door.restore();E.mus=0;E.ai=0;bd.classList.remove('msm');});}
 mub.addEventListener('click',openMus);
 function openCase(i,pt,src){if(i>=N)return openAI(i-N);if(qT)return;if(!S)return;const w=X.viewW();from=[((pt?pt[0]:innerWidth/2)/innerWidth-.5)*w,(.5-(pt?pt[1]:innerHeight/2)/innerHeight)*w/X.asp()];if(window.gaEv)gaEv('case_open',{case_study:CASES[i].k});pan=panT=i;back=document.activeElement;$('#rdb').textContent=src?'← Back to the flight':'← Back to cabin';E.rowC=i;for(let j=-2;j<3;j++)cov(i+j);build(i);qT=2;if(E.snd)E.snd('seat');document.documentElement.classList.add('lock');}
 function closeCase(){if(!qT)return;qT=0;$$('.yt iframe').forEach(f=>f.replaceWith(f._b));if(E.snd)E.snd('back');E.rowC=null;}

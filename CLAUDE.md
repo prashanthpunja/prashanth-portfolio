@@ -125,3 +125,5 @@ Standing rules from Prashanth. Follow them on every change.
 - The short case study ends with the start of the full one ("Continue reading") and a small glimpse of the next project. The next project gets its big page only after the full story. (`page.js`: `peek`, `.rx`, `.rn`.)
 - Framed screens in case studies are really turned in space (`.dv` in the flight's `index.html`), so the dark side reads as the edge of a device. Never put that side on a frame that faces the viewer straight.
 - Photography on the minimal site: `/life/photography`, a plain page of photos drawn by `docs/museum/museum.js` (`openMuseum({list:true})`), with one button into the museum. The 3D library loads only when someone walks in.
+- The museum has its own link, `/museum/` (`docs/museum/index.html`, with `share.jpg` for previews in chats): it opens straight into the walk. The flight and the minimal site show that address while someone is inside.
+- Dropped ideas for the museum: the light table (25 Dec 2026).

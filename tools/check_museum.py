@@ -36,7 +36,7 @@ with sync_playwright() as p:
         for _ in range(130):
             run(100); time.sleep(.1)
             if M("!!$('.h.in')"): break
-        ok('walked in', M("!!$('.h.in')"))
+        ok('walked in', M("!!$('.h.in')") and '/museum/' in pg.url)
         if blind: ok('shows the plain list', M("$('.ls').classList.contains('on')&&$$('.gr button').length===24"))
         else:
             for _ in range(60):
@@ -57,7 +57,7 @@ with sync_playwright() as p:
         for _ in range(70):
             run(100); time.sleep(.08)
             if not pg.evaluate("!!document.querySelector('#museum')"): break
-        time.sleep(.3); run(600); ok('back at the seat', pg.evaluate("!document.querySelector('#museum')&&!document.body.classList.contains('msm')&&document.querySelectorAll('#stage canvas').length===2&&!document.querySelector('#gl').style.visibility&&!document.querySelector('#gl').style.transform&&![...document.body.children].some(n=>n.inert)"))
+        time.sleep(.3); run(600); ok('back at the seat', pg.evaluate("location.pathname==='/'&&!document.querySelector('#museum')&&!document.body.classList.contains('msm')&&document.querySelectorAll('#stage canvas').length===2&&!document.querySelector('#gl').style.visibility&&!document.querySelector('#gl').style.transform&&![...document.body.children].some(n=>n.inert)"))
         ok('no errors', not errs); b.close()
     def page(tag, w, h):
         b = p.chromium.launch(args=['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist']); errs = []; pg = b.new_context(viewport={'width': w, 'height': h}).new_page(); pg.on('pageerror', lambda e: errs.append(str(e)[:200])); pg.route('**/*', lambda r: r.continue_() if r.request.url.startswith((U, 'data:', 'blob:')) else r.abort())
@@ -70,8 +70,13 @@ with sync_playwright() as p:
         for _ in range(120):
             pg.wait_for_timeout(500)
             if M("!!$('.h.in')&&!$('.ls').classList.contains('on')"): break
-        ok('the button goes into the museum', M("$('.bk').textContent")=='← All photos'); pg.go_back(); pg.wait_for_timeout(2500); ok('browser back returns to the photos', M("$('.ls').classList.contains('on')")); pg.go_back(); pg.wait_for_timeout(1500); ok('and then to the site', pg.url.endswith('/minimal/') and not pg.evaluate("!!document.querySelector('#museum')"))
-        pg.goto(U + '/life/photography'); pg.wait_for_timeout(2500); ok('the shared link opens it', M("$('.ls').classList.contains('on')")); M("$('.bk').click()"); pg.wait_for_timeout(1200); ok('Back closes it', pg.url.endswith('/minimal/') and not pg.evaluate("!!document.querySelector('#museum')")); ok('no errors', not errs); b.close()
+        ok('the button goes into the museum, at its own link', M("$('.bk').textContent")=='← All photos' and pg.url.endswith('/museum/')); pg.go_back(); pg.wait_for_timeout(2500); ok('browser back returns to the photos', M("$('.ls').classList.contains('on')")); pg.go_back(); pg.wait_for_timeout(1500); ok('and then to the site', pg.url.endswith('/minimal/') and not pg.evaluate("!!document.querySelector('#museum')"))
+        pg.goto(U + '/life/photography'); pg.wait_for_timeout(2500); ok('the shared link opens it', M("$('.ls').classList.contains('on')")); M("$('.bk').click()"); pg.wait_for_timeout(1200); ok('Back closes it', pg.url.endswith('/minimal/') and not pg.evaluate("!!document.querySelector('#museum')"))
+        pg.goto(U + '/museum/')
+        for _ in range(120):
+            pg.wait_for_timeout(500)
+            if M("!!$('.h.in')&&!$('.ls').classList.contains('on')"): break
+        ok('its own link opens the museum', bool(M("!!$('.h.in')"))); M("$('.bk').click()"); pg.wait_for_timeout(2000); ok('and Back shows all photos', pg.url.endswith('/life/photography') and M("$('.ls').classList.contains('on')")); ok('no errors', not errs); b.close()
     page('minimal laptop', 1280, 720); page('minimal phone', 390, 844)
     visit('laptop', 1280, 720); visit('phone', 390, 844); visit('reduced motion', 1280, 720, still=True); visit('no 3D', 1280, 720, blind=True)
 print('ALL GOOD' if not bad else f'FAILED: {bad}'); raise SystemExit(bool(bad))
