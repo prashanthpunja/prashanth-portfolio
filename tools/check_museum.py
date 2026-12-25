@@ -1,0 +1,60 @@
+"""Visit the photography museum from the window seat: in through the window, walk to the end, open a photo, the plain list, and back to the seat.
+On a laptop and a phone, with reduced motion, and in a browser that cannot draw the rooms (it must show the plain list).
+Run from the repo root:  python3 tools/check_museum.py   (about 4 minutes)"""
+import http.server, os, threading, time
+from playwright.sync_api import sync_playwright
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'docs')
+class H(http.server.SimpleHTTPRequestHandler):
+    def __init__(s, *a, **k): super().__init__(*a, directory=ROOT, **k)
+    def log_message(s, *a): pass
+srv = http.server.ThreadingHTTPServer(('127.0.0.1', 0), H); U = f'http://127.0.0.1:{srv.server_port}'
+threading.Thread(target=srv.serve_forever, daemon=True).start()
+# a clock moved by hand, so a slow machine still sees every step
+CLOCK = """(()=>{let T=0,q=[],id=0,on=0;const now=performance.now.bind(performance),raf=requestAnimationFrame.bind(window),can=cancelAnimationFrame.bind(window);performance.now=()=>on?T:now();window.requestAnimationFrame=f=>on?(q.push([++id,f]),id):raf(f);window.cancelAnimationFrame=i=>{q=q.filter(x=>x[0]!==i);can(i);};window.__start=()=>{T=now();on=1;raf(()=>0);};window.__step=ms=>{T+=ms;const r=q;q=[];r.forEach(x=>x[1](T));};})()"""
+bad = []
+with sync_playwright() as p:
+    def visit(tag, w, h, still=False, blind=False):
+        b = p.chromium.launch(args=['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist']); errs = []
+        pg = b.new_context(viewport={'width': w, 'height': h}, reduced_motion='reduce' if still else 'no-preference').new_page(); pg.on('pageerror', lambda e: errs.append(str(e)[:200])); pg.on('response', lambda r: errs.append(f'{r.status} {r.url}') if r.status >= 400 and '/museum/' in r.url else None)
+        pg.route('**/*', lambda r: r.continue_() if r.request.url.startswith((U, 'data:', 'blob:')) else r.abort()); pg.add_init_script(CLOCK)
+        def ok(name, v): print(('ok   ' if v else 'FAIL ') + tag + ': ' + name, '' if v else errs[:3]); v or bad.append(tag + ' ' + name)
+        def run(ms, s=100):
+            for _ in range(ms // s): pg.evaluate('s=>window.__step(s)', s)
+        M = lambda e: pg.evaluate("e=>{const h=document.querySelector('#museum');if(!h)return null;const r=h.shadowRoot,$=s=>r.querySelector(s),$$=s=>[...r.querySelectorAll(s)],m=h._;return eval(e);}", e)
+        pg.goto(U + '/', wait_until='domcontentloaded')
+        for _ in range(60):
+            if pg.evaluate('!!(window.__ready&&window.__ready())'): break
+            time.sleep(1)
+        pg.evaluate("document.getElementById('ld')?.remove();document.body.classList.remove('locked');window.__start()"); run(400)
+        pg.evaluate("""document.querySelector('[data-fly="24.4"]').click()"""); run(7000); time.sleep(.5)
+        hit = pg.evaluate("(()=>{const r=mub.getBoundingClientRect(),e=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);return e===mub&&r.x>=0&&r.right<=innerWidth&&r.bottom<=innerHeight;})()"); ok('the button can be tapped', hit)
+        if blind: pg.evaluate("HTMLCanvasElement.prototype.getContext=()=>null")
+        pg.evaluate('mub.click()')
+        for _ in range(130):
+            run(100); time.sleep(.1)
+            if M("!!$('.h.in')"): break
+        ok('walked in', M("!!$('.h.in')"))
+        if blind: ok('shows the plain list', M("$('.ls').classList.contains('on')&&$$('.gr button').length===24"))
+        else:
+            for _ in range(60):
+                if M("m.W().limit()>1e6"): break
+                time.sleep(.5)
+            seen = []
+            for f in (.15, .32, .5, .66, .84, 1): M(f"$('.sc').scrollTop=($('.sc').scrollHeight-innerHeight)*{f}"); run(2600); seen.append(M("$('.rt').textContent")[:6])
+            ok('all five rooms and the sky: ' + ', '.join(seen), len({s for s in seen if s.startswith('Room')}) >= 4 and seen[-1] == 'The sk' and M("$('.end').classList.contains('on')"))
+            lit = M("(()=>{const c=m.W().cv;m.draw(9,1);const d=document.createElement('canvas');d.width=d.height=8;const g=d.getContext('2d');g.drawImage(c,0,0,8,8);return Math.max(...g.getImageData(0,0,8,8).data.filter((v,i)=>i%4<3));})()"); ok('the rooms are drawn', lit > 40)
+            M("$('.all').click()"); time.sleep(.4); M("$$('.ls img').forEach(i=>i.loading='eager')")
+            for _ in range(20):
+                if M("$$('.ls img').every(i=>i.complete&&i.naturalWidth)"): break
+                time.sleep(.5)
+            ok('the list has 24 photos', M("$$('.ls img').filter(i=>i.naturalWidth>800).length===24")); ok('the list fits the screen', M("$('.ls').scrollWidth<=innerWidth"))
+            M("$('.gr button').click()"); run(200); time.sleep(.5); ok('a photo opens', M("$('.vw').classList.contains('lit')&&$('.vw img').naturalWidth>800&&!!$('.cp h2').textContent"))
+            pg.keyboard.press('ArrowRight'); run(100); pg.keyboard.press('Escape'); time.sleep(.4); pg.keyboard.press('Escape'); run(200); time.sleep(.3); ok('Escape closes one layer at a time', M("!$('.vw').classList.contains('on')&&!$('.ls').classList.contains('on')"))
+        M("$('.bk').click()")
+        for _ in range(70):
+            run(100); time.sleep(.08)
+            if not pg.evaluate("!!document.querySelector('#museum')"): break
+        time.sleep(.3); run(600); ok('back at the seat', pg.evaluate("!document.querySelector('#museum')&&!document.body.classList.contains('msm')&&document.querySelectorAll('#stage canvas').length===2&&!document.querySelector('#gl').style.visibility&&!document.querySelector('#gl').style.transform&&![...document.body.children].some(n=>n.inert)"))
+        ok('no errors', not errs); b.close()
+    visit('laptop', 1280, 720); visit('phone', 390, 844); visit('reduced motion', 1280, 720, still=True); visit('no 3D', 1280, 720, blind=True)
+print('ALL GOOD' if not bad else f'FAILED: {bad}'); raise SystemExit(bool(bad))
