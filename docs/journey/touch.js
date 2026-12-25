@@ -48,10 +48,10 @@ function openMus(){if(E.mus||E.ai||sh||mo||qT)return;const O=X.O().window,st=$('
   mount(c){cv=c;O.vm.visible=false;Object.assign(c.style,{position:'absolute',inset:'0',width:'100%',height:'100%',visibility:'visible'});st.insertBefore(c,gl);E.mus=2;if(E.snd)E.snd('shade');},
   outline(){return hole().q;},opened:()=>E.shadeA<.02,
   zoom(f){if(!P){P=hole();P.w=innerWidth;P.h=innerHeight;run(0);ls.forEach(n=>{n.style.transformOrigin='0 0';n.style.willChange='transform';});}const s=Math.pow(P.S,f),k=P.S>1?(s-1)/(P.S-1):f,x=P.c[0]+(innerWidth/2-P.c[0])*Math.min(1,k*1.6),y=P.c[1]+(innerHeight/2-P.c[1])*Math.min(1,k*1.6),tx=x-s*P.c[0],ty=y-s*P.c[1];ls.forEach(n=>n.style.transform=`matrix(${s},0,0,${s},${tx},${ty})`);return P.q.map(p=>[p[0]*s+tx,p[1]*s+ty]);},
-  gone(){ls.forEach(n=>n.style.visibility='hidden');},
-  async back(){ls.forEach(n=>n.style.visibility='');if(P.w!==innerWidth||P.h!==innerHeight){plain();P=null;run(1);let i=0;await wait(()=>++i>4);}st.insertBefore(cv,gl);},
-  async end(cb){plain();if(cv){E.mus=1;run(1);if(E.snd)E.snd('shade');await wait(()=>E.shadeA>.985);}O.vm.visible=true;cb();E.mus=2;await wait(()=>E.shadeA<.3);bd.classList.remove('msm');E.mus=0;E.shade=0;E.ai=0;setTimeout(()=>mub.focus({preventScroll:true}),60);},
-  restore(){plain();O.vm.visible=true;E.mus=2;}};
+  gone(){if(E.hush)E.hush(1);ls.forEach(n=>n.style.visibility='hidden');},
+  async back(){if(E.hush)E.hush(0);ls.forEach(n=>n.style.visibility='');if(P.w!==innerWidth||P.h!==innerHeight){plain();P=null;run(1);let i=0;await wait(()=>++i>4);}st.insertBefore(cv,gl);},
+  async end(cb){if(E.hush)E.hush(0);plain();if(cv){E.mus=1;run(1);if(E.snd)E.snd('shade');await wait(()=>E.shadeA>.985);}O.vm.visible=true;cb();if(cv)cv.style.visibility='hidden';E.mus=2;await wait(()=>E.shadeA<.3);bd.classList.remove('msm');E.mus=0;E.shade=0;E.ai=0;setTimeout(()=>mub.focus({preventScroll:true}),60);},
+  restore(){if(E.hush)E.hush(0);plain();O.vm.visible=true;E.mus=2;}};
  import(musJs).then(m=>m.openMuseum({door,home:'Back to your seat',sound:$('#sndb')?.getAttribute('aria-pressed')==='true',close:()=>{mM=null;if(/^\/museum/.test(location.pathname))history.replaceState({},'','/');}})).then(m=>{mM=m;try{if(location.protocol!=='file:')history.pushState({},'','/museum/');}catch(e){}}).catch(e=>{console.error(e);door.restore();E.mus=0;E.ai=0;bd.classList.remove('msm');});}
 mub.addEventListener('click',openMus);
 function openCase(i,pt,src){if(i>=N)return openAI(i-N);if(qT)return;if(!S)return;const w=X.viewW();from=[((pt?pt[0]:innerWidth/2)/innerWidth-.5)*w,(.5-(pt?pt[1]:innerHeight/2)/innerHeight)*w/X.asp()];if(window.gaEv)gaEv('case_open',{case_study:CASES[i].k});pan=panT=i;back=document.activeElement;$('#rdb').textContent=src?'← Back to the flight':'← Back to cabin';E.rowC=i;for(let j=-2;j<3;j++)cov(i+j);build(i);qT=2;if(E.snd)E.snd('seat');document.documentElement.classList.add('lock');}

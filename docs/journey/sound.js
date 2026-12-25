@@ -119,6 +119,8 @@ export function makeSound({E,flip}){
  const wake=e=>{if(!want||on){off();return;}if(e.target.closest&&e.target.closest('#sndb'))return;off();set(true,false);},off=()=>['pointerup','keydown'].forEach(x=>removeEventListener(x,wake,true));if(want)['pointerup','keydown'].forEach(x=>addEventListener(x,wake,true));
  document.addEventListener('visibilitychange',()=>{if(ac&&on)document.hidden?ac.suspend():ac.resume();});
  E.snd=(n,i)=>{if(on&&A)A.play(n,i);};
+ /* in the museum the plane is far away: nothing of the flight is heard there */
+ E.hush=v=>{if(on&&A)A.on(v?0:1,v?.9:.6);};
  if(self.__music!==0)makeMusic();
  return {tick(t,dt,o){label(t);if(on&&A&&ac.state==='running')A.tick(t,dt,o);}};}
 

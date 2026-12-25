@@ -43,7 +43,7 @@ Standing rules from Prashanth. Follow them on every change.
 - Never invent or round up a number, a result or a quote to make something look better.
 
 ## Nightly check (every night, between 10 and 11 pm India time)
-- A scheduled task runs this. Run `sh tools/nightly.sh` on the latest `main`: every link and download works, every case study and AI page opens on desktop and phone, every address opens the current site and never an old section or layout, and every picture is sharp.
+- A scheduled task runs `sh tools/nightly.sh` on the latest `main`. Since 25 Dec 2026 he wants it short, 5 to 10 minutes: links, addresses, and that every case study and AI page opens. Never run it while he is working on the site; wait and try later. The full checks (museum, sharpness) run before pushes that need them, or with `sh tools/nightly.sh all`.
 - Then look at the live site: the last deploy succeeded, the main pages load, and the résumé is a real PDF.
 - Fix clear bugs at the root (broken link, missing file, script error, soft picture with a bigger original at hand), rerun the check that failed, commit and push, and confirm the deploy.
 - Do not change design, wording, numbers or photos at night. Write those down as suggestions for him.
@@ -128,6 +128,7 @@ Standing rules from Prashanth. Follow them on every change.
 - The museum has its own link, `/museum/` (`docs/museum/index.html`, with `share.jpg` for previews in chats): it opens straight into the walk. The flight and the minimal site show that address while someone is inside.
 - The way into the museum (since 25 Dec 2026) is a wingsuit jump from the window seat, seen through the visitor's own eyes: `docs/museum/suit.js` draws only their arms and the PP Air wings with the logo and an altimeter. Never Prashanth's character, never the back of a head: the visitor is the one who flies. The full jump (`FLY`) plays on the first visit only (localStorage `ppJump`), with a Skip button at the top right; after that the way in is short (`SHORT`).
 - Night at the museum follows the visitor's clock, 7 pm to 6 am: the doors are shut, and they choose "Sneak in with a torch" or "Wait for morning". Inside, "Lights off / Lights on" switches at any time. For testing: `/museum/?night`, `?day`, `?jump` (the full jump again). On touch screens the torch finds the photo in front by itself, and follows a finger.
+- Museum sound: wind only while flying. The plane goes silent once the visitor is through the window (`E.hush` in `sound.js`). A light tone at the entrance, then each room has its own sound; never a steady hiss under everything.
 - With reduced motion there is no flight and no walk to the door; at night the question still comes.
 - A case study's short version ends with "How it landed". Then one slide says "That was the short version", gives the length of the full one, a button and the chapters, and fits one screen with a small glimpse of the next project under it. Do not head that slide "The full case study": it has not started yet.
 - Whose eyes: where Prashanth talks about himself he can be in the picture; where someone looks at his work, or does something, it is the visitor's own view and he is not in it.

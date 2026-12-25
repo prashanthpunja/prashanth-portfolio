@@ -1,6 +1,6 @@
 """Open every case study on the minimal site, by its card and by its shared /work/<slug> link, on desktop and phone.
 Fails if one shows an error, an empty page, a missing Back button, a broken picture, a page wider than the screen, or any of the old layouts.
-Run from the repo root:  python3 tools/check_cases.py   (--ai: only the AI pages)   (needs: pip install playwright; playwright install chromium)"""
+Run from the repo root:  python3 tools/check_cases.py   (--ai: only the AI pages; --quick: each shared link once, on a phone)   (needs: pip install playwright; playwright install chromium)"""
 import http.server, os, sys, threading
 from playwright.sync_api import sync_playwright
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'docs')
@@ -28,10 +28,11 @@ with sync_playwright() as p:
         print(('ok   ' if ok else 'FAIL ') + label, '' if ok else (r, errs[:2])); errs.clear()
         if not ok: bad.append(label)
     for w, h, tag in ((1440, 900, 'desktop'), (390, 780, 'phone')) if '--ai' not in sys.argv else ():
+        if '--quick' in sys.argv and tag == 'desktop': continue
         for s in SLUGS:
             pg, e = page(w, h); pg.goto(f'{U}/work/{s}'); pg.wait_for_timeout(2000); look(pg, e, f'link {tag} {s}', True); pg.context.close()
     pg, e = page(1440, 900); pg.goto(U + '/minimal/'); pg.wait_for_timeout(2500)
-    for i in pg.evaluate("[...document.querySelectorAll('.cw-cd')].map(c=>c.dataset.case)") if '--ai' not in sys.argv else ():
+    for i in pg.evaluate("[...document.querySelectorAll('.cw-cd')].map(c=>c.dataset.case)") if not {'--ai', '--quick'} & set(sys.argv) else ():
         pg.evaluate("i=>document.querySelector(`.s-case[data-case='${i}']`).click()", i); pg.wait_for_timeout(1500); look(pg, e, f'card {pg.url.split("/")[-1]}', False); pg.keyboard.press('Escape'); pg.wait_for_timeout(900)
     pg.context.close()
     # the AI explorations: /ai/<name>, by link
