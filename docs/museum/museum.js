@@ -1,11 +1,13 @@
 /* "Looking out": the photography museum above the clouds. One module, used by the flight (through its window) and by the minimal site.
    The light in the rooms was calculated beforehand (museum/lm); here we only add what moves: reflections, water, fire, clouds.
-   openMuseum({door, home, sound, close}) walks someone in; door says how the page underneath gives way to the sky. */
-import * as T from '../journey/three.module.min.js';
+   openMuseum({door, home, sound, close}) walks someone in; door says how the page underneath gives way to the sky.
+   openMuseum({list: true, home, walk, close}) opens the plain page with all photos first; walk(true or false) tells when someone goes in or comes back. */
 import * as D from './data.js';
 const { PH, ROOMS, FLOOR } = D;
 /* upright screens get their own walk, square in front of each photo */
 let KEYS, OUT, TEND, TALL; const route = () => { TALL = innerWidth / innerHeight < .9; KEYS = TALL ? D.KEYS_TALL : D.KEYS; OUT = TALL ? D.OUT_TALL : D.OUT; TEND = KEYS.at(-1)[0]; }; route();
+/* the 3D library is only fetched when someone walks in; the plain page of photos does without it */
+let T = null, HOME = true; const lib = async () => { if (!T) T = await import('../journey/three.module.min.js'); };
 const BASE = new URL('./', import.meta.url).href, still = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), mix = (a, b, k) => a + (b - a) * k, ss = k => k * k * (3 - 2 * k), io = k => k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
@@ -65,11 +67,12 @@ h1,h2,.ls{outline:0}.pv .bar,.pv .lo{opacity:0;visibility:hidden}
 .cp h2{margin:0;font:400 clamp(27px,2.8vw,40px)/1.08 'Cormorant Garamond',Georgia,serif;letter-spacing:-.01em}.cp p{margin:5px 0 0;color:#D9D2C3;font-size:16px}.cp .pn{flex:none}
 .x{position:absolute;right:clamp(14px,2.4vw,40px);top:18px}
 /* every photo as a plain list */
-.ls{position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain;background:#F6F1E6;color:#16213E;display:none;padding:84px clamp(18px,5.6vw,92px) 90px}.ls.on{display:block}
+.ls{position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain;background:#FBF7EC;color:#16213E;display:none;padding:84px clamp(18px,5.6vw,92px) 90px}.ls.on{display:block}
+.ls .kk{margin:0 0 10px;font-size:16px;color:#36425F}.ls .go{margin-top:26px;height:52px;line-height:52px;padding:0 28px;background:#16213E;color:#FFFBF0;font-size:16px;box-shadow:none}.ls .go:focus-visible{outline-color:#16213E}@media (hover:hover){.ls .go:hover{background:#2A3A66}}
 .ls h1{margin:0;font:300 clamp(44px,6vw,92px)/1 'Cormorant Garamond',Georgia,serif;letter-spacing:-.022em}.ls h1 i{font:400 1.02em/1 'Pinyon Script',cursive;letter-spacing:0}.ls .ld{margin:16px 0 0;max-width:34em;font-size:clamp(16px,1.3vw,19px);line-height:1.6;color:#36425F}
 .ls h2{margin:clamp(54px,8vh,90px) 0 6px;font:400 clamp(30px,3vw,44px)/1.05 'Cormorant Garamond',Georgia,serif}.ls h2+p{margin:0 0 24px;color:#36425F}
 .gr{display:flex;flex-wrap:wrap;gap:26px 18px}.gr button{all:unset;box-sizing:border-box;cursor:pointer;flex:var(--r) 1 calc(var(--r)*230px);max-width:calc(var(--r)*400px)}.gr button:focus-visible{outline:2px solid #16213E;outline-offset:4px}.gr img{display:block;width:100%;aspect-ratio:var(--r);object-fit:cover;background:#DDD3BD}.gr b{display:block;margin-top:10px;font:500 16px/1.35 Inter,sans-serif}.gr span{display:block;font-size:15px;color:#4A5571}
-.bar.dk{opacity:1;visibility:visible}
+.bar.dk{opacity:1;visibility:visible;z-index:2}.vw{z-index:3}.wh{z-index:4}.wait{z-index:5}
 @media (max-width:760px){.rt{position:absolute;top:50px;height:34px;line-height:34px;font-size:13.5px}.bar button{padding:0 14px}.hint{font-size:13.5px;bottom:52px}.cp{flex-direction:column;align-items:flex-start;gap:14px}.gr button{flex:1 1 100%;max-width:none}.x{top:14px}.bar{top:14px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}`;
 
@@ -109,7 +112,7 @@ function build() {
     const [lm, b, j] = await Promise.all([tex(`lm/${size}/${g}.webp`), fetch(`${BASE}geo/${g}.bin`).then(r => r.arrayBuffer()), fetch(`${BASE}geo/${g}.json`).then(r => r.json())]);
     const ib = new T.InterleavedBuffer(new Int16Array(b), 8), iu = new T.InterleavedBuffer(new Uint16Array(b), 8), geo = new T.BufferGeometry();
     geo.setAttribute('position', new T.InterleavedBufferAttribute(ib, 3, 0, true)); geo.setAttribute('uv', new T.InterleavedBufferAttribute(iu, 2, 4, true)); geo.setAttribute('lmuv', new T.InterleavedBufferAttribute(iu, 2, 6, true));
-    const ms = await Promise.all(j.parts.map(async ([k, s, c, file, gain], i) => { geo.addGroup(s, c, i); const p = PH.find(p => file === `ph/${p.k}.webp`), q = p && p.w ? p.w / p.h / p.r : 1; return M(k, { lm, tx: file ? await tex(file) : null, g: gain, ml: j.max, cr: q < 1 ? [q, 1] : [1, 1 / q] }); }));
+    const ms = await Promise.all(j.parts.map(async ([k, s, c, file, gain], i) => { geo.addGroup(s, c, i); const p = PH.find(p => file === `ph/${p.k}.webp`), q = p && p.w ? p.w / p.h / p.r : 1; return M(k, { lm, tx: file ? await tex(HOME ? file : file.replace('sign-6', 'sign-7')) : null, g: gain, ml: j.max, cr: q < 1 ? [q, 1] : [1, 1 / q] }); }));
     const m = new T.Mesh(geo, ms); m.scale.set(...j.half); m.position.set(...j.mid); m.frustumCulled = false; m.visible = false; S.add(m); G[g] = m;
   }
   const plane = (w, h, k, o, p, r) => { const m = new T.Mesh(new T.PlaneGeometry(w, h), M(k, o)); m.geometry.setAttribute('lmuv', m.geometry.getAttribute('uv')); m.position.set(...p); m.rotation.set(...r); m.frustumCulled = false; S.add(m); noMir.push(m); return m; };
@@ -167,15 +170,15 @@ function build() {
 /* ---------- the visit ---------- */
 let open = null;
 /* fetch what is needed first, quietly, a moment before it may be asked for */
-export function warm() { const s = innerWidth < 760 || matchMedia('(pointer:coarse)').matches ? 1024 : 2048; ['ext', 'ent', 'r1'].forEach(g => [`lm/${s}/${g}.webp`, `geo/${g}.bin`, `geo/${g}.json`].forEach(u => fetch(BASE + u).catch(() => {}))); ['cl1', 'cl2', 'cl3', 'front', 'title', 'intro'].forEach(n => new Image().src = `${BASE}tx/${n}.webp`); }
-export function openMuseum({ door = null, home = 'Back', sound = null, close = null, list = false } = {}) {
+export function warm() { lib().catch(() => {}); const s = innerWidth < 760 || matchMedia('(pointer:coarse)').matches ? 1024 : 2048; ['ext', 'ent', 'r1'].forEach(g => [`lm/${s}/${g}.webp`, `geo/${g}.bin`, `geo/${g}.json`].forEach(u => fetch(BASE + u).catch(() => {}))); ['cl1', 'cl2', 'cl3', 'front', 'title', 'intro'].forEach(n => new Image().src = `${BASE}tx/${n}.webp`); }
+export function openMuseum({ door = null, home = 'Back', sound = null, close = null, list = false, walk = null } = {}) {
   if (open) return open;
-  route();
+  route(); if (!world) HOME = !!door;
   const host = document.createElement('div'), root = host.attachShadow({ mode: 'open' }); host.id = 'museum';
   root.innerHTML = `<style>${CSS}</style><div class="h" role="dialog" aria-modal="true" aria-label="Looking out: photographs by Prashanth Punja"><div class="sc" tabindex="0" aria-label="Scroll to walk through the museum"><div class="len"></div></div>
   <div class="bar"><button type="button" class="bk">← ${esc(home)}</button><span class="rt" aria-live="polite"></span><span class="pn rooms"><button type="button" data-r="-1">← Room</button><button type="button" data-r="1">Room →</button></span></div>
   <div class="lo"><button type="button" class="all">All photos</button><span class="hint">Scroll to walk. Tap a photo to see it big</span><button type="button" class="sd" aria-pressed="false">Sound off</button></div>
-  <div class="end"><button type="button">${esc(home)} →</button></div><p class="wait">Opening the next room</p>
+  <div class="end"><button type="button">${list ? 'Back to all photos' : esc(home)} →</button></div><p class="wait">Opening the next room</p>
   <div class="ls" tabindex="-1"></div><div class="vw" role="dialog" aria-label="Photo"><img alt=""><div class="cp"><div><h2 tabindex="-1"></h2><p></p></div><span class="pn"><button type="button" data-p="-1">← Prev</button><button type="button" data-p="1">Next →</button></span></div><button type="button" class="x">Close</button></div><div class="wh"></div></div>`;
   document.body.append(host); const $ = s => root.querySelector(s), H = $('.h'), sc = $('.sc'), len = $('.len'), vw = $('.vw'), im = $('.vw img'), ls = $('.ls');
   const back = document.activeElement, ov = document.documentElement.style.overflow; document.documentElement.style.overflow = 'hidden'; const inert = []; for (const n of document.body.children) if (n !== host && n.tagName !== 'SCRIPT' && n.tagName !== 'STYLE' && !n.inert) { n.inert = true; inert.push(n); }
@@ -198,34 +201,45 @@ export function openMuseum({ door = null, home = 'Back', sound = null, close = n
   function clip(pts) { W.cv.style.clipPath = pts ? 'polygon(' + pts.map(p => p[0].toFixed(1) + 'px ' + p[1].toFixed(1) + 'px').join(',') + ')' : ''; }
   let k0 = 1; const inWin = (pts, f) => { let a = 1e9, b = 1e9, c = -1e9, d = -1e9; for (const p of pts) { a = Math.min(a, p[0]); c = Math.max(c, p[0]); b = Math.min(b, p[1]); d = Math.max(d, p[1]); } const w = innerWidth, h = innerHeight, tall = clamp((1.2 - w / h) / .7), fov = mix(46, 65, tall); if (!f) k0 = Math.min(1, (c - a) * .78 / (.70 * h * Math.tan(.4014) / Math.tan(fov * Math.PI / 360))); const k = mix(k0, 1, ss(clamp(f / .85))), e = 1 - ss(clamp((f - .3) / .7)); return [k, ((a + c) / w - 1) * e, (1 - (b + d) / h) * e]; };
   async function enter() {
-    try { W = build(); } catch (e) { return showList(true); }
+    try { await lib(); W = build(); } catch (e) { console.error(e); return noGo(); }
+    if (done) return;
     let failed = false; if (door) await door.shut(); const slowT = setTimeout(() => { const c = door ? door.centre() : [innerWidth / 2, innerHeight / 2], w = $('.wait'); w.textContent = 'Opening the museum'; w.style.left = c[0] + 'px'; w.style.top = c[1] + 'px'; w.classList.add('on'); }, 700); try { await W.first; } catch (e) { failed = true; console.error(e); } clearTimeout(slowT); { const w = $('.wait'); w.classList.remove('on'); setTimeout(() => { w.style.left = w.style.top = ''; w.textContent = 'Opening the next room'; }, 400); }
-    if (done) return; if (failed) { if (door) door.restore(); return showList(true); }
+    if (done || mode === 'list') return; if (failed) { if (door) door.restore(); return noGo(); }
     W.cv.addEventListener('webglcontextlost', lost); W.resize(); size(); W.draw(along(OUT, 0), tin, 0, 0, door && inWin(door.outline(), 0));
-    if (still || !door) { H.prepend(W.cv); W.cv.classList.add('on'); clip(null); if (still) return inside(); } else { clip(door.outline()); door.mount(W.cv); mounted = true; }
+    if (still || !door) { H.prepend(W.cv); W.cv.classList.add('on'); clip(null); if (list) clear(); if (still) return inside(); } else { clip(door.outline()); door.mount(W.cv); mounted = true; }
     raf || (raf = requestAnimationFrame(frame)); let z = 0, s0 = 0; const go = !door; if (go) s0 = performance.now();
-    await new Promise(res => { mode = 'door'; const run = now => { if (done) return res(); let k = 0;
+    await new Promise(res => { mode = 'door'; const run = now => { if (done || mode === 'list') return res(); let k = 0;
       if (door && !s0) { const p = door.outline(); W.draw(along(OUT, 0), tin, 0, 0, inWin(p, 0)); clip(p); if (door.opened()) s0 = now; }
       else { const e = (now - s0) / 1000, D = OE; k = clamp(e / D); const v = along(OUT, Math.min(OE, e)); let wn = null; if (door) { const q = clamp(e / 1.7), f = io(q); if (q < 1) { const p = door.zoom(f); wn = inWin(p, f || 1e-6); clip(p); } else if (!z) { z = 1; clip(null); H.prepend(W.cv); W.cv.classList.add('on'); door.gone(); } } W.draw(v, tin, 0, 0, wn); if (au) au.tick(v[1], tin); if (k >= 1) return res(); }
       requestAnimationFrame(run); }; requestAnimationFrame(run); });
-    if (!done) inside();
+    if (!done && mode !== 'list') inside();
   }
   function inside() { mode = 'walk'; H.classList.add('in'); if (door) door.gone(); sc.scrollTop = 0; t = tg = KEYS[0][0]; last = performance.now(); raf || (raf = requestAnimationFrame(frame)); sc.focus({ preventScroll: true }); if (self.gaEv) gaEv('museum_in'); }
+  /* ---- from the plain page into the rooms, and back to it ---- */
+  const cloud = (a, b, d) => { const w = $('.wh'); w.style.visibility = 'visible'; return still ? (w.style.opacity = b, Promise.resolve()) : w.animate([{ opacity: a }, { opacity: b }], { duration: d, fill: 'forwards' }).finished; };
+  const clear = () => cloud(1, 0, 500).then(() => { $('.wh').style.visibility = 'hidden'; });
+  const noGo = () => { showList(true); if (list) { $('.wh').style.visibility = 'hidden'; const g = $('.go'); if (g) g.outerHTML = '<p class="ld">The museum could not open in this browser, but every photo is here.</p>'; } };
+  async function goIn(quiet) { if (mode !== 'list') return; mode = 'door'; lsY = ls.scrollTop; if (walk && !quiet) walk(true); await cloud(0, 1, 300); ls.classList.remove('on'); H.classList.remove('in'); $('.bar').classList.remove('dk'); $('.lo').style.display = ''; $('.all').style.visibility = 'hidden'; $('.rt').style.visibility = $('.rooms').style.visibility = ''; $('.bk').textContent = '← All photos'; if (aon && au) au.on(true); enter(); }
+  let lsY = 0; async function toList(quiet) { if (mode === 'list' || done) return; mode = 'list'; if (cur >= 0) hide(); if (walk && !quiet) walk(false); if (au) au.on(false); await cloud(0, 1, 320); cancelAnimationFrame(raf); raf = 0; if (W) W.cv.remove(); if (W && W.mob) { W.cv.removeEventListener('webglcontextlost', lost); W.drop(); W = null; } glide = null; $('.wait').classList.remove('on'); showList(true); ls.scrollTop = lsY; const g = $('.go'); if (g) g.focus({ preventScroll: true }); clear(); }
+  const exit = () => list && mode !== 'list' ? toList() : leave();
   /* ---- back: a white cloud, then the window again ---- */
   async function leave() {
-    if (done) return; done = true; H.classList.remove('in'); if (au) au.end(); const wh = $('.wh'); wh.style.visibility = 'visible'; if (!still) await wh.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 380, fill: 'forwards' }).finished; ls.classList.remove('on'); vw.classList.remove('on', 'lit'); cancelAnimationFrame(raf);
+    if (done) return; done = true; if (list) { if (au) au.end(); if (!still) await H.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 220, fill: 'forwards' }).finished; return bye(); } H.classList.remove('in'); if (au) au.end(); const wh = $('.wh'); wh.style.visibility = 'visible'; if (!still) await wh.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 380, fill: 'forwards' }).finished; ls.classList.remove('on'); vw.classList.remove('on', 'lit'); cancelAnimationFrame(raf);
     if (mounted) { mode = 'door'; W.draw(along(OUT, .9), tin); await door.back(); clip(door.zoom(1)); wh.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 420, fill: 'forwards' }); const t0 = performance.now(); await new Promise(res => { const run = n => { const k = clamp((n - t0) / 1150), f = 1 - io(k); const p = door.zoom(f); W.draw(along(OUT, .9 * f), tin += .016, 0, 0, inWin(p, f || 1e-6)); clip(p); k < 1 ? requestAnimationFrame(run) : res(); }; requestAnimationFrame(run); }); }
     if (door) await door.end(() => { if (W) { W.cv.classList.remove('on'); clip(null); } });
-    if (W) { W.cv.remove(); W.cv.removeEventListener('webglcontextlost', lost); if (W.mob || W.dead) W.drop(); } inert.forEach(n => n.inert = false); document.documentElement.style.overflow = ov; if (!door && !still) await H.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300 }).finished; host.remove(); removeEventListener('keydown', key, true); removeEventListener('resize', rs); open = null; if (back && back.isConnected) back.focus({ preventScroll: true }); if (close) close();
+    if (!door && !still) await H.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300 }).finished; bye();
+  }
+  function bye() {
+    cancelAnimationFrame(raf); if (W) { W.cv.remove(); W.cv.removeEventListener('webglcontextlost', lost); if (W.mob || W.dead) W.drop(); } inert.forEach(n => n.inert = false); document.documentElement.style.overflow = ov; host.remove(); removeEventListener('keydown', key, true); removeEventListener('resize', rs); open = null; if (back && back.isConnected) back.focus({ preventScroll: true }); if (close) close();
   }
   /* ---- one photo ---- */
-  const lost = e => { e.preventDefault(); W.dead = true; mounted = false; cancelAnimationFrame(raf); if (!done) { if (door) door.restore(); showList(true); } };
+  const lost = e => { e.preventDefault(); W.dead = true; mounted = false; cancelAnimationFrame(raf); if (!done) { if (door) door.restore(); mode = 'list'; noGo(); } };
   let cur = -1, from = null; const fit = p => { const w = innerWidth, h = innerHeight, m = w < 760 ? 14 : 56, top = w < 760 ? 64 : 34, bot = w < 760 ? 190 : 130, k = Math.min((w - m * 2) / p.r, h - top - bot), W_ = k * p.r; return { x: (w - W_) / 2, y: top + (h - top - bot - k) / 2, w: W_, h: k }; };
   const put = r => Object.assign(im.style, { left: r.x + 'px', top: r.y + 'px', width: r.w + 'px', height: r.h + 'px' });
   function show(i, r, first) { cur = (i + PH.length) % PH.length; const p = PH[cur], f = fit(p); im.src = `${BASE}ph/${p.k}.webp`; im.alt = p.t + (p.p ? ', ' + p.p : ''); $('.cp h2').textContent = p.t; $('.cp p').textContent = p.p || ''; put(f); vw.classList.add('on'); if (r && !still) im.animate([{ transform: `translate(${r.x - f.x}px,${r.y - f.y}px) scale(${r.w / f.w},${r.h / f.h})` }, { transform: 'none' }], { duration: 520, easing: 'cubic-bezier(.2,.75,.2,1)' }); else if (!first && !still) im.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 260 }); requestAnimationFrame(() => cur >= 0 && (vw.classList.add('lit'), H.classList.add('pv'))); if (first) $('.cp h2').focus({ preventScroll: true }); if (self.gaEv) gaEv('museum_photo', { photo: p.t }); }
   function hide() { if (cur < 0) return; const el = from; cur = -1; vw.classList.remove('lit'); H.classList.remove('pv'); const end = () => { vw.classList.remove('on'); im.removeAttribute('src'); }; still ? end() : setTimeout(end, 260); (el || sc).focus({ preventScroll: true }); from = null; last = performance.now(); }
   /* ---- all photos ---- */
-  function showList(only) { if (!ls.innerHTML) ls.innerHTML = `<h1>Looking <i>out</i></h1><p class="ld">Every photo in the museum, room by room.</p>` + ROOMS.map((r, i) => `<h2>${esc(r.n)}</h2><p>${esc(r.d)}</p><div class="gr">${PH.map((p, j) => p.m === i + 1 ? `<button type="button" data-i="${j}" style="--r:${p.r.toFixed(3)}"><img src="${BASE}ph/${p.k}.webp" alt="" loading="lazy"><b>${esc(p.t)}</b><span>${esc(p.p)}</span></button>` : '').join('')}</div>`).join(''); ls._only = only; ls.classList.add('on'); ls.scrollTop = 0; ls.focus({ preventScroll: true }); $('.bar').classList.add('dk'); $('.rt').style.visibility = $('.rooms').style.visibility = 'hidden'; $('.bk').textContent = only ? '← ' + home : '← Back to the museum'; if (only) { H.classList.add('in'); $('.lo').style.display = 'none'; } }
+  function showList(only) { if (only) mode = 'list'; if (!ls.innerHTML) ls.innerHTML = (list ? '<p class="kk">Photography</p>' : '') + `<h1>Looking <i>out</i></h1><p class="ld">${list ? '24 photos in five rooms. See them all here, or walk through the museum they hang in.' : 'Every photo in the museum, room by room.'}</p>${list ? '<button type="button" class="go">Walk through the museum →</button>' : ''}` + ROOMS.map((r, i) => `<h2>${esc(r.n)}</h2><p>${esc(r.d)}</p><div class="gr">${PH.map((p, j) => p.m === i + 1 ? `<button type="button" data-i="${j}" style="--r:${p.r.toFixed(3)}"><img src="${BASE}ph/${p.k}.webp" alt="" loading="lazy"><b>${esc(p.t)}</b><span>${esc(p.p)}</span></button>` : '').join('')}</div>`).join(''); ls._only = only; ls.classList.add('on'); ls.scrollTop = 0; ls.focus({ preventScroll: true }); $('.bar').classList.add('dk'); $('.rt').style.visibility = $('.rooms').style.visibility = 'hidden'; $('.bk').textContent = only ? '← ' + home : '← Back to the museum'; if (only) { H.classList.add('in'); $('.lo').style.display = 'none'; } }
   function hideList() { if (ls._only) return leave(); ls.classList.remove('on'); $('.bar').classList.remove('dk'); $('.rt').style.visibility = $('.rooms').style.visibility = ''; $('.bk').textContent = '← ' + home; last = performance.now(); sc.focus({ preventScroll: true }); }
   const jump = d => { const v = along(KEYS, tg)[1], i = ROOMS.findIndex(r => v < r.to), a = i < 0 ? 5 : v < ROOMS[0].from ? -1 : i, n = clamp(a + d, -1, 5), y = n < 0 ? 0 : n > 4 ? 0 : TALL ? ROOMS[n].seeT : ROOMS[n].see; const b = n > 4 ? maxS() : toS(at(y)); moved = true; still ? sc.scrollTop = b : glide = { t0: performance.now(), a: sc.scrollTop, b, d: clamp(Math.abs(b - sc.scrollTop) * .9, 900, 3200) }; };
   const setS = v => { aon = v; $('.sd').textContent = v ? 'Sound on' : 'Sound off'; $('.sd').setAttribute('aria-pressed', v); if (v && !au) au = ambience(); if (au) au.on(v); };
@@ -234,12 +248,12 @@ export function openMuseum({ door = null, home = 'Back', sound = null, close = n
   sc.addEventListener('pointerdown', e => dn = [e.clientX, e.clientY]); sc.addEventListener('click', e => { if (mode !== 'walk' || dn && Math.hypot(e.clientX - dn[0], e.clientY - dn[1]) > 9) return; const o = W.pick(e.clientX, e.clientY); if (o) { let r = W.rect(o); if (!o._p.c || !isFinite(r.w) || r.w > innerWidth * 3) r = null; show(PH.indexOf(o._p), r, true); } });
   sc.addEventListener('pointermove', e => { if (e.pointerType === 'touch') return; py = -(e.clientX / innerWidth - .5) * .22; pp = -(e.clientY / innerHeight - .5) * .09; if (mode === 'walk') sc.style.cursor = W.pick(e.clientX, e.clientY) ? 'zoom-in' : ''; });
   let tx = 0; vw.addEventListener('touchstart', e => tx = e.touches[0].clientX, { passive: true }); vw.addEventListener('touchend', e => { const d = e.changedTouches[0].clientX - tx; if (Math.abs(d) > 50) show(cur + (d < 0 ? 1 : -1)); }); vw.addEventListener('click', e => { const b = e.target.closest('[data-p]'); if (b) show(cur + +b.dataset.p); else if (e.target === vw || e.target.closest('.x')) hide(); });
-  ls.addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (b) { from = b; const r = b.firstChild.getBoundingClientRect(); show(+b.dataset.i, { x: r.x, y: r.y, w: r.width, h: r.height }, true); } });
-  $('.bk').addEventListener('click', () => ls.classList.contains('on') ? hideList() : leave()); $('.end button').addEventListener('click', leave); $('.all').addEventListener('click', () => showList(false)); $('.sd').addEventListener('click', () => setS(!aon)); $('.rooms').addEventListener('click', e => { const b = e.target.closest('[data-r]'); if (b) jump(+b.dataset.r); });
-  const key = e => { if (e.altKey || e.ctrlKey || e.metaKey) return; const v = cur >= 0, l = ls.classList.contains('on'), k = e.key; let hit = true; if (k === 'Escape') v ? hide() : l ? hideList() : leave(); else if (k === 'ArrowRight' || k === 'ArrowLeft') { const d = k === 'ArrowRight' ? 1 : -1; v ? show(cur + d) : l ? hit = false : mode === 'walk' && jump(d); } else hit = false; if (hit) e.preventDefault(); e.stopImmediatePropagation();
+  ls.addEventListener('click', e => { if (e.target.closest('.go')) return goIn(); const b = e.target.closest('[data-i]'); if (b) { from = b; const r = b.firstChild.getBoundingClientRect(); show(+b.dataset.i, { x: r.x, y: r.y, w: r.width, h: r.height }, true); } });
+  $('.bk').addEventListener('click', () => ls.classList.contains('on') ? hideList() : exit()); $('.end button').addEventListener('click', exit); $('.all').addEventListener('click', () => showList(false)); $('.sd').addEventListener('click', () => setS(!aon)); $('.rooms').addEventListener('click', e => { const b = e.target.closest('[data-r]'); if (b) jump(+b.dataset.r); });
+  const key = e => { if (e.altKey || e.ctrlKey || e.metaKey) return; const v = cur >= 0, l = ls.classList.contains('on'), k = e.key; let hit = true; if (k === 'Escape') v ? hide() : l ? hideList() : exit(); else if (k === 'ArrowRight' || k === 'ArrowLeft') { const d = k === 'ArrowRight' ? 1 : -1; v ? show(cur + d) : l ? hit = false : mode === 'walk' && jump(d); } else hit = false; if (hit) e.preventDefault(); e.stopImmediatePropagation();
     if (k === 'Tab') { const f = [...(v ? vw : l ? H : H).querySelectorAll('button')].filter(b => b.offsetWidth && getComputedStyle(b).visibility !== 'hidden' && (!v || vw.contains(b)) && (v || !vw.contains(b)) && (!l || v || ls.contains(b) || b.classList.contains('bk'))), a = root.activeElement, i = f.indexOf(a); if (f.length) { e.preventDefault(); f[(i + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus(); } } };
   addEventListener('keydown', key, true); const rs = () => { if (W) W.resize(); let k = (t - KEYS[0][0]) / (TEND - KEYS[0][0]); const y = along(KEYS, t)[1], was = TALL; route(); if (was !== TALL) { t = tg = at(y); k = (t - KEYS[0][0]) / (TEND - KEYS[0][0]); } size(); if (mode === 'walk') sc.scrollTop = k * maxS(); if (cur >= 0) put(fit(PH[cur])); }; addEventListener('resize', rs);
   if (sound) setS(true); if (self.gaEv) gaEv('museum_open', { from: home });
-  open = { leave, host, _: { set: x => { sc.scrollTop = toS(x); t = tg = x; }, at, W: () => W, mode: () => mode, draw: (x, tm) => { const v = x < 0 ? along(OUT, OE + x) : along(KEYS, x); W.draw(v, tm); return v; } } }; host._ = open._;
+  open = { leave, host, toList, goIn, get walking() { return mode !== 'list'; }, _: { set: x => { sc.scrollTop = toS(x); t = tg = x; }, at, W: () => W, mode: () => mode, draw: (x, tm) => { const v = x < 0 ? along(OUT, OE + x) : along(KEYS, x); W.draw(v, tm); return v; } } }; host._ = open._;
   list ? showList(true) : enter(); return open;
 }

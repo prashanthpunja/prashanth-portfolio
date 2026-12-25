@@ -1,12 +1,15 @@
 """Visit the photography museum from the window seat: in through the window, walk to the end, open a photo, the plain list, and back to the seat.
-On a laptop and a phone, with reduced motion, and in a browser that cannot draw the rooms (it must show the plain list).
-Run from the repo root:  python3 tools/check_museum.py   (about 4 minutes)"""
+Also the Photography page of the minimal site, /life/photography. On a laptop and a phone, with reduced motion, and in a browser that cannot draw the rooms (it must show the plain list).
+Run from the repo root:  python3 tools/check_museum.py   (about 5 minutes)"""
 import http.server, os, threading, time
 from playwright.sync_api import sync_playwright
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'docs')
 class H(http.server.SimpleHTTPRequestHandler):
     def __init__(s, *a, **k): super().__init__(*a, directory=ROOT, **k)
     def log_message(s, *a): pass
+    def send_head(s):
+        if s.path.split('?')[0] == '/life/photography': s.path = '/minimal/index.html'
+        return super().send_head()
 srv = http.server.ThreadingHTTPServer(('127.0.0.1', 0), H); U = f'http://127.0.0.1:{srv.server_port}'
 threading.Thread(target=srv.serve_forever, daemon=True).start()
 # a clock moved by hand, so a slow machine still sees every step
@@ -56,5 +59,19 @@ with sync_playwright() as p:
             if not pg.evaluate("!!document.querySelector('#museum')"): break
         time.sleep(.3); run(600); ok('back at the seat', pg.evaluate("!document.querySelector('#museum')&&!document.body.classList.contains('msm')&&document.querySelectorAll('#stage canvas').length===2&&!document.querySelector('#gl').style.visibility&&!document.querySelector('#gl').style.transform&&![...document.body.children].some(n=>n.inert)"))
         ok('no errors', not errs); b.close()
+    def page(tag, w, h):
+        b = p.chromium.launch(args=['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist']); errs = []; pg = b.new_context(viewport={'width': w, 'height': h}).new_page(); pg.on('pageerror', lambda e: errs.append(str(e)[:200])); pg.route('**/*', lambda r: r.continue_() if r.request.url.startswith((U, 'data:', 'blob:')) else r.abort())
+        def ok(name, v): print(('ok   ' if v else 'FAIL ') + tag + ': ' + name, '' if v else errs[:3]); v or bad.append(tag + ' ' + name)
+        M = lambda e: pg.evaluate("e=>{const h=document.querySelector('#museum');if(!h)return null;const r=h.shadowRoot,$=s=>r.querySelector(s),$$=s=>[...r.querySelectorAll(s)];return eval(e);}", e)
+        back = "(()=>{const b=$('.bk').getBoundingClientRect();return r.elementFromPoint(b.x+b.width/2,b.y+b.height/2)===$('.bk')})()"
+        pg.goto(U + '/minimal/'); pg.wait_for_timeout(2000); pg.evaluate("document.querySelector('[data-photo]').click()"); pg.wait_for_timeout(1800)
+        ok('the card opens the page', pg.url.endswith('/life/photography') and M("$('.ls').classList.contains('on')&&$$('.gr button').length===24")); ok('the back button can be tapped', M(back)); ok('the 3D library waits', not pg.evaluate("performance.getEntriesByType('resource').some(r=>/three/.test(r.name))"))
+        M("$('.go').click()")
+        for _ in range(120):
+            pg.wait_for_timeout(500)
+            if M("!!$('.h.in')&&!$('.ls').classList.contains('on')"): break
+        ok('the button goes into the museum', M("$('.bk').textContent")=='← All photos'); pg.go_back(); pg.wait_for_timeout(2500); ok('browser back returns to the photos', M("$('.ls').classList.contains('on')")); pg.go_back(); pg.wait_for_timeout(1500); ok('and then to the site', pg.url.endswith('/minimal/') and not pg.evaluate("!!document.querySelector('#museum')"))
+        pg.goto(U + '/life/photography'); pg.wait_for_timeout(2500); ok('the shared link opens it', M("$('.ls').classList.contains('on')")); M("$('.bk').click()"); pg.wait_for_timeout(1200); ok('Back closes it', pg.url.endswith('/minimal/') and not pg.evaluate("!!document.querySelector('#museum')")); ok('no errors', not errs); b.close()
+    page('minimal laptop', 1280, 720); page('minimal phone', 390, 844)
     visit('laptop', 1280, 720); visit('phone', 390, 844); visit('reduced motion', 1280, 720, still=True); visit('no 3D', 1280, 720, blind=True)
 print('ALL GOOD' if not bad else f'FAILED: {bad}'); raise SystemExit(bool(bad))
