@@ -209,6 +209,7 @@ function dom(t){hud();{const m=t>9.52&&t<10.23;if(E.cbn!==m){E.cbn=m;document.bo
  const f=1-R(15.4,15.6,t);stops.forEach((s,i)=>pin(s,O.towers.items[i].a,O.towers.items[i].tip,O.towers.g.visible?R(14.42+i*.36,14.6+i*.36,t)*f:0));
  const mk=Object.values(O.meal.pts);dish.forEach((s,i)=>pin(s,O.meal.g,mk[i],O.meal.g.visible?R(21.6+i*.1,21.8+i*.1,t)*(1-R(22.6,22.75,t)):0));
  pins.forEach((s,i)=>pin(s,O.window.g,O.window.pts[i],O.window.g.visible?R(23.9+i*.07,24.04+i*.07,t)*(1-R(24.65,24.8,t)):0));
+ {const a=t>23.75&&t<24.66;mub.style.pointerEvents=a?'auto':'none';mub.tabIndex=a?0:-1;}
  pin(bagl,O.bag.g,O.bag.pt,O.bag.g.visible&&!document.body.classList.contains('sh')?R(33.4,33.65,t):0);
  const ac=$('#acard'),ak=R(31.75,32.05,t)*(1-R(32.4,32.6,t));ac.style.opacity=ak;ac.style.visibility=ak>.01?'visible':'hidden';ac.style.pointerEvents=ak>.6?'auto':'none';ac.style.setProperty('--x',((1-ak)*50)+'px');}
 const AL=[[0,0],[1,0],[4.5,34000],[9,37000],[23,37000],[25.5,18000],[28.6,0],[99,0]],PH=[[0,'Lined up'],[.8,'Take-off'],[2.8,'Climbing'],[5.1,'Flight deck'],[8,'Autopilot'],[10,'Cabin'],[11.35+(ROWS-.5)*SEAT,'Exit row'],[13.7,'Career route'],[15.9,'Seat pocket'],[20.4,'Meal service'],[23,'Window seat'],[25.4,'Night descent'],[28.6,'Touchdown'],[29.5,'Immigration'],[32.8,'Baggage claim']];

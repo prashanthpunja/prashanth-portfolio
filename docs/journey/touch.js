@@ -34,6 +34,25 @@ const aiJs=new URL('../ai/ai.js',import.meta.url).href;let warm=false;
 function warmAI(){if(warm)return;warm=true;const l=document.createElement('link');l.rel='modulepreload';l.href=aiJs;document.head.append(l);EXIT.forEach(p=>{new Image().src=new URL('../ai/i/'+p.k+'-cover.webp',import.meta.url).href;});}
 function openAI(j){if(E.ai)return;const k=EXIT[j].k,set=n=>{E.rowC=N+EXIT.findIndex(p=>p.k===n);};set(k);E.ai=performance.now()+4000;if(window.gaEv)gaEv('ai_open',{project:k,from:'flight'});if(E.snd)E.snd('seat');
  import(aiJs).then(m=>{E.ai=performance.now();return m.openAI(k,{home:'Back to cabin',change:set,close:()=>{E.ai=0;E.rowC=null;if(E.snd)E.snd('back');}});}).catch(()=>{E.ai=0;location.assign('/ai/'+k);});}
+/* the photography museum stands on the clouds outside this window. Its picture sits between the wall and the cut-outs, so the frame and the shade cover it by themselves */
+const musJs=new URL('../museum/museum.js',import.meta.url).href;let mW=false;
+function warmMus(){mW=true;const c=navigator.connection;if(c&&c.saveData)return;import(musJs).then(m=>m.warm()).catch(()=>{});}
+function openMus(){if(E.mus||E.ai||sh||mo||qT)return;const O=X.O().window,st=$('#stage'),gl=$('#gl'),ls=[bg,$('#mem'),gl].filter(Boolean),bd=document.body,wait=f=>new Promise(r=>{const g=()=>f()?r():requestAnimationFrame(g);g();});let P=null,cv=null;
+ const hole=()=>{const v=new THREE.Vector3(),q=[];for(let i=0;i<72;i++){const a=i/72*Math.PI*2,c=Math.cos(a),s=Math.sin(a),e=.62;v.set(Math.sign(c)*Math.abs(c)**e*10.6,Math.sign(s)*Math.abs(s)**e*15.8,-.3);q.push(px(O.g,v));}const xs=q.map(p=>p[0]),ys=q.map(p=>p[1]),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);return {q,c:[(x0+x1)/2,(y0+y1)/2],S:Math.hypot(innerWidth/(x1-x0),innerHeight/(y1-y0))*1.62};};
+ const plain=()=>ls.forEach(n=>{n.style.transform='';n.style.visibility='';n.style.willChange='';}),run=n=>E.ai=performance.now()+(n?1e7:-2000);
+ const T=X.t();if(T<23.96||T>24.6)X.fly(24.35);
+ E.mus=1;run(1);bd.classList.add('msm');mub.blur();if(E.snd)E.snd('shade');if(window.gaEv)gaEv('museum_tap',{from:'flight'});
+ const door={shut:()=>wait(()=>E.shadeA>.985&&X.t()>23.9&&X.t()<24.7),
+  centre:()=>hole().c,
+  mount(c){cv=c;O.vm.visible=false;Object.assign(c.style,{position:'absolute',inset:'0',width:'100%',height:'100%',visibility:'visible'});st.insertBefore(c,gl);E.mus=2;if(E.snd)E.snd('shade');},
+  outline(){return hole().q;},opened:()=>E.shadeA<.02,
+  zoom(f){if(!P){P=hole();P.w=innerWidth;P.h=innerHeight;run(0);ls.forEach(n=>{n.style.transformOrigin='0 0';n.style.willChange='transform';});}const s=Math.pow(P.S,f),k=P.S>1?(s-1)/(P.S-1):f,x=P.c[0]+(innerWidth/2-P.c[0])*Math.min(1,k*1.6),y=P.c[1]+(innerHeight/2-P.c[1])*Math.min(1,k*1.6),tx=x-s*P.c[0],ty=y-s*P.c[1];ls.forEach(n=>n.style.transform=`matrix(${s},0,0,${s},${tx},${ty})`);return P.q.map(p=>[p[0]*s+tx,p[1]*s+ty]);},
+  gone(){ls.forEach(n=>n.style.visibility='hidden');},
+  async back(){ls.forEach(n=>n.style.visibility='');if(P.w!==innerWidth||P.h!==innerHeight){plain();P=null;run(1);let i=0;await wait(()=>++i>4);}st.insertBefore(cv,gl);},
+  async end(cb){plain();if(cv){E.mus=1;run(1);if(E.snd)E.snd('shade');await wait(()=>E.shadeA>.985);}O.vm.visible=true;cb();E.mus=2;await wait(()=>E.shadeA<.3);bd.classList.remove('msm');E.mus=0;E.shade=0;E.ai=0;setTimeout(()=>mub.focus({preventScroll:true}),60);},
+  restore(){plain();O.vm.visible=true;E.mus=2;}};
+ import(musJs).then(m=>m.openMuseum({door,home:'Back to your seat',sound:$('#sndb')?.getAttribute('aria-pressed')==='true'})).catch(e=>{console.error(e);door.restore();E.mus=0;E.ai=0;bd.classList.remove('msm');});}
+mub.addEventListener('click',openMus);
 function openCase(i,pt,src){if(i>=N)return openAI(i-N);if(qT)return;if(!S)return;const w=X.viewW();from=[((pt?pt[0]:innerWidth/2)/innerWidth-.5)*w,(.5-(pt?pt[1]:innerHeight/2)/innerHeight)*w/X.asp()];if(window.gaEv)gaEv('case_open',{case_study:CASES[i].k});pan=panT=i;back=document.activeElement;$('#rdb').textContent=src?'← Back to the flight':'← Back to cabin';E.rowC=i;for(let j=-2;j<3;j++)cov(i+j);build(i);qT=2;if(E.snd)E.snd('seat');document.documentElement.classList.add('lock');}
 function closeCase(){if(!qT)return;qT=0;$$('.yt iframe').forEach(f=>f.replaceWith(f._b));if(E.snd)E.snd('back');E.rowC=null;}
 function step(d){if(qT!==2)return;if(E.snd)E.snd('slide');panT=pan+d;qT=1;for(let j=-2;j<3;j++)cov(panT+j);}
@@ -66,8 +85,10 @@ function hit(x,y){const O=X.O();if(!O||q>0)return null;const t=X.t(),k=at(t);if(
  return {k,i:0};}
 function act(h,p){if(h.k==='plane')return X.fly(1.95);if(h.k==='seat')return openCase(h.i,p);if(h.k==='mag'&&h.i<0)return X.fly(17.65);if(h.k==='pinw'&&h.i<0){E.shade=E.shade?0:1;if(E.snd)E.snd('shade');return;}if(h.k==='auto'){if(sh)return open('auto',1-sh.i,p);return open('auto',E.man?0:1,p);}open(h.k,h.i,p);}
 bg.addEventListener('click',e=>{const h=hit(e.clientX,e.clientY);if(h)act(h,[e.clientX,e.clientY]);else if(sh)close();});
-addEventListener('pointermove',e=>{ptr=e.pointerType==='touch'?null:e.target===bg?[e.clientX,e.clientY]:null;});
-function hover(){const h=ptr&&!sh?hit(...ptr):ptr?hit(...ptr):null;hov=h;bg.style.cursor=h?'pointer':'';E.hov=h;E.row=h&&h.k==='seat'?h.i:null;}
+addEventListener('pointermove',e=>{if(glided&&performance.now()-lastS>250){if(!rest)rest=[e.clientX,e.clientY];else if(Math.hypot(e.clientX-rest[0],e.clientY-rest[1])>6)glided=false;}ptr=e.pointerType==='touch'?null:e.target===bg?[e.clientX,e.clientY]:null;});
+function hover(){const h=ptr&&!sh?hit(...ptr):ptr?hit(...ptr):null;hov=h;bg.style.cursor=h?'pointer':'';E.hov=h;E.row=h&&h.k==='seat'&&!glided?h.i:null;}
+/* scrolling moves the seats under a pointer that rests; only a pointer that itself moves may choose one, or the order would jump */
+let glided=false,rest=null,lastS=0;addEventListener('scroll',()=>{glided=true;rest=null;lastS=performance.now();},{passive:true});
 /* labels and words that open the same things */
 const tap=(n,f)=>{n.classList.add('tp');n.setAttribute('role','button');n.tabIndex=0;const g=e=>{const r=n.getBoundingClientRect();f([e.clientX||r.left+r.width/2,e.clientY||r.top+r.height/2]);};n.addEventListener('click',e=>{e.stopPropagation();g(e);});n.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();g(e);}});};
 $$('.steps li').forEach((n,i)=>tap(n,p=>open('dial',i,p)));$$('.stop').forEach((n,i)=>tap(n,p=>open('tower',i,p)));$$('.dish').forEach((n,i)=>tap(n,p=>open('dish',DM[i],p)));$$('.pinw').forEach((n,i)=>tap(n,p=>open('pinw',i,p)));$$('.bagl').forEach(n=>tap(n,p=>open('bag',0,p)));
@@ -84,7 +105,7 @@ const PEEK=[['ev-padayani-prep','ev-tholu','ev-miniature','ev-padayani-mask'],['
 let pv=false;function peeks(){pv=true;$$('.pinw').forEach((n,c)=>n.insertAdjacentHTML('afterbegin',`<span class="pv" style="--c:${c}">${PEEK[c].map((x,i)=>`<img src="${B}c/${x}.webp" alt="" draggable="false" style="--i:${i}">`).join('')}</span>`));}
 const hint=$('#hint');let ht='';
 function frame(dt,t){if(sh){const r=SP[sh.kind];if(t<r[0]-.15||t>r[1]+.15||Math.abs(t-sh.t)>.75)close();}hover();tick(dt);const k=at(t),h=q>0||sh||mo||!k||E.ai?'':k==='seat'&&X.caseI()>=N?'Choose a seat to open its project':HINT[k]||'';if(h!==ht){ht=h;if(h)hint.textContent=h;hint.style.opacity=h?1:0;}
- const ap=(k,v)=>{E[k+'A']+=((v?1:0)-E[k+'A'])*(1-Math.exp(-dt*9));};ap('man',E.man);ap('shade',E.shade&&t>23.8&&t<24.8);if(t<23.7||t>24.85)E.shade=0;if(t>9&&t<11)for(let i=0;i<3;i++)cov(i);if(t>12&&t<13.5)warmAI();if(!pv&&t>18)peeks();}
+ const ap=(k,v)=>{E[k+'A']+=((v?1:0)-E[k+'A'])*(1-Math.exp(-dt*9));};ap('man',E.man);ap('shade',E.mus?E.mus===1:E.shade&&t>23.8&&t<24.8);if(t<23.7||t>24.85)E.shade=0;if(!mW&&t>22.4&&t<25)warmMus();if(t>9&&t<11)for(let i=0;i<3;i++)cov(i);if(t>12&&t<13.5)warmAI();if(!pv&&t>18)peeks();}
 return {openBag:()=>open('bag',0,[innerWidth*.7,innerHeight*.5]),show,frame,seats,open,close,openCase,full,closeCase,step,map,paint:()=>live||(q>1.9)?lastF:null,busy:()=>live,resize:()=>{seats();if(q>0)meas();if(S)S.items.forEach(x=>{if(x.i>=0)drawScreen(x);});},
  test:(o)=>{frz=!o.free;if(o.i!=null){E.rowC=o.i;for(let j=-2;j<3;j++)cov(o.i+j);if(page.built()!==o.i)build(o.i);from=o.from||[0,0];pan=panT=o.i;}if(o.pan!=null)pan=panT=o.pan;q=qT=o.q;tick(0);if(o.y!=null){rsc.scrollTop=o.y;tick(0);}return rsc.scrollHeight;},state:()=>({q,qT,pan,sh,mo,live})};
 }

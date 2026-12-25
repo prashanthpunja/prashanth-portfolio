@@ -266,7 +266,7 @@ const O={};
   const sh=G();sh.position.set(0,14.6,-1.2);g.add(sh);const pan=mesh(new THREE.ShapeGeometry(rr(19.2,29.4,9.1),24).translate(0,-14.6,0),std({color:0xe9e2d2,roughness:.8,side:THREE.DoubleSide}),sh);mesh(rbox(6,1,.8,.45,.2),M.gold,sh,0,-27,.5);
   /* the wall around it: panel joints only, the painted backdrop is the wall itself */
   {const jm=new THREE.MeshBasicMaterial({color:0xcdbf9f,transparent:true,opacity:.55}),jn=(w,h,x,y)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),jm);m.position.set(x,y,-2.6);g.add(m);};jn(.28,150,-19.5,20);jn(.28,150,31,20);jn(50.5,.28,5.75,-25.6);}
-  O.window={g,view,shade:sh,pts:[V(-6.5,8.2,-1),V(6.5,2.6,-1),V(-6.5,-5,-1),V(6.5,-10.6,-1)]};}
+  O.window={g,view,vm,shade:sh,pts:[V(-6.5,8.2,-1),V(6.5,2.6,-1),V(-6.5,-5,-1),V(6.5,-10.6,-1)]};}
 
 /* ---- the city at night ---- */
 { const g=G(),n=8200,p=[],c=[],z=[];let sd=11;const rn=()=>(sd=(sd*16807)%2147483647)/2147483647;
