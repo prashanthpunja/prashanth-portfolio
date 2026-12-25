@@ -171,7 +171,7 @@ function build() {
 let open = null;
 /* fetch what is needed first, quietly, a moment before it may be asked for */
 export function warm() { lib().catch(() => {}); const s = innerWidth < 760 || matchMedia('(pointer:coarse)').matches ? 1024 : 2048; ['ext', 'ent', 'r1'].forEach(g => [`lm/${s}/${g}.webp`, `geo/${g}.bin`, `geo/${g}.json`].forEach(u => fetch(BASE + u).catch(() => {}))); ['cl1', 'cl2', 'cl3', 'front', 'title', 'intro'].forEach(n => new Image().src = `${BASE}tx/${n}.webp`); }
-export function openMuseum({ door = null, home = 'Back', sound = null, close = null, list = false, walk = null } = {}) {
+export function openMuseum({ door = null, home = 'Back', sound = null, close = null, list = false, start = false, walk = null } = {}) {
   if (open) return open;
   route(); if (!world) HOME = !!door;
   const host = document.createElement('div'), root = host.attachShadow({ mode: 'open' }); host.id = 'museum';
@@ -219,7 +219,7 @@ export function openMuseum({ door = null, home = 'Back', sound = null, close = n
   const cloud = (a, b, d) => { const w = $('.wh'); w.style.visibility = 'visible'; return still ? (w.style.opacity = b, Promise.resolve()) : w.animate([{ opacity: a }, { opacity: b }], { duration: d, fill: 'forwards' }).finished; };
   const clear = () => cloud(1, 0, 500).then(() => { $('.wh').style.visibility = 'hidden'; });
   const noGo = () => { showList(true); if (list) { $('.wh').style.visibility = 'hidden'; const g = $('.go'); if (g) g.outerHTML = '<p class="ld">The museum could not open in this browser, but every photo is here.</p>'; } };
-  async function goIn(quiet) { if (mode !== 'list') return; mode = 'door'; lsY = ls.scrollTop; if (walk && !quiet) walk(true); await cloud(0, 1, 300); ls.classList.remove('on'); H.classList.remove('in'); $('.bar').classList.remove('dk'); $('.lo').style.display = ''; $('.all').style.visibility = 'hidden'; $('.rt').style.visibility = $('.rooms').style.visibility = ''; $('.bk').textContent = '← All photos'; if (aon && au) au.on(true); enter(); }
+  async function goIn(quiet) { if (mode !== 'list') return; mode = 'door'; lsY = ls.scrollTop; if (walk && !quiet) walk(true); await cloud(ls.classList.contains('on') ? 0 : 1, 1, 300); ls.classList.remove('on'); H.classList.remove('in'); $('.bar').classList.remove('dk'); $('.lo').style.display = ''; $('.all').style.visibility = 'hidden'; $('.rt').style.visibility = $('.rooms').style.visibility = ''; $('.bk').textContent = '← All photos'; if (aon && au) au.on(true); enter(); }
   let lsY = 0; async function toList(quiet) { if (mode === 'list' || done) return; mode = 'list'; if (cur >= 0) hide(); if (walk && !quiet) walk(false); if (au) au.on(false); await cloud(0, 1, 320); cancelAnimationFrame(raf); raf = 0; if (W) W.cv.remove(); if (W && W.mob) { W.cv.removeEventListener('webglcontextlost', lost); W.drop(); W = null; } glide = null; $('.wait').classList.remove('on'); showList(true); ls.scrollTop = lsY; const g = $('.go'); if (g) g.focus({ preventScroll: true }); clear(); }
   const exit = () => list && mode !== 'list' ? toList() : leave();
   /* ---- back: a white cloud, then the window again ---- */
@@ -255,5 +255,5 @@ export function openMuseum({ door = null, home = 'Back', sound = null, close = n
   addEventListener('keydown', key, true); const rs = () => { if (W) W.resize(); let k = (t - KEYS[0][0]) / (TEND - KEYS[0][0]); const y = along(KEYS, t)[1], was = TALL; route(); if (was !== TALL) { t = tg = at(y); k = (t - KEYS[0][0]) / (TEND - KEYS[0][0]); } size(); if (mode === 'walk') sc.scrollTop = k * maxS(); if (cur >= 0) put(fit(PH[cur])); }; addEventListener('resize', rs);
   if (sound) setS(true); if (self.gaEv) gaEv('museum_open', { from: home });
   open = { leave, host, toList, goIn, get walking() { return mode !== 'list'; }, _: { set: x => { sc.scrollTop = toS(x); t = tg = x; }, at, W: () => W, mode: () => mode, draw: (x, tm) => { const v = x < 0 ? along(OUT, OE + x) : along(KEYS, x); W.draw(v, tm); return v; } } }; host._ = open._;
-  list ? showList(true) : enter(); return open;
+  if (list && start) { mode = 'list'; H.style.background = '#DCE8F1'; $('.wh').style.cssText = 'opacity:1;visibility:visible'; ls._only = true; goIn(true); } else list ? showList(true) : enter(); return open;
 }
