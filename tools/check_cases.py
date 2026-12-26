@@ -32,7 +32,7 @@ with sync_playwright() as p:
         for s in SLUGS:
             pg, e = page(w, h); pg.goto(f'{U}/work/{s}'); pg.wait_for_timeout(2000); look(pg, e, f'link {tag} {s}', True); pg.context.close()
     pg, e = page(1440, 900); pg.goto(U + '/minimal/'); pg.wait_for_timeout(2500)
-    for i in pg.evaluate("[...document.querySelectorAll('.cw-cd')].map(c=>c.dataset.case)") if not {'--ai', '--quick'} & set(sys.argv) else ():
+    for i in pg.evaluate("[...document.querySelectorAll('.cw-cd,.cw-row')].map(c=>c.dataset.case)") if not {'--ai', '--quick'} & set(sys.argv) else ():
         pg.evaluate("i=>document.querySelector(`.s-case[data-case='${i}']`).click()", i); pg.wait_for_timeout(1500); look(pg, e, f'card {pg.url.split("/")[-1]}', False); pg.keyboard.press('Escape'); pg.wait_for_timeout(900)
     pg.context.close()
     # the AI explorations: /ai/<name>, by link
