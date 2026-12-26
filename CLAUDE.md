@@ -135,3 +135,4 @@ Standing rules from Prashanth. Follow them on every change.
 - A case study's short version ends with "How it landed". Then one slide says "That was the short version", gives the length of the full one, a button and the chapters, and fits one screen with the next project under it, its whole mockup showing and never cut off (`.rx`, `--rx`). Do not head that slide "The full case study": it has not started yet.
 - Whose eyes: where Prashanth talks about himself he can be in the picture; where someone looks at his work, or does something, it is the visitor's own view and he is not in it.
 - Dropped ideas for the museum: the light table (25 Dec 2026).
+- Minimal site banner (since 26 Dec 2026): facts first, at a glance: role at Prezent.ai, 9.5+ years, earlier companies, city, fields, then "See my work" and "Download résumé". Every field comes from a real project. Clouds never cover the words, and nothing in the banner waits for a scroll to appear.
