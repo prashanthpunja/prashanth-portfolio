@@ -4,7 +4,9 @@ import {CASES} from './data.js';
 import {makePage,N} from './page.js';
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches,V=new URL(import.meta.url).search;
 const C={sky:'#1C6DB7',deep:'#1848B8',cream:'#F0E6D3',amber:'#EFA744',night:'#0F1836',clay:'#B04430'},rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255);
-export function makeReader({list=CASES,body=null,css2='',id='reader',w=null}={}){
+/* the order he chose for the minimal site, 26 Dec 2026: the same as its case study list, so Next follows the list */
+const ORDER=['prezent','coach','supply','credit','dairy','iot','farm','energy','fitness','dash'],MIN=[...CASES].sort((a,b)=>(ORDER.indexOf(a.k)+99)%99-(ORDER.indexOf(b.k)+99)%99);
+export function makeReader({list=MIN,body=null,css2='',id='reader',w=null}={}){
 const host=document.createElement('div');host.id=id;host.style.cssText='position:fixed;inset:0;z-index:9000;visibility:hidden';
 const root=host.attachShadow({mode:'open'});
 root.innerHTML=`<link rel="stylesheet" href="${new URL('./case.css'+V,import.meta.url).href}"><style>#rd:not(.live) #rdsc{overflow-y:auto}#rd,#rdh,#rdr{transition:opacity .3s}#rdh{transition:transform .35s cubic-bezier(.2,.7,.2,1),opacity .3s}.off{opacity:0!important}#paint{position:absolute;inset:0;width:100%;height:100%;display:block}</style>${css2?`<link rel="stylesheet" href="${css2}">`:''}
