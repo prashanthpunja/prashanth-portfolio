@@ -226,7 +226,7 @@ let open = null;
 /* fetch what is needed first, quietly, a moment before it may be asked for */
 export function warm() { lib().catch(() => {}); const s = innerWidth < 760 || matchMedia('(pointer:coarse)').matches ? 1024 : 2048; ['ext', 'ent', 'r1'].forEach(g => [`lm/${s}/${g}.webp`, `geo/${g}.bin`, `geo/${g}.json`].forEach(u => fetch(BASE + u).catch(() => {}))); ['cl1', 'cl2', 'cl3', 'front', 'title', 'intro'].forEach(n => new Image().src = `${BASE}tx/${n}.webp`); }
 export function openMuseum({ door = null, home = 'Back', sound = null, close = null, list = false, start = false, walk = null, night = null } = {}) {
-  const hr = new Date().getHours(), qs = location.search; let dark = night ?? (/[?&]night\b/.test(qs) ? true : /[?&]day\b/.test(qs) ? false : hr >= 19 || hr < 6), seen = false; try { seen = sessionStorage.getItem('ppJump') === '1' && !/[?&]jump\b/.test(qs); } catch (e) {}
+  const hr = new Date().getHours(), qs = location.search; let dark = night ?? (/[?&]night\b/.test(qs) ? true : /[?&]day\b/.test(qs) ? false : hr >= 19 || hr < 6), seen = false, quick = false; try { quick = sessionStorage.getItem('ppQuick') === '1'; } catch (e) {} /* the full jump plays every time; ppQuick is only set by the checks, to save time */
   if (open) return open;
   route(); if (!world) HOME = !!door;
   const host = document.createElement('div'), root = host.attachShadow({ mode: 'open' }); host.id = 'museum';
@@ -263,7 +263,7 @@ export function openMuseum({ door = null, home = 'Back', sound = null, close = n
   async function enter() {
     try { await lib(); W = build(); } catch (e) { console.error(e); return noGo(); }
     if (done) return;
-    let failed = false; if (door) await door.shut(); const slowT = setTimeout(() => { const c = door ? door.centre() : [innerWidth / 2, innerHeight / 2], w = $('.wait'); w.textContent = 'Opening the museum'; w.style.left = c[0] + 'px'; w.style.top = c[1] + 'px'; w.classList.add('on'); }, 700); try { await W.first; } catch (e) { failed = true; console.error(e); } clearTimeout(slowT); { const w = $('.wait'); w.classList.remove('on'); setTimeout(() => { w.style.left = w.style.top = ''; w.textContent = 'Opening the next room'; }, 400); }
+    seen = quick; let failed = false; if (door) await door.shut(); const slowT = setTimeout(() => { const c = door ? door.centre() : [innerWidth / 2, innerHeight / 2], w = $('.wait'); w.textContent = 'Opening the museum'; w.style.left = c[0] + 'px'; w.style.top = c[1] + 'px'; w.classList.add('on'); }, 700); try { await W.first; } catch (e) { failed = true; console.error(e); } clearTimeout(slowT); { const w = $('.wait'); w.classList.remove('on'); setTimeout(() => { w.style.left = w.style.top = ''; w.textContent = 'Opening the next room'; }, 400); }
     if (done || mode === 'list') return; if (failed) { if (door) door.restore(); return noGo(); }
     W.cv.addEventListener('webglcontextlost', lost); W.resize(); size(); paths(); Object.assign(W.st, { nt: dark ? 1 : 0, dk: dark ? 1 : 0, dw: 0, to: 0, door: dark ? 0 : 1, lamp: 1, su: 0 }); const OE = PATH.at(-1)[0]; W.draw(fly(0), tin, 0, 0, door && inWin(door.outline(), 0));
     if (still || !door) { H.prepend(W.cv); W.cv.classList.add('on'); clip(null); if (list) clear(); if (still) { const st = W.st, end = FLY.at(-1).slice(1); st.fly = 0; st.pose = 2; st.roll = 0; if (TALL) end[6] = upright([FLY.at(-1)])[0][7]; W.draw(end, tin); if (dark) { const p = await question(() => W.draw(end, tin)); if (!p) return; if (p === 'dawn') { dark = false; st.nt = st.dk = 0; } else st.to = 1; } st.door = 1; return inside(); } } else { clip(door.outline()); door.mount(W.cv); mounted = true; }
@@ -274,8 +274,8 @@ export function openMuseum({ door = null, home = 'Back', sound = null, close = n
     await loop(dt => {
       if (e < 0) { const p = door.outline(); W.draw(fly(0), tin, 0, 0, inWin(p, 0)); clip(p); if (door.opened()) e = 0; return false; }
       e += dt; let wn = null; if (door) { const q = clamp(e / 1.7), f = io(q); if (q < 1) { const p = door.zoom(f); wn = inWin(p, f || 1e-6); clip(p); } else if (!z) { z = 1; clip(null); H.prepend(W.cv); W.cv.classList.add('on'); door.gone(); } }
-      sk.classList.toggle('on', !seen && e > 1.8 && e < OE - 1.4); const v = fly(Math.min(OE, e)); W.draw(v, tin, 0, 0, wn); if (au) { au.tick(v[1], tin, W.st.speed); if (!land && !seen && e > OE - .85) { land = true; au.land(); } } return e >= OE;
-    }); sk.classList.remove('on'); if (gone()) return; try { sessionStorage.setItem('ppJump', '1'); } catch (e) {} seen = true;
+      sk.classList.toggle('on', !seen && e > (door ? 1.75 : .3) && e < OE - 1.4); const v = fly(Math.min(OE, e)); W.draw(v, tin, 0, 0, wn); if (au) { au.tick(v[1], tin, W.st.speed); if (!land && !seen && e > OE - .85) { land = true; au.land(); } } return e >= OE;
+    }); sk.classList.remove('on'); if (gone()) return; seen = true;
     const st = W.st, end = PATH.at(-1).slice(1), aim = dt => { const k = 1 - Math.exp(-dt * 9), a = auto ? [0, .02] : [tx_, ty_]; st.ax += (a[0] - st.ax) * k; st.ay += (a[1] - st.ay) * k; };
     /* at night the doors are shut: a torch, or the morning */
     if (dark) {
