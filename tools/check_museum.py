@@ -55,7 +55,7 @@ with sync_playwright() as p:
             if night == 'torch': M("$('.nl').click()"); run(900); ok('the lights go on', M("m.W().st.dk===0&&m.W().st.to===0&&$('.nl').textContent==='Try the torch'")); M("$('.nl').click()"); run(900); M("m.set(12)"); run(1500); shot('torch'); M("$('.nl').click()"); run(900)
             seen = []
             for f in (.15, .32, .5, .66, .84, 1): M(f"$('.sc').scrollTop=($('.sc').scrollHeight-innerHeight)*{f}"); run(2600); seen.append(M("$('.rt').textContent")[:6])
-            ok('all five rooms and the sky: ' + ', '.join(seen), len({s for s in seen if s.startswith('Room')}) >= 4 and seen[-1] == 'The sk' and M("$('.end').classList.contains('on')"))
+            ok('all five rooms, then the way out with no room name: ' + ', '.join(seen), len({s for s in seen if s.startswith('Room')}) >= 4 and seen[-1] == '' and M("$('.end').textContent.trim() === 'Leave the museum'") and M("$('.end').classList.contains('on')"))
             lit = M("(()=>{const c=m.W().cv;m.draw(9,1);const d=document.createElement('canvas');d.width=d.height=8;const g=d.getContext('2d');g.drawImage(c,0,0,8,8);return Math.max(...g.getImageData(0,0,8,8).data.filter((v,i)=>i%4<3));})()"); ok('the rooms are drawn', lit > 40)
             M("$('.all').click()"); time.sleep(.4); M("$$('.ls img').forEach(i=>i.loading='eager')")
             for _ in range(20):
