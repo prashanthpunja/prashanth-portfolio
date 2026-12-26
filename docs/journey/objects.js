@@ -174,11 +174,19 @@ const O={};
   mesh(new THREE.BoxGeometry(152,2,L),wall,lid,0,45,L/2-10);
   for(const x of [-1,1]){for(let k=0;k<N+3;k++)mesh(rbox(34,17,GAP-.8,5,1),bin,lid,x*58,34,14+k*GAP);mesh(new THREE.BoxGeometry(2.4,.8,L),new THREE.MeshBasicMaterial({color:0xfff1d0,toneMapped:false}),lid,x*38,43.4,L/2-10);mesh(new THREE.BoxGeometry(1.2,.8,L),M.gold,lid,x*41,26,L/2-10);}
   // ten rows
-  const inst=(ge,m,f,c=N*4)=>{const q=new THREE.InstancedMesh(ge,m,c),mt=new THREE.Matrix4();let n=0;for(let k=0;k<N;k++)for(const sx of [-1,1])for(const x of X){f(mt,sx*x,40+k*GAP,k);q.setMatrixAt(n++,mt);}q.castShadow=q.receiveShadow=true;q.frustumCulled=false;g.add(q);return q;};
+  const seats=[];const inst=(ge,m,f,c=N*4)=>{const q=new THREE.InstancedMesh(ge,m,c),mt=new THREE.Matrix4();let n=0;for(let k=0;k<N;k++)for(const sx of [-1,1])for(const x of X){f(mt,sx*x,40+k*GAP,k);q.setMatrixAt(n++,mt);}q.castShadow=q.receiveShadow=true;q.frustumCulled=false;g.add(q);ge.computeBoundingBox();seats.push({q,b:q.instanceMatrix.array.slice(),d:ge.boundingBox.getSize(new THREE.Vector3())});return q;};
   inst(rbox(22.5,42,5,5,1.2),cream,(m,x,z)=>m.makeTranslation(x,-21,z));inst(rbox(19.5,7.6,6.4,2.6,.9),amb,(m,x,z)=>m.makeTranslation(x,-3.4,z));inst(rbox(22.5,7,17,2.4,.9),cream,(m,x,z)=>m.makeTranslation(x,-35,z-10));
   inst(rbox(15.5,10.6,1,1.2,.35),M.dark,(m,x,z)=>m.makeTranslation(x,-15.5,z+2.5));inst(new THREE.PlaneGeometry(13.6,8.7),new THREE.MeshBasicMaterial({map:tex(512,328,(c,w,h)=>{c.fillStyle='#1848B8';c.fillRect(0,0,w,h);c.strokeStyle='#F2B45C';c.lineWidth=5;c.setLineDash([3,13]);c.lineCap='round';c.beginPath();c.moveTo(70,220);c.quadraticCurveTo(w/2,40,w-70,220);c.stroke();}),toneMapped:false}),(m,x,z)=>m.makeTranslation(x,-15.5,z+3.12)).castShadow=false;
   inst(rbox(18,8,1.2,1.4,.4),amb,(m,x,z)=>m.makeTranslation(x,-33,z+2.7));inst(rbox(2.6,3,15,1.1,.4),nav,(m,x,z)=>m.makeTranslation(x+(x>0?-1:1)*(Math.abs(x)<40?11.6:-0),-26,z-9));
-  O.cab={g,lid,box};}
+  /* on the way up, each seat here turns into the same seat of the aircraft: back, headrest and cushion go to the exact place and size they have there, and the extras fold away. So the change from one model to the other cannot be seen.
+     W: from the aircraft's own space to this cabin's; y: how high each row stands there */
+  const TO=[[[.72,.95,.2],[.32,.42],.16],[[.5,.26,.23],[.72,.5],.16],[[.72,.24,.66],[-.12,.05],0]],XS={'-52.5':-1.42,'-28.5':-.68,'28.5':.68,'52.5':1.42},v=new THREE.Vector3(),e=new THREE.Vector3(),z=new THREE.Vector3(),r=new THREE.Quaternion(),X1=new THREE.Vector3(1,0,0),mm=new THREE.Matrix4();let at=0;
+  const morph=(k,W,y)=>{const dy=-46-v.set(0,-.41,0).applyMatrix4(W).y;if(k===at)return dy;at=k;const a=W.elements,sx=Math.hypot(a[0],a[1],a[2]),sy=Math.hypot(a[4],a[5],a[6]),sz=Math.hypot(a[8],a[9],a[10]);
+   seats.forEach((p,j)=>{const T=TO[j]||TO[0],own=j<3,u=own?k:Math.min(1,k*1.7);let n=0;for(let R=0;R<N;R++)for(const s1 of [-1,1])for(const x of [28.5,52.5]){const i=n*16,bx=p.b[i+12],by=p.b[i+13],bz=p.b[i+14];
+     v.set(XS[s1*x],(y?y(R):-.12)+T[1][0],-8.9+R*1.92+T[1][1]).applyMatrix4(W);v.y+=dy;e.set(bx+(v.x-bx)*k,by+(v.y-by)*k,bz+(v.z-bz)*k);
+     if(own)z.set(1+(T[0][0]*sx/p.d.x-1)*k,1+(T[0][1]*sy/p.d.y-1)*k,1+(T[0][2]*sz/p.d.z-1)*k);else z.setScalar(Math.max(.001,1-u));
+     r.setFromAxisAngle(X1,T[2]*k);p.q.setMatrixAt(n++,mm.compose(e,r,z));}p.q.instanceMatrix.needsUpdate=true;});return dy;};
+  O.cab={g,lid,box,morph};}
 
 /* ---- three control towers: the career ---- */
 { const g=G(),items=[];[[-17,15],[0,22],[17,30]].forEach(([x,h],i)=>{const a=G();a.position.set(x,-17,0);g.add(a);

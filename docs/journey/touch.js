@@ -99,7 +99,7 @@ $('#case').addEventListener('click',e=>{if(e.metaKey||e.ctrlKey||e.shiftKey)retu
 /* ================= route map ================= */
 const mp=$('#map');$('#stops').innerHTML=STOPS.map((s,i)=>`<li><button type="button" data-fly="${s[0]}"><b>${s[1]}</b><span>${s[2]}</span></button></li>`).join('');let mo=false;
 function map(on){if(on===mo)return;mo=on;if(E.snd)E.snd(on?'map':'back');if(on){close();const t=X.s();let c=0;STOPS.forEach((s,i)=>{if(t>=X.inv(s[0])-(s[3]??.9))c=i;});$$('#stops li').forEach((l,i)=>{l.classList.toggle('on',i===c);l.classList.toggle('past',i<c);i===c?l.firstChild.setAttribute('aria-current','location'):l.firstChild.removeAttribute('aria-current');});mp.classList.add('on');document.documentElement.classList.add('lock');$('#mapx').focus({preventScroll:true});}else{mp.classList.remove('on');document.documentElement.classList.remove('lock');$('#mapb').focus({preventScroll:true});}}
-$('#mapb').addEventListener('click',()=>map(true));$('#mapx').addEventListener('click',()=>map(false));
+$('#mapb').addEventListener('click',()=>map(true));$$('[data-map]').forEach(b=>b.addEventListener('click',()=>map(true)));$('#mapx').addEventListener('click',()=>map(false));
 addEventListener('keydown',e=>{if(e.key==='Escape'){if(mo)map(false);else if(sh)close();else if(qT)closeCase();}else if(qT===2&&live&&(e.key==='ArrowRight'||e.key==='ArrowLeft'))step(e.key==='ArrowRight'?1:-1);});
 /* the window-seat labels carry a small, changing photo, loaded shortly before they are needed */
 const PEEK=[['ev-padayani-prep','ev-tholu','ev-miniature','ev-padayani-mask'],['gb-wall','gb-walk','gb-popup','gb-mitra-medal'],['tr-fuji','tr-aurora','tr-shanghai','tr-reynisfjara'],['aw-guinness','aw-hackeasy','aw-clientstar','aw-guinness']];
