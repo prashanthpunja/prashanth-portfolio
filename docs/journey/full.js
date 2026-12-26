@@ -26,13 +26,17 @@ prezent:{len:'7 minute read',ch:[
  ['demo','pzPre'],
  ['walk','Refining it by talking to Astrid','The deck opens with pages on the left, the canvas in the middle and Astrid on the right, so people can change any slide by describing the change, then download it or ask an expert to elevate it.','pzAstrid'],
  ['walk','And fine control when you want it','A toolbar above the canvas opens side panels for quick control without leaving the slide: visuals, layouts, templates, nodes, speaker notes, audience, sources and charts.','pzSmart'],
- ['walk','Editing right on the slide','Select any text and the formatting tools appear on the slide. The AI button opens Refine this section, to make it more engaging, condense, expand or rephrase it without leaving the canvas.','pzEdit'],
- ['walk','Beyond decks','The same builder creates posters, literature reviews, brochures, diagrams and flowcharts, with quick starts like Synthesize deck, Redesign slides and Convert template.','=prezent-formats']]},
+ ['walk','Editing right on the slide','Select any text and the formatting tools appear on the slide. The AI button opens Refine this section, to make it more engaging, condense, expand or rephrase it without leaving the canvas.','pzEdit']]},
 {n:'Shipping',c:'night',h:'Handing over and *shipping* it',p:'Then it was time to build. The prototype went to developers, and QA tested each release before it reached customers.',b:[
  ['cells',[['Handed over','Developers received the working Claude prototype next to the Figma files, so interactions, states and edge cases were clear from day one and fewer questions came back.'],['Tested before release','Every release went through QA, who checked the build against the prototype, and key flows were reviewed with stakeholders before launch.']]]]},
 {n:'Outcome',c:'deep',h:'What clients got *back*',p:'Client results as published on prezent.ai/customers.',b:[
  ['nums',[['OncoHost','395 hrs','saved every year'],['Workday','$675K+','saved rebranding 23K slides'],['Cold Chain Technologies','70%','less presentation time'],['Cisco','50%','less slide-creation time'],['Across customers','80%','more effective communication, and 70% saved on presentations, as reported by Prezent']]],
- ['quote','Exceptional design expertise. Strong product thinking. Fabulous team player. Prashanth was instrumental in revamping the user experience of Prezent Vivo, transforming complex workflows into intuitive and seamless experiences.','Sachin Kamath, Director of Product Management, Prezent. Managed Prashanth directly']]},
+ ['quote','Exceptional design expertise. Strong product thinking. Fabulous team player. Prashanth was instrumental in revamping the user experience of Prezent Vivo, transforming complex workflows into intuitive and seamless experiences.','Sachin Kamath, Director of Product Management, Prezent. Managed Prashanth directly'],
+ ['sub','Presented in the US'],['p','Prezent presented this work to life sciences teams at Articulate 2026, its event at the Museum of the American Revolution in Philadelphia.'],['photos',[['prezent-articulate-2','From Prezent’s 2026 look-back video'],['prezent-articulate','The room during a session. Photo: Prezent']]]]},
+{n:'Ongoing',c:'amber',h:'Happening now: beyond *slides*',p:'The project so far began in early 2026. Then life sciences teams asked for more than presentations, so we are taking the same builder to the other things they make every week. I lead this with my team and do most of the design myself.',b:[
+ ['sheets',['Posters','Documents','Diagrams','Flowcharts','Infographics','Brochures','Literature reviews']],
+ ['walk','One prompt box, any format','People pick what they want to make and describe it. The editor stays the same, with the page in the middle and Astrid on the right, so nobody has to learn a new tool for each format.','=prezent-formats'],
+ ['p','I also worked on connecting outside apps to the builder, and on credits. Each is a project of its own.']]},
 {n:'Reflection',c:'cream',h:'Looking *back*',b:[
  ['lists',[['Challenges',['Keeping up with competitors who ship new AI features every few weeks','Unpredictable AI output in a domain where accuracy matters','Keeping every deck on brand across many client templates','Moving fast with stakeholders without endless Figma rework']],['Learnings',['Prototyping in AI tools gets stakeholder alignment faster than static screens','Designing for trust: clear sources, credits and human review matter as much as speed','Personalising for the reader changes how people judge a deck']],['What’s next',['More formats beyond slides and posters, such as videos and interactive apps','Fingerprints for whole groups, such as a leadership team or review committee','Source links on every generated claim, ready for medical and legal review','Reusable agents for recurring decks like QBRs and monthly updates','Insight into how each deck lands with its audience']]]]]}]},
 coach:{len:'6 minute read',ch:[
@@ -61,6 +65,16 @@ coach:{len:'6 minute read',ch:[
 Object.assign(FULL,MORE);Object.assign(DEMO,DEMO2);
 
 /* ================= drawing it ================= */
+/* small drawings of the seven formats, in order: poster, document, diagram, flowchart, infographic, brochure, literature review */
+const ln=(x,y,w,c='#C9D2E2',h=4)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="2" fill="${c}"/>`,lns=(x,y,w,n,g=9)=>Array.from({length:n},(_,i)=>ln(x,y+i*g,i===n-1?w*.62:w)).join(''),box=(x,y,w,h,c,r=3)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${c}"/>`,pth=(d,c='#16213E',w=2)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`,dot=(x,y,r,c)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`;
+const SHEET=[
+ box(10,10,100,24,'#1848B8')+ln(18,18,56,'#fff',5)+[10,46,82].map(x=>lns(x,44,28,4)).join('')+box(10,88,28,46,'#DCE9F7')+box(46,88,28,46,'#EFA744')+box(82,88,28,46,'#DCE9F7'),
+ ln(18,20,62,'#16213E',6)+lns(18,38,84,4)+box(18,80,84,30,'#DCE9F7')+pth('M24 104l16-10 14 5 18-13 22-2','#1848B8')+lns(18,120,84,2),
+ dot(60,75,17,'#1848B8')+[[26,36],[94,36],[22,108],[98,108]].map(p=>pth(`M60 75L${p[0]} ${p[1]}`,'#8FA3C4')+dot(p[0],p[1],11,'#EFA744')).join('')+dot(60,75,17,'#1848B8'),
+ pth('M60 32v14M60 82v12M60 112v10M78 64h14v36','#16213E')+box(36,16,48,16,'#1848B8',8)+'<path d="M60 46l22 18-22 18-22-18z" fill="#EFA744"/>'+box(36,94,48,18,'#DCE9F7')+box(80,100,28,16,'#DCE9F7')+box(36,122,48,16,'#1848B8',8),
+ ln(18,16,84,'#16213E',6)+dot(36,52,17,'#DCE9F7')+'<path d="M36 52V35a17 17 0 0 1 14.700 25.500z" fill="#1848B8"/>'+lns(62,42,40,3)+[[18,22],[34,34],[50,28],[66,44],[82,52]].map((p,i)=>box(p[0],134-p[1],12,p[1],i%2?'#1848B8':'#EFA744',2)).join(''),
+ box(1,1,118,66,'#1848B8',5)+box(1,56,118,12,'#1848B8',0)+dot(86,34,16,'#EFA744')+ln(14,24,44,'#fff',6)+ln(14,36,32,'#fff')+lns(14,82,42,5)+lns(64,82,42,5),
+ ln(18,18,54,'#16213E',6)+[38,66,94,122].map((y,i)=>box(18,y,13,13,i%2?'#EFA744':'#1848B8')+ln(38,y+1,i%2?56:64)+ln(38,y+9,i%2?40:48)).join('')];
 const e=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;'),scr=s=>e(s).replace(/\*(.+?)\*/,'<span class="sc">$1</span>'),ink=c=>c==='cream'||c==='amber'?' ink':'';
 const SZ={'prezent-pre-0':'3/2','prezent-formats':'1400/723','prezent-ld-0':'900/1028','prezent-ld-1':'900/938','prezent-ld-2':'900/932','prezent-ld-3':'900/935','prezent-ld-4':'1400/883'},ar=n=>`style="aspect-ratio:${AR2[n]||SZ[n]||(n[0]==='c'?'16/10':'1460/914')}"`;
 /* one walkthrough: a screen, a cursor and its captions */
@@ -86,6 +100,7 @@ export function fullHTML(k,B){const F=FULL[k];if(!F)return '';const im=n=>`${B}f
   img:(n,alt)=>`<figure class="big" data-rv>${dev(n,alt)}<figcaption>${e(alt)}</figcaption></figure>`,
   demo:d=>`<div class="big" data-rv>${demo(d)}</div>`,
   walk:(h,p,d)=>`<div class="wk${DEMO[d]&&DEMO[d].ui==='phone'?' wf':''}" data-rv><div><h4>${e(h)}</h4><p>${e(p)}</p></div>${d[0]==='='?`<figure class="dm">${dev(d.slice(1),h)}</figure>`:demo(d)}</div>`,
+  sheets:a=>`<ul class="sht">${a.map((x,i)=>`<li data-rv><svg viewBox="0 0 120 150" aria-hidden="true"><rect x="1" y="1" width="118" height="148" rx="5" fill="#FFFDF6"/>${SHEET[i]}</svg><b>${e(x)}</b></li>`).join('')}</ul>`,
   p:t=>`<p class="tx2" data-rv>${e(t)}</p>`,
   own:(t,c,m,a)=>`<div class="own" data-rv><div class="in"><div class="sb"><p><b>${e(t)}</b><span>${e(c)}</span></p><dl>${m.map(x=>`<div><dt>${e(x[0])}</dt><dd>${e(x[1])}</dd></div>`).join('')}</dl></div><dl class="ls n${a.length}">${a.map(x=>`<div><dt>${e(x[0])}</dt><dd>${e(x[1])}</dd></div>`).join('')}</dl></div></div>`,
   photos:a=>`<div class="pho">${a.map(x=>shot(...x)).join('')}</div>`,
