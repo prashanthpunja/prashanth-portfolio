@@ -44,7 +44,7 @@ with sync_playwright() as p:
                 asked = i; time.sleep(.6); run(400); shot('door'); ok('it is night: the doors are shut and both answers can be tapped', bool(night) and M("m.W().st.door===0") and M(fits + "('[data-n=torch]')") and M(fits + "('[data-n=dawn]')")); M(f"$('[data-n={night}]').click()")
             if M("!!$('.h.in')"): break
         if night: ok('the museum asked at the door', asked); ok('torch on, or morning light', M("m.W().st.to>.9&&m.W().st.dk===1&&$('.nl').textContent==='Lights on'" if night == 'torch' else "m.W().st.to===0&&m.W().st.dk===0&&m.W().st.nt===0&&$('.nl').textContent==='Try the torch'"))
-        if skip: ok('Skip shortens the jump', skipped and i - skipped < 60)
+        if skip: ok('Skip shortens the jump', skipped and i - skipped < 60); ok('the jump will play again next time', pg.evaluate("!sessionStorage.getItem('ppQuick')&&!localStorage.getItem('ppQuick')"))
         ok('walked in', M("!!$('.h.in')") and '/museum/' in pg.url)
         if blind: ok('shows the plain list', M("$('.ls').classList.contains('on')&&$$('.gr button').length===24"))
         else:
@@ -74,7 +74,7 @@ with sync_playwright() as p:
     def page(tag, w, h):
         b = p.chromium.launch(args=['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist']); errs = []; cx = b.new_context(viewport={'width': w, 'height': h})
         def tab(old=None):  # a new tab for each link: the moving clouds of the minimal page keep a machine without a graphics card too busy to leave it in time
-            g = cx.new_page(); g.set_default_timeout(120000); g.add_init_script(HOUR(12) + "sessionStorage.setItem('ppJump','1');"); g.on('pageerror', lambda e: errs.append(str(e)[:200])); g.route('**/*', lambda r: r.continue_() if r.request.url.startswith((U, 'data:', 'blob:')) else r.abort()); old and old.close(); return g
+            g = cx.new_page(); g.set_default_timeout(120000); g.add_init_script(HOUR(12) + "sessionStorage.setItem('ppQuick','1');"); g.on('pageerror', lambda e: errs.append(str(e)[:200])); g.route('**/*', lambda r: r.continue_() if r.request.url.startswith((U, 'data:', 'blob:')) else r.abort()); old and old.close(); return g
         pg = tab()
         def ok(name, v): print(('ok   ' if v else 'FAIL ') + tag + ': ' + name, '' if v else errs[:3]); v or bad.append(tag + ' ' + name)
         M = lambda e: pg.evaluate("e=>{const h=document.querySelector('#museum');if(!h)return null;const r=h.shadowRoot,$=s=>r.querySelector(s),$$=s=>[...r.querySelectorAll(s)];return eval(e);}", e)
