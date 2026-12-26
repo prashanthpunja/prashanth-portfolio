@@ -16,7 +16,7 @@ const TOTAL=36.1;
 /* two clocks. The story clock s runs from the runway to the belt in the order a visitor sees it; each scene keeps its own time t. clk(s) says which scene time is showing.
    Order since 27 Dec 2026: hello, route, career towers, cockpit, cabin, magazine, meal, window, night. Between scenes t rests where nothing but the plane is on show */
 const clk=s=>s<4.35?s:s<6.15?s+9.15:s<6.9?13.49:s<16.05?s-2.55:s<16.5?15.4:s-1.1,inv=t=>t<4.35?t:t<13.5?t+2.55:t<15.35?t-9.15:t+1.1;
-let SS=0;const PACE=[[0,0],[2.55,2.6],[4.5,4.35],[5.3,5.1],[6.65,5.95],[6.88,6.15],[7.45,6.9],[9.45,8.21],[10.0,8.53],[13.15,11.85],[15.85,13.5],[16.25,13.9],[18.45,15.55],[19.0,16.05],[19.5,16.5],[22.6,19.6],[22.85,21.12],[28.63,26.9],[32.13,28.7],[39.53,36.1]],LEN=PACE[PACE.length-1][0];
+let SS=0;const PACE=[[0,0],[2.55,2.6],[4.5,4.35],[5.3,5.1],[6.65,5.95],[6.88,6.15],[7.45,6.9],[9.45,8.21],[10.0,8.53],[13.15,11.85],[15.85,13.5],[16.25,13.9],[18.45,15.55],[19.0,16.05],[19.5,16.5],[22.6,19.6],[22.85,21.12],[28.63,26.9],[32.83,28.7],[40.23,36.1]],LEN=PACE[PACE.length-1][0];
 const pw=(v,a,b)=>{for(let i=1;i<PACE.length;i++){const p=PACE[i-1],q=PACE[i];if(v<=q[a]||i===PACE.length-1)return p[b]+(q[b]-p[b])*(v-p[a])/(q[a]-p[a]);}};
 $('#track').style.height=(LEN*100+100)+'vh';
 

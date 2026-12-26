@@ -60,7 +60,8 @@ export function makeBelt(X){const {THREE,scene,O,E,dots,still,mob,viewW,secs,bag
  /* a click that closes an open card must not also pick up the bag behind it */
  let was=false;document.addEventListener('click',()=>{was=busy();},true);
  document.addEventListener('click',e=>{if(!was&&free(e)){const b=hit(e.clientX,e.clientY);if(b)take(b);}});
- ui.addEventListener('click',e=>{const d=e.target.closest('[data-do]');if(!d)return card.click(e,snd);const a=d.dataset.do;if(a==='exit')exit();else if(a==='copy'){navigator.clipboard&&navigator.clipboard.writeText(MAIL).catch(()=>{});d.textContent='Copied';}else if(a==='bag'){exit();openBag();}else card.act(a);});
+ ui.addEventListener('change',e=>card.change(e,snd));
+ ui.addEventListener('click',e=>{const d=e.target.closest('[data-do]');if(!d)return;const a=d.dataset.do;if(a==='exit')exit();else if(a==='copy'){navigator.clipboard&&navigator.clipboard.writeText(MAIL).catch(()=>{});d.textContent='Copied';}else if(a==='bag'){exit();openBag();}else card.act(a);});
  document.addEventListener('keydown',e=>{if(e.key==='Escape')exit();});
  /* the same postcard from the row of links, for a keyboard or for anyone who will not wait for the bag */
  $$('[data-bag]').forEach(n=>n.addEventListener('click',e=>{e.preventDefault();const b=bags.find(b=>b.B.n===n.dataset.bag);if(!b||busy())return;take(b);if(e.detail===0)setTimeout(()=>{const f=$('button',ui);f&&f.focus();},60);}));

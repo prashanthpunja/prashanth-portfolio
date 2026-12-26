@@ -23,7 +23,7 @@
 - The captain's two announcements always play to the end, wherever the visitor scrolls. Only the sound button stops them.
 - Check flight changes at 820x1180 too: upright tablets use the phone's composition (`#tabcss`, and `size()` in `app.js`).
 - The résumé bag has a small red cloth tie with a gold edge on its carry handle (not the trolley bar, never a bow), the way Indian families mark their bags.
-- Each postcard stamp brings a design thought (`THOUGHTS` in `postcard.js`): his own lines, never a famous quote.
+- The postcard asks "Where did you fly in from?" and puts that state's stamp on the card (since 27 Dec 2026). The visitor picks; the site never guesses. `docs/journey/stamps.js` draws all 28 states, 8 union territories and "Outside India": flat art in the flight's colours, one landmark each, no maps. Keep every one of them, so nobody is left out. Each stamp brings a design thought (`THOUGHTS` in `postcard.js`): his own lines, never a famous quote.
 - The "Not mine" bag shows a different line on each visit (`JOKES` in `belt.js`). Every line is something you would see by opening the bag, and about designers.
 - AI explorations (since 24 Dec 2026) on the minimal site: section `#s-ai`, pages `/ai/sahaara`, `/ai/belong`, `/ai/futurespark` (`docs/ai/ai.js`, `ai.css`), drawn by the case study reader (`makeReader`) with their own page order. Each is one full-length page: no short version, no "Read the full case study" button. They are side projects: say "the brief", never "competition" or a client, and claim no results. Their names go in `docs/_redirects` one by one.
 - Never label people in these pages: write what a child needs ("extra support"), not a condition.
@@ -155,3 +155,6 @@ Standing rules from Prashanth. Follow them on every change.
 - Minimal footer (his pick, 27 Dec 2026): contact on cream, email as plain text with a copy icon (never a filled button), then a slim blue strip with his plane landed, wheels down (`docs/cs/jet-landed.webp`), one white cloud inside the blue (he disliked a pale blue one, and white disappears on cream, so no cloud crosses the edge) and an outlined "Start flying" button to `/`.
 - In that footer the plane rolls in from the left as the last bit of the page is scrolled and brakes to a stop with its nose near the centre (his idea, 27 Dec 2026). Scroll sets the distance, easing keeps it smooth; with reduced motion it is simply parked.
 - Minimal landing page: content rises into place tied to the scroll, like the case studies (`rise()`), since 27 Dec 2026. New blocks must be added to its list `Q`. The first screen and the end of the page are always complete.
+- Flight reviews (27 Dec 2026): Sachin Kamath of Prezent comes first, because it is his current company. No note on the meal tray: he decided against it.
+- Minimal process steps fill with blue one by one as they are scrolled past (never only the last one filled).
+- The fin of the plane has no hinge line (it looked like a crack) and goes down into the body. `docs/cs/jet-landed.webp`, `jet-mini.webp` and `e/jet.webp` match.
