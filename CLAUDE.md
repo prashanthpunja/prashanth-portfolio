@@ -153,3 +153,4 @@ Standing rules from Prashanth. Follow them on every change.
 - The plane never stands still while someone scrolls between welcome, route, career and the cockpit, and it glides level on to the magazine cover: no circle (he asked).
 - Minimal About (27 Dec 2026): "Where I’m from" is a small row of three places inside About, not a section of its own. All its words stay.
 - Minimal footer (his pick, 27 Dec 2026): contact on cream, email as plain text with a copy icon (never a filled button), then a slim blue strip with his plane landed, wheels down (`docs/cs/jet-landed.webp`), two clouds (the pale one crosses the edge) and an outlined "Start flying" button to `/`.
+- In that footer the plane rolls in from the left as the last bit of the page is scrolled and brakes to a stop with its nose near the centre (his idea, 27 Dec 2026). Scroll sets the distance, easing keeps it smooth; with reduced motion it is simply parked.
