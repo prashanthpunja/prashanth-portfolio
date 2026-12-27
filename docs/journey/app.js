@@ -16,7 +16,7 @@ const TOTAL=36.1;
 /* two clocks. The story clock s runs from the runway to the belt in the order a visitor sees it; each scene keeps its own time t. clk(s) says which scene time is showing.
    Order since 27 Dec 2026: hello, route, career towers, cockpit, cabin, magazine, meal, window, night. Between scenes t rests where nothing but the plane is on show */
 const clk=s=>s<4.35?s:s<6.15?s+9.15:s<6.9?13.49:s<16.05?s-2.55:s<16.5?15.4:s-1.1,inv=t=>t<4.35?t:t<13.5?t+2.55:t<15.35?t-9.15:t+1.1;
-let SS=0;const PACE=[[0,0],[2.55,2.6],[4.5,4.35],[5.3,5.1],[6.65,5.95],[6.88,6.15],[7.45,6.9],[9.45,8.21],[10.0,8.53],[13.15,11.85],[13.9,12.35],[15.85,13.17],[16.6,13.5],[17.0,13.9],[19.2,15.55],[19.75,16.05],[20.25,16.5],[23.35,19.6],[23.6,21.12],[29.38,26.9],[33.58,28.7],[40.98,36.1]],LEN=PACE[PACE.length-1][0];
+let SS=0;const PACE=[[0,0],[2.55,2.6],[4.5,4.35],[5.3,5.1],[6.65,5.95],[6.88,6.15],[7.45,6.9],[9.45,8.21],[10.0,8.53],[13.15,11.85],[14.35,12.35],[14.95,12.58],[16.55,12.95],[17.4,13.21],[18.05,13.5],[18.45,13.9],[20.65,15.55],[21.2,16.05],[21.7,16.5],[24.8,19.6],[25.05,21.12],[30.83,26.9],[35.03,28.7],[42.43,36.1]],LEN=PACE[PACE.length-1][0];
 const pw=(v,a,b)=>{for(let i=1;i<PACE.length;i++){const p=PACE[i-1],q=PACE[i];if(v<=q[a]||i===PACE.length-1)return p[b]+(q[b]-p[b])*(v-p[a])/(q[a]-p[a]);}};
 $('#track').style.height=(LEN*100+100)+'vh';
 
@@ -47,10 +47,12 @@ const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(28,1,.5,700);
 const key=new THREE.DirectionalLight(0xfff0d8,2.75);key.position.set(-38,52,64);key.castShadow=true;key.shadow.mapSize.set(2048,2048);Object.assign(key.shadow.camera,{left:-62,right:62,top:62,bottom:-62,near:1,far:240});key.shadow.bias=-.0006;key.shadow.normalBias=.09;scene.add(key,new THREE.HemisphereLight(0xdfeaff,0xb58a55,.35));
 const U={H:{value:900},cell:{value:7}};
 
-/* every cut-out can dissolve into dots (r) and can be grey halftone waiting to be painted (p) */
-function dots(root,u={r:{value:1},p:{value:1}}){const seen=new Set();root.traverse(o=>{if(!o.isMesh||o.userData.dot)return;o.userData.dot=1;for(const m of [].concat(o.material)){if(seen.has(m)||m.isShaderMaterial)continue;seen.add(m);if(m.userData.dot){continue;}m.userData.dot=1;m.envMapIntensity=m.metalness>.5?1.05:(m.map&&m.roughness>.65?.5:.62);
-  m.onBeforeCompile=s=>{s.uniforms.uR=u.r;s.uniforms.uP=u.p;s.uniforms.uC=U.cell;s.uniforms.uH=U.H;
-   s.fragmentShader='uniform float uR,uP,uC,uH;\n'+s.fragmentShader.replace('void main() {','void main() {\n vec2 dq=mat2(.866,.5,-.5,.866)*gl_FragCoord.xy/uC;float dk=length(fract(dq)-.5);float dy=gl_FragCoord.y/uH;\n if(uR<.999){float w=clamp(uR*2.-dy,0.,1.);if(dk>w*.76)discard;}')
+/* every cut-out can dissolve into dots (r) and can be grey halftone waiting to be painted (p).
+   f: a fine cross-fade instead of dots. 1 goes out, 2 comes in, and the two are exact opposites pixel by pixel, so one thing turns into another with no gap, no double and no flicker. Its shadow fades the same way */
+const FINE='float fn=fract(52.9829189*fract(dot(floor(gl_FragCoord.xy),vec2(.06711056,.00583715))));';
+function dots(root,u={r:{value:1},p:{value:1}}){u.f=u.f||{value:0};const dm=new THREE.MeshDepthMaterial({depthPacking:THREE.RGBADepthPacking});dm.onBeforeCompile=s=>{s.uniforms.uR=u.r;s.uniforms.uF=u.f;s.fragmentShader='uniform float uR,uF;\n'+s.fragmentShader.replace('void main() {','void main() {\n if(uF>.5&&uR<.999){'+FINE+'if(uF<1.5?fn>uR:fn<1.-uR)discard;}');};root.traverse(o=>{if(o.isMesh&&!o.userData.dot&&!o.customDepthMaterial)o.customDepthMaterial=dm;});const seen=new Set();root.traverse(o=>{if(!o.isMesh||o.userData.dot)return;o.userData.dot=1;for(const m of [].concat(o.material)){if(seen.has(m)||m.isShaderMaterial)continue;seen.add(m);if(m.userData.dot){continue;}m.userData.dot=1;m.envMapIntensity=m.metalness>.5?1.05:(m.map&&m.roughness>.65?.5:.62);
+  m.onBeforeCompile=s=>{s.uniforms.uR=u.r;s.uniforms.uF=u.f;s.uniforms.uP=u.p;s.uniforms.uC=U.cell;s.uniforms.uH=U.H;
+   s.fragmentShader='uniform float uR,uF,uP,uC,uH;\n'+s.fragmentShader.replace('void main() {','void main() {\n vec2 dq=mat2(.866,.5,-.5,.866)*gl_FragCoord.xy/uC;float dk=length(fract(dq)-.5);float dy=gl_FragCoord.y/uH;\n if(uR<.999){if(uF>.5){'+FINE+'if(uF<1.5?fn>uR:fn<1.-uR)discard;}else{float w=clamp(uR*2.-dy,0.,1.);if(dk>w*.76)discard;}}')
     .replace('#include <dithering_fragment>','#include <dithering_fragment>\n if(uP<.999){float l=dot(gl_FragColor.rgb,vec3(.3,.59,.11));float e=dy+.05*sin(gl_FragCoord.x*.021)+.03*sin(gl_FragCoord.x*.057+2.);float q=smoothstep(uP*1.3-.16,uP*1.3-.13,e);float s=1.-smoothstep(l*.80-.06,l*.80+.06,dk);gl_FragColor.rgb=mix(gl_FragColor.rgb,mix(vec3(.40,.46,.56),vec3(.97,.98,1.),s),q);}');};}});return u;}
 
 /* halftone clouds */
@@ -103,12 +105,14 @@ const big0=()=>Math.max(mob?6.4:7.4,dist*.4987*cam.aspect*1.1/16); /* the passpo
 const OUT=t=>R(9.32,10.06,t)*205; /* how far back through the door and down the aisle */
 const CABS=1.92*3.5/34,rowMid=()=>(-8.9+1.92*(CS.length-1)/2)*(mob?2.9:3.5);
 const HOLD=13; /* how high the tray is held above the table before it is put down */
-const GAPS=[[6.1,6.2],[7.63,12.63],[17.7,28.5],[30.85,34.8]];
+const GAPS=[[6.1,6.2],[7.63,12.57],[17.7,28.5],[30.85,34.8]];
 /* where the cabin set is at a moment of the rise (w: how wide it is drawn) */
 const cabAt=(t,w,m)=>{const q=E.cq||(E.cq={q:new THREE.Quaternion(),a:new THREE.Quaternion(),X:new THREE.Vector3(1,0,0),Z:new THREE.Vector3(0,0,1),v:new THREE.Vector3(),p:new THREE.Vector3(),s:new THREE.Vector3(),m:new THREE.Matrix4(),e:new THREE.Matrix4(),f:new THREE.Matrix4()}),ri=R(9.86,10.62,t),yw=R(9.94,10.62,t),k=mix(1,CABS*(mob?2.9/3.5:1),sm(ri)),piv=31;
  q.q.setFromAxisAngle(q.Z,-Math.PI/2*yw).multiply(q.a.setFromAxisAngle(q.X,ri*1.43));q.v.set(0,-30,piv).multiplyScalar(k).applyQuaternion(q.q);
  q.p.set(mix(0,rowMid(),ri)-q.v.x,mix(-30,mob?18:9,ri)-q.v.y,mix(130+piv-OUT(t),0,ri)-q.v.z);q.s.set(k*w,k,k);return m.compose(q.p,q.q,q.s);};
 const NARROW=.4226;
+/* the rise out of the cabin has two slow hand-overs: the walls and the cockpit into the aircraft's skin, then the floor and seats into the aircraft's own, once they lie exactly on each other */
+const SHELL=t=>R(10.03,10.36,t),SEATS=t=>R(10.37,10.58,t);
 function flyPlane(t,tm){const P=O.plane;if(GAPS.some(g=>t>g[0]&&t<g[1])){P.g.visible=false;return;}P.g.visible=true;let i=0;while(i<KEYS.length-2&&t>KEYS[i+1].k[0])i++;const a=KEYS[i],b=KEYS[i+1],h=b.k[0]-a.k[0],f=clamp((t-a.k[0])/h),pa=KEYS[i-1]||a,nb=KEYS[i+2]||b;
  const rest=x=>KEYS.some(y=>y!==x&&y.k[0]>x.k[0]&&y.k[0]-x.k[0]<.45&&[1,2,3,8].every(n=>y.k[n]===x.k[n]));const ra=rest(a),rb=rest(b),rp=pa!==a&&rest(pa); /* a hold is a hold: it is entered and left at a standstill, never drifted through */
  const v=j=>{const gap=(x,y)=>GAPS.some(g=>g[0]===x.k[0]&&g[1]===y.k[0]);if(ra)return a.k[j];const m0=a.m&&a.m[j]!==undefined?a.m[j]*h:rp?0:pa===a||gap(pa,a)?b.k[j]-a.k[j]:(b.k[j]-pa.k[j])/(b.k[0]-pa.k[0])*h,m1=b.m&&b.m[j]!==undefined?b.m[j]*h:rb?0:nb===b||gap(b,nb)?b.k[j]-a.k[j]:(nb.k[j]-a.k[j])/(nb.k[0]-a.k[0])*h,f2=f*f,f3=f2*f;return (2*f3-3*f2+1)*a.k[j]+(f3-2*f2+f)*m0+(-2*f3+3*f2)*b.k[j]+(f3-f2)*m1;};
@@ -124,11 +128,11 @@ let T0=performance.now(),intro=0,caseI=-1,T=null,SND=null,DT=null,EN=null;const 
 function show3d(t,time){const bob=still?0:1,P=O.plane;
  flyPlane(SS,t);P.g.matrixAutoUpdate=true;if(P.g.visible){const amp=bob*(t<1.1?mix(.4,.12,t/1.1):.12);const calm=t>9&&t<11.2?R(10.9,11.2,t):t>15.5&&t<16.7?1-R(15.9,16.2,t):1;P.g.position.y+=Math.sin(time*.9)*amp*calm;P.inner.rotation.z=Math.sin(time*.7)*.006*bob*calm;{const cs=(t<4.8||t>6)&&(t<29.3||t>31);if(P.cs!==cs){P.cs=cs;P.g.traverse(m=>{if(m.isMesh)m.castShadow=cs;});}}P.fans.forEach(f=>f.rotation.z=time*7+t*30);
   const gear=t<1.6?0:t<27?1:t<33?0:1,gu=R(1.5,2.1,t)*(1-R(27.6,28.1,t))+R(33,33.2,t);P.gears.forEach(g=>{const[x,v]=g.userData;g.rotation[x]=v*gu;g.visible=gu<.98;});
-  u.plane.p.value=intro<1?.1+intro*.55:1;u.plane.r.value=Math.min(1-R(4.83,5.02,t)+(t>6?R(10.05,10.2,t):0),1-R(16.52,16.6,t)+(t>20?1:0),1-R(29.52,29.74,t)+(t>31?1:0));
-  const op=R(10.0,10.02,t)*(1-R(13.02,13.45,t));P.roof.visible=op<.99;P.roof.position.set(0,op*7,0);u.roof.p.value=intro<1?.1+intro*.55:1;u.roof.r.value=Math.min(u.plane.r.value,1-R(.35,1,op));P.inside.visible=op>0&&!(t<10.38);P.fairing.visible=!(op>0);
-  const c=E.rowC??E.row??atSeat(t);{const there=op*clamp((c-ROWS+.75)*2);P.exit.forEach((g,j)=>{const k=op*clamp(1-Math.abs(c-ROWS-j)*1.15),d=g.userData;g.position.y=k*.8;g.scale.setScalar(1.18+.1*k);d.b.color.copy(d.own).lerp(d.dim,there*(1-k));});}P.rows.forEach((g,i)=>{if(i>=ROWS){g.position.y=-.12;return;}const k=op*clamp(1-Math.abs(c-i)*1.15)*(t<14?R(10.46,10.66,t):1);g.position.y=-.12+k*.75;g.userData.m.forEach((m,j)=>{if(j<2)m.color.setRGB(mix(.88,1,k),mix(.80,.60,k),mix(.68,.22,k));});});}
+  u.plane.p.value=intro<1?.1+intro*.55:1;u.plane.r.value=Math.min(1-R(4.83,5.02,t)+(t>6?SHELL(t):0),1-R(16.52,16.6,t)+(t>20?1:0),1-R(29.52,29.74,t)+(t>31?1:0));
+  const op=R(10.0,10.02,t)*(1-R(13.02,13.45,t));P.roof.visible=op<.99;P.roof.position.set(0,op*7,0);u.roof.p.value=intro<1?.1+intro*.55:1;u.roof.r.value=Math.min(u.plane.r.value,1-R(.35,1,op));{const rise=t>9.9&&t<10.7;u.plane.f.value=u.ins.f.value=rise?2:0;u.ins.r.value=rise?SEATS(t):u.plane.r.value;}P.inside.visible=op>0&&!(t<10.37);P.fairing.visible=!(op>0);
+  const c=E.rowC??E.row??atSeat(t);{const there=op*clamp((c-ROWS+.75)*2);P.exit.forEach((g,j)=>{const k=op*clamp(1-Math.abs(c-ROWS-j)*1.15),d=g.userData;g.position.y=k*.8;g.scale.setScalar(1.18+.1*k);d.b.color.copy(d.own).lerp(d.dim,there*(1-k));});}P.rows.forEach((g,i)=>{if(i>=ROWS){g.position.y=-.12;return;}const k=op*clamp(1-Math.abs(c-i)*1.15)*(t<14?R(10.56,10.74,t):1);g.position.y=-.12+k*.75;g.userData.m.forEach((m,j)=>{if(j<2)m.color.setRGB(mix(.88,1,k),mix(.80,.60,k),mix(.68,.22,k));});});}
  // the cockpit: one room. Gauges on the panel, the autopilot on the hood above them, the sky outside
- {const o=O.ck,a=A.dial,on=t>4.82&&t<10.21;for(const k of [o,O.dials,O.auto])k.g.visible=on;
+ {const o=O.ck,a=A.dial,on=t>4.82&&t<10.37;for(const k of [o,O.dials,O.auto])k.g.visible=on;
   if(on){const up=R(7.65,8.6,t),inn=1,rt=R(9.32,10.02,t),D=OUT(t),sc=a.s*mix(.5,1,inn),lift=mix(0,37.5,up),lean=still?0:Math.sin(time*.5)*.12;
    const cx=mix(mix(2,a.x,inn),0,rt),cy=mix(-2,a.y,inn)+lean*(1-rt)-lift*sc+rt*10-(mob?up*(37-rt*12):0);
    if(t<5.74){ /* the way in, told as a camera in the room: from above and behind the seats, down between them, up to the gauges */
@@ -139,14 +143,14 @@ function show3d(t,time){const bob=still?0:1,P=O.plane;
    else{o.g.position.set(cx,cy,-D);o.g.scale.setScalar(sc);o.g.rotation.set(mix(-.05,.05,up),0,(still?0:Math.sin(time*.37)*.004)*R(5.72,6.2,t));}o.g.updateMatrixWorld();
    for(const k of [O.dials,O.auto]){k.g.position.copy(o.g.position);k.g.quaternion.copy(o.g.quaternion);k.g.scale.copy(o.g.scale);}
    O.auto.g.position.set(0,37.4,.6).applyMatrix4(o.g.matrixWorld);
-   const vis=R(4.81,4.82,t)*(1-R(10.1,10.2,t));u.ck.r.value=u.dials.r.value=u.auto.r.value=vis;
+   const vis=R(4.81,4.82,t)*(1-SHELL(t));u.ck.f.value=u.dials.f.value=u.auto.f.value=t>9.5?1:0;u.ck.r.value=u.dials.r.value=u.auto.r.value=vis;
    O.dials.items.forEach((it,i)=>{it.a.position.set((i%4-1.5)*11.6,i<4?5.9:-5.9,-.9);it.a.scale.setScalar(.74);it.a.rotation.set(0,0,0);it.a.visible=true;const lit=R(5.95+i*.19,6.2+i*.19,t);it.nd.rotation.z=mix(2.35,-1.3,back(lit))+(still?0:Math.sin(time*3+i*2)*.012);it.a.scale.multiplyScalar(1+.05*ez(it,'hz',hv('dial',i)));if(E.kick[i]){const k=(performance.now()-E.kick[i])/1000;if(k<2)it.nd.rotation.z+=Math.sin(k*7)*Math.exp(-k*2.4)*1.1;}o.lamps[i].material.emissiveIntensity=2.3*lit;});
    o.top.visible=!mob;o.seats.position.z=(mob?230:95)*R(5.24,mob?5.72:5.66,t)*(1-R(9.34,9.6,t));for(const [m,x] of o.g.userData.side)m.position.x=x*(mob?22.5:36); /* on a phone the two seats sit closer, so the captain is in the picture */
   o.cap.rotation.set(still?0:Math.sin(time*.38)*.025,still?0:Math.sin(time*.31)*.16+.06,0);for(const y of o.yks)y.rotation.z=(still?0:Math.sin(time*.45)*.05)+Math.sin(L(7.6,8.7,t)*Math.PI)*.1;
    {const q=O.auto,f=back(L(8.75,9.05,t))*(1-E.manA);q.lever.rotation.x=mix(.62,-.62,f);q.lamp.emissiveIntensity=2.6*R(8.95,9.02,t)*(1-E.manA);q.knobs[0].rotation.z=-R(8.4,9.2,t)*.5;q.knobs[1].rotation.z=-R(8.9,9.5,t)*3.6;}}
   // the cabin: we back out through the cockpit door, down the aisle; the roof lifts off and the view rises until it looks straight down on the ten rows
-  {const c=O.cab;c.g.visible=t>9.3&&t<10.45;if(c.g.visible){const ri=R(9.86,10.62,t),w=mix(1,NARROW,R(9.94,10.3,t)),q=(cabAt(t,w,c.g.matrix),E.cq),k=q.s.y;c.g.matrix.decompose(c.g.position,c.g.quaternion,c.g.scale);
-    const up=R(9.84,10.16,t);c.lid.position.y=up*46;c.lid.visible=up<.98;u.cabl.r.value=1-R(9.86,10.08,t);u.cabx.r.value=1-R(10.1,10.27,t);u.cab.r.value=1-R(10.38,10.44,t);c.box.visible=t<10.28;{const W=E.cW||(E.cW=new THREE.Matrix4());if(E.cKs!==KEYS){E.cKs=KEYS;const f=KEYS.find(k=>k.k[0]===13.15),n=cabAt(10.62,NARROW,new THREE.Matrix4());W.compose(new THREE.Vector3(f.k[1],f.k[2],f.k[3]),f.q,new THREE.Vector3().setScalar(f.k[8])).premultiply(n.invert());cabAt(t,w,c.g.matrix);}const mk=sm(L(9.9,10.36,t)),dy=c.morph(mk,W);E.cV=(E.cV||new THREE.Vector3()).set(0,-dy*mk*c.g.scale.y,0).applyQuaternion(c.g.quaternion);c.g.position.add(E.cV);}{const cs=t<10.1;if(c.cs!==cs){c.cs=cs;c.box.traverse(m=>{if(m.isMesh)m.castShadow=cs;});}} /* walls that are going no longer throw a shadow on the nose */
+  {const c=O.cab;c.g.visible=t>9.3&&t<10.59;if(c.g.visible){const ri=R(9.86,10.62,t),w=mix(1,NARROW,R(9.94,10.3,t)),q=(cabAt(t,w,c.g.matrix),E.cq),k=q.s.y;c.g.matrix.decompose(c.g.position,c.g.quaternion,c.g.scale);
+    const up=R(9.84,10.16,t);c.lid.position.y=up*46;c.lid.visible=up<.98;u.cabl.f.value=u.cabx.f.value=u.cab.f.value=1;u.cabl.r.value=1-R(9.86,10.12,t);u.cabx.r.value=1-SHELL(t);u.cab.r.value=1-SEATS(t);c.box.visible=t<10.37;{const W=E.cW||(E.cW=new THREE.Matrix4());if(E.cKs!==KEYS){E.cKs=KEYS;const f=KEYS.find(k=>k.k[0]===13.15),n=cabAt(10.62,NARROW,new THREE.Matrix4());W.compose(new THREE.Vector3(f.k[1],f.k[2],f.k[3]),f.q,new THREE.Vector3().setScalar(f.k[8])).premultiply(n.invert());cabAt(t,w,c.g.matrix);}const mk=sm(L(9.9,10.36,t)),dy=c.morph(mk,W);E.cV=(E.cV||new THREE.Vector3()).set(0,-dy*mk*c.g.scale.y,0).applyQuaternion(c.g.quaternion);c.g.position.add(E.cV);}
     if(ri>0){const m=O.ck.g;m.position.set(0,-28.5,-130).multiplyScalar(k).applyQuaternion(q.q).add(c.g.position);m.quaternion.copy(q.q);m.scale.set(k*w,k,k);m.updateMatrixWorld();for(const z of [O.dials,O.auto]){z.g.position.copy(m.position);z.g.quaternion.copy(m.quaternion);z.g.scale.copy(m.scale);}O.auto.g.position.set(0,37.4,.6).applyMatrix4(m.matrixWorld);}}}
   const l=E.line;l.visible=false;if(l.visible){l.geometry.setDrawRange(0,Math.floor(l.geometry.index.count*L(9.0,9.75,t)/6)*6);l.position.set(a.x,a.y+R(9.6,10.05,t)*44,0);l.scale.setScalar(a.s);}
   const l2=E.line2;l2.visible=false;if(l2.visible){l2.scale.x=Math.max(.001,L(9.65,10.2,t));l2.position.set(-60,mob?16*R(9.95,10.65,t):0,-6);l2.material.opacity=1-R(10.7,11.1,t);}}
@@ -303,7 +307,7 @@ function finish(){if(done)return;done=true;boardTick();setTimeout(function(){LD.
 
 async function boot(){try{await Promise.race([Promise.all(['300 40px "Cormorant Garamond"','400 40px "Cormorant Garamond"','500 40px "Cormorant Garamond"','italic 400 40px "Cormorant Garamond"','500 20px "Geist Mono"','400 40px "Pinyon Script"','400 20px Inter'].map(f=>document.fonts.load(f))),new Promise(r=>setTimeout(r,3500))]);}catch(e){}
  loaded=3;await new Promise(r=>setTimeout(r,30));O=makeObjects(THREE,U);loaded=6;await new Promise(r=>setTimeout(r,30));
- const rm=O.plane.roof.material=O.plane.roof.material.clone();u.roof=dots(O.plane.roof);u.plane=dots(O.plane.g);
+ const rm=O.plane.roof.material=O.plane.roof.material.clone();u.roof=dots(O.plane.roof);{const p={value:1};u.ins=dots(O.plane.inside,{r:{value:1},p});u.plane=dots(O.plane.g,{r:{value:1},p});}
  for(const [k,o] of [['ck',O.ck.g],['cabl',O.cab.lid],['cabx',O.cab.box],['cab',O.cab.g],['dials',O.dials.g],['auto',O.auto.g],['tow',O.towers.g],['mag',O.mag.g],['meal',O.meal.g],['tbl',O.table.g],['win',O.window.g],['pas',O.pass.g],['bag',O.bag.g],['pad',O.pad.g]]){o.traverse(m=>{if(m.isMesh&&!m.userData.dot&&!m.material.isShaderMaterial){m.material=m.material.userData.own===k?m.material:Object.assign(m.material.clone(),{});m.material.userData={own:k};}});u[k]=dots(o);}
  // keep live references after cloning
  O.auto.g.traverse(m=>{if(m.isMesh&&m.material.emissiveIntensity===0&&m.material.emissive&&m.material.emissive.getHex()===0xf2b45c)O.auto.lamp=m.material;});

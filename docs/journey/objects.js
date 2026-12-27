@@ -159,7 +159,7 @@ const O={};
 /* ---- the cabin from inside ---- looking forward down the aisle. z=0 is the cockpit door; the rows come towards the viewer */
 { const g=G(),lid=G(),box=G();g.add(lid,box); // box: the walls. They give way to the aircraft's own skin as the view rises
   const cream=gloss({color:0xf2eada,roughness:.62,clearcoat:.2}),amb=gloss({color:0xe2a245,roughness:.5,clearcoat:.35}),wall=std({color:0xf3ecdc,roughness:.85}),bin=gloss({color:0xfbf7ec,roughness:.5,clearcoat:.3}),nav=std({color:0x1b2a55,roughness:.9}),L=440,N=10,GAP=34,X=[28.5,52.5];
-  for(const [p,z0,z1] of [[box,-10,12],[g,12,372]]){const l=z1-z0,z=(z0+z1)/2;mesh(new THREE.BoxGeometry(150,2,l),nav,p,0,-47,z);mesh(new THREE.BoxGeometry(25,.5,l),amb,p,0,-45.8,z);for(const x of [-1,1])mesh(new THREE.BoxGeometry(.7,.6,l),M.cream,p,x*12.9,-45.7,z);} // the strip by the door goes with the walls; the rest is as long and as wide as the aircraft's own floor
+  const fl=[];for(const [p,z0,z1] of [[box,-10,12],[g,12,372]]){const l=z1-z0,z=(z0+z1)/2,q=[mesh(new THREE.BoxGeometry(150,2,l),nav,p,0,-47,z),mesh(new THREE.BoxGeometry(25,.5,l),amb,p,0,-45.8,z)];for(const x of [-1,1])q.push(mesh(new THREE.BoxGeometry(.7,.6,l),M.cream,p,x*12.9,-45.7,z));if(p===g)fl.push(...q);} // the strip by the door goes with the walls; the rest is as long and as wide as the aircraft's own floor
   // bulkhead with the cockpit door open
   const o=new THREE.Shape();o.moveTo(-76,-46);o.lineTo(76,-46);o.lineTo(76,44);o.lineTo(-76,44);o.closePath();const d=new THREE.Path();d.moveTo(-15.5,-45.5);d.lineTo(-15.5,24);d.quadraticCurveTo(-15.5,31,-8.5,31);d.lineTo(8.5,31);d.quadraticCurveTo(15.5,31,15.5,24);d.lineTo(15.5,-45.5);d.closePath();o.holes.push(d);
   mesh(new THREE.ExtrudeGeometry(o,{depth:3,bevelEnabled:true,bevelThickness:.6,bevelSize:.6,bevelSegments:3,curveSegments:12}),wall,box,0,0,-3);
@@ -180,12 +180,16 @@ const O={};
   inst(rbox(18,8,1.2,1.4,.4),amb,(m,x,z)=>m.makeTranslation(x,-33,z+2.7));inst(rbox(2.6,3,15,1.1,.4),nav,(m,x,z)=>m.makeTranslation(x+(x>0?-1:1)*(Math.abs(x)<40?11.6:-0),-26,z-9));
   /* on the way up, each seat here turns into the same seat of the aircraft: back, headrest and cushion go to the exact place and size they have there, and the extras fold away. So the change from one model to the other cannot be seen.
      W: from the aircraft's own space to this cabin's; y: how high each row stands there */
-  const TO=[[[.72,.95,.2],[.32,.42],.16],[[.5,.26,.23],[.72,.5],.16],[[.72,.24,.66],[-.12,.05],0]],XS={'-52.5':-1.42,'-28.5':-.68,'28.5':.68,'52.5':1.42},v=new THREE.Vector3(),e=new THREE.Vector3(),z=new THREE.Vector3(),r=new THREE.Quaternion(),X1=new THREE.Vector3(1,0,0),mm=new THREE.Matrix4();let at=0;
-  const morph=(k,W,y)=>{const dy=-46-v.set(0,-.41,0).applyMatrix4(W).y;if(k===at)return dy;at=k;const a=W.elements,sx=Math.hypot(a[0],a[1],a[2]),sy=Math.hypot(a[4],a[5],a[6]),sz=Math.hypot(a[8],a[9],a[10]);
-   seats.forEach((p,j)=>{const T=TO[j]||TO[0],own=j<3,u=own?k:Math.min(1,k*1.7);let n=0;for(let R=0;R<N;R++)for(const s1 of [-1,1])for(const x of [28.5,52.5]){const i=n*16,bx=p.b[i+12],by=p.b[i+13],bz=p.b[i+14];
-     v.set(XS[s1*x],(y?y(R):-.12)+T[1][0],-8.9+R*1.92+T[1][1]).applyMatrix4(W);v.y+=dy;e.set(bx+(v.x-bx)*k,by+(v.y-by)*k,bz+(v.z-bz)*k);
-     if(own)z.set(1+(T[0][0]*sx/p.d.x-1)*k,1+(T[0][1]*sy/p.d.y-1)*k,1+(T[0][2]*sz/p.d.z-1)*k);else z.setScalar(Math.max(.001,1-u));
-     r.setFromAxisAngle(X1,T[2]*k);p.q.setMatrixAt(n++,mm.compose(e,r,z));}p.q.instanceMatrix.needsUpdate=true;});return dy;};
+  const TO=[[[.72,.95,.2],[.32,.42],.16],[[.5,.26,.23],[.72,.5],.16],[[.72,.24,.66],[-.12,.05],0]],XS={'-52.5':-1.42,'-28.5':-.68,'28.5':.68,'52.5':1.42},v=new THREE.Vector3(),e=new THREE.Vector3(),z=new THREE.Vector3(),r=new THREE.Quaternion(),X1=new THREE.Vector3(1,0,0),mm=new THREE.Matrix4(),up=new THREE.Matrix4(),tg=new THREE.Matrix4();let at=0;
+  const morph=(k,W,y)=>{const dy=-46-v.set(0,-.41,0).applyMatrix4(W).y;if(k===at)return dy;at=k;
+   /* k=1 is exactly the aircraft's own matrix for that part (its slight roll included), k=0 is the cabin's; the parts are drawn on the straight line between */
+   up.makeTranslation(0,dy,0).multiply(W);const goal=(p,rx,sz)=>tg.copy(up).multiply(mm.compose(p,r.setFromAxisAngle(X1,rx),z.set(...sz))),blend=(to,b0)=>{for(let q=0;q<16;q++)to[q]=b0[q]+(tg.elements[q]-b0[q])*k;};
+   fl.forEach((o,i)=>{if(!o.userData.b){o.updateMatrix();o.userData.b=o.matrix.elements.slice();o.matrixAutoUpdate=false;}
+    goal(i===0?e.set(0,-.47,.6):e.set(i<2?0:(i===2?-.31:.31),-.46,.6),0,i===0?[3.6/150,.06,22/360]:i===1?[.62/25,.26,22/360]:[.001,.2,22/360]);blend(o.matrix.elements,o.userData.b);o.matrixWorldNeedsUpdate=true;});
+   seats.forEach((p,j)=>{const T=TO[j],own=j<3,u=Math.min(1,k*1.7);let n=0;for(let R=0;R<N;R++)for(const s1 of [-1,1])for(const x of [28.5,52.5]){const i=n*16;
+     if(own){goal(e.set(XS[s1*x],-.12+T[1][0],-8.9+R*1.92+T[1][1]),T[2],[T[0][0]/p.d.x,T[0][1]/p.d.y,T[0][2]/p.d.z]);for(let q=0;q<16;q++)p.q.instanceMatrix.array[i+q]=p.b[i+q]+(tg.elements[q]-p.b[i+q])*k;}
+     else{v.set(XS[s1*x],-.12+.32,-8.9+R*1.92+.42).applyMatrix4(up);e.set(p.b[i+12],p.b[i+13],p.b[i+14]).lerp(v,k);p.q.setMatrixAt(n,mm.compose(e,r.identity(),z.setScalar(Math.max(.001,1-u))));}
+     n++;}p.q.instanceMatrix.needsUpdate=true;});return dy;};
   O.cab={g,lid,box,morph};}
 
 /* ---- three control towers: the career ---- */
