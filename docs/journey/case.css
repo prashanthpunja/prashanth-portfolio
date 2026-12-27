@@ -1,6 +1,6 @@
 :host{--navy:#16213E;--gold:#F2B45C;--cream:#FBF7EC;--fg:#FBF7EC;--soft:rgba(251,247,236,.86);--acc:#FFD690;--serif:"Cormorant Garamond",Georgia,serif;--script:"Pinyon Script","Snell Roundhand",cursive;--sans:Inter,system-ui,sans-serif;--mono:"Geist Mono",ui-monospace,Menlo,monospace}
 :host{font-family:var(--sans);color:var(--fg);-webkit-font-smoothing:antialiased}*{font-variant-numeric:lining-nums!important}a{color:inherit}
-.k{font:500 max(11px,calc(11*var(--u)))/1.4 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--acc)}
+.k{font:500 11px/1.4 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--acc)}
 .sc{font-family:var(--script);font-weight:400;font-size:1.16em;line-height:.7;letter-spacing:0;padding:0 .06em}
 #rd{position:fixed;inset:0;z-index:20;visibility:hidden;overflow:hidden;transform-origin:50% 50%;color:#FBF7EC;--fg:#FBF7EC;--soft:rgba(251,247,236,.88);--acc:#FFD690}
 #rdsc{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain}#rd:not(.live) #rdsc{overflow:hidden}
@@ -93,11 +93,10 @@
 .pss.n3{grid-template-columns:repeat(3,1fr);max-width:calc(1180*var(--u))}.pss.n3 .tk{grid-template-columns:1fr;align-content:start}.pss.n3 .tk h5{border-right:0;border-bottom:2px dashed #D9CDB0;padding:calc(22*var(--u)) calc(24*var(--u)) calc(18*var(--u))}.pss.n3 .tk p{padding:calc(18*var(--u)) calc(24*var(--u)) calc(26*var(--u));align-self:start}
 @media (max-width:1000px){.pss.n3{grid-template-columns:1fr}.wk.wf{grid-template-columns:1fr}.phn.n5{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:760px){.lst.n2{grid-template-columns:1fr}.pho{flex-direction:column;gap:calc(26*var(--u))}.fl .pho figure,.fl .pho figure:only-child{flex:none;width:100%;box-sizing:border-box}.phn,.phn.n4,.phn.n3,.phn.n5{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:calc(26*var(--u))}.phn.n1{grid-template-columns:minmax(0,calc(260*var(--u)))}.gal{grid-template-columns:1fr}.lks a{flex-direction:column;gap:calc(6*var(--u))}.dm.phone{width:min(calc(300*var(--u)),calc(84*var(--vu)))}.dm.phone .st{margin-right:0}.rte ol{grid-template-columns:1fr}}
-
 /* the same page on the home page's narrower grid: one unit scales everything together, from laptops wider than 1360 up; smaller screens and phones are untouched */
-:host{--u:1px;--vu:1vw;--hu:1vh}
-@media(min-width:1361px){:host{--u:clamp(.9px,1px - (100vw - 1360px)*.000714,1px);--vu:min(1vw - (100vw - 1360px)*.00000714*13.6,13.5px)}}
-@media(min-width:1440px){:host{--hu:.93vh}}@media(min-width:1480px){:host{--hu:.9vh}}
+:root,:host{--u:1px;--vu:1vw;--hu:1vh}
+@media(min-width:1361px){:root,:host{--u:clamp(.9px,1px - (100vw - 1360px)*.000714,1px);--vu:min(1vw - (100vw - 1360px)*.00000714*13.6,13.5px)}}
+@media(min-width:1440px){:root,:host{--hu:.93vh}}@media(min-width:1480px){:root,:host{--hu:.9vh}}
 @media(min-width:761px){#rd,#rdh{--sd:calc(50vw - 50*var(--vu));--gx:calc(var(--sd) + clamp(20*var(--u),5.6*var(--vu),92*var(--u)))}
 #rd section:not(.rs){padding-left:var(--gx);padding-right:var(--gx)}.rc .tx{left:var(--gx)}.rc>img{left:calc(50vw + 22.5*var(--vu))}.trk{padding-left:var(--gx);padding-right:calc(var(--sd) + clamp(30*var(--u),8*var(--vu),140*var(--u)))}
 .rn button{padding:0 var(--gx)}.rn>img{right:calc(var(--sd) + 5*var(--vu))}#rdh{left:calc(var(--sd) + clamp(16px,2.4*var(--vu),40px));right:calc(var(--sd) + clamp(16px,2.4*var(--vu),40px))}
@@ -109,3 +108,4 @@
 .fit>.own,.fit>.cl,.fit>.phs,.fit>.cmp,.fit>.sys,.fit>.grp,.fit>.lst,.fit>.opt,.fit>.nm2,.fit>.rte,.fit>.sht,.fit>.pho,.fit>.phn,.fit>.hm,.fit>.drg,.fit>.lkg{margin-top:clamp(24px,4.4vh,44px)!important}#rd .fl.fit h4{margin-top:clamp(30px,6vh,64px)}#rd .fl.fit :is(.grp,.cmp,.lst,.wk) h4{margin-top:0}
 .fit .cmp>div{padding:calc(19*var(--u)) 0 calc(23*var(--u))}.fit .cl>div{padding:calc(17*var(--u)) 0 calc(20*var(--u))}.fit .grp{padding-top:calc(18*var(--u))}.fit .sys ul{row-gap:calc(18*var(--u))}.fit .sys li i{margin-bottom:calc(9*var(--u))}.fit .phs .tk p{padding:calc(11*var(--u)) 0 calc(10*var(--u))}.fit .lst li{padding-top:calc(11*var(--u));padding-bottom:calc(11*var(--u))}.fit .own .ls>div{padding:calc(16*var(--u)) 0 calc(18*var(--u))}#rd .fl.fit .own .sb dl>div{padding:calc(9*var(--u)) 0}.fit .own .sb{padding-top:calc(26*var(--u));padding-bottom:calc(20*var(--u))}.fit .own .sb p{margin-bottom:calc(18*var(--u))}.fit blockquote{margin-top:clamp(36px,7vh,72px)}
 #rd .fl.fit2{padding-top:76px;padding-bottom:36px}#rd .fl.fit2>h3{font-size:clamp(calc(38*var(--u)),4.8*var(--vu),calc(78*var(--u)))}#rd .fl.fit2 .ld{margin-top:calc(14*var(--u));line-height:1.5}.fit2>.own,.fit2>.cl,.fit2>.phs,.fit2>.cmp,.fit2>.sys,.fit2>.grp,.fit2>.lst,.fit2>.opt,.fit2>.nm2,.fit2>.rte,.fit2>.sht,.fit2>.pho,.fit2>.phn,.fit2>.hm,.fit2>.drg,.fit2>.lkg{margin-top:clamp(18px,3vh,30px)!important}.fit2 .sys li i{width:clamp(calc(76*var(--u)),7*var(--vu),calc(104*var(--u)))}}
+
