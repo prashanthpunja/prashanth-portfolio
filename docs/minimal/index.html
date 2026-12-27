@@ -4334,11 +4334,11 @@ var SOC=[['LinkedIn','/in/prashanthpunja','https://www.linkedin.com/in/prashanth
  $$('[data-scopy]',siteEl).forEach(function(b){b.addEventListener('click',function(){var el=$('#'+b.dataset.scopy);copyEl(el,b,el.textContent.replace(/\s(?=\d)/g,''))})});
  $$('a[href^="#s-"]',siteEl).forEach(function(a){a.addEventListener('click',function(e){var t=$(a.getAttribute('href'));if(!t)return;e.preventDefault();siteMenu(false);var k0=t.id==='s-work'&&t.querySelector('.s-k');scrollTo({top:t.id==='s-hero'?0:k0?k0.getBoundingClientRect().top-(1-(k0.closest('.s-head')._v===undefined?1:k0.closest('.s-head')._v))*44+scrollY-(innerWidth<700?90:100):t.getBoundingClientRect().top+scrollY-66,behavior:reduce?'auto':'smooth'})})});
  (function(){var b=$('#fCopy'),o=b&&b.parentNode.querySelector('.fo'),t;if(!b)return;b.addEventListener('click',function(){var m=$('#sMail').textContent,ok=function(){b.classList.add('ok');o.textContent='Copied';clearTimeout(t);t=setTimeout(function(){b.classList.remove('ok');o.textContent=''},2200)};if(navigator.clipboard)navigator.clipboard.writeText(m).then(ok,sel);else sel();function sel(){var r=document.createRange(),q=getSelection();r.selectNodeContents($('#sMail'));q.removeAllRanges();q.addRange(r);try{if(document.execCommand('copy'))ok()}catch(e){}}})})();
- /* the plane is partly in view when the strip appears, rolls a short way and brakes slowly to a stop; it never rolls backwards. Scroll sets how far; the easing keeps it smooth */
+ /* the plane is partly in view when the strip appears, rolls a short way with the scroll, forward on the way down and back on the way up (he asked, 27 Dec 2026). Scroll sets how far; the easing keeps it smooth */
  (function(){var st=$('.fs'),j=$('.fj');if(!st||!j||!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
   var x=0,on=false,id=0,last=0;function draw(){j.style.transform='translate3d('+((x-1)*Math.min(300,(j.offsetLeft+j.offsetWidth)*.55)).toFixed(1)+'px,0,0)'}
   function goal(){var r=st.getBoundingClientRect(),p=Math.max(0,Math.min(1,(innerHeight-r.top)/(r.height*.96)));return p}
-  function step(n){id=0;var d=Math.min(.05,(n-last)/1000||.016);last=n;var g=Math.max(x,goal()),e=(g-x)*(1-Math.exp(-d*1.5)),m=d*.42;x+=Math.max(-m,Math.min(m,e));if(Math.abs(g-x)<.0008)x=g;draw();if(on&&x<g)kick()}
+  function step(n){id=0;var d=Math.min(.05,(n-last)/1000||.016);last=n;var g=goal(),e=(g-x)*(1-Math.exp(-d*3.2)),m=d*.6;x+=Math.max(-m,Math.min(m,e));if(Math.abs(g-x)<.0008)x=g;draw();if(on&&x!==g)kick()}
   function kick(){if(!id&&on)id=requestAnimationFrame(step)}
   draw();new IntersectionObserver(function(q){on=q[0].isIntersecting;if(on){last=performance.now();kick()}else{x=goal();draw()}},{rootMargin:'0px 0px 40px 0px'}).observe(st);
   addEventListener('scroll',kick,{passive:true});addEventListener('resize',function(){draw();kick()})})();
@@ -6831,4 +6831,8 @@ html.static body #site#site#site #s-hero .qf div{border:0!important;padding:0!im
 @media(max-width:820px){html.static body #site#site#site #s-hero .qf{gap:14px 24px!important}}
 @media(max-width:379px){html.static body #site#site#site #s-hero .qf{gap:12px 10px!important}}
 html.static body #site#site#site #s-whoami .s-head{margin-bottom:0!important;padding-bottom:0!important}
+/* the line under the footer title sits on one line where there is room for it */
+@media(min-width:1040px) and (max-width:1180px),(min-width:1270px){html.static body #site#site#site .ft p{max-width:none!important;white-space:nowrap}}
+/* the greeting in the portrait's blue */
+html.static body #site#site#site #s-hero h1 :is(.s-hi,.s-gr){color:#1848B8!important}
 </style></body></html>
