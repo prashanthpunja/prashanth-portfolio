@@ -111,6 +111,9 @@ Standing rules from Prashanth. Follow them on every change.
 - If a change would add travel content there, or an existing travel item is found on the static view, flag it to Prashanth and ask before changing it.
 
 ## Case study pages
+- Narrower grid since 27 Dec 2026 (his choice). `case.css` and `ai.css` use three units, `--u` (1px), `--vu` (1vw) and `--hu` (1vh), and above 1360px wide they shrink together to 90%, so the page keeps its exact design in the home page's column. Write every new size as `calc(N*var(--u))`, never bare px or vw. At 1360px and below nothing changes.
+- His rule: when a grid or width changes, scale the design and never rearrange it. Titles, line breaks and proportions stay as they were. Compare line counts against the live page before showing him. Show layouts as PNG, not PDF.
+- A chapter that runs just past one screen must fit one screen (his rule, 27 Dec 2026). `fit()` in `page.js` does it on every resize by making only the gaps smaller (`.fit`, `.fit2` in `case.css`); chapters over about 1.3 screens keep flowing.
 - Every case study has the same frame on both sites: Back, title, Prev/Next at the top (steps aside while scrolling down, returns on the way up or at rest), chapters down the right edge in the full story.
 - A case study opens two ways: from its card, and from its shared link (`/work/<slug>`). Both must work, and Back, Esc and the browser's back button must return to the page behind.
 - The old case study layouts must never come back. Before pushing any case study change, run `python3 tools/check_cases.py`; it must print `ok` for every line (20 links, 10 cards).
