@@ -170,3 +170,4 @@ Standing rules from Prashanth. Follow them on every change.
 - Minimal banner facts (27 Dec 2026): Experience, Products ("B2B SaaS, B2C, Enterprise", capital E, he has B2C experience too), Earlier, Based in. No dividers.
 - Minimal How I work (his choice, 27 Dec 2026): three groups, Understand, Decide, Test and improve, with no numbers and no line. A numbered line looked as if he always does every step in order; he skips steps when the project allows. This replaces the numbered steps that filled on scroll.
 - Minimal About (his choice): introduction in large serif, then the three places in three columns. The words about KGF, Mangaluru and Bengaluru stay exactly as they are.
+- Minimal footer strip (27 Dec 2026): text sits next to the button, not far left. Line: "Take a seat, and I'll fly you through my work." "I'm the captain" was unclear with nothing before it. The plane rolls slowly over a short distance, never fast, never backwards.
