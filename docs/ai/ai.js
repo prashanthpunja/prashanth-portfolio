@@ -8,8 +8,9 @@ const HERE=new URL('./',import.meta.url).href,B=HERE+'i/',light=c=>c==='cream'||
 document.head.insertAdjacentHTML('beforeend','<style>'+[['ax-playfair','playfair'],['ax-dmsans','dmsans'],['ax-fredoka','fredoka'],['ax-nunito','nunito'],['ax-atkinson','atkinson']].map(f=>`@font-face{font-family:"${f[0]}";src:url(${HERE}t/${f[1]}.woff2) format("woff2");font-display:swap}`).join('')+'</style>');
 const ph='390/844';
 addDemos({
-aiSa1:{ui:'phone',ar:ph,s:[[I('sa1'),'It opens by taking the pressure off',[50,46.3]],[I('sa2'),'First, who are you helping?',[72.7,91.9]],[I('sa3'),'Then, what needs attention?',[72.7,91.9]],[I('sa4'),'“Not sure” is always a fine answer',[72.7,91.9]],[I('sa5'),'The plan, in the order that is safe']]},
-aiSa2:{ui:'phone',ar:ph,s:[[I('sa5'),'Every step opens into a checklist',[23.9,48.7]],[I('sa6'),'What to keep, and whom to tell',[51.5,48.7]],[I('sa7'),'Mark it ready, and see what is left']]},
+aiSa1:{ui:'web',ar:'1280/800',s:[[I('sw1'),'It opens by taking the pressure off',[10.3,68]],[I('sw2'),'First, who are you helping?',[72.3,86.6]],[I('sw3'),'Then, what needs attention?',[72.3,86.6]],[I('sw4'),'“Not sure” is always a fine answer',[72.3,86.6]],[I('sw5'),'The plan, in the order that is safe']]},
+aiSa2:{ui:'web',ar:'1280/800',s:[[I('sw5'),'Every step opens into a checklist',[10.1,54.8]],[I('sw6'),'What to keep, and whom to tell',[18.5,54.8]],[I('sw7'),'Mark it ready, and see what is left']]},
+aiSa3:{ui:'web',ar:'1280/800',s:[[I('sw8'),'Official links, checked in August 2026']]},
 aiBe1:{ui:'phone',ar:ph,s:[[I('be1'),'Tap what would help, right in the picture',[80.5,43.3]],[I('be2'),'A quiet corner, and a door without steps',[54.5,49.8]],[I('be3'),'That is all the setup there is',[50,78.1]],[I('be4'),'Places, with the best fit first']]},
 aiBe2:{ui:'phone',ar:ph,s:[[I('be5'),'What the place has, and who confirmed it',[45,66]],[I('be6'),'The words for the call, in English or Hindi',[50,93.3]],[I('be7'),'Saved, with the time and the entrance']]},
 aiBe3:{ui:'web',ar:'1600/1000',s:[[I('be8'),'The plan remembers what is left to ask',[53.8,70.7]],[I('be9'),'Asked, so the family can go']]},
@@ -19,11 +20,11 @@ let home='Back to all work'; /* the flight says "Back to cabin" */
 export const AI=[
 {k:'sahaara',n:'Sahaara',col:['deep','cream'],by:'Codex',
  t:'When you lose someone close, what do you do next?',
- dl:[['Made by','Me, with Codex'],['The brief','Fix one public service journey, and make it work. Build What Moves India, 2026'],['Status','Working prototype, made-up data']],
+ dl:[['Made by','Me, with Codex'],['Time taken','Within a week, an hour or two a day'],['The brief','Fix one public service journey, and make it work. Build What Moves India, 2026'],['Status','Working prototype, made-up data']],
  url:'https://sahaara-after-loss-navigator.prashanthpunjadesign.chatgpt.site/',
  p:'When you lose a parent or someone close, your mind stops working. There is grief, there is anger, and there is a list of things nobody ever explained. Even searching for the right office feels too hard.',
  d:'Sahaara does the thinking for you. Answer five questions, or open a ready-made plan, and get one checklist: what to do, whom to contact and which papers to keep.',
- wk:[['Getting started','Five short questions shape the plan. A family in a hurry can skip them and open a ready-made one.','aiSa1'],['Inside the plan','Phone, papers, bank, insurance, pension, property. Each step says what to keep ready, and can be ticked off.','aiSa2'],['The right doors','Seven official links sit behind the plan, from the death certificate to unclaimed money, so nobody has to search for them.','=sa8']],
+ wk:[['Getting started','Five short questions shape the plan. A family in a hurry can skip them and open a ready-made one.','aiSa1'],['Inside the plan','Phone, papers, bank, insurance, pension, property. Each step says what to keep ready, and can be ticked off.','aiSa2'],['The right doors','Seven official links sit behind the plan, from the death certificate to unclaimed money, so nobody has to search for them.','aiSa3']],
  look:{h:'Quiet, for a <span class="sc">heavy week</span>',ld:'The person using this is often a son or daughter who has just lost a parent. So the page stays calm and asks for very little.',c:[['#164536','Deep green'],['#27614E','Leaf'],['#DCE9DF','Mint'],['#D39A00','Gold'],['#FBFCF8','Paper']],f:[['ax-playfair','Playfair Display','One thing at a time'],['ax-dmsans','DM Sans','for the plain words under it']],
   pt:[['Green, not red','No alarms and no countdowns. Nothing on it says hurry.'],['One question on a screen','A big heading and three or four choices, never a full form.'],['Words you would say at home','Short lines that a tired person can follow.']]},
  me:['Which problem to solve. The theme was open, and I chose the days after a death','The person comes first, then the paperwork','One safe next step at a time','A ready-made plan for people who cannot answer questions yet','More care when a child under 18 is involved'],
@@ -33,7 +34,7 @@ export const AI=[
  num:[['5','questions before the plan'],['7','official links behind it'],['0','names, IDs or documents asked for']]},
 {k:'belong',n:'Belong',col:['clay','cream'],by:'Claude',
  t:'Will this place work for my child?',
- dl:[['Made by','Me, with Claude'],['The brief','Make a health and wellness app people can use every day. Build Karega India, 2026'],['Status','Second version, made-up places']],
+ dl:[['Made by','Me, with Claude'],['Time taken','Up to 10 days, an hour or two a day'],['The brief','Make a health and wellness app people can use every day. Build Karega India, 2026'],['Status','Second version, made-up places']],
  url:'/lab/belong/',
  p:'Most apps are made for everyone else. When a child needs extra support, the family has to search the same ordinary sites every time, then work out alone what will really suit them.',
  d:'Belong starts from the child’s needs. Schools, activities and everyday places in one app, each showing what it has, who confirmed it and what to ask before the trip.',
@@ -50,7 +51,7 @@ export const AI=[
  num:[['4','needs to choose from'],['3','levels of trust for every fact'],['2','languages for the phone call']]},
 {k:'futurespark',n:'FutureSpark',col:['amber','deep'],by:'Emergent',
  t:'How do you choose a job you have never heard of?',
- dl:[['Made by','Me, with Emergent'],['The brief','Something for children at Makkala Hubba, the children’s part of BLR Hubba'],['Status','Working prototype, shown here as screens']],
+ dl:[['Made by','Me, with Emergent'],['Time taken','Up to 10 days, an hour or two a day'],['The brief','Something for children at Makkala Hubba, the children’s part of BLR Hubba'],['Status','Working prototype, shown here as screens']],
  url:'',
  p:'I grew up knowing a handful of jobs: engineer, doctor, lawyer, whatever the neighbours’ children did. Many of us picked one, then found out years later that it was never ours.',
  d:'FutureSpark starts with what a child likes, shows work they may never have heard of, and ends with a picture of them doing it in the Bengaluru of 2127.',
@@ -62,9 +63,8 @@ export const AI=[
  rules:[['Open doors, don’t choose one','It is one future out of many, and a child can spark another.'],['The photo is a choice','A child can skip it and still finish.'],['Tap, don’t type','An eight-year-old should not need a keyboard.'],['Start from home','The future is Bengaluru, not a city from a film.']],
  o:'A working prototype for a children’s festival. Jobs will have changed long before 2127, and that is the point: the list was never short.',
  num:[['10','worlds to pick from'],['4','steps from hello to the future'],['8 to 12','the ages it is made for']]}];
-const still1=(n,alt)=>`<figure class="dm sm phone"><div class="dv on fon"><i></i><div><div class="vp" style="aspect-ratio:${ph}"><img src="${I(n)}" alt="${alt}" loading="lazy" style="position:absolute;inset:0;width:100%"></div></div></div><figcaption><span class="cap">${alt}</span></figcaption></figure>`;
 const open=(c,g)=>c.url?`<a class="btn${g?' g':''}" href="${c.url}" target="_blank" rel="noopener">Open the prototype ↗</a>`:'';
-const wk=w=>`<div class="wk${/^aiBe3|^aiFs1/.test(w[2])?' ww':' wf'}" data-rv><div><h4>${w[0]}</h4><p>${w[1]}</p></div>${w[2][0]==='='?still1(w[2].slice(1),'Official links, checked in August 2026'):demoHTML(w[2],'')}</div>`;
+const wk=w=>`<div class="wk${/^aiSa|^aiBe3|^aiFs1/.test(w[2])?' ww':' wf'}" data-rv><div><h4>${w[0]}</h4><p>${w[1]}</p></div>${demoHTML(w[2],'')}</div>`;
 function body(c,nx,i,n){const [a,b]=c.col,b1=a==='amber'?'cream':'amber',nb=nx.col[0],lk=c.look,lc=a==='amber'?'cream':c.dr?'sky':'sky';
 return `<section class="rc ${cl(a)}" data-c="${a}"><img src="${B}${c.k}-cover.webp" alt="Screens from ${c.n}"><div class="tx"><p class="k">AI exploration ${i+1} of ${n} · Side project</p><h2>${c.t}</h2><dl>${c.dl.map(d=>`<div><dt>${d[0]}</dt><dd>${d[1]}</dd></div>`).join('')}</dl>${c.url?`<div class="ac">${open(c)}</div>`:''}</div></section>
 <section class="rb ${cl(b1)}" data-c="${b1}"><div><h3>The problem</h3><p>${c.p}</p></div><div><h3>My answer</h3><p>${c.d}</p></div></section>

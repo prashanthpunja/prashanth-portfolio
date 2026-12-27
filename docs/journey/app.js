@@ -247,6 +247,7 @@ function fly(to){const m=Math.max(1,document.documentElement.scrollHeight-innerH
  document.addEventListener('focusin',e=>{if(e.target.closest('#hud')||e.target.matches(':focus-visible'))show();});addEventListener('keydown',e=>{if(e.key==='Tab')show();});}
 const target=()=>pw(clamp(scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight))*LEN,0,1);
 function layout(){A.dial=an(18,-1,1,0,24,1.02);A.auto=an(19,1,1.18,0,24,1.28);A.tow=an(17,-2.5,.78,0,11,.83);A.mag=an(20.6,0,1.3,0,20,1.3);A.meal=an(17.5,-5.5,1.02,0,16,.95);A.win=an(17,0,1,0,18,1.18);A.pas=an(17,0,1.42,0,20,1.42);if(mob&&innerWidth>760)A.pas.up=20;A.bag=an(16,-4,.8,0,20,1.05);flight();}
+try{history.scrollRestoration='manual';}catch(e){} /* every visit starts at the gate, so the browser must not bring back an old place */
 let running=false,slow=0,seen=0,lastT=0,calm=0,ups=0,skip=0;const FULL=()=>Math.min(devicePixelRatio||1,2);
 /* never leave a soft picture behind: only a moving picture may drop, only as far as 1x, and it comes back as soon as the scroll rests */
 function pace(dt,moving){
@@ -254,7 +255,7 @@ function pace(dt,moving){
  if(moving){calm=0;if(sharp&&quality<FULL()){sharp=false;size();slow=.017;seen=60;}
   if(done&&seen>100){if(slow>.028&&quality>1){quality=Math.max(1,Math.min(quality,FULL())*.8);sharp=false;size();seen=30;slow=.017;}else if(slow<.0175&&seen>300&&quality<FULL()&&ups<2){ups++;quality=Math.min(FULL(),quality*1.25);size();seen=30;}}}
  else{calm+=dt;if(!sharp&&calm>.18){sharp=true;size();slow=.017;}}}
-function loop(now){if(!running)return;requestAnimationFrame(loop);if(document.hidden||window.__hold)return;const dt=Math.min(.1,(now-lastT)/1000);lastT=now;const tg=target();cur=cur<0||still?tg:cur+(tg-cur)*(1-Math.exp(-dt*7));if(done&&intro<1)intro=still?1:Math.min(1,intro+dt/2.1);
+function loop(now){if(!running)return;requestAnimationFrame(loop);if(document.hidden||window.__hold)return;const dt=clamp((now-lastT)/1000,0,.1);lastT=now; /* the first frame can carry a time from before the set-up ended: never negative */const tg=target();cur=cur<0||still?tg:cur+(tg-cur)*(1-Math.exp(-dt*7));if(done&&intro<1)intro=still?1:Math.min(1,intro+dt/2.1);
  const mv=Math.abs(tg-cur)>.004;pace(dt,mv);if(!mv&&slow>.03&&++skip%3)return; /* a slow machine at rest: fewer frames, not a softer picture */
  if(E.ai&&now-E.ai>1100){SND.tick(clk(cur),dt,{reading:true,row:caseI});return;} /* a project page covers everything: the flight waits */
  E.dt=dt;const tc=clk(cur);T.frame(dt,tc);if(DT)DT.frame(dt,tc,tc+tg-cur);SND.tick(tc,dt,{reading:T.busy()||!!E.ai,row:caseI});draw(cur,still?1:(now-T0)/1000);}
@@ -300,7 +301,7 @@ if(kind==='flap'){
  boardTick=function(){$('.bp .pass',IN).style.transform='translateY('+(-100+Math.floor(progress*10)/10*100)+'%)'};
 }
 var shownAt=performance.now(),done=false;
-function finish(){if(done)return;done=true;boardTick();setTimeout(function(){LD.classList.add('out');document.body.classList.remove('locked');scrollTo(0,0);kick();
+function finish(){if(done)return;done=true;boardTick();setTimeout(function(){LD.classList.add('out');document.body.classList.remove('locked');scrollTo(0,0);cur=0;kick();
   setTimeout(function(){LD.remove()},1400)},kind==='flap'?700:400)}
 (function tick(){if(!LD.isConnected)return;var real=loaded/SC.length,el=(performance.now()-shownAt)/(kind==='flap'?3400:3000);progress=Math.min(real,el,1);
  $('#ldPct').textContent=Math.round(progress*100);boardTick();if(progress>=1){finish();return}requestAnimationFrame(tick)})();

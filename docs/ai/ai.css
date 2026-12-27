@@ -16,3 +16,8 @@
 .spec ul{list-style:none;display:flex;flex-wrap:wrap;gap:14px 18px;margin:22px 0 0;padding:22px 0 0;border-top:2px dashed #D9CDB0}.spec li{font:400 14px/1.3 var(--sans);color:#36425F}.spec li i{display:block;width:clamp(44px,4.4vw,66px);aspect-ratio:1;margin-bottom:8px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(22,33,62,.14)}
 #rd .look dl>div{padding:20px 0 22px;border-top:2px dashed var(--line)}
 @media (max-width:760px){.hw .wk.wf,.hw .wk.ww,.lkg{grid-template-columns:1fr}.hw .wk:nth-of-type(even).wf>div:first-child{order:0}.hw .wk.ww .dm{justify-self:start}}
+/* cover facts: two even columns, so the second row lines up under the first */
+#rd .rc dl{display:grid;grid-template-columns:repeat(2,minmax(0,250px));gap:22px 40px}#rd .rc dd{max-width:none;text-wrap:balance}
+@media (max-width:760px){#rd .rc dl{grid-template-columns:1fr 1fr;gap:12px 22px}#rd .rc dl div:nth-child(3){display:block;grid-column:1/-1}#rd .rc dl div:nth-child(4){display:none}}
+/* one screen has nothing to pause */
+.hw figcaption:has(.st i:only-child)>button,.hw figcaption .st:has(i:only-child){display:none}
