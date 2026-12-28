@@ -15,7 +15,7 @@ srv = http.server.ThreadingHTTPServer(('127.0.0.1', 0), H); U = f'http://127.0.0
 threading.Thread(target=srv.serve_forever, daemon=True).start()
 SEE = """async full=>{const h=document.querySelector('#reader');if(!h)return {none:1};const r=h.shadowRoot,sc=r.querySelector('#rdsc'),b=r.querySelector('#rdb').getBoundingClientRect(),w=t=>new Promise(o=>setTimeout(o,t));
  const o={visible:getComputedStyle(h).visibility==='visible',back:b.width>30&&b.top>=0&&b.left>=0,title:(r.querySelector('.rc h2')||{}).textContent||'',old:!document.querySelector('#cs').hidden,veil:!!document.getElementById('rdVeil')};
- if(full){r.querySelector('[data-r=full]').click();await w(700);for(let y=0;y<sc.scrollHeight;y+=innerHeight*.8){sc.scrollTop=y;await w(50);}}
+ if(full){r.querySelector('[data-r=full]')?.click();await w(700);for(let y=0;y<sc.scrollHeight;y+=innerHeight*.8){sc.scrollTop=y;await w(50);}}
  o.chapters=r.querySelectorAll('.fl').length;o.wide=sc.scrollWidth-sc.clientWidth;o.broken=[...r.querySelectorAll('img')].filter(i=>i.complete&&i.src&&!i.naturalWidth&&!/ytimg/.test(i.src)).map(i=>i.src.slice(-40));return o}"""
 bad = []
 with sync_playwright() as p:
