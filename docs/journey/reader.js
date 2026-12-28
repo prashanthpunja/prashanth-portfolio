@@ -2,6 +2,7 @@
    Everything lives in a shadow root: the minimal site's styles cannot leak in, and these cannot leak out. */
 import {CASES} from './data.js';
 import {makePage,N} from './page.js';
+import {makePaper} from './paper.js';
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches,V=new URL(import.meta.url).search;
 const C={sky:'#1C6DB7',deep:'#1848B8',cream:'#F0E6D3',amber:'#EFA744',night:'#0F1836',clay:'#B04430'},rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255);
 /* the order he chose for the minimal site, 26 Dec 2026: the same as its case study list, so Next follows the list */
@@ -15,20 +16,11 @@ root.innerHTML=`<link rel="stylesheet" href="${new URL('./case.css'+V,import.met
 const $=s=>root.querySelector(s),rd=$('#rd'),rsc=$('#rdsc'),rh=$('#rdh'),rail=$('#rdr'),cv=$('#paint');rd.style.visibility=rh.style.visibility=rail.style.visibility='inherit';
 const css=Promise.all([...root.querySelectorAll('link')].map(l=>new Promise(r=>{l.onload=l.onerror=r;})));
 /* ---- the painted colour and its tide of dots, the same as behind the flight ---- */
-const gb=cv.getContext('webgl',{antialias:false,alpha:true,premultipliedAlpha:true}),U={};let dpr=1;
-if(gb){const sh=(k,s)=>{const o=gb.createShader(k);gb.shaderSource(o,s);gb.compileShader(o);return o;},p=gb.createProgram();
- gb.attachShader(p,sh(gb.VERTEX_SHADER,'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}'));
- gb.attachShader(p,sh(gb.FRAGMENT_SHADER,`precision highp float;uniform vec2 R;uniform vec3 A,B;uniform float t,d,o;
- float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
- float fb(vec2 p){return n(p)*.5+n(p*2.1)*.26+n(p*4.4)*.15+n(p*9.1)*.09;}
- void main(){vec2 q=gl_FragCoord.xy,u=q/R.y;float f=u.y+(fb(u*3.)-.5)*.22;
-  float w=clamp((t*1.5-f-.12)*3.2,0.,1.);vec2 g=mat2(.866,.5,-.5,.866)*q/d;float k=length(fract(g)-.5);float s=t<=0.?0.:t>=1.?1.:(1.-smoothstep(w*.76-.05,w*.76+.05,k))*smoothstep(0.,.07,w);
-  vec3 c=mix(o>.5?B:A,B,s);float br=fb(vec2(u.x*2.2+u.y*.9,u.y*5.)*3.)-.5;c*=1.+br*.10;c+=(h(q)-.5)*.022;vec2 v=q/R-.5;c*=1.04-.16*dot(v,v);float al=o>.5?s:1.;gl_FragColor=vec4(clamp(c,0.,1.)*al,al);}`));
- gb.linkProgram(p);gb.useProgram(p);gb.bindBuffer(gb.ARRAY_BUFFER,gb.createBuffer());gb.bufferData(gb.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gb.STATIC_DRAW);const l=gb.getAttribLocation(p,'p');gb.enableVertexAttribArray(l);gb.vertexAttribPointer(l,2,gb.FLOAT,false,0,0);
- for(const k of ['R','A','B','t','d','o'])U[k]=gb.getUniformLocation(p,k);}
-function size(){dpr=Math.min(devicePixelRatio||1,1.5);cv.width=Math.round(innerWidth*dpr);cv.height=Math.round(innerHeight*dpr);if(gb)gb.viewport(0,0,cv.width,cv.height);seen='';}
-let seen='';function tide(a,b,k,over){const key=a+b+k.toFixed(4)+over;if(key===seen)return;seen=key;if(!gb){cv.style.background=C[k>.5?b:a];cv.style.opacity=over?k:1;return;}
- const cell=Math.max(4,6.2*dpr*Math.min(1.2,Math.max(.8,innerHeight/900)));gb.uniform2f(U.R,cv.width,cv.height);gb.uniform3fv(U.A,rgb(C[a]));gb.uniform3fv(U.B,rgb(C[b]));gb.uniform1f(U.t,k);gb.uniform1f(U.d,cell*1.5);gb.uniform1f(U.o,over?1:0);gb.clearColor(0,0,0,0);gb.clear(gb.COLOR_BUFFER_BIT);gb.drawArrays(gb.TRIANGLES,0,3);}
+const gb=cv.getContext('webgl',{antialias:false,alpha:true,premultipliedAlpha:true}),paper=gb&&makePaper(gb);let dpr=1;
+function size(){dpr=Math.min(devicePixelRatio||1,1.5);cv.width=Math.round(innerWidth*dpr);cv.height=Math.round(innerHeight*dpr);if(gb)paper.size(cv.width,cv.height);}
+let drawn=0;function tide(a,b,k,over){if(!gb){cv.style.background=C[k>.5?b:a];cv.style.opacity=over?k:1;return;}
+ const n=performance.now();if(k>0&&k<1&&n-drawn<12)return;drawn=n; /* a fast screen (120 a second) does not need the paint that often */
+ paper.draw(rgb(C[a]),rgb(C[b]),k,{d:Math.max(4,6.2*dpr*Math.min(1.2,Math.max(.8,innerHeight/900)))*1.5,over});}
 /* ---- opening, moving between projects, closing ---- */
 const page=makePage({rd,rsc,rh,rail,title:$('#rdt'),still,list,body,w:w||{back:()=>'Back to all work',next:'Next project',row:(i,n)=>`Project ${i+1} of ${n}`,full:['The full story','The full <span class="sc">story</span>','chapters']}});
 let on=false,out=false,at=-1,mv=null,hooks={},raf=0,back=null;const parts=[rd,rh,rail],show=v=>parts.forEach(p=>p.classList.toggle('off',!v));

@@ -1,4 +1,5 @@
 /* One continuous shot on flat colour. Scroll position T (in screens) drives everything; each object hands over to the next. */
+import {makePaper} from './paper.js';
 import * as THREE from './three.module.min.js';
 import {makeObjects} from './objects.js';
 import {makeTouch} from './touch.js';
@@ -24,17 +25,7 @@ $('#track').style.height=(LEN*100+100)+'vh';
 const C={sky:'#1C6DB7',deep:'#1848B8',cream:'#F0E6D3',amber:'#EFA744',night:'#0F1836',clay:'#B04430'};
 const BG=[['sky',0,0,0,0],['amber',4.27,4.95,0,0],['sky',6.12,6.78,0,0],['clay',16.62,17.2,0,0],['cream',21.12,21.6,1,1],['night',26.15,26.7,1,3],['cream',30.84,31.0,0,0],['sky',33.8,34.4,0,0]];
 const dark=c=>c==='cream'||c==='amber';
-const bgc=$('#bg'),gb=bgc.getContext('webgl',{antialias:false});let BU={};
-{const sh=(k,s)=>{const o=gb.createShader(k);gb.shaderSource(o,s);gb.compileShader(o);if(!gb.getShaderParameter(o,gb.COMPILE_STATUS))console.error(gb.getShaderInfoLog(o));return o;},p=gb.createProgram();
- gb.attachShader(p,sh(gb.VERTEX_SHADER,'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}'));
- gb.attachShader(p,sh(gb.FRAGMENT_SHADER,`precision highp float;uniform vec2 R,O;uniform vec3 A,B;uniform float t,m,d;
- float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
- float fb(vec2 p){return n(p)*.5+n(p*2.1)*.26+n(p*4.4)*.15+n(p*9.1)*.09;}
- void main(){vec2 q=gl_FragCoord.xy,u=q/R.y;float f=m<.5?u.y:m<1.5?distance(u,O)/1.5:1.-q.x/R.x;f+= (fb(u*3.)-.5)*.22;
-  float w=clamp((t*1.5-f-.12)*3.2,0.,1.);vec2 g=mat2(.866,.5,-.5,.866)*q/d;float k=length(fract(g)-.5);float s=t<=0.?0.:t>=1.?1.:(1.-smoothstep(w*.76-.05,w*.76+.05,k))*smoothstep(0.,.07,w);
-  vec3 c=mix(A,B,s);float br=fb(vec2(u.x*2.2+u.y*.9,u.y*5.)*3.)-.5;c*=1.+br*.10;c+=(h(q)-.5)*.022;vec2 v=q/R-.5;c*=1.04-.16*dot(v,v);gl_FragColor=vec4(c,1.);}`));
- gb.linkProgram(p);gb.useProgram(p);gb.bindBuffer(gb.ARRAY_BUFFER,gb.createBuffer());gb.bufferData(gb.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gb.STATIC_DRAW);const l=gb.getAttribLocation(p,'p');gb.enableVertexAttribArray(l);gb.vertexAttribPointer(l,2,gb.FLOAT,false,0,0);
- for(const k of ['R','O','A','B','t','m','d'])BU[k]=gb.getUniformLocation(p,k);}
+const bgc=$('#bg'),gb=bgc.getContext('webgl',{antialias:false}),paper=makePaper(gb);
 const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255);
 
 /* ================= stage ================= */
@@ -66,7 +57,7 @@ const clouds=[];function makeClouds(){const m=new THREE.ShaderMaterial({transpar
 
 /* ================= layout ================= */
 let O,u={},W=1,H=1,dist=100,mob=false,A={};
-function size(){const w=innerWidth,h=innerHeight,r=Math.min(devicePixelRatio||1,sharp?2:quality);gl.setPixelRatio(r);gl.setSize(w,h,false);W=Math.round(w*r);H=Math.round(h*r);const k=Math.min(sharp?1.5:1,r);bgc.width=Math.round(w*k);bgc.height=Math.round(h*k);gb.viewport(0,0,bgc.width,bgc.height);
+function size(){const w=innerWidth,h=innerHeight,r=Math.min(devicePixelRatio||1,sharp?2:quality);gl.setPixelRatio(r);gl.setSize(w,h,false);W=Math.round(w*r);H=Math.round(h*r);const k=Math.min(sharp?1.5:1,r);bgc.width=Math.round(w*k);bgc.height=Math.round(h*k);paper.size(bgc.width,bgc.height);
  const a=w/h;mob=a<.9;dist=Math.max(100,(mob?Math.max(48,84*a):86)/(.4987*a)); /* upright: 48 wide on a phone; on a tablet, step back until there is a phone's height to work with */cam.aspect=a;cam.position.set(0,0,dist);cam.updateProjectionMatrix();U.H.value=H;U.cell.value=Math.max(4,6.2*r*Math.min(1.2,Math.max(.8,h/900)));A.bgk=k;}
 let quality=2,sharp=true; /* quality: how fine the picture is while it moves; at rest it is always drawn at the screen's own sharpness (up to 2x) */
 const an=(x,y,s,mx=0,my=20,ms=s)=>mob?{x:mx,y:my,s:ms}:{x,y,s};
@@ -233,7 +224,7 @@ function paint(t,time){const ov=T&&T.paint();if(ov){tide(ov.a,ov.b,ov.k,0,.5,.5)
  const o=[null,()=>[A.mag.x,A.mag.y],()=>[A.meal.x-6.5*A.meal.s,A.meal.y],()=>[mix(A.win.x,0,.6),mix(A.win.y,0,.6)]][b[4]],xy=o?o():[0,0],vh=dist*.4987;
  tide(p[0],b[0],k,b[3],bgc.width/bgc.height/2+xy[0]/vh,.5+xy[1]/vh);
  const cn=(k>.5?b:p)[0];if(document.body.dataset.sky!==cn)document.body.dataset.sky=cn;const th=dark(cn)&&!(t>30.5&&t<31.1);if(th!==theme){theme=th;document.body.classList.toggle('ink',th);}}
-function tide(a,b,k,m,ox,oy){gb.uniform2f(BU.R,bgc.width,bgc.height);gb.uniform2f(BU.O,ox,oy);gb.uniform3fv(BU.A,rgb(C[a]));gb.uniform3fv(BU.B,rgb(C[b]));gb.uniform1f(BU.t,k);gb.uniform1f(BU.m,m);gb.uniform1f(BU.d,U.cell.value/gl.getPixelRatio()*A.bgk*1.5);gb.drawArrays(gb.TRIANGLES,0,3);}
+function tide(a,b,k,m,ox,oy){paper.draw(rgb(C[a]),rgb(C[b]),k,{m,ox,oy,d:U.cell.value/gl.getPixelRatio()*A.bgk*1.5});}
 function draw(s,time){SS=s;const t=clk(s);paint(s,time);if(!T||!T.busy()||!E.blank){show3d(t,time);if(T)T.show();scene.updateMatrixWorld();if(EN)EN.frame(E.dt||0,t);gl.render(scene,cam);E.blank=!!T&&T.busy();}if(T&&!T.busy())E.blank=false;words(t);dom(t);photos(t);
  let a=0;for(let i=0;i<AL.length-1;i++)if(s>=AL[i][0])a=mix(AL[i][1],AL[i+1][1],L(AL[i][0],AL[i+1][0],s));$('#altv').textContent=(Math.round(a/100)*100).toLocaleString('en-US')+' ft';let ph='';for(const x of PH)if(s>=x[0])ph=x[1];if($('#phase').textContent!==ph)$('#phase').textContent=ph;
  $('#prog').style.transform=`scaleX(${s/TOTAL})`;$('#cue').style.opacity=(1-R(.1,.4,t))*(intro>.9?1:0);
