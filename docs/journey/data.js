@@ -93,6 +93,7 @@ pinw:[
  {k:'Window seat',h:'Awards & honours',aw:[
   ['aw-hackeasy','45% 12%','HackEasy, 1st runner-up','PharmEasy, December 2023','2nd of 24 teams in a 24-hour hackathon, working to simplify healthcare.'],
   ['aw-guinness','85% 22%','Guinness World Records','26 categories','It began in June 2024, when our team broke the record in 5 of 7 yogasana categories after 20 days of practice.'],
+  ['aw-insta360','46% 45%','Insta360, 1st place','Most Creative category','For my photo from right below the Eiffel Tower. It hangs in the photo museum too.'],
   ['aw-clientstar','42% 60%','Client Star','Pepper Square, 2019','For client relationships, extra projects won, timelines met and outstanding feedback on quality.']]}],
 pass:[
  {k:'Place of birth',h:'KGF, the Gold City',p:'I grew up among mine headframes and pale mine-dump hills. Value is rarely on the surface; good research means you keep digging.',li:['Mangaluru: my hometown, for family, food and summers by the sea','Bengaluru: home since 2011']},
