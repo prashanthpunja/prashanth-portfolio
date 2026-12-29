@@ -46,7 +46,7 @@ with sync_playwright() as p:
         if night: ok('the museum asked at the door', asked); ok('torch on, or morning light', M("m.W().st.to>.9&&m.W().st.dk===1&&$('.nl').textContent==='Lights on'" if night == 'torch' else "m.W().st.to===0&&m.W().st.dk===0&&m.W().st.nt===0&&$('.nl').textContent==='Try the torch'"))
         if skip: ok('Skip shortens the jump', skipped and i - skipped < 60); ok('the jump will play again next time', pg.evaluate("!sessionStorage.getItem('ppQuick')&&!localStorage.getItem('ppQuick')"))
         ok('walked in', M("!!$('.h.in')") and '/museum/' in pg.url)
-        if blind: ok('shows the plain list', M("$('.ls').classList.contains('on')&&$$('.gr button').length===24"))
+        if blind: ok('shows the plain list', M("$('.ls').classList.contains('on')&&$$('.gr button').length===25"))
         else:
             for _ in range(60):
                 if M("m.W().limit()>1e6"): break
@@ -61,7 +61,7 @@ with sync_playwright() as p:
             for _ in range(20):
                 if M("$$('.ls img').every(i=>i.complete&&i.naturalWidth)"): break
                 time.sleep(.5)
-            ok('the list has 24 photos', M("$$('.ls img').filter(i=>i.naturalWidth>800).length===24")); ok('the list fits the screen', M("$('.ls').scrollWidth<=innerWidth"))
+            ok('the list has 25 photos', M("$$('.ls img').filter(i=>i.naturalWidth>800).length===25")); ok('the list fits the screen', M("$('.ls').scrollWidth<=innerWidth"))
             M("$('.gr button').click()"); run(200); time.sleep(.5); ok('a photo opens', M("$('.vw').classList.contains('lit')&&$('.vw img').naturalWidth>800&&!!$('.cp h2').textContent"))
             pg.keyboard.press('ArrowRight'); run(100); pg.keyboard.press('Escape'); time.sleep(.4); pg.keyboard.press('Escape'); run(200); time.sleep(.3); ok('Escape closes one layer at a time', M("!$('.vw').classList.contains('on')&&!$('.ls').classList.contains('on')"))
         blind or ok('one way back at the end', M("!$('.h').classList.contains('fin')||getComputedStyle($('.bk')).visibility==='hidden'"))
@@ -80,7 +80,7 @@ with sync_playwright() as p:
         M = lambda e: pg.evaluate("e=>{const h=document.querySelector('#museum');if(!h)return null;const r=h.shadowRoot,$=s=>r.querySelector(s),$$=s=>[...r.querySelectorAll(s)];return eval(e);}", e)
         back = "(()=>{const b=$('.bk').getBoundingClientRect();return r.elementFromPoint(b.x+b.width/2,b.y+b.height/2)===$('.bk')})()"
         pg.goto(U + '/minimal/'); pg.wait_for_timeout(2000); pg.evaluate("document.querySelector('[data-photo]').click()"); pg.wait_for_timeout(1800)
-        ok('the card opens the page', pg.url.endswith('/life/photography') and M("$('.ls').classList.contains('on')&&$$('.gr button').length===24")); ok('the back button can be tapped', M(back)); ok('the 3D library waits', not pg.evaluate("performance.getEntriesByType('resource').some(r=>/three/.test(r.name))"))
+        ok('the card opens the page', pg.url.endswith('/life/photography') and M("$('.ls').classList.contains('on')&&$$('.gr button').length===25")); ok('the back button can be tapped', M(back)); ok('the 3D library waits', not pg.evaluate("performance.getEntriesByType('resource').some(r=>/three/.test(r.name))"))
         M("$('.go').click()")
         for _ in range(120):
             pg.wait_for_timeout(500)
