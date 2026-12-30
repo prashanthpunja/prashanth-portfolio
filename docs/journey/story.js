@@ -16,6 +16,7 @@ export const BLOCKS=(B,ch=CH)=>{const leg=n=>ch.findIndex(c=>c.n===n);
  tomap:(n,o)=>`<div class="tm" data-rv><div><h5>Before</h5><p>${e(o)}</p></div><div><h5>After</h5><ul>${n.map(x=>`<li>${x}</li>`).join('')}</ul></div></div>`,
  imp:a=>`<dl class="im">${a.map(x=>`<div data-rv><dt>${e(x[0])}</dt><dd><b>${e(x[1])}</b>${x[3]?DIAG(e).dots(...x[3]):''}<span>${e(x[2])}</span></dd></div>`).join('')}</dl>`,
  sw:a=>`<ul class="sws" data-rv aria-label="Colour tokens in the design system">${a.map(x=>`<li><i style="background:${x[0]}"></i>${x[1]}</li>`).join('')}</ul>`,
+ nums:a=>`<div class="nm2">${a.map(x=>`<div data-rv><span>${e(x[0])}</span><b>${e(x[1])}</b><span>${e(x[2])}</span></div>`).join('')}</div>`,
  cells4:a=>`<dl class="cl n4">${a.map(x=>`<div data-rv><dt>${e(x[0])}</dt><dd>${e(x[1])}</dd></div>`).join('')}</dl>`,
  p:t=>`<p class="tx2 md" data-rv>${e(t)}</p>`,sub:t=>`<h4 data-rv>${e(t)}</h4>`,
  one:(s,l,k='')=>`<div class="pr one ${k}" data-rv>${frame(s,l)}</div>`,
@@ -40,6 +41,8 @@ export const CH=[
 {n:'The product',c:'clay',h:'What AI Builder *is*',p:'Prezent helps life sciences teams make presentations that follow their company’s brand. AI Builder is where a deck starts. People bring an idea or their files, and get slides they can edit.',b:[
  ['inout',['A prompt','PDF or Word','Excel or Sheets','A link'],['AI Builder','adds the brand, the audience and the sources'],['PowerPoint','Google Slides','PDF']],
  ['cols',[['Knows the field','Its AI, Astrid, is trained on life sciences language, such as trial charts and patient journeys.'],['On brand','Fonts, colours, footnotes and citations are applied for the team.'],['Private','Customer data is not used to train AI models.']]],
+ ['sub','Why it started'],
+ ['p','Prezent began as a service. A team in India built each deck by hand overnight, for clients in the US. Then clients began to expect an AI tool that could do it in minutes. AI Builder came from that.'],
  ['sub','Four people we designed for'],
  ['passes',[['Medical science liaison','Builds a deck for medical experts from a new publication and approved claims'],['Commercial lead','Builds a quarterly review from data files and last quarter’s deck'],['Brand manager','Converts old decks to the new brand template in one go'],['Medical writer','Turns a paper into a poster or a literature review']]],
  ['sub','Some of the companies that use Prezent'],
@@ -141,6 +144,9 @@ export const CH=[
  ['cells',[['Handed over','Developers received working prototypes next to the Figma files, so interactions, states and edge cases were clear from day one.'],['Tested by QA','QA checked every release against the prototype before it reached customers.']]]]},
 {n:'Impact',c:'deep',h:'What *changed*',p:'Each result sits beside the work it belongs to.',b:[
  ['imp',[['Refining by chat','80%','of AI Editor users refine through chat, averaging 2.4 turns per deck.',[8,10]],['Smart Tools, the right panel','+15%','feature adoption, and 35% fewer dislikes.'],['Time to a good deck','Less','For two reasons: a prompt library that gives people a better start, and updated data models in the backend.']]],
+ ['sub','What Prezent’s customers saved'],
+ ['nums',[['OncoHost','395 hrs','saved every year'],['Workday','$675K+','saved rebranding 23,000 slides'],['Cold Chain Technologies','70%','less time on presentations'],['Cisco','50%','less time building slides']]],
+ ['p','These are results for the whole product, as published by Prezent, not from this redesign alone.'],
  ['quote','Exceptional design expertise. Strong product thinking. Fabulous team player. Prashanth was instrumental in revamping the user experience of Prezent Vivo, transforming complex workflows into intuitive and seamless experiences.','Sachin Kamath, Director of Product Management, Prezent. Managed Prashanth directly']]},
 {n:'Shown in the US',c:'clay',h:'Shown to life sciences *teams*',p:'Prezent presented the product to life sciences teams at Articulate 2026, its event at the Museum of the American Revolution in Philadelphia.',b:[
  ['photos',[['prezent-articulate-2','From Prezent’s 2026 look-back video'],['prezent-articulate','The room during a session. Photo: Prezent']]]]},
