@@ -46,18 +46,16 @@ export const BLOCKS=(B,ch=CH)=>{const leg=n=>ch.findIndex(c=>c.n===n);
  };};
 const MAIN=[{img:'o-home',alt:'The old AI Builder screen, with a side menu, a top bar, the prompt, its settings, an empty slide and a second panel all open together',m:[['Thirteen icons, no names',6,45],['Settings packed under the prompt',50,33],['An empty slide, before anything is made',34,74],['A second panel, open beside it',84.5,10]]},
  {img:'n-home',alt:'The new AI Builder screen: one prompt box in the middle and six icons at the side',m:[['Six icons',6,19],['One prompt box in the middle',23,45],['Ways to start, under the prompt',29,64]]},
- 'We cleared the main screen, because every option was showing at once.'];
+ 'We cleared the main screen, because every option was showing at once.',['Before: the main screen','After: the main screen']];
 export const CH=[
 {n:'The product',c:'clay',h:'What AI Builder *is*',p:'Prezent helps life sciences teams make presentations that follow their company’s brand. AI Builder is where a deck starts. People bring an idea or their files, and get slides they can edit.',b:[
  ['inout',['A prompt','PDF or Word','Excel or Sheets','A link'],['AI Builder','adds the brand, the audience and the sources'],['PowerPoint','Google Slides','PDF']],
  ['sub','Why it started'],
  ['p','Prezent began as a service. A team in India built each deck by hand overnight, for clients in the US. Then clients began to expect an AI tool that could do it in minutes. AI Builder came from that.'],
  ['sub','Who we designed for'],
- ['p','Medical science liaisons, commercial leads, brand managers and medical writers.'],
+ ['p','Sales leads, brand managers, medical writers, and the medical experts who explain new research to doctors.'],
  ['strip',[['lg-azurity','Azurity Pharmaceuticals',190],['lg-alcon','Alcon',160],['lg-cidara','Cidara Therapeutics',160],['lg-oncohost','OncoHost',190],['lg-reckitt','Reckitt',120],['lg-4dmt','4DMT',160],['lg-menarini','Menarini Group',180],['lg-arcellx','Arcellx',180],['lg-guardant','Guardant Health',190]],'logos','Companies that use Prezent'],
  ['p','Some of the companies that use Prezent. Product facts and logos: Prezent’s public site.']]},
-{n:'Before and after',c:'deep',h:'Before and *after*',p:'Every option used to sit on one screen. Now people see only what they need at each step, and stay in control of the result.',b:[
- ['pair',...MAIN]]},
 {n:'The problem',c:'night',h:'The *problem*',p:'The product worked, but it was hard to use and harder to extend.',b:[
  ['five',[['Overwhelming','Too many options shown at once.','many'],['Overcrowded','Everything in one place, little room to work.','pack'],['Drop-offs','Users left during generation.','leave'],['Dislikes','A high volume of negative feedback.','down'],['Not scalable','Licensed users and stakeholders wanted many more content formats.','more']]],
  ['one',{img:'o-prob',alt:'The old screen after a deck is made: twelve tools in the prompt box, the same tools as icons at the right, and a small slide',m:[['Twelve tools inside the prompt box',2.5,28],['The same tools again, as icons',93.5,34],['Little room for the slide itself',57,66]]},'The old screen, after a deck is made']]},
@@ -76,23 +74,25 @@ export const CH=[
  ['route',[['1','Research'],['2','Ideas with AI'],['3','Rapid prototype'],['4','Stakeholder approval'],['5','Fine-tuning']]],
  ['cells4',[['First wireframes','Figma Make and Lovable, for realistic screens to approve.'],['Loader ideas','Quick rounds with AI, so we could compare them side by side.'],['Fine-tuning','Figma’s own AI agent, on the canvas, for the final screens.'],['Later versions','Claude, once it became part of how we work.']]],
  ['p','Tools: Figma Make, Lovable, Figma AI, Claude and Matomo.']]},
-{n:'The system',c:'cream',h:'One rule for every *step*',p:'New formats were coming, so fixing one screen at a time was not enough. We worked to one rule for the whole product: show only what this step needs.',b:[
+{n:'The system',c:'cream',h:'One rule for every *step*',p:'New formats were coming, so fixing one screen at a time was not enough. We worked to one rule for the whole product: show only what this step needs. The three decisions that follow all come from it.',b:[
  ['table',['Step','What people need','What they see'],[
   ['Before a deck is made','To say what they want','One prompt box'],
   ['While it is being made','To know what is happening','The real steps'],
   ['After it is made','To change it easily','Named tools and a chat'],
   ['Any new format','To start the same way','The same box and parts']]]]},
 {n:'One clear screen',c:'deep',h:'Decision 1: one clear *screen*',p:'The old product showed everything at once. Now each page shows only what that step needs, and it opens on one question: what would you like to create?',b:[
+ ['sub','The main screen, cleared'],
+ ['pair',...MAIN],
  ['sub','One box was doing two jobs'],
  ['p','The same prompt box filled up with twelve editing tools after a deck was made. It was not clear which tool was for what.'],
  ['pair',{img:'o-prompt',alt:'The old prompt box after a deck is made, with twelve editing tools inside it',m:[['Twelve tools, added after generation',2,20],['Set-up and editing in one box',57,28]]},
   {img:'n-prompt',alt:'The new prompt box, with files, a person and a template tagged in it',m:[['Set-up only: files, people, template',10,26],['No editing tools. They now sit beside the slide',48,47]]},
-  'The prompt box now has one job: asking. Once the deck is made it goes away, and the tools sit beside the slide.'],
+  'The prompt box now has one job: asking. Once the deck is made it goes away, and the tools sit beside the slide.',['Before: the prompt box','After: the prompt box']],
  ['sub','From thirteen icons to six'],
  ['p','The old menu had thirteen icons with no names. We grouped related items and merged features that overlapped. That was a major call, so we took it to stakeholders.'],
  ['pair',{img:'o-left',alt:'The old left menu, thirteen icons in five groups',m:[['Thirteen items, in five groups',8,12],['No names until it is opened',8,75]]},
   {img:'n-left',alt:'The new left menu, opened, with six items and their names',m:[['Six items left',25,17],['Names show when the menu opens',25,50]]},
-  'Six items are left, so there is less to remember.'],
+  'Six items are left, so there is less to remember.',['Before: the side menu','After: the side menu']],
  ['sub','Show the names, or hide them?'],
  ['pair',{img:'n-names',alt:'Option A: nine icons with a name under each',m:[['A name under every icon',10,20],['A longer menu, always on screen',10,75]]},
   {img:'n-icons',alt:'Option B: six icons, names hidden',m:[['Few enough to learn quickly',8,22],['Quiet beside the main work',8,60]]},'',['Option A: names always visible','Option B: names hidden'],1],
@@ -107,7 +107,7 @@ export const CH=[
 {n:'During generation',c:'deep',h:'Decision 2: a wait people can *follow*',p:'The old loader showed playful lines, like “Forging a title that grabs attention”. They were the same for everyone, and people still left. The new one is personal: it names the work being done on the user’s own files.',b:[
  ['pair',{img:'o-loader',alt:'The old loader: a progress bar, a time and nine playful lines',m:[['A percentage and a time',62,35],['Nine playful lines, not about their work',40,55]]},
   {img:'n-loader',alt:'The new loader, with the current step open and the next steps listed',m:[['What is being done with their files',29,38],['The next steps, folded',29,60],['A way to stop',44,84]]},
-  'We show the real work on their content, because users did not know what was happening. How long it takes depends on what they ask for.'],
+  'We show the real work on their content, because users did not know what was happening. How long it takes depends on what they ask for.',['Before: the loader','After: the loader']],
  ['sub','What I explored'],
  ['shots',[{img:'x-lo1',alt:'A loader with one changing line and an illustration',cap:'A changing line and a picture',t:'Not chosen'},{img:'x-lo2',alt:'A loader that shows a short fact to learn',cap:'Short learning tidbits',t:'Not chosen'},{img:'x-lo3',alt:'A loader with a presentation quiz',cap:'A quiz',t:'Not chosen'},{img:'n-loader',alt:'The final loader, with the current step open and the finished steps folded',cap:'The real steps',t:'Final'}]],
  ['p','I made these quickly with AI. The team wanted something simple and fast, and a quiz or tidbits needed extra effort. In the final one, finished steps fold into one line, so the current step stays in view.']]},
@@ -116,11 +116,11 @@ export const CH=[
  ['sub','One place for every tool'],
  ['pair',{img:'o-right',alt:'The old right side: the tools with names in the prompt box, and the same tools as icons at the edge',m:[['Tools with names, in the prompt bar',2.5,26],['The same tools again, as icons',92,22]]},
   {img:'n-right',alt:'The new right panel, where every tool has its name under the icon',m:[['The tool in use is highlighted',91,14],['Every tool shows its name',91,48]]},
-  'People used the tools that had names. So every tool now has a short name, in one panel called Smart Tools.'],
+  'People used the tools that had names. So every tool now has a short name, in one panel called Smart Tools.',['Before: the editing tools','After: the editing tools']],
  ['sub','Astrid AI: just ask for the change'],
  ['pair',{img:'o-refine',alt:'The old screen after a deck is made, with the first prompt still at the top',m:[['The first prompt, edited again',5.5,20],['One like and dislike, for the whole deck',74,35]]},
   {img:'n-refine',alt:'Astrid AI, a chat panel beside the finished deck',m:[['The request stays in view',69,22],['Like and dislike, for this reply',72,51.5],['A box to ask for the next change',65.5,88]]},
-  'We gave refining its own chat, because there was no proper place for it.'],
+  'We gave refining its own chat, because there was no proper place for it.',['Before: asking for a change','After: asking for a change']],
  ['shots',[{img:'n-suggest',alt:'Astrid AI suggests three things to do next with the deck',cap:'Next steps',t:'Astrid suggests what to do next.'},{img:'prezent-az-followup-4',alt:'Astrid AI asks what to change in the presentation',crop:78,cap:'Clarifying questions',t:'Astrid asks when it needs more information.'},{img:'n-undo',alt:'The undo button under one reply from Astrid AI',cap:'Human in the loop',t:'Users stay in control. Any change can be undone.'},{img:'prezent-az-followup-5',alt:'Like and dislike buttons under one reply from Astrid AI',crop:42,cap:'Feedback per output',t:'Like and dislike once covered the whole deck, so nobody could tell what went wrong. Now each response has its own.'}]]]},
 {n:'Viewing slides',c:'clay',h:'Two more ideas that did not *ship*',p:'I also explored how people move through a finished deck, and how they add to it. Stakeholders rejected both, for good reasons.',b:[
  ['shots',[{img:'x-scroll',ar:'1436/800',alt:'The scrolling idea: one slide, its speaker notes, and the top of the next slide below',cap:'Rejected: all slides in one scroll',t:'Slides could stop halfway. It should work like PowerPoint: one slide at a time, and a key for the next.'},{img:'x-add',ar:'1436/800',alt:'The add slide idea: a Generate Slide box open between two slides',cap:'Rejected: a plus button between slides',t:'People do not want to go to a spot and add a slide by hand. They ask for it in the prompt or the chat.'}]]]},
@@ -130,14 +130,13 @@ export const CH=[
 {n:'Checked with users',c:'amber',h:'Checked with users *first*',p:'This was a major change for existing users. So our team, with sales and product managers, showed it to them before the main release.',b:[
  ['phases',{a:['Before release',[['Alpha and beta','Shown to users early'],['A big change','We made sure they were comfortable with it']]],s:['Signed off','by users'],b:['After',[['What they asked for','New features, more than fixes'],['Where it went','Into the next versions']]]}],
  ['cells',[['Handed over','Developers received working prototypes next to the Figma files, so interactions, states and edge cases were clear from day one.'],['Tested by QA','QA checked every release against the prototype before it reached customers.']]]]},
-{n:'Second release',c:'clay',h:'The second *release*',tag:1,p:'Two things were still pulling people out of the product: small fixes, and content that sat in other tools.',b:[
+{n:'Second release',c:'clay',h:'The second *release*',tag:1,p:'People still left the product for two things: small fixes, and content in other tools.',b:[
  ['sub','Small fixes, on the slide'],
  ['pair',{img:'o-down',alt:'The old editor, where the download button was the way to make small fixes',m:[['Download, then fix it in PowerPoint',66,15]]},
   {img:'n-slideedit',alt:'Editing text on the slide, with formatting tools and the Refine this section box',m:[['Formatting tools beside the text',4,55],['Refine this section, with AI',50,11]]},
-  'We added editing on the slide, because small changes are quicker to make than to describe.'],
+  'Small changes are quicker to make than to describe.',['Before: small fixes','After: small fixes']],
  ['sub','Content from the tools they already use'],
- ['p','We added more than 25 MCP connectors. MCP is a shared standard that lets an AI product read from other apps.'],
- ['hub',25,'More than 25 connected apps, feeding one deck'],
+ ['hub',25,'More than 25 MCP connectors, feeding one deck'],
  ['one',{img:'n-apps',alt:'The plus menu in the prompt box, with Add from My Apps as the last choice',m:[['Connected apps, beside files, links and screenshots',28,85]]},'Everything to add, in one menu','sm']]},
 {n:'Impact',c:'deep',h:'What *changed*',p:'People now shape their deck by chat, use more of the tools, and dislike fewer results.',b:[
  ['imp',[['Refining by chat','80%','of AI Editor users refine through chat, averaging 2.4 turns per deck.',[8,10]],['Smart Tools, the right panel','+15%','feature adoption, and 35% fewer dislikes.'],['Leaving during generation','Fewer','people left while their deck was being made. Better prompts, visible progress and easier editing gave them reasons to stay.']]],
@@ -165,7 +164,7 @@ export const CH=[
  ['cells4',[['Watch the workaround','Re-edited prompts and PowerPoint downloads showed us what to build.'],['Fix the count, then the label','We argued about names. Having fewer items mattered more.'],['Show a result first','People give more effort once they see something.'],['What I would do differently','Give more time to the small moments, like micro-interactions and smoother progressive loading. Speed, client needs and engineering time came first.']]],
  ['quote','Exceptional design expertise. Strong product thinking. Fabulous team player. Prashanth was instrumental in revamping the user experience of Prezent Vivo, transforming complex workflows into intuitive and seamless experiences.','Sachin Kamath, Director of Product Management, Prezent. Managed Prashanth directly']]}];
 /* the contents list, the chapter rail and the bar use these plain names; the specific sections sit inside them */
-const PARTS={'Overview':['The product','Before and after'],'Problem':['The problem'],'Research':['What we learned from'],'Process':['Aligning early'],'Strategy':['The system'],'Design':['One clear screen','Storyline','During generation','Refining the deck','Viewing slides','When AI gets it wrong'],'Testing':['Checked with users'],'Second release':['Second release'],'Impact':['Impact'],'Design system':['Design system'],'Reflection':['Reflection']};
+const PARTS={'Overview':['The product'],'Problem':['The problem'],'Research':['What we learned from'],'Process':['Aligning early'],'Strategy':['The system'],'Design':['One clear screen','Storyline','During generation','Refining the deck','Viewing slides','When AI gets it wrong'],'Testing':['Checked with users'],'Second release':['Second release'],'Impact':['Impact'],'Design system':['Design system'],'Reflection':['Reflection']};
 for(const c of CH)c.g=Object.keys(PARTS).find(k=>PARTS[k].includes(c.n))||c.n;
 /* the trailer sits in the 1 minute version, straight after the cover */
 const FILM={prezent:['49','trailer','A 49-second trailer. One prompt box fills up with tools, people leave, and the menu drops from thirteen items to six. One rule follows: show only what this step needs. Three loader ideas lead to the real steps, three ideas are marked not shipped, the new product appears, then a second release, then the results.'],coach:['45','coach-trailer','A 45-second trailer. Someone rehearses alone and is only told to slow down a bit. An expert coach has few free hours, so the coach becomes an AI avatar. It talks, listens to a deck being presented, and gives a review of the session.']};
