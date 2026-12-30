@@ -2,7 +2,7 @@
 /* Lastlap finance is hidden for now, not deleted: remove 'finance' here (and add its images back) to show it */
 const HIDE=['finance'];
 export const CASES=[
-{k:'prezent',s:'prezent',n:'AI Builder redesign',c:'Prezent.ai',tag:'AI · B2B SaaS',col:['deep','sky'],t:'Redesigning AI Builder: from overcrowded to contextual',role:'Principal UX Designer',time:'6 months',team:'Me, 3 designers and 2 product managers',film:true,
+{k:'prezent',s:'prezent',n:'AI Builder redesign',c:'Prezent.ai',tag:'AI · B2B SaaS',col:['deep','sky'],t:'How a redesign made an AI presentation tool easier to use, with 35% fewer dislikes',role:'Principal UX Designer',time:'6 months',team:'Me, 3 designers and 2 product managers',film:true,
  p:'Every option sat on one screen. People left while a deck was loading, rewrote the same prompt, and fixed small things in PowerPoint.',
  d:'One clear prompt box, six menu items instead of thirteen, a loader that shows the real work, named tools beside the slide, and a chat to refine the deck.',
  how:[['Look','Read the analytics, dislike feedback and customer calls to find where people struggled'],['Agree','Settled how far to go with the product manager and head of design, using early wireframes'],['Cut','Merged overlapping features and moved the editing tools out of the prompt'],['Check','Showed it to users before release, and got their sign-off']],
