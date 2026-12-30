@@ -10,7 +10,7 @@ export const BTN={play:fi('<path d="M8 5.500v13l10.500-6.500z" fill="currentColo
 import {DIAG,glyph} from './diag.js';
 import {COACH} from './coachdiag.js';
 export const BLOCKS=(B,ch=CH)=>{const leg=n=>ch.findIndex(c=>c.n===n);
- const frame=(s,side,ok)=>`<figure class="pf"><figcaption class="pl2">${side}${ok?'<span class="okc">✓ Chosen</span>':''}</figcaption><div class="dv on"><i></i><div><div class="vw${s.fit?' ct':''}">${s.img?`<img decoding="async" src="${B}f/${s.img}.webp" alt="${esc(s.alt)}" loading="lazy" draggable="false">`:`<p class="ph2">Placeholder: ${e(s.ph)}</p>`}${s.m.map((m,i)=>m.length>1?`<b class="mk" style="left:${m[1]}%;top:${m[2]}%" aria-hidden="true">${i+1}</b>`:'').join('')}</div></div></div>${s.m.length?`<ol class="ml">${s.m.map(m=>`<li>${e(m[0])}</li>`).join('')}</ol>`:''}</figure>`;
+ const frame=(s,side,ok)=>`<figure class="pf${/^o-/.test(s.img||'')?' bad':''}"><figcaption class="pl2">${side}${ok?'<span class="okc">✓ Chosen</span>':''}</figcaption><div class="dv on"><i></i><div><div class="vw${s.fit?' ct':''}">${s.img?`<img decoding="async" src="${B}f/${s.img}.webp" alt="${esc(s.alt)}" loading="lazy" draggable="false">`:`<p class="ph2">Placeholder: ${e(s.ph)}</p>`}${s.m.map((m,i)=>m.length>1?`<b class="mk" style="left:${m[1]}%;top:${m[2]}%" aria-hidden="true">${i+1}</b>`:'').join('')}</div></div></div>${s.m.length?`<ol class="ml">${s.m.map(m=>`<li>${e(m[0])}</li>`).join('')}</ol>`:''}</figure>`;
  const card=(k,label,icon,rows,tag)=>`<article class="cd ${k}" data-rv><h4>${ic(icon)}<span>${label}</span>${tag?v2:''}</h4><dl>${rows.map(r=>`<div><dt>${e(r[0])}</dt><dd>${e(r[1])}</dd></div>`).join('')}</dl></article>`;
  return {...DIAG(e),...COACH(e),strip:(a,k,l)=>DIAG(e).strip(n=>`${B}f/${n}.webp`,a,k,l),
  pair:(b,a,cap,l=['Before','After'],ok)=>`<div class="pr" data-rv><div class="pg">${frame(b,l[0])}${frame(a,l[1],ok)}</div>${cap?`<p class="pc">${e(cap)}</p>`:''}</div>`,
@@ -33,11 +33,8 @@ export const BLOCKS=(B,ch=CH)=>{const leg=n=>ch.findIndex(c=>c.n===n);
  said:a=>`<div class="sd9">${a.map(x=>`<figure data-rv><blockquote>${e(x[0])}</blockquote><figcaption><b>${e(x[1])}</b><span>${e(x[2])}</span></figcaption></figure>`).join('')}</div>`,
  /* feedback from a person: a speech bubble, with who said it under the tail */
  quote:(q,w)=>{const [n,...r]=w.split(', ');return `<figure class="fbk" data-rv><blockquote><p>“${e(q)}”</p></blockquote><figcaption><i aria-hidden="true">${n.split(' ').map(x=>x[0]).join('')}</i><span><b>${e(n)}</b><span>${e(r.join(', '))}</span></span></figcaption></figure>`;},
- /* the information architecture, redrawn from his Figma file */
- ia:(top,cols,ed)=>{const ar=()=>`<span class="iaa"><svg viewBox="0 0 40 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8h34M29 2l7 6-7 6"/></svg></span>`,ul=a=>`<ul>${a.map(x=>`<li>${e(x)}</li>`).join('')}</ul>`;
-  return `<div class="iax"><div class="iat" data-rv><b>${e(top[0])}</b>${ar()}<b>${e(top[1])}</b>${ar()}${ul(top[2])}</div>
-  <ol class="iac">${cols.map((c,i)=>`<li data-rv class="${c[2]||''}">${i?ar():''}<h5>${e(c[0])}</h5>${ul(c[1])}</li>`).join('')}</ol>
-  <div class="iae">${ed.map(x=>`<div data-rv><h5>${e(x[0])}</h5>${ul(x[1])}</div>`).join('')}</div></div>`;},
+ /* his own FigJam map, shown as it is; it scrolls sideways on a phone */
+ real:(n,w,h,mw,alt,cap)=>`<figure class="iar" data-rv><div tabindex="0" role="group" aria-label="${esc(cap)}"><img src="${B}f/${n}.webp" width="${w}" height="${h}" style="--mw:${mw}px" alt="${esc(alt)}" loading="lazy" decoding="async"></div><figcaption>${e(cap)}</figcaption></figure>`,
  /* the design system, drawn from Prezent's own colours and buttons */
  dsys:()=>{const I2=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`,dl=I2('<path d="M12 4v11M7 10l5 5 5-5M4 19h16"/>'),fb=I2('<path d="M4 4h16v12H8l-4 4z"/>'),pl=I2('<path d="M12 5v14M5 12h14"/>'),st='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10 3l1.6 5.4L17 10l-5.4 1.6L10 17l-1.6-5.4L3 10l5.4-1.6zM18 15l.7 2.3L21 18l-2.3.7L18 21l-.7-2.3L15 18l2.3-.7z"/></svg>',
   b=(k,t,i)=>`<span class="dsb ${k}">${i}${t}</span>`,C=[['#043561','Navy'],['#01213C','Deep navy'],['#ECF6FD','Tint'],['#F3F7FC','Mist'],['#D5D7DA','Border'],['#CDD7DF','Disabled']],
@@ -53,36 +50,33 @@ const MAIN=[{img:'o-home',alt:'The old AI Builder screen, with a side menu, a to
  {img:'n-home',alt:'The new AI Builder screen: one prompt box in the middle and six icons at the side',m:[['Six icons',6,19],['One prompt box in the middle',23,45],['Ways to start, under the prompt',29,64]]},
  'We cleared the main screen, because every option was showing at once.',['Before: the main screen','After: the main screen']];
 export const CH=[
-{n:'The product',c:'clay',h:'What AI Builder *is*',p:'Prezent helps life sciences teams make presentations that follow their company’s brand. AI Builder is where a deck starts. People bring an idea or their files, and get slides they can edit.',b:[
+{n:'The product',c:'clay',h:'What AI Builder *is*',p:'Prezent helps life sciences teams make presentations that follow their company’s brand. AI Builder is its generative AI (GenAI) tool, where a deck starts. People bring an idea or their files, and get slides they can edit.',b:[
  ['inout',['A prompt','PDF or Word','Excel or Sheets','A link'],['AI Builder','adds the brand, the audience and the sources'],['PowerPoint','Google Slides','PDF']],
  ['sub','Why it started'],
  ['p','Prezent began as a service. A team in India built each deck by hand overnight, for clients in the US. Then clients began to expect an AI tool that could do it in minutes. AI Builder came from that.'],
  ['sub','Who we designed for'],
- ['p','Sales leads, brand managers, medical writers, and the medical experts who explain new research to doctors.'],
+ ['p','The redesign focused on biopharma teams and what they need: sales leads, brand managers, medical writers, and the medical experts who explain new research to doctors.'],
+ ['nums',[['Life sciences companies','150+','have used Prezent over five years'],['Top biopharma companies','45 of 50','are among them']]],
  ['strip',[['lg-azurity','Azurity Pharmaceuticals',190],['lg-alcon','Alcon',160],['lg-cidara','Cidara Therapeutics',160],['lg-oncohost','OncoHost',190],['lg-reckitt','Reckitt',120],['lg-4dmt','4DMT',160],['lg-menarini','Menarini Group',180],['lg-arcellx','Arcellx',180],['lg-guardant','Guardant Health',190]],'logos','Companies that use Prezent'],
- ['p','Some of the companies that use Prezent. Product facts and logos: Prezent’s public site.']]},
+ ['p','Some of the companies that use Prezent. Numbers, product facts and logos are as published by Prezent.']]},
 {n:'The problem',c:'night',h:'The *problem*',p:'The product worked, but it was hard to use and harder to extend.',b:[
  ['five',[['Overwhelming','Too many options shown at once.','many'],['Overcrowded','Everything in one place, little room to work.','pack'],['Drop-offs','Users left during generation.','leave'],['Dislikes','A high volume of negative feedback.','down'],['Not scalable','Licensed users and stakeholders wanted many more content formats.','more']]],
  ['one',{img:'o-prob',alt:'The old screen after a deck is made: twelve tools in the prompt box, the same tools as icons at the right, and a small slide',m:[['Twelve tools inside the prompt box',2.5,28],['The same tools again, as icons',93.5,34],['Little room for the slide itself',57,66]]},'The old screen, after a deck is made']]},
 {n:'What we learned from',c:'amber',h:'What we learned *from*',b:[
  ['cells4',[['Analytics','Matomo: clicks, feature usage and drop-off points.'],['Dislike feedback','The reasons users wrote.'],['Customer calls','Direct conversations.'],['Heuristic evaluation','I did this myself before the project began. It was also how I got to know the product and the company.']]],
- ['sheet','Matomo, before the redesign: what people changed after generating',['Change','Slides','Presentations'],['Layout','Files added','Visuals','Text added','Template','Audience']],
+ ['sheet','Matomo, before the redesign',['What people changed after generating','Slides','Presentations'],['Layout','Files added','Visuals','Text added','Template','Audience'],['How long does a deck take, from the first prompt to download?','Which step takes the most time?','Which edit tools do people use after the first draft, and how often?','Which part of Add context is used most?','How many people start from the prompt guide?','Which tools in Settings get used?']],
  ['table',['What users did','What it told us','What we changed'],[
   ['Left during generation','They did not know what was happening','New loader'],
   ['Used tools from the prompt box, rarely the right nav','Tools with names get used','Named right nav'],
   ['Re-edited the old prompt to change a finished deck','There was no proper place to refine','Astrid AI'],
-  ['Downloaded decks to fix small things in PowerPoint','Minor edits are hard to prompt','On-slide editing {V2}']]],
- ['sub','Where AI Builder had to stand out'],
- ['p','I also compared deck makers, like Gamma and Beautiful.ai, and AI assistants, like ChatGPT and Gemini. The deck makers were quick, but light on brand control and medical depth. From the assistants we took the simplicity: you just ask.'],
- ['cells4',[['Client’s brand rules','Fonts, colours and templates, applied for the team.'],['Medical context','The language, data and sources of life sciences.'],['The audience’s taste','Decks shaped to how the people in the room like to see them.'],['Many heavy files at once','Long documents and data, brought in together.']]]]},
-{n:'The structure',c:'deep',h:'Mapping the whole *product*',p:'After the heuristic evaluation, I drew the information architecture: every page, step and tool in one map, before we designed a single screen.',b:[
- ['ia',['Landing page','Create with Astrid AI',['Presentation','Poster','Brochure or flyer','Video']],[
-  ['Prompt',['Content','Files: upload, workspace or drive','Template','Audience','Keep my text as it is']],
-  ['Storyline',['Edit, delete or move slides','Add a slide','Pick a template','Pick the type of visual'],'dash'],
-  ['Slides',['Edit the text','Edit with AI','Layout, nodes, charts, visuals','Speaker notes','Add a slide']],
-  ['Chat',['Add new context','Change the deck or one slide','Feedback on each reply','View sources']]],
-  [['Tools for the whole deck',['Context','Storyline','Audience','Template','Voice','Sources','Slide count','Feedback','Settings','Tutorials']],['Tools for one slide',['AI editor','Node count','Layout','Visuals','Chart','Speaker notes']]]],
- ['p','Every editing tool went into one of two groups: the whole deck, or one slide. The dashed step, the storyline, was my idea. It did not ship, and the reason comes later in the story.']]},
+  ['Downloaded decks to fix small things in PowerPoint','Minor edits are hard to prompt','On-slide editing']]],
+ ['sub','What other tools taught us'],
+ ['p','I also compared deck makers, like Gamma and Beautiful.ai, and AI assistants, like ChatGPT and Gemini. From the assistants we took the simplicity: you just ask. That fed into two parts of the redesign: one clear prompt box to start, and a chat to refine the deck.']]},
+{n:'The structure',c:'deep',h:'Mapping the whole *product*',p:'After the heuristic evaluation, I mapped every page, step and tool in FigJam. It let me analyse all the features and set the whole system in place, so I could start the redesign.',b:[
+ ['real','ia-map',3098,1462,1500,'The information architecture. The landing page leads to Create with Astrid AI, then to presentations, posters, brochures and videos. A presentation goes from the prompt to the storyline, to the slides and the chat','My information architecture, in FigJam'],
+ ['sub','Two groups for every tool'],
+ ['real','ia-tools',1217,148,1010,'Two rows of tools. Overall deck edits: context, storyline, audience, template, voice, view sources, slide count, feedback, settings, tutorials, storyline. Slide level edits: AI editor, node count, layout, replace visuals, change chart, speaker notes','A closer look at the same map'],
+ ['p','Some tools change the whole deck, and some change one slide. The Generate Storyline step was my idea. It did not ship, and the reason comes later in the story.']]},
 {n:'Aligning early',c:'clay',h:'Rapid prototypes, made with *AI*',p:'After the research, ideas started with AI. I made realistic rapid prototypes, so the two product managers and the head of design could see the change and approve the direction early.',b:[
  ['route',[['1','Research'],['2','Ideas with AI'],['3','Rapid prototype'],['4','Stakeholder approval'],['5','Fine-tuning']]],
  ['cells4',[['First wireframes','Figma Make and Lovable, for realistic screens to approve.'],['Loader ideas','Quick rounds with AI, so we could compare them side by side.'],['Fine-tuning','Figma’s own AI agent, on the canvas, for the final screens.'],['Later versions','Claude, once it became part of how we work.']]],
@@ -105,6 +99,10 @@ export const CH=[
  ['pair',{img:'o-prompt',alt:'The old prompt box after a deck is made, with twelve editing tools inside it',m:[['Twelve tools, added after generation',2,20],['Set-up and editing in one box',57,28]]},
   {img:'n-prompt',alt:'The new prompt box, with files, a person and a template tagged in it',m:[['Set-up only: files, people, template',10,26],['No editing tools. They now sit beside the slide',48,47]]},
   'The prompt box now has one job: asking. Once the deck is made it goes away, and the tools sit beside the slide.',['Before: the prompt box','After: the prompt box']],
+ ['sub','Content from the tools they already use'],
+ ['p','People also left the product to get content from other tools. Now they can add it from the prompt box.'],
+ ['hub',25,'More than 25 MCP connectors, feeding one deck'],
+ ['one',{img:'n-apps',alt:'The plus menu in the prompt box, with Add from My Apps as the last choice',m:[['Connected apps, beside files, links and screenshots',28,85]]},'Everything to add, in one menu','sm'],
  ['sub','From thirteen icons to six'],
  ['p','The old menu had thirteen icons with no names. We grouped related items and merged features that overlapped. That was a major call, so we took it to stakeholders.'],
  ['pair',{img:'o-left',alt:'The old left menu, thirteen icons in five groups',m:[['Thirteen items, in five groups',8,12],['No names until it is opened',8,75]]},
@@ -120,7 +118,7 @@ export const CH=[
 {n:'Storyline',c:'cream',h:'The idea that did not *ship*',p:'The old product showed the storyline only after the whole deck was made. To change the plan, users had to generate the deck again. I wanted to bring the storyline forward.',b:[
  ['flow',[['How it worked',[['Prompt'],['Storyline and visuals together','cost'],['Rearrange the storyline'],['Generate again','back']],'Every change to the plan paid for the visuals again.'],['What I proposed',[['Prompt'],['Storyline only'],['User approves'],['Visuals','cost']],'Visuals take the most time and credits, so they come last.']]],
  ['one',{img:'x-story',alt:'The Storyline screen: a card for each slide with its content, and a layout for the open one',m:[['One card for each slide',2.5,23],['The expected layout',69.5,43],['Edit or regenerate one slide',46,71]]},'Proposed, not shipped'],
- ['cards',[['rejected',[['What I proposed','Approve the storyline first, and make the visuals after.'],['Why','Less generation time, fewer edits, and fewer credits used.'],['Why it was rejected','Senior stakeholders did not want to add a step for users, and wanted to keep pace with competitors. They preferred to help users write a better prompt.'],['What we did instead','We improved the prompt library on the first screen, so people can start from a ready prompt.']]]]]]},
+ ['cards',[['rejected',[['What I proposed','Approve the storyline first, and make the visuals after.'],['Why','Less generation time, fewer edits, and fewer credits used.'],['Why it was rejected','Senior stakeholders did not want to add a step for users, and wanted to keep pace with competitors. They preferred to help users write a better prompt.']]]]]]},
 {n:'During generation',c:'deep',h:'Decision 2: a wait people can *follow*',p:'The old loader showed playful lines, like “Forging a title that grabs attention”. They were the same for everyone, and people still left. The new one is personal: it names the work being done on the user’s own files.',b:[
  ['pair',{img:'o-loader',alt:'The old loader: a progress bar, a time and nine playful lines',m:[['A percentage and a time',62,35],['Nine playful lines, not about their work',40,55]]},
   {img:'n-loader',alt:'The new loader, with the current step open and the next steps listed',m:[['What is being done with their files',29,38],['The next steps, folded',29,60],['A way to stop',44,84]]},
@@ -138,7 +136,11 @@ export const CH=[
  ['pair',{img:'o-refine',alt:'The old screen after a deck is made, with the first prompt still at the top',m:[['The first prompt, edited again',5.5,20],['One like and dislike, for the whole deck',74,35]]},
   {img:'n-refine',alt:'Astrid AI, a chat panel beside the finished deck',m:[['The request stays in view',69,22],['Like and dislike, for this reply',72,51.5],['A box to ask for the next change',65.5,88]]},
   'We gave refining its own chat, because there was no proper place for it.',['Before: asking for a change','After: asking for a change']],
- ['shots',[{img:'n-suggest',alt:'Astrid AI suggests three things to do next with the deck',cap:'Next steps',t:'Astrid suggests what to do next.'},{img:'prezent-az-followup-4',alt:'Astrid AI asks what to change in the presentation',crop:78,cap:'Clarifying questions',t:'Astrid asks when it needs more information.'},{img:'n-undo',alt:'The undo button under one reply from Astrid AI',cap:'Human in the loop',t:'Users stay in control. Any change can be undone.'},{img:'prezent-az-followup-5',alt:'Like and dislike buttons under one reply from Astrid AI',crop:42,cap:'Feedback per output',t:'Like and dislike once covered the whole deck, so nobody could tell what went wrong. Now each response has its own.'}]]]},
+ ['shots',[{img:'n-suggest',alt:'Astrid AI suggests three things to do next with the deck',cap:'Next steps',t:'Astrid suggests what to do next.'},{img:'prezent-az-followup-4',alt:'Astrid AI asks what to change in the presentation',crop:78,cap:'Clarifying questions',t:'Astrid asks when it needs more information.'},{img:'n-undo',alt:'The undo button under one reply from Astrid AI',cap:'Human in the loop',t:'Users stay in control. Any change can be undone.'},{img:'prezent-az-followup-5',alt:'Like and dislike buttons under one reply from Astrid AI',crop:42,cap:'Feedback per output',t:'Like and dislike once covered the whole deck, so nobody could tell what went wrong. Now each response has its own.'}]],
+ ['sub','Small fixes, on the slide'],
+ ['pair',{img:'o-down',alt:'The old editor, where the download button was the way to make small fixes',m:[['Download, then fix it in PowerPoint',66,15]]},
+  {img:'n-slideedit',alt:'Editing text on the slide, with formatting tools and the Refine this section box',m:[['Formatting tools beside the text',4,55],['Refine this section, with AI',50,11]]},
+  'Small changes are quicker to make than to describe.',['Before: small fixes','After: small fixes']]]},
 {n:'Viewing slides',c:'clay',h:'Two more ideas that did not *ship*',p:'I also explored how people move through a finished deck, and how they add to it. Stakeholders rejected both, for good reasons.',b:[
  ['shots',[{img:'x-scroll',ar:'1436/800',alt:'The scrolling idea: one slide, its speaker notes, and the top of the next slide below',cap:'Rejected: all slides in one scroll',t:'Slides could stop halfway. It should work like PowerPoint: one slide at a time, and a key for the next.'},{img:'x-add',ar:'1436/800',alt:'The add slide idea: a Generate Slide box open between two slides',cap:'Rejected: a plus button between slides',t:'People do not want to go to a spot and add a slide by hand. They ask for it in the prompt or the chat.'}]]]},
 {n:'When AI gets it wrong',c:'cream',h:'When the AI gets it *wrong*',p:'AI output is hard to predict, and accuracy matters in life sciences. So Astrid checks before it acts, and says plainly when something is missing.',b:[
@@ -147,26 +149,17 @@ export const CH=[
 {n:'Checked with users',c:'amber',h:'Checked with users *first*',p:'This was a major change for existing users. So our team, with sales and product managers, showed it to them before the main release.',b:[
  ['phases',{a:['Before release',[['Alpha and beta','Shown to users early'],['A big change','We made sure they were comfortable with it']]],s:['Signed off','by users'],b:['After',[['What they asked for','New features, more than fixes'],['Where it went','Into the next versions']]]}],
  ['cells',[['Handed over','Developers received working prototypes next to the Figma files, so interactions, states and edge cases were clear from day one.'],['Tested by QA','QA checked every release against the prototype before it reached customers.']]]]},
-{n:'Second release',c:'clay',h:'The second *release*',tag:1,p:'People still left the product for two things: small fixes, and content in other tools.',b:[
- ['sub','Small fixes, on the slide'],
- ['pair',{img:'o-down',alt:'The old editor, where the download button was the way to make small fixes',m:[['Download, then fix it in PowerPoint',66,15]]},
-  {img:'n-slideedit',alt:'Editing text on the slide, with formatting tools and the Refine this section box',m:[['Formatting tools beside the text',4,55],['Refine this section, with AI',50,11]]},
-  'Small changes are quicker to make than to describe.',['Before: small fixes','After: small fixes']],
- ['sub','Content from the tools they already use'],
- ['hub',25,'More than 25 MCP connectors, feeding one deck'],
- ['one',{img:'n-apps',alt:'The plus menu in the prompt box, with Add from My Apps as the last choice',m:[['Connected apps, beside files, links and screenshots',28,85]]},'Everything to add, in one menu','sm']]},
 {n:'Impact',c:'deep',h:'What *changed*',p:'People now shape their deck by chat, use more of the tools, and dislike fewer results.',b:[
- ['imp',[['Refining by chat','80%','of AI Editor users refine through chat, averaging 2.4 turns per deck.',[8,10]],['Smart Tools, the right panel','+15%','feature adoption, and 35% fewer dislikes.'],['Leaving during generation','Fewer','people left while their deck was being made. Better prompts, visible progress and easier editing gave them reasons to stay.']]],
+ ['imp',[['Refining by chat','80%','of AI Editor users refine through chat, averaging 2.4 turns per deck.',[8,10]],['Smart Tools, the right panel','+15%','feature adoption, and 35% fewer dislikes.'],['Adoption after the release','More','new clients and enterprise users joined in the months after the release.']]],
  ['sub','What Prezent’s customers saved'],
  ['nums',[['OncoHost','395 hrs','saved every year'],['Workday','$675K+','saved rebranding 23,000 slides'],['Cold Chain Technologies','70%','less time on presentations'],['Cisco','50%','less time building slides']]],
  ['p','These are results for the whole product, as published by Prezent, not from this redesign alone.'],
- ['sub','One system, many formats'],
- ['p','Teams had asked for more than presentations. The same prompt box and the same parts now make them all.'],
- ['strip',[['fm-poster','Poster'],['fm-review','Literature review'],['fm-brochure','Brochure'],['fm-diagram','Diagram'],['fm-flow','Flowchart'],['fm-doc','Document'],['fm-info','Infographic']],'pic','Other formats made in the same builder'],
- ['p','Next: videos and interactive apps, fingerprints for a whole group, and reusable agents for decks people make every quarter.'],
  ['sub','Shown to life sciences teams'],
  ['p','Prezent presented the product at Articulate 2026, its event in Philadelphia.'],
  ['photos',[['prezent-articulate-2','From Prezent’s 2026 look-back video'],['prezent-articulate','The room during a session. Photo: Prezent']]]]},
+{n:'V2',c:'clay',h:'It scaled to more *formats*',tag:'Later version',p:'Teams asked for more than presentations. In V2, the same prompt box and the same parts grew to make other formats too.',b:[
+ ['strip',[['fm-poster','Poster'],['fm-review','Literature review'],['fm-brochure','Brochure'],['fm-diagram','Diagram'],['fm-flow','Flowchart'],['fm-doc','Document'],['fm-info','Infographic']],'pic','Other formats, made in the same builder'],
+ ['p','V2 is a project of its own, so I do not go into it here. It shows how far this redesign could scale.']]},
 {n:'Reflection',c:'night',h:'What worked, and what did *not*',p:'Not every idea made it. These are the ones I pushed for, and what happened next.',b:[
  ['table',['The bet','What happened','What we did next'],[
   ['Storyline before the visuals','Rejected. It added a step','Improved the prompt library'],
@@ -177,8 +170,8 @@ export const CH=[
  ['cells4',[['Watch the workaround','Re-edited prompts and PowerPoint downloads showed us what to build.'],['Fix the count, then the label','We argued about names. Having fewer items mattered more.'],['Show a result first','People give more effort once they see something.'],['What I would do differently','Give more time to the small moments, like micro-interactions and smoother progressive loading. Speed, client needs and engineering time came first.']]],
  ['quote','Exceptional design expertise. Strong product thinking. Fabulous team player. Prashanth was instrumental in revamping the user experience of Prezent Vivo, transforming complex workflows into intuitive and seamless experiences.','Sachin Kamath, Director of Product Management, Prezent. Managed Prashanth directly']]}];
 /* the contents list, the chapter rail and the bar use these plain names; the specific sections sit inside them */
-const PARTS={'Overview':['The product'],'Problem':['The problem'],'Research':['What we learned from'],'Process':['The structure','Aligning early'],'Design system':['Design system'],'Strategy':['The system'],'Design':['One clear screen','Storyline','During generation','Refining the deck','Viewing slides','When AI gets it wrong'],'Testing':['Checked with users'],'Second release':['Second release'],'Impact':['Impact'],'Reflection':['Reflection']};
+const PARTS={'Overview':['The product'],'Problem':['The problem'],'Research':['What we learned from'],'Process':['The structure','Aligning early'],'Design system':['Design system'],'Strategy':['The system'],'Design':['One clear screen','Storyline','During generation','Refining the deck','Viewing slides','When AI gets it wrong'],'Testing':['Checked with users'],'Impact':['Impact'],'V2':['V2'],'Reflection':['Reflection']};
 for(const c of CH)c.g=Object.keys(PARTS).find(k=>PARTS[k].includes(c.n))||c.n;
 /* the trailer sits in the 1 minute version, straight after the cover */
-const FILM={prezent:['49','trailer','A 49-second trailer. One prompt box fills up with tools, people leave, and the menu drops from thirteen items to six. One rule follows: show only what this step needs. Three loader ideas lead to the real steps, three ideas are marked not shipped, the new product appears, then a second release, then the results.'],coach:['45','coach-trailer','A 45-second trailer. Someone rehearses alone and is only told to slow down a bit. An expert coach has few free hours, so the coach becomes an AI avatar. It talks, listens to a deck being presented, and gives a review of the session.']};
+const FILM={prezent:['43','trailer','A 43-second trailer. One prompt box fills up with tools, people leave, and the menu drops from thirteen items to six. One rule follows: show only what this step needs. Before generating, there is one prompt box. After generating, there is a chat, named tools and small fixes on the slide. Then three ideas that did not ship, and the results.'],coach:['45','coach-trailer','A 45-second trailer. Someone rehearses alone and is only told to slow down a bit. An expert coach has few free hours, so the coach becomes an AI avatar. It talks, listens to a deck being presented, and gives a review of the session.']};
 export const trailer=k=>`<section class="rv9" data-c="night"><h3>Watch it in ${FILM[k][0]} <span class="sc">seconds</span></h3>${BLOCKS(new URL('./',import.meta.url).href).film(FILM[k][1],FILM[k][2])}</section>`;

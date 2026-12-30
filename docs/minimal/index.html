@@ -3116,7 +3116,7 @@ document.addEventListener('click',function(e){var t=e.target.closest&&e.target.c
   challenges:['AI avatars that talked too much and ended the call when people paused to think','Making feedback specific enough to act on, not generic advice','Keeping sensitive rehearsals private while still useful to revisit','Shipping a beta fast while bigger features waited for later releases'],
   learnings:['Feedback tied to a timestamp is trusted far more than a score','People need to see and control what is stored before they will rehearse openly','Working AI prototypes settle flow debates faster than static screens'],
   next:['Non-verbal cues such as fidgeting and eyebrow movement, in both modes','A branded PDF transcript, matching the insights report','Create-your-own avatars with a team avatar library','Video insights after the audio-only beta']};
- CASES.splice(1,0,{title:'AI presentation coach',client:'Prezent.ai',year:'2025',tags:['AI','Coaching','B2B SaaS'],metric:'Rehearse with AI coaches, get feedback by the minute',kind:'dashboard',pal:['#EEF3FB','#1E6FD9','#F4B860','#0B1F3A'],imgs:[B+'interact.webp?v=5',B+'practice-live.webp?v=5',B+'insights-detail.webp?v=5'],url:null,k:'coach',d:d,summary:d.tldr.did});
+ CASES.splice(1,0,{title:'AI presentation coach',client:'Prezent.ai',year:'2025',tags:['Conversational AI','Voice AI','B2B SaaS'],metric:'Rehearse with AI coaches, get feedback by the minute',kind:'dashboard',pal:['#EEF3FB','#1E6FD9','#F4B860','#0B1F3A'],imgs:[B+'interact.webp?v=5',B+'practice-live.webp?v=5',B+'insights-detail.webp?v=5'],url:null,k:'coach',d:d,summary:d.tldr.did});
  PHASES.coach={flat:1,phases:[['Steps',[{i:[0],lab:'',s:'Problem'},{i:[1],lab:'',s:'The idea'},{i:[2],lab:'01',s:'Requirements'},{i:[3],lab:'02',s:'Decisions'},{i:[4,5,6,7],t:'Final designs in Figma',lab:'03',s:'Final designs'},{i:[8],lab:'04',s:'AI prototypes'},{i:[9],lab:'05',s:'Own avatar'}]]]};
 })();
 /* ---------- PharmEasy Warehouse case study ---------- */
@@ -3953,7 +3953,7 @@ function stepBody(sc,fn,ui){var x='';
  if(sc.links)x+='<div class="cs-links">'+sc.links.map(function(l){return '<a href="'+l[1]+'" target="_blank" rel="noopener">'+esc(l[0])+' ↗</a>'}).join('')+'</div>';
  return x+figsHTML(sc.figs,fn,ui)}
 function partsHTML(secs,idx,fn,ui){return idx.length===1?stepBody(secs[idx[0]],fn,ui):idx.map(function(si,j){return '<div class="cs-part"><h5>'+esc(secs[si].h)+'</h5>'+stepBody(secs[si],fn+String.fromCharCode(97+j),ui)+'</div>'}).join('')}
-var SOLVE={coach:['Prezent · Coaching Avatars','An AI coach you can rehearse with, reviewing every minute of your talk'],prezent:['Prezent · Astrid AI','How a redesign made an AI presentation tool easier to use, with 35% fewer dislikes'],credit:['RIO Credit','Clear, invoice-by-invoice repayments for pharmacy retailers'],
+var SOLVE={coach:['Prezent · Coaching Avatars','Conversational AI coaching with an AI avatar that reviews every minute of your talk'],prezent:['Prezent · Astrid AI','How a redesign gave people more control to get the right slides from AI, with 35% fewer dislikes'],credit:['RIO Credit','Clear, invoice-by-invoice repayments for pharmacy retailers'],
  supply:['PharmEasy Warehouse','Procurement redesigned around how warehouse staff really work'],
  energy:['Sun Mobility','Helping EV drivers find stations, swap batteries and plan trips'],
  fitness:['Fitness Court','Turning outdoor workouts into social challenges, +40% downloads'],
@@ -5217,7 +5217,7 @@ function build(){var sec=document.getElementById('s-work');if(!sec)return false;
  /* each project's painted colour, the same as its case study */
  var PC={prezent:'#1848B8',coach:'#B04430',supply:'#EFA744',credit:'#1848B8',energy:'#1C6DB7',fitness:'#B04430',farm:'#E9DCC3',dairy:'#1848B8',iot:'#EFA744',dash:'#0F1836'};
  var cards=src.map(function(c,i){var ci=+c.dataset.case,t=c.querySelector('.s-case-t')||c,sm=((t.querySelector('small')||{}).textContent||'').split(' · '),ti=(t.querySelector('b')||{}).textContent||'',tags=[].map.call(c.querySelectorAll('.s-tags span,.s-tags i'),function(x){return x.textContent}),cv=(CS[ci]||{}).cover;
-  var co=sm[0],at=(sm[1]||'').replace(/^at /,''),tg=(co.length+at.length>22?tags.slice(0,1):tags.slice(0,2)).join(' · ');
+  var co=sm[0],at=(sm[1]||'').replace(/^at /,''),tg=(co.length+at.length>22?tags.slice(0,1):(CS[ci]||{}).k==='prezent'?tags.slice(0,3).map(function(x){return x.replace(/ /g,'\u00a0')}):tags.slice(0,2)).join(' · ');
   var pl=(CS[ci]||{}).pal||['#EEF3FB','#3557C8','#F4B860','#16213E'],lgk='',lgo='';if(typeof LOGOS!=='undefined'){for(var lk in LOGOS){if(co.indexOf(lk)===0){lgo=LOGOS[lk];break}}}
   var a=document.createElement('a');a.className='cw-cd';a.href='#';a.setAttribute('data-case',ci);a.setAttribute('aria-label',co+': '+ti);var lm=function(h){var n=[1,3,5].map(function(k){var v=parseInt(h.substr(k,2),16)/255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)});return .2126*n[0]+.7152*n[1]+.0722*n[2]},pci=lm(pl[1])>.3?'#0B1F3A':'#FFFFFF';a.style.cssText='--pc1:'+pl[1]+';--pc2:'+pl[2]+';--pc3:'+pl[3]+';--pci:'+pci;
   var ck=(CS[ci]||{}).k;if(PC[ck]){a.style.setProperty('--paint',PC[ck]);a.classList.add('cw-pt')}
