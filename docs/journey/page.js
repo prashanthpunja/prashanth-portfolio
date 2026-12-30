@@ -1,5 +1,5 @@
 /* One case study as a page: the short story, and the full one that unfolds under it. The flight and the minimal site both draw it from here, so they can never differ. */
-import {trailer} from './story.js';
+import {trailer,BTN} from './story.js';
 import {CASES} from './data.js';
 import {FULL,fullHTML,runDemos,moveFull} from './full.js';
 const B=new URL('./',import.meta.url).href,$=(s,r)=>r.querySelector(s),$$=(s,r)=>[...r.querySelectorAll(s)];
@@ -58,7 +58,7 @@ function inside(){const st=rsc.scrollTop,H=rsc.clientHeight,W=innerWidth;let a=s
  return {a,b,k:a===b?1:k};}
 return {build,meas,inside,full,toLeg,built:()=>built,first:()=>{const H=innerHeight;let c=null;for(const s of secs)if(s.getBoundingClientRect().top<H*.5)c=s.dataset.c;return c;}};}
 /* the video in a short version */
-const films=(rd,still)=>{let held=still;const lab=v=>{const f=v.closest('figure'),p=f.querySelector('[data-fp]'),s=f.querySelector('[data-fs]');p.textContent=v.paused?'Play':'Pause';p.setAttribute('aria-label',v.paused?'Play the video':'Pause the video');s.textContent=v.muted?'Sound on':'Sound off';s.setAttribute('aria-label',v.muted?'Turn sound on':'Turn sound off');};
+const films=(rd,still)=>{let held=still;const lab=v=>{const f=v.closest('figure'),p=f.querySelector('[data-fp]'),s=f.querySelector('[data-fs]');p.innerHTML=v.paused?BTN.play:BTN.pause;p.setAttribute('aria-label',v.paused?'Play the video':'Pause the video');s.innerHTML=v.muted?BTN.muted:BTN.sound;s.title=v.muted?'Turn sound on':'Turn sound off';s.setAttribute('aria-label',v.muted?'Turn sound on':'Turn sound off');};
 const io=new IntersectionObserver(a=>a.forEach(x=>{const v=x.target;if(!x.isIntersecting)v.pause();else if(!held)v.play().catch(()=>{});}),{threshold:.35}),seen=new WeakSet();
 const find=()=>rd.querySelectorAll('[data-film]').forEach(v=>{if(seen.has(v))return;seen.add(v);v.muted=true;io.observe(v);['play','pause','volumechange'].forEach(n=>v.addEventListener(n,()=>lab(v)));lab(v);});new MutationObserver(find).observe(rd,{childList:true,subtree:true});find();
 rd.addEventListener('click',e=>{const b=e.target.closest('[data-fp],[data-fs],[data-film]');if(!b)return;const v=b.closest('figure').querySelector('video');if(b.matches('[data-fs]')){v.muted=!v.muted;if(!v.muted&&v.paused){held=false;v.play().catch(()=>{});}}else if(v.paused){held=false;v.play().catch(()=>{});}else{held=true;v.pause();}});}
