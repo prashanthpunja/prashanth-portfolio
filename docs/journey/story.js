@@ -33,6 +33,11 @@ export const BLOCKS=(B,ch=CH)=>{const leg=n=>ch.findIndex(c=>c.n===n);
  said:a=>`<div class="sd9">${a.map(x=>`<figure data-rv><blockquote>${e(x[0])}</blockquote><figcaption><b>${e(x[1])}</b><span>${e(x[2])}</span></figcaption></figure>`).join('')}</div>`,
  /* feedback from a person: a speech bubble, with who said it under the tail */
  quote:(q,w)=>{const [n,...r]=w.split(', ');return `<figure class="fbk" data-rv><blockquote><p>“${e(q)}”</p></blockquote><figcaption><i aria-hidden="true">${n.split(' ').map(x=>x[0]).join('')}</i><span><b>${e(n)}</b><span>${e(r.join(', '))}</span></span></figcaption></figure>`;},
+ /* the information architecture, redrawn from his Figma file */
+ ia:(top,cols,ed)=>{const ar=()=>`<span class="iaa"><svg viewBox="0 0 40 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8h34M29 2l7 6-7 6"/></svg></span>`,ul=a=>`<ul>${a.map(x=>`<li>${e(x)}</li>`).join('')}</ul>`;
+  return `<div class="iax"><div class="iat" data-rv><b>${e(top[0])}</b>${ar()}<b>${e(top[1])}</b>${ar()}${ul(top[2])}</div>
+  <ol class="iac">${cols.map((c,i)=>`<li data-rv class="${c[2]||''}">${i?ar():''}<h5>${e(c[0])}</h5>${ul(c[1])}</li>`).join('')}</ol>
+  <div class="iae">${ed.map(x=>`<div data-rv><h5>${e(x[0])}</h5>${ul(x[1])}</div>`).join('')}</div></div>`;},
  /* the design system, drawn from Prezent's own colours and buttons */
  dsys:()=>{const I2=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`,dl=I2('<path d="M12 4v11M7 10l5 5 5-5M4 19h16"/>'),fb=I2('<path d="M4 4h16v12H8l-4 4z"/>'),pl=I2('<path d="M12 5v14M5 12h14"/>'),st='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10 3l1.6 5.4L17 10l-5.4 1.6L10 17l-1.6-5.4L3 10l5.4-1.6zM18 15l.7 2.3L21 18l-2.3.7L18 21l-.7-2.3L15 18l2.3-.7z"/></svg>',
   b=(k,t,i)=>`<span class="dsb ${k}">${i}${t}</span>`,C=[['#043561','Navy'],['#01213C','Deep navy'],['#ECF6FD','Tint'],['#F3F7FC','Mist'],['#D5D7DA','Border'],['#CDD7DF','Disabled']],
@@ -70,10 +75,22 @@ export const CH=[
  ['sub','Where AI Builder had to stand out'],
  ['p','I also compared deck makers, like Gamma and Beautiful.ai, and AI assistants, like ChatGPT and Gemini. The deck makers were quick, but light on brand control and medical depth. From the assistants we took the simplicity: you just ask.'],
  ['cells4',[['Client’s brand rules','Fonts, colours and templates, applied for the team.'],['Medical context','The language, data and sources of life sciences.'],['The audience’s taste','Decks shaped to how the people in the room like to see them.'],['Many heavy files at once','Long documents and data, brought in together.']]]]},
+{n:'The structure',c:'deep',h:'Mapping the whole *product*',p:'After the heuristic evaluation, I drew the information architecture: every page, step and tool in one map, before we designed a single screen.',b:[
+ ['ia',['Landing page','Create with Astrid AI',['Presentation','Poster','Brochure or flyer','Video']],[
+  ['Prompt',['Content','Files: upload, workspace or drive','Template','Audience','Keep my text as it is']],
+  ['Storyline',['Edit, delete or move slides','Add a slide','Pick a template','Pick the type of visual'],'dash'],
+  ['Slides',['Edit the text','Edit with AI','Layout, nodes, charts, visuals','Speaker notes','Add a slide']],
+  ['Chat',['Add new context','Change the deck or one slide','Feedback on each reply','View sources']]],
+  [['Tools for the whole deck',['Context','Storyline','Audience','Template','Voice','Sources','Slide count','Feedback','Settings','Tutorials']],['Tools for one slide',['AI editor','Node count','Layout','Visuals','Chart','Speaker notes']]]],
+ ['p','Every editing tool went into one of two groups: the whole deck, or one slide. The dashed step, the storyline, was my idea. It did not ship, and the reason comes later in the story.']]},
 {n:'Aligning early',c:'clay',h:'Rapid prototypes, made with *AI*',p:'After the research, ideas started with AI. I made realistic rapid prototypes, so the two product managers and the head of design could see the change and approve the direction early.',b:[
  ['route',[['1','Research'],['2','Ideas with AI'],['3','Rapid prototype'],['4','Stakeholder approval'],['5','Fine-tuning']]],
  ['cells4',[['First wireframes','Figma Make and Lovable, for realistic screens to approve.'],['Loader ideas','Quick rounds with AI, so we could compare them side by side.'],['Fine-tuning','Figma’s own AI agent, on the canvas, for the final screens.'],['Later versions','Claude, once it became part of how we work.']]],
  ['p','Tools: Figma Make, Lovable, Figma AI, Claude and Matomo.']]},
+{n:'Design system',c:'amber',h:'A design system, before the *screens*',p:'Once the direction was agreed, we set up the shared parts first. More formats were coming, so the same tokens, components and patterns had to work in all of them.',b:[
+ ['dsys'],
+ ['sub','The same tokens, in dark'],
+ ['split','t-dark','t-light','Dark','Light']]},
 {n:'The system',c:'cream',h:'One rule for every *step*',p:'New formats were coming, so fixing one screen at a time was not enough. We worked to one rule for the whole product: show only what this step needs. The three decisions that follow all come from it.',b:[
  ['table',['Step','What people need','What they see'],[
   ['Before a deck is made','To say what they want','One prompt box'],
@@ -143,17 +160,13 @@ export const CH=[
  ['sub','What Prezent’s customers saved'],
  ['nums',[['OncoHost','395 hrs','saved every year'],['Workday','$675K+','saved rebranding 23,000 slides'],['Cold Chain Technologies','70%','less time on presentations'],['Cisco','50%','less time building slides']]],
  ['p','These are results for the whole product, as published by Prezent, not from this redesign alone.'],
+ ['sub','One system, many formats'],
+ ['p','Teams had asked for more than presentations. The same prompt box and the same parts now make them all.'],
+ ['strip',[['fm-poster','Poster'],['fm-review','Literature review'],['fm-brochure','Brochure'],['fm-diagram','Diagram'],['fm-flow','Flowchart'],['fm-doc','Document'],['fm-info','Infographic']],'pic','Other formats made in the same builder'],
+ ['p','Next: videos and interactive apps, fingerprints for a whole group, and reusable agents for decks people make every quarter.'],
  ['sub','Shown to life sciences teams'],
  ['p','Prezent presented the product at Articulate 2026, its event in Philadelphia.'],
  ['photos',[['prezent-articulate-2','From Prezent’s 2026 look-back video'],['prezent-articulate','The room during a session. Photo: Prezent']]]]},
-{n:'Design system',c:'amber',h:'One system, many *formats*',p:'Teams asked for more than presentations. One prompt box and one shared set of tokens, components and patterns now carry them all.',b:[
- ['one',{img:'prezent-formats',fit:1,alt:'One prompt box with tabs for presentation, poster, literature review, brochure, diagram and flowchart',m:[['One prompt box, for every format',3,48],['Formats sit side by side',3,33]]},'One shared flow'],
- ['strip',[['fm-poster','Poster'],['fm-review','Literature review'],['fm-brochure','Brochure'],['fm-diagram','Diagram'],['fm-flow','Flowchart'],['fm-doc','Document'],['fm-info','Infographic']],'pic','Other formats made in the same builder'],
- ['sub','What the system is made of'],
- ['dsys'],
- ['sub','The same tokens, in dark'],
- ['split','t-dark','t-light','Dark','Light'],
- ['p','Next: videos and interactive apps, fingerprints for a whole group, and reusable agents for decks people make every quarter.']]},
 {n:'Reflection',c:'night',h:'What worked, and what did *not*',p:'Not every idea made it. These are the ones I pushed for, and what happened next.',b:[
  ['table',['The bet','What happened','What we did next'],[
   ['Storyline before the visuals','Rejected. It added a step','Improved the prompt library'],
@@ -164,7 +177,7 @@ export const CH=[
  ['cells4',[['Watch the workaround','Re-edited prompts and PowerPoint downloads showed us what to build.'],['Fix the count, then the label','We argued about names. Having fewer items mattered more.'],['Show a result first','People give more effort once they see something.'],['What I would do differently','Give more time to the small moments, like micro-interactions and smoother progressive loading. Speed, client needs and engineering time came first.']]],
  ['quote','Exceptional design expertise. Strong product thinking. Fabulous team player. Prashanth was instrumental in revamping the user experience of Prezent Vivo, transforming complex workflows into intuitive and seamless experiences.','Sachin Kamath, Director of Product Management, Prezent. Managed Prashanth directly']]}];
 /* the contents list, the chapter rail and the bar use these plain names; the specific sections sit inside them */
-const PARTS={'Overview':['The product'],'Problem':['The problem'],'Research':['What we learned from'],'Process':['Aligning early'],'Strategy':['The system'],'Design':['One clear screen','Storyline','During generation','Refining the deck','Viewing slides','When AI gets it wrong'],'Testing':['Checked with users'],'Second release':['Second release'],'Impact':['Impact'],'Design system':['Design system'],'Reflection':['Reflection']};
+const PARTS={'Overview':['The product'],'Problem':['The problem'],'Research':['What we learned from'],'Process':['The structure','Aligning early'],'Design system':['Design system'],'Strategy':['The system'],'Design':['One clear screen','Storyline','During generation','Refining the deck','Viewing slides','When AI gets it wrong'],'Testing':['Checked with users'],'Second release':['Second release'],'Impact':['Impact'],'Reflection':['Reflection']};
 for(const c of CH)c.g=Object.keys(PARTS).find(k=>PARTS[k].includes(c.n))||c.n;
 /* the trailer sits in the 1 minute version, straight after the cover */
 const FILM={prezent:['49','trailer','A 49-second trailer. One prompt box fills up with tools, people leave, and the menu drops from thirteen items to six. One rule follows: show only what this step needs. Three loader ideas lead to the real steps, three ideas are marked not shipped, the new product appears, then a second release, then the results.'],coach:['45','coach-trailer','A 45-second trailer. Someone rehearses alone and is only told to slow down a bit. An expert coach has few free hours, so the coach becomes an AI avatar. It talks, listens to a deck being presented, and gives a review of the session.']};
