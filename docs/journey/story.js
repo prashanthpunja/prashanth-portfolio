@@ -57,8 +57,7 @@ export const CH=[
  ['sub','Who we designed for'],
  ['p','The redesign focused on biopharma teams and what they need: sales leads, brand managers, medical writers, and the medical experts who explain new research to doctors.'],
  ['nums',[['Life sciences companies','150+','have used Prezent over five years'],['Top biopharma companies','45 of 50','are among them']]],
- ['strip',[['lg-azurity','Azurity Pharmaceuticals',190],['lg-alcon','Alcon',160],['lg-cidara','Cidara Therapeutics',160],['lg-oncohost','OncoHost',190],['lg-reckitt','Reckitt',120],['lg-4dmt','4DMT',160],['lg-menarini','Menarini Group',180],['lg-arcellx','Arcellx',180],['lg-guardant','Guardant Health',190]],'logos','Companies that use Prezent'],
- ['p','Some of the companies that use Prezent. Numbers, product facts and logos are as published by Prezent.']]},
+ ['strip',[['lg-azurity','Azurity Pharmaceuticals',190],['lg-alcon','Alcon',160],['lg-cidara','Cidara Therapeutics',160],['lg-oncohost','OncoHost',190],['lg-reckitt','Reckitt',120],['lg-4dmt','4DMT',160],['lg-menarini','Menarini Group',180],['lg-arcellx','Arcellx',180],['lg-guardant','Guardant Health',190]],'logos','Companies that use Prezent']]},
 {n:'The problem',c:'night',h:'The *problem*',p:'The product worked, but it was hard to use and harder to extend.',b:[
  ['five',[['Overwhelming','Too many options shown at once.','many'],['Overcrowded','Everything in one place, little room to work.','pack'],['Drop-offs','Users left during generation.','leave'],['Dislikes','A high volume of negative feedback.','down'],['Not scalable','Licensed users and stakeholders wanted many more content formats.','more']]],
  ['one',{img:'o-prob',alt:'The old screen after a deck is made: twelve tools in the prompt box, the same tools as icons at the right, and a small slide',m:[['Twelve tools inside the prompt box',2.5,28],['The same tools again, as icons',93.5,34],['Little room for the slide itself',57,66]]},'The old screen, after a deck is made']]},
@@ -149,8 +148,8 @@ export const CH=[
 {n:'Checked with users',c:'amber',h:'Checked with users *first*',p:'This was a major change for existing users. So our team, with sales and product managers, showed it to them before the main release.',b:[
  ['phases',{a:['Before release',[['Alpha and beta','Shown to users early'],['A big change','We made sure they were comfortable with it']]],s:['Signed off','by users'],b:['After',[['What they asked for','New features, more than fixes'],['Where it went','Into the next versions']]]}],
  ['cells',[['Handed over','Developers received working prototypes next to the Figma files, so interactions, states and edge cases were clear from day one.'],['Tested by QA','QA checked every release against the prototype before it reached customers.']]]]},
-{n:'Impact',c:'deep',h:'What *changed*',p:'People now shape their deck by chat, use more of the tools, and dislike fewer results.',b:[
- ['imp',[['Refining by chat','80%','of AI Editor users refine through chat, averaging 2.4 turns per deck.',[8,10]],['Smart Tools, the right panel','+15%','feature adoption, and 35% fewer dislikes.'],['Adoption after the release','More','new clients and enterprise users joined in the months after the release.']]],
+{n:'Impact',c:'deep',h:'What *changed*',p:'People now dislike fewer results and shape their deck by chat, and more clients have joined.',b:[
+ ['imp',[['Slides people get','35%','fewer dislikes after the redesign.'],['Refining by chat','80%','of AI Editor users refine through chat, averaging 2.4 turns per deck.',[8,10]],['After the release','+30%','new clients, and more enterprise users, in the months after the release.']]],
  ['sub','What Prezent’s customers saved'],
  ['nums',[['OncoHost','395 hrs','saved every year'],['Workday','$675K+','saved rebranding 23,000 slides'],['Cold Chain Technologies','70%','less time on presentations'],['Cisco','50%','less time building slides']]],
  ['p','These are results for the whole product, as published by Prezent, not from this redesign alone.'],
