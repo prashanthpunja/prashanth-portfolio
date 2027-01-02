@@ -2,6 +2,7 @@
    openDome({set, from, close}) → {close}. The clips in m/ are short, silent highlights cut from his own Instagram reels.
    Only the reel in front and its neighbours are loaded and play; everything else is a still picture. */
 const BASE = new URL('./', import.meta.url).href;
+import { domeSound } from './sound.js';
 export const SETS = [
   ['Creative', [['c-gogh', 'Inside a starry <i>night</i>', 'My video, with AI'], ['c-chapelle', 'Sainte-Chapelle, <i>reimagined</i>', 'Paris. My 360 video, with AI', 1], ['c-diwali', 'Diwali under the Eiffel <i>Tower</i>', 'Paris. My 360 video, with AI', 1], ['c-khaju', 'Khajuraho, from another <i>world</i>', 'My 360 video, with AI', 1], ['c-shibuya', 'Everyone walks <i>backwards</i>', 'Shibuya, Tokyo. 360 camera', 1], ['c-xmas', 'Christmas, 100 years <i>ago</i>', 'Sacré-Cœur, Paris. My video, with AI', 1]]],
   ['Places', [['p-zip', 'Over twin <i>waterfalls</i>', 'Tad Fane, Laos'], ['p-balloon', '<i>Sunrise</i> over Vang Vieng', 'Laos'], ['p-beach', 'Black sand <i>beach</i>', 'Iceland'], ['p-aurora', 'Northern <i>lights</i>', 'Tromsø, Norway', 1], ['p-bled', 'Lake <i>Bled</i>', 'Slovenia'], ['p-glow', 'Water that <i>glows</i>', 'Kumbalangi, Kerala', 1], ['p-nature', 'Back to <i>nature</i>', 'Filmed from above']]],
@@ -14,21 +15,21 @@ const CSS = `#dome{position:fixed;inset:0;z-index:400;background:#16213E;color:#
 #dome canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab;outline:none}#dome canvas:active{cursor:grabbing}
 #dome button{font:500 14px/1 var(--sans,Inter,sans-serif);color:#16213E;background:#FBF7EC;border:0;border-radius:99px;height:44px;padding:0 18px;cursor:pointer;white-space:nowrap}#dome button:hover{background:#fff}#dome button:focus-visible{outline:3px solid #EFA744;outline-offset:3px}
 #dome .set{position:absolute;top:18px;left:50%;transform:translateX(-50%);display:flex;background:#FBF7EC;border-radius:99px;padding:4px}#dome .set button{height:38px}#dome .set [aria-pressed=true]{background:#16213E;color:#FBF7EC}
-#dome .bk{position:absolute;left:20px;top:20px}
+#dome .bk{position:absolute;left:20px;top:20px}#dome .sd{position:absolute;right:20px;top:20px}
 #dome .dc{position:absolute;left:50%;bottom:30px;transform:translateX(-50%);box-sizing:border-box;width:max-content;max-width:min(520px,calc(100vw - 600px));text-align:center;background:rgba(22,33,62,.93);border-radius:16px;padding:13px 22px 14px}#dome h2{margin:0;font:400 clamp(24px,2.1vw,32px)/1.1 var(--serif,"Cormorant Garamond",serif);letter-spacing:-.01em;outline:none}#dome h2 i{font:400 1.1em/1 "Pinyon Script",cursive;padding:0 .06em;letter-spacing:0}#dome .dc p{margin:5px 0 0;display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:4px 14px}#dome .ig{padding:5px 0;margin-block:-5px;font-size:14px;color:#D9DEEC;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;white-space:nowrap}#dome .ig:hover{color:#fff}
 #dome .dn{position:absolute;right:clamp(18px,3.4vw,56px);bottom:34px;display:flex;gap:8px}
 #dome .tip{position:absolute;left:50%;top:78px;transform:translateX(-50%);margin:0;background:#FBF7EC;color:#16213E;border-radius:99px;padding:9px 17px;font-weight:500;font-size:14px;white-space:nowrap;transition:opacity .5s;pointer-events:none}#dome .tip.off{opacity:0}
 @media(max-width:1080px){#dome .dc{bottom:92px;max-width:min(480px,calc(100vw - 36px))}}
-@media(max-width:760px){#dome .bk{left:14px;top:14px;height:40px;padding:0 14px}#dome .set{top:64px}#dome .set button{padding:0 14px}#dome .tip{top:120px}#dome .dc{bottom:78px;max-width:calc(100vw - 28px);padding:12px 18px}#dome .dn{left:14px;right:14px;bottom:20px}#dome .dn button{flex:1;padding:0 8px}}
+@media(max-width:760px){#dome .bk{left:14px;top:14px;height:40px;padding:0 14px}#dome .sd{right:14px;top:14px;height:40px;padding:0 14px}#dome .set{top:64px}#dome .set button{padding:0 14px}#dome .tip{top:120px}#dome .dc{bottom:78px;max-width:calc(100vw - 28px);padding:12px 18px}#dome .dn{left:14px;right:14px;bottom:20px}#dome .dn button{flex:1;padding:0 8px}}
 @media(max-height:520px){#dome .dc{bottom:12px;left:14px;transform:none;text-align:left;padding:8px 14px;max-width:calc(50vw - 20px)}#dome .dc p{justify-content:flex-start}#dome h2{font-size:20px}#dome .dn{bottom:14px}#dome .tip{display:none}}`;
 const cl = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), mix = (a, b, k) => a + (b - a) * k, io = k => k * k * (3 - 2 * k);
 const VS = 'varying vec2 a;varying vec3 w;void main(){a=uv;w=(modelMatrix*vec4(position,1.)).xyz;gl_Position=projectionMatrix*viewMatrix*vec4(w,1.);}';
 
-export async function openDome({ set = 0, from, close } = {}) {
+export async function openDome({ set = 0, from, close, sound = false } = {}) {
   const T = await import('../journey/three.module.min.js'), still = matchMedia('(prefers-reduced-motion:reduce)').matches, few = innerWidth < 760 || navigator.connection?.saveData;
   const css = document.createElement('style'); css.textContent = CSS;
   const el = document.createElement('div'); el.id = 'dome'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', 'My reels, in a glass dome');
-  el.innerHTML = `<button type="button" class="bk">← Back to your seat</button><div class="set" role="group" aria-label="Reels">${SETS.map((s, i) => `<button type="button" data-j="${i}">${s[0]}</button>`).join('')}</div><p class="tip">Drag to look around</p><div class="dc" aria-live="polite"><h2 tabindex="-1"></h2><p></p></div><div class="dn"><button type="button" data-s="-1">← Prev</button><button type="button" class="pp"></button><button type="button" data-s="1">Next →</button></div>`;
+  el.innerHTML = `<button type="button" class="bk">← Back to your seat</button><div class="set" role="group" aria-label="Reels">${SETS.map((s, i) => `<button type="button" data-j="${i}">${s[0]}</button>`).join('')}</div><button type="button" class="sd"></button><p class="tip">Drag to look around</p><div class="dc" aria-live="polite"><h2 tabindex="-1"></h2><p></p></div><div class="dn"><button type="button" data-s="-1">← Prev</button><button type="button" class="pp"></button><button type="button" data-s="1">Next →</button></div>`;
   const $ = q => el.querySelector(q), $$ = q => [...el.querySelectorAll(q)];
   /* colours are written as they are seen, so turn the library's own colour handling off here and put it back after */
   const cm = T.ColorManagement.enabled; T.ColorManagement.enabled = false;
@@ -62,8 +63,8 @@ export async function openDome({ set = 0, from, close } = {}) {
   /* only what is in front, and beside it on a big screen, is loaded and moves */
   const play = () => RG.forEach((g, j) => g.items.forEach(o => { const near = j === set && Math.abs(o.i - cur) <= (few ? 0 : 1); if (near && on) { film(o); if (o.el.paused) o.el.play().catch(() => {}); } else if (o.el && !o.el.paused) o.el.pause(); }));
   const pp = () => { $('.pp').textContent = on ? 'Pause' : 'Play'; }, go = i => { insT = 0; yawT = (cl(i, 0, n() - 1) - (n() - 1) / 2) * ST; };
-  const say = () => { const r = SETS[set][1][cur]; $('h2').innerHTML = r[1]; $('.dc p').textContent = r[2]; if (IG[r[0]]) { const a = document.createElement('a'); a.href = `https://www.instagram.com/reel/${IG[r[0]]}/`; a.target = '_blank'; a.rel = 'noopener'; a.className = 'ig'; a.textContent = 'With music on Instagram ↗'; $('.dc p').append(a); } $$('[data-s]').forEach(b => { const x = cur + +b.dataset.s; b.disabled = x < 0 || x >= n(); b.style.opacity = b.disabled ? .45 : 1; }); play(); if (self.gaEv) gaEv('reel_view', { reel: r[0] }); };
-  const pick = j => { set = j; show(j); $$('[data-j]').forEach((b, i) => b.setAttribute('aria-pressed', i === j)); yaw = yawT = home(); insT = 0; cur = 0; say(); };
+  const say = () => { const r = SETS[set][1][cur]; $('h2').innerHTML = r[1]; $('.dc p').textContent = r[2]; if (IG[r[0]]) { const a = document.createElement('a'); a.href = `https://www.instagram.com/reel/${IG[r[0]]}/`; a.target = '_blank'; a.rel = 'noopener'; a.className = 'ig'; a.textContent = 'With music on Instagram ↗'; $('.dc p').append(a); } $$('[data-s]').forEach(b => { const x = cur + +b.dataset.s; b.disabled = x < 0 || x >= n(); b.style.opacity = b.disabled ? .45 : 1; }); play(); mu.reel(cur); if (self.gaEv) gaEv('reel_view', { reel: r[0] }); };
+  const mu = domeSound($('.sd'), sound), pick = j => { set = j; mu.set(j); show(j); $$('[data-j]').forEach((b, i) => b.setAttribute('aria-pressed', i === j)); yaw = yawT = home(); insT = 0; cur = 0; say(); };
   const hi = new T.Color(), lo = new T.Color(), day = [.10, .34, .74], dl = [.74, .87, .97], day2 = .045;
   const size = () => { gl.setSize(innerWidth, innerHeight, false); cam.aspect = innerWidth / innerHeight; }; size();
   const step = dt => {
@@ -77,7 +78,7 @@ export async function openDome({ set = 0, from, close } = {}) {
     cb.forEach((m, i) => { if (!still) m.position.z += dt * (1.2 + i % 3 * .5); if (m.position.z > 80) m.position.z -= 160; m.lookAt(0, m.position.y, 0); }); gl.render(S, cam);
   };
   const tip = () => $('.tip').classList.add('off'); setTimeout(tip, 5200);
-  el.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const d = b.dataset; if (d.j) pick(+d.j); else if (d.s) { tip(); go(cur + +d.s); } else if (b.className === 'pp') { on = !on; pp(); play(); } else leave(); });
+  el.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const d = b.dataset; if (d.j) pick(+d.j); else if (d.s) { tip(); go(cur + +d.s); } else if (b.className === 'pp') { on = !on; pp(); play(); } else if (b.className === 'bk') leave(); });
   const key = e => { if (e.key === 'Escape') { e.stopImmediatePropagation(); insT ? insT = 0 : leave(); } else if (e.key === 'ArrowRight') { e.stopImmediatePropagation(); go(cur + 1); } else if (e.key === 'ArrowLeft') { e.stopImmediatePropagation(); go(cur - 1); } else if (e.key === 'Tab') { const f = $$('button:not(:disabled),a'), a = document.activeElement, i = f.indexOf(a); if (e.shiftKey ? i <= 0 : i === f.length - 1) { e.preventDefault(); f[e.shiftKey ? f.length - 1 : 0].focus(); } } };
   addEventListener('keydown', key, true); addEventListener('resize', size);
   el.addEventListener('wheel', e => { e.preventDefault(); tip(); insT = 0; drag = drag || { w: 1 }; yawT += (Math.abs(e.deltaY) > Math.abs(e.deltaX) ? e.deltaY : e.deltaX) * .0012; clearTimeout(wh); wh = setTimeout(() => { if (drag && drag.w) drag = null; }, 160); }, { passive: false });
@@ -91,7 +92,7 @@ export async function openDome({ set = 0, from, close } = {}) {
   if (!still && from && el.animate) el.animate([{ clipPath: oval(from), offset: 0 }, { clipPath: full, offset: 1 }], { duration: 720, easing: 'cubic-bezier(.65,0,.2,1)' });
   $('h2').focus({ preventScroll: true });
   async function leave() {
-    if (dead) return; dead = true; removeEventListener('keydown', key, true); if (close) close('start');
+    if (dead) return; dead = true; mu.close(); removeEventListener('keydown', key, true); if (close) close('start', mu.on);
     const r = from && { top: from.top, right: from.right, bottom: from.bottom, left: from.left }; if (!still && r && el.animate) await el.animate([{ clipPath: full }, { clipPath: oval(r) }], { duration: 560, easing: 'cubic-bezier(.6,0,.3,1)', fill: 'forwards' }).finished.catch(() => {});
     gl.setAnimationLoop(null); removeEventListener('resize', size); document.removeEventListener('visibilitychange', vis); RG.forEach(g => g.items.forEach(o => { if (o.el) { o.el.pause(); o.el.removeAttribute('src'); o.el.load(); o.t.dispose(); } if (o.u.m.value) o.u.m.value.dispose(); })); S.traverse(o => { if (o.isMesh) { o.geometry.dispose(); o.material.dispose(); } }); gl.dispose(); gl.forceContextLoss(); T.ColorManagement.enabled = cm; el.remove(); css.remove(); if (close) close('end');
   }
