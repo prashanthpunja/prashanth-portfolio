@@ -56,7 +56,7 @@ credit:{len:'3 minute read',ch:[
 {n:'Every case',c:'cream',h:'Then every message, and every *case*',p:'Messages change as an invoice gets closer to its due date, and each repayment period was designed as its own case.',b:[
  ['img','credit-11','Repayment messaging by zone'],['img','credit-12','All possible use cases']]},
 {n:'Outcome',c:'deep',h:'What retailers can see *now*',b:[
- ['cells',[['What is owed, and by when','Retailers see exactly what they owe in each bucket and by when.'],['No part-paid invoices','Repaying by invoice ends partly repaid invoices and the manual reconciliation they caused.'],['A clearer passbook','One view for tracking credit activity.']]]]}]},
+ ['nums',[['Payment conversion','~12%','higher after the redesign'],['Support','Fewer','queries about dues and repayment']]],['cells',[['What is owed, and by when','Retailers see exactly what they owe in each bucket and by when.'],['No part-paid invoices','Repaying by invoice ends partly repaid invoices and the manual reconciliation they caused.'],['A clearer passbook','One view for tracking credit activity.']]]]}]},
 energy:{len:'3 minute read',ch:[
 {n:'Brief',c:'night',h:'Bringing electric autos to the *mainstream*',p:'Sun Mobility, India’s leading battery-swapping company, needed one experience for vehicle makers, fleet operators and drivers, to help bring electric vehicles to the mainstream.',b:[
  ['nums',[['From concept to launch','4 months','at Pepper Square'],['Team','4','designers'],['Auto Expo','2018','launch seen by the CM and Microsoft’s CEO']]]]},
