@@ -6835,7 +6835,7 @@ html.static body #site#site#site #s-whoami .s-head{margin-bottom:0!important;pad
 /* the greeting in ink: blue belongs to the changing words */
 html.static body #site#site#site #s-hero h1 :is(.s-hi,.s-gr){color:#16213E!important}
 /* headline: the first words stay, the blue ones change */
-html.static #site #s-hero .qb{max-width:none;font-size:clamp(40px,4.25vw,66px)}html.static #site #s-hero .qm{display:block;position:relative;height:1.2em;overflow:hidden;color:#1848B8}html.static #site #s-hero .qm span{position:absolute;left:0;top:0;white-space:nowrap;transition:transform .6s cubic-bezier(.2,.7,.2,1),opacity .45s}html.static #site #s-hero .qm .up{transform:translateY(-70%);opacity:0}html.static #site #s-hero .qm .dn{transform:translateY(70%);opacity:0}
+html.static #site #s-hero .qb{max-width:none;font-size:clamp(40px,4.25vw,66px)}html.static #site #s-hero .qm{display:block;position:relative;height:1.2em;overflow:hidden;color:#1848B8}html.static #site #s-hero .qm span{position:absolute;left:0;top:0;white-space:nowrap;transition:transform .6s cubic-bezier(.2,.7,.2,1),opacity .45s}html.static #site #s-hero .qm .up{transform:translateY(-70%);opacity:0}html.static #site #s-hero .qm .dn{transform:translateY(70%);opacity:0;transition:none}
 html.static #site #s-hero .qr{margin-top:12px}
 @media(max-width:560px){html.static #site #s-hero .qb{font-size:min(40px,9vw)}html.static #site #s-hero .qr{font-size:20px}}
 </style><script>/* headline words: they wait while pointed at, a tap stops or starts them */(function(){var m=document.querySelector('#s-hero .qm');if(!m||matchMedia('(prefers-reduced-motion: reduce)').matches)return;var s=[].slice.call(m.children),q=m.parentNode,i=0,t=0,on=true,over=false,seen=true;
