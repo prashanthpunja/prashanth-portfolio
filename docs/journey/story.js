@@ -9,6 +9,8 @@ const fi=d=>`<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColo
 export const BTN={play:fi('<path d="M8 5.500v13l10.500-6.500z" fill="currentColor"/>')+'<span>Play</span>',pause:fi('<path d="M8.500 6v12M15.500 6v12" stroke-width="3.500"/>')+'<span>Pause</span>',muted:fi(spk+'<path d="m16 9.500 5 5M21 9.500l-5 5"/>'),sound:fi(spk+'<path d="M15.500 9.200a4 4 0 0 1 0 5.600M18.300 6.500a7.800 7.800 0 0 1 0 11"/>')};
 import {DIAG,glyph} from './diag.js';
 import {COACH} from './coachdiag.js';
+const wi=d=>`<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const WHO={deal:wi('<path d="M4 27h24M7 22v-5M14 22v-9M21 22V9M6 11l7-6 6 3 8-6M22 2h5v5"/>'),brand:wi('<path d="M16 4 4 10l12 6 12-6zM4 16l12 6 12-6M4 22l12 6 12-6"/>'),pen:wi('<path d="M6 26l1.5-6L21 6.500a3 3 0 0 1 4.500 4.500L12 24.500zM18.500 9l4.500 4.500M17 27h10"/>'),med:wi('<path d="M8 4H5v8a6 6 0 0 0 12 0V4h-3M11 18v3a7 7 0 0 0 14 0v-4"/><circle cx="25" cy="14" r="3"/>')};
 export const BLOCKS=(B,ch=CH)=>{const leg=n=>ch.findIndex(c=>c.n===n);
  const frame=(s,side,ok)=>`<figure class="pf${/^o-/.test(s.img||'')?' bad':''}"><figcaption class="pl2">${side}${ok?'<span class="okc">✓ Chosen</span>':''}</figcaption><div class="dv on"><i></i><div><div class="vw${s.fit?' ct':''}">${s.img?`<img decoding="async" src="${B}f/${s.img}.webp" alt="${esc(s.alt)}" loading="lazy" draggable="false">`:`<p class="ph2">Placeholder: ${e(s.ph)}</p>`}${s.m.map((m,i)=>m.length>1?`<b class="mk" style="left:${m[1]}%;top:${m[2]}%" aria-hidden="true">${i+1}</b>`:'').join('')}</div></div></div>${s.m.length?`<ol class="ml">${s.m.map(m=>`<li>${e(m[0])}</li>`).join('')}</ol>`:''}</figure>`;
  const card=(k,label,icon,rows,tag)=>`<article class="cd ${k}" data-rv><h4>${ic(icon)}<span>${label}</span>${tag?v2:''}</h4><dl>${rows.map(r=>`<div><dt>${e(r[0])}</dt><dd>${e(r[1])}</dd></div>`).join('')}</dl></article>`;
@@ -21,6 +23,7 @@ export const BLOCKS=(B,ch=CH)=>{const leg=n=>ch.findIndex(c=>c.n===n);
  sw:a=>`<ul class="sws" data-rv aria-label="Colour tokens in the design system">${a.map(x=>`<li><i style="background:${x[0]}"></i>${x[1]}</li>`).join('')}</ul>`,
  nums:a=>`<div class="nm2">${a.map(x=>`<div data-rv><span>${e(x[0])}</span><b>${e(x[1])}</b><span>${e(x[2])}</span></div>`).join('')}</div>`,
  cells4:a=>`<dl class="cl n4">${a.map(x=>`<div data-rv><dt>${e(x[0])}</dt><dd>${e(x[1])}</dd></div>`).join('')}</dl>`,
+ rowfacts:a=>`<dl class="fq">${a.map(x=>`<div data-rv><dt>${e(x[0])}</dt><dd class="${x[1]}">${x[2].map(y=>x[1]==='who'?`<p>${WHO[y[0]]}<span>${e(y[1])}</span></p>`:`<p><b>${e(y[0])}</b><span>${e(y[1])}</span></p>`).join('')}</dd></div>`).join('')}</dl>`,
  p:t=>`<p class="tx2 md" data-rv>${e(t)}</p>`,sub:t=>`<h4 data-rv>${e(t)}</h4>`,
  one:(s,l,k='')=>`<div class="pr one ${k}" data-rv>${frame(s,l)}</div>`,
  snap:a=>`<dl class="sn">${a.map(x=>`<div data-rv>${x[2]?glyph(x[2]):''}<dt>${e(x[0])}</dt><dd>${e(x[1])}</dd></div>`).join('')}</dl>`,
@@ -52,11 +55,10 @@ const MAIN=[{img:'o-home',alt:'The old AI Builder screen, with a side menu, a to
 export const CH=[
 {n:'The product',c:'clay',h:'What AI Builder *is*',p:'Prezent helps life sciences teams make presentations that follow their company’s brand. AI Builder is its generative AI (GenAI) tool, where a deck starts. People bring an idea or their files, and get slides they can edit.',b:[
  ['inout',['A prompt','PDF or Word','Excel or Sheets','A link'],['AI Builder','adds the brand, the audience and the sources'],['PowerPoint','Google Slides','PDF']],
- ['sub','Why it started'],
- ['p','Prezent began as a service. A team in India built each deck by hand overnight, for clients in the US. Then clients began to expect an AI tool that could do it in minutes. AI Builder came from that.'],
- ['sub','Who we designed for'],
- ['p','The redesign focused on biopharma teams and what they need: sales leads, brand managers, medical writers, and the medical experts who explain new research to doctors.'],
- ['nums',[['Life sciences companies','150+','have used Prezent over five years'],['Top biopharma companies','45 of 50','are among them']]],
+ ['rowfacts',[
+  ['Why it started','then',[['By hand, overnight','Prezent began as a service. A team in India built each deck for clients in the US.'],['With AI, in minutes','Then clients began to expect a tool that could do it. AI Builder came from that.']]],
+  ['Who we designed for','who',[['deal','Sales leads'],['brand','Brand managers'],['pen','Medical writers'],['med','Medical experts who explain new research to doctors']]],
+  ['Who uses Prezent','num',[['150+','life sciences companies, over five years'],['45 of 50','top biopharma companies are among them']]]]],
  ['strip',[['lg-azurity','Azurity Pharmaceuticals',190],['lg-alcon','Alcon',160],['lg-cidara','Cidara Therapeutics',160],['lg-oncohost','OncoHost',190],['lg-reckitt','Reckitt',120],['lg-4dmt','4DMT',160],['lg-menarini','Menarini Group',180],['lg-arcellx','Arcellx',180],['lg-guardant','Guardant Health',190]],'logos','Companies that use Prezent']]},
 {n:'The problem',c:'night',h:'The *problem*',p:'The product worked, but it was hard to use and harder to extend.',b:[
  ['five',[['Overwhelming','Too many options shown at once.','many'],['Overcrowded','Everything in one place, little room to work.','pack'],['Drop-offs','Users left during generation.','leave'],['Dislikes','A high volume of negative feedback.','down'],['Not scalable','Licensed users and stakeholders wanted many more content formats.','more']]],
